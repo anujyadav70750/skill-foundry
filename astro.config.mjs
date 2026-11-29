@@ -217,13 +217,5 @@ function injectFooterStyles() {
 
 export default defineConfig({
   site: 'https://hub.skillfoundry-web.workers.dev',
-  devToolbar: {
-    enabled: false
-  },
-  vite: {
-    server: {
-      hmr: false
-    }
-  },
   integrations: [sitemap(), fixDynamicRouteFilenames(), injectFooterStyles()]
 });

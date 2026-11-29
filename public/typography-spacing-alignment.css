@@ -76,30 +76,28 @@
   letter-spacing: -0.015em !important;
 }
 
-/* Homepage section headings: bold dual-tone hierarchy matched to reference design */
+/* Homepage section headings: elevated above card titles (16-17px) for clear hierarchy */
 .home-page .section-head h2,
 .home-page .recent-works-title,
-.home-page .sf-about-content h2,
-.home-page .sf-reviews-header h2,
-.home-page .sf-discuss-title {
+.home-page .skills-disciplines-title,
+.home-page .faq-section .faq-section-title-link .recent-works-title {
   font-family: var(--sf-editorial-font) !important;
-  font-size: clamp(28px, 3.6vw, 42px) !important;
+  font-size: clamp(21px, 2.7vw, 26px) !important;
   font-weight: 700 !important;
-  line-height: 1.16 !important;
-  letter-spacing: -0.025em !important;
-  margin-bottom: 0 !important;
+  line-height: 1.24 !important;
+  letter-spacing: -0.02em !important;
 }
 
-/* Homepage section and hero spacing follows the Jenny reference rhythm. */
+/* Homepage section and hero spacing follows a clean, un-cluttered editorial rhythm. */
 .home-page .home-hero {
-  padding-top: clamp(28px, 4vw, 48px) !important;
-  padding-bottom: 0 !important;
+  padding-top: clamp(32px, 4.2vw, 48px) !important;
+  padding-bottom: clamp(26px, 3vw, 34px) !important;
 }
-.home-page .hero-title { margin-bottom: 0 !important; }
-.home-page .hero-lead { margin-bottom: 0 !important; }
-.home-page .home-section { padding-top: clamp(44px, 6vw, 72px) !important; padding-bottom: clamp(44px, 6vw, 72px) !important; }
-.home-page .skills-section { padding-top: 0 !important; }
-.home-page .section-head { margin-bottom: 24px !important; }
+.home-page .hero-title { margin-bottom: 16px !important; }
+.home-page .hero-lead { margin-bottom: 24px !important; }
+.home-page .home-section { padding-top: 32px !important; padding-bottom: 28px !important; }
+.home-page .section-head { margin-bottom: 20px !important; }
+.home-page .section-head h2 { margin-bottom: 8px !important; }
 
 /* Align page intros and section spacing without changing their content layout. */
 .faq-page { padding-top: clamp(28px, 3.5vw, 40px) !important; }
@@ -150,32 +148,7 @@
 .resource-editorial-layout .tutorial-step-header { gap: 7px !important; margin-bottom: 14px !important; }
 .resource-editorial-layout .tutorial-step-section { margin-bottom: 20px !important; }
 
-/* Small screens use compact, proportional section rhythm so no single section dominates the mobile viewport. */
-@media (max-width: 768px) {
-  .home-page .section-head h2,
-  .home-page .recent-works-title,
-  .home-page .sf-about-content h2,
-  .home-page .sf-reviews-header h2,
-  .home-page .sf-discuss-title {
-    font-size: clamp(21px, 5.5vw, 26px) !important;
-    line-height: 1.2 !important;
-  }
-  .home-page .home-hero {
-    padding-top: 14px !important;
-    padding-bottom: 6px !important;
-  }
-  .home-page .home-section {
-    padding-top: 22px !important;
-    padding-bottom: 22px !important;
-  }
-  .home-page .skills-section {
-    padding-top: 6px !important;
-  }
-  .home-page .section-head {
-    margin-bottom: 14px !important;
-  }
-}
-
+/* Small screens use the same compact rhythm as the Privacy Policy page. */
 @media (max-width: 640px) {
   .about-title,
   .legal-title,
@@ -189,7 +162,8 @@
   .about-hero,
   .legal-hero,
   .contact-hero,
-  .guides-hero {
+  .guides-hero,
+  .home-page .home-hero {
     padding-top: 26px !important;
     padding-bottom: 20px !important;
   }
@@ -200,7 +174,9 @@
   .about-section-block + .about-section-block,
   .legal-section-block + .legal-section-block { padding-top: 20px !important; }
   .legal-section-block { padding-bottom: 20px !important; }
+  .home-page .home-section,
   .guides-section { padding-top: 20px !important; padding-bottom: 18px !important; }
+  .home-page .section-head,
   .guides-page .section-head { margin-bottom: 16px !important; }
   .faq-page { padding-top: 24px !important; }
   .faq-page .faq-search-section,

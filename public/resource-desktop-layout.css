@@ -233,7 +233,7 @@
    -------------------------------------------------------------------------- */
 
 @media (min-width: 820px) {
-  /* Desktop navigation: sleek 54px pill dock spanning wider (1280px / 14px outer margin) than all page sections. */
+  /* Desktop navigation: sleek 54px vertical bar spanning wider (1280px / 14px outer margin) than all page sections. */
   .site-header {
     padding-inline: 14px !important;
   }
@@ -243,8 +243,7 @@
     max-width: 1280px !important;
     height: 54px !important;
     min-height: 54px !important;
-    padding: 0 14px 0 14px !important;
-    border-radius: 999px !important;
+    padding: 0 16px 0 18px !important;
     box-sizing: border-box !important;
   }
 
@@ -253,15 +252,14 @@
   }
 
   .site-header .brand-mark {
-    width: 36px !important;
-    height: 36px !important;
-    min-width: 36px !important;
-    border-radius: 50% !important;
-    font-size: 13px !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    font-size: 13.5px !important;
   }
 
   .site-header .brand-name {
-    font-size: 18px !important;
+    font-size: 18.5px !important;
   }
 
   .site-header .header-search-box {
@@ -273,7 +271,6 @@
     width: 34px !important;
     height: 34px !important;
     min-width: 34px !important;
-    border-radius: 50% !important;
   }
 
   /* Resource-page CTA: use the same left and right edges as the resource content. */
