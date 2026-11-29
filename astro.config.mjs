@@ -32,23 +32,164 @@ function fixDynamicRouteFilenames() {
 }
 
 function injectFooterStyles() {
+  const sharedStylesheets = [
+    '<link rel="stylesheet" href="/footer-overrides.css?v=20261105-footer-v7">',
+    '<link rel="stylesheet" href="/site-icon-accent.css?v=20261112-neutral-icons-v4">',
+    '<link rel="stylesheet" href="/site-page-consistency.css?v=20261111-filter-menu-v3">'
+  ];
+  const resourceDetailStylesheets = [
+    '<link rel="stylesheet" href="/resource-step-nav-overrides.css?v=20261102-step-nav-v1">',
+    '<link rel="stylesheet" href="/resource-instagram-overrides.css?v=20261112-selectable-preparation-v2">',
+    '<link rel="stylesheet" href="/resource-step-card-final-overrides.css?v=20261122-neutral-details-panel-v1">',
+    '<link rel="stylesheet" href="/resource-tool-used-refinement.css?v=20261103-tool-used-v3">',
+    '<link rel="stylesheet" href="/resource-aspect-ratio-correction.css?v=20261103-aspect-ratio-v1">'
+  ];
+
+  const getStylesheetsForPath = (pathname, includeWorkerCss = false) => {
+    const cleanPath = pathname.split('?')[0];
+    const pathSegments = cleanPath.split('/').filter(Boolean);
+    const isResourceLibraryPage = pathSegments.length === 1 && pathSegments[0] === 'resources';
+    const isResourceDetailPage = pathSegments.length === 2 && pathSegments[0] === 'resources';
+    const isAdminPage = pathSegments[0] === 'admin';
+    const needsImageDisplayFixes = cleanPath === '/' || isResourceLibraryPage || isResourceDetailPage || isAdminPage;
+
+    const list = isResourceDetailPage
+      ? [
+          sharedStylesheets[0],
+          ...resourceDetailStylesheets,
+          ...sharedStylesheets.slice(1),
+          '<link rel="stylesheet" href="/resource-desktop-layout.css?v=20261122-centred-step-nav-v1">'
+        ]
+      : [...sharedStylesheets];
+
+    if (includeWorkerCss) {
+      if (needsImageDisplayFixes) {
+        list.push('<link rel="stylesheet" href="/image-display-fixes.css?v=20261111-route-scope-v1">');
+      }
+      if (isResourceDetailPage) {
+        list.push('<link rel="stylesheet" href="/tools-workflow-overrides.css?v=20261111-route-scope-v1">');
+      }
+    }
+    return list;
+  };
+
+  const injectLinks = (html, stylesheets) => {
+    let updated = html;
+    for (const stylesheet of stylesheets) {
+      const href = stylesheet.match(/href="([^"]+)"/)?.[1];
+      if (href && !updated.includes(href.split('?')[0])) {
+        updated = updated.replace('</head>', `    ${stylesheet}\n  </head>`);
+      }
+    }
+    return updated;
+  };
+
   return {
     name: 'inject-page-styles',
     hooks: {
+      'astro:server:setup': ({ server }) => {
+        server.middlewares.use((req, res, next) => {
+          const url = req.url || '/';
+          if (url.startsWith('/media/images/')) {
+            req.url = url.replace(/^\/media\/images\//, '/images/').split('?')[0];
+            return next();
+          }
+
+          if (req.method !== 'GET') return next();
+          const pathname = url.split('?')[0];
+          // Skip obvious static asset and internal Vite/Astro module paths
+          if (
+            pathname.startsWith('/@') ||
+            pathname.startsWith('/node_modules/') ||
+            pathname.startsWith('/src/') ||
+            /\.(?:js|mjs|cjs|ts|css|svg|png|jpe?g|webp|gif|ico|woff2?|ttf|json|xml|txt|map)$/i.test(pathname)
+          ) {
+            return next();
+          }
+
+          const origWriteHead = res.writeHead.bind(res);
+          const origWrite = res.write.bind(res);
+          const origEnd = res.end.bind(res);
+          const chunks = [];
+          let isHtml = false;
+          let pendingWriteHead = null;
+
+          const detectHtmlFromHeaders = (headersObj) => {
+            if (headersObj && typeof headersObj === 'object') {
+              for (const [k, v] of Object.entries(headersObj)) {
+                if (k.toLowerCase() === 'content-type' && String(v).includes('text/html')) {
+                  return true;
+                }
+              }
+            }
+            return String(res.getHeader('content-type') || '').includes('text/html');
+          };
+
+          res.writeHead = (statusCode, statusMessage, headers) => {
+            let hdrs = headers;
+            let msg = statusMessage;
+            if (typeof statusMessage === 'object' && statusMessage !== null) {
+              hdrs = statusMessage;
+              msg = undefined;
+            }
+            if (detectHtmlFromHeaders(hdrs)) {
+              isHtml = true;
+              pendingWriteHead = { statusCode, msg, hdrs };
+              return res;
+            }
+            return origWriteHead(statusCode, statusMessage, headers);
+          };
+
+          res.write = (chunk, encoding, cb) => {
+            if (!isHtml && !pendingWriteHead && String(res.getHeader('content-type') || '').includes('text/html')) {
+              isHtml = true;
+            }
+            if (isHtml) {
+              if (chunk) {
+                chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk, typeof encoding === 'string' ? encoding : 'utf8'));
+              }
+              if (typeof encoding === 'function') encoding();
+              else if (typeof cb === 'function') cb();
+              return true;
+            }
+            return origWrite(chunk, encoding, cb);
+          };
+
+          res.end = (chunk, encoding, cb) => {
+            if (!isHtml && !pendingWriteHead && String(res.getHeader('content-type') || '').includes('text/html')) {
+              isHtml = true;
+            }
+            if (isHtml) {
+              if (chunk && typeof chunk !== 'function') {
+                chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk, typeof encoding === 'string' ? encoding : 'utf8'));
+              }
+              const body = Buffer.concat(chunks).toString('utf8');
+              const injected = injectLinks(body, getStylesheetsForPath(pathname, true));
+              const out = Buffer.from(injected, 'utf8');
+              if (pendingWriteHead) {
+                const { statusCode, msg, hdrs } = pendingWriteHead;
+                const cleanHeaders = hdrs ? { ...hdrs } : {};
+                for (const key of Object.keys(cleanHeaders)) {
+                  if (key.toLowerCase() === 'content-length') delete cleanHeaders[key];
+                }
+                cleanHeaders['content-length'] = out.byteLength;
+                if (msg !== undefined) origWriteHead(statusCode, msg, cleanHeaders);
+                else origWriteHead(statusCode, cleanHeaders);
+              } else if (!res.headersSent) {
+                res.removeHeader('content-length');
+                res.setHeader('content-length', out.byteLength);
+              }
+              const doneCb = typeof chunk === 'function' ? chunk : (typeof encoding === 'function' ? encoding : cb);
+              return origEnd(out, doneCb);
+            }
+            return origEnd(chunk, encoding, cb);
+          };
+
+          next();
+        });
+      },
       'astro:build:done': () => {
         const targetDir = path.join(process.cwd(), 'dist');
-        const sharedStylesheets = [
-          '<link rel="stylesheet" href="/footer-overrides.css?v=20261105-footer-v7">',
-          '<link rel="stylesheet" href="/site-icon-accent.css?v=20261112-neutral-icons-v4">',
-          '<link rel="stylesheet" href="/site-page-consistency.css?v=20261111-filter-menu-v3">'
-        ];
-        const resourceDetailStylesheets = [
-          '<link rel="stylesheet" href="/resource-step-nav-overrides.css?v=20261102-step-nav-v1">',
-          '<link rel="stylesheet" href="/resource-instagram-overrides.css?v=20261112-selectable-preparation-v2">',
-          '<link rel="stylesheet" href="/resource-step-card-final-overrides.css?v=20261122-neutral-details-panel-v1">',
-          '<link rel="stylesheet" href="/resource-tool-used-refinement.css?v=20261103-tool-used-v3">',
-          '<link rel="stylesheet" href="/resource-aspect-ratio-correction.css?v=20261103-aspect-ratio-v1">'
-        ];
 
         const walk = (dir) => {
           if (!fs.existsSync(dir)) return;
@@ -58,24 +199,11 @@ function injectFooterStyles() {
               walk(fullPath);
             } else if (entry.isFile() && entry.name.endsWith('.html')) {
               const relativePath = path.relative(targetDir, fullPath).split(path.sep).join('/');
-              const isResourceDetailPage = /^resources\/[^/]+\/index\.html$/.test(relativePath);
-              const stylesheets = isResourceDetailPage
-                ? [
-                    sharedStylesheets[0],
-                    ...resourceDetailStylesheets,
-                    ...sharedStylesheets.slice(1),
-                    '<link rel="stylesheet" href="/resource-desktop-layout.css?v=20261122-centred-step-nav-v1">'
-                  ]
-                : sharedStylesheets;
+              const routePath = '/' + relativePath.replace(/(^|\/)index\.html$/, '$1');
+              const stylesheets = getStylesheetsForPath(routePath, false);
 
               let html = fs.readFileSync(fullPath, 'utf8');
-              let updated = html;
-              for (const stylesheet of stylesheets) {
-                const href = stylesheet.match(/href="([^"]+)"/)?.[1];
-                if (href && !updated.includes(href.split('?')[0])) {
-                  updated = updated.replace('</head>', `    ${stylesheet}\n  </head>`);
-                }
-              }
+              const updated = injectLinks(html, stylesheets);
               if (updated !== html) fs.writeFileSync(fullPath, updated, 'utf8');
             }
           }
@@ -89,5 +217,13 @@ function injectFooterStyles() {
 
 export default defineConfig({
   site: 'https://hub.skillfoundry-web.workers.dev',
+  devToolbar: {
+    enabled: false
+  },
+  vite: {
+    server: {
+      hmr: false
+    }
+  },
   integrations: [sitemap(), fixDynamicRouteFilenames(), injectFooterStyles()]
 });

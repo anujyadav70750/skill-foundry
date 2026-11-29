@@ -1,0 +1,924 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jenny — Product Designer Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#FD5623',
+        'brand-orange-dark': '#D73B03',
+        'brand-orange-tint': '#FFEDE8',
+        'charcoal': '#171717',
+        'on-charcoal': '#FFFFFF',
+        'charcoal-card': '#262626',
+        'on-charcoal-card': '#FFFFFF',
+        'charcoal-muted': '#98A2B3',
+        'charcoal-border': '#343434',
+        'surface-subtle': '#F2F4F7',
+        'on-surface-muted': '#667085',
+        'light-primary': '#AC2D00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D73B03',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#9E4126',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#171717',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#171717',
+        'light-surface-variant': '#F2F4F7',
+        'light-on-surface-variant': '#667085',
+        'light-outline': '#E4E7EC',
+        'light-outline-variant': '#D0D5DD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFB5A0',
+        'dark-on-primary': '#601500',
+        'dark-primary-container': '#FF5724',
+        'dark-on-primary-container': '#521000',
+        'dark-secondary': '#FFB5A0',
+        'dark-on-secondary': '#601500',
+        'dark-background': '#171717',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#171717',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#262626',
+        'dark-on-surface-variant': '#98A2B3',
+        'dark-outline': '#343434',
+        'dark-outline-variant': '#475467',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '72px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-brand-orange-dark selection:text-on-charcoal">
+  <div class="min-h-[1024px] flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Floating Pill Navigation -->
+    <header class="sticky top-0 z-40 pt-gutter-md px-gutter-md md:px-gutter-xl">
+      <nav aria-label="Primary Navigation" class="max-w-6xl mx-auto bg-charcoal text-on-charcoal rounded-full px-gutter-md md:px-gutter-lg py-2.5 flex items-center justify-between shadow-lg">
+        <!-- Left Links -->
+        <div class="hidden md:flex items-center gap-gutter-sm">
+          <a href="#home" class="px-gutter-md py-2 rounded-full bg-brand-orange-dark text-on-charcoal font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Home</span>
+          </a>
+          <a href="#about" class="px-gutter-md py-2 rounded-full text-on-charcoal hover:text-brand-orange font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">About</span>
+          </a>
+          <a href="#services" class="px-gutter-md py-2 rounded-full text-on-charcoal hover:text-brand-orange font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Service</span>
+          </a>
+        </div>
+
+        <!-- Center Brand Mark -->
+        <a href="#home" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-orange-dark text-on-charcoal font-headline text-title-md">J</span>
+          <span class="font-headline text-title-md text-on-charcoal" data-design-text-token="title-md">Jenny</span>
+        </a>
+
+        <!-- Right Links -->
+        <div class="hidden md:flex items-center gap-gutter-sm">
+          <a href="#experience" class="px-gutter-md py-2 rounded-full text-on-charcoal hover:text-brand-orange font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Resume</span>
+          </a>
+          <a href="#portfolio" class="px-gutter-md py-2 rounded-full text-on-charcoal hover:text-brand-orange font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Project</span>
+          </a>
+          <a href="#contact" class="px-gutter-md py-2 rounded-full text-on-charcoal hover:text-brand-orange font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Contact Us</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-charcoal-card text-on-charcoal">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+      </nav>
+
+      <!-- Mobile Dropdown -->
+      <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 bg-charcoal text-on-charcoal rounded-lg p-gutter-md shadow-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="#home" class="px-gutter-md py-2 rounded-full bg-brand-orange-dark text-on-charcoal font-label text-label-md">Home</a>
+          <a href="#about" class="px-gutter-md py-2 rounded-full text-on-charcoal hover:text-brand-orange font-label text-label-md">About</a>
+          <a href="#services" class="px-gutter-md py-2 rounded-full text-on-charcoal hover:text-brand-orange font-label text-label-md">Service</a>
+          <a href="#experience" class="px-gutter-md py-2 rounded-full text-on-charcoal hover:text-brand-orange font-label text-label-md">Resume</a>
+          <a href="#portfolio" class="px-gutter-md py-2 rounded-full text-on-charcoal hover:text-brand-orange font-label text-label-md">Project</a>
+          <a href="#contact" class="px-gutter-md py-2 rounded-full text-on-charcoal hover:text-brand-orange font-label text-label-md">Contact Us</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Hero Section -->
+      <section id="home" class="pt-gutter-xl pb-0 px-gutter-md md:px-gutter-xl max-w-6xl mx-auto">
+        <!-- Greeting & Headline -->
+        <div class="flex flex-col items-center text-center">
+          <div class="relative inline-flex items-center mb-gutter-md">
+            <span class="px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Hello!</span>
+            <svg class="w-6 h-6 text-brand-orange -mt-5 -ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M5 12L9 5M11 14L17 9M13 19L20 17"></path>
+            </svg>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-light-on-surface text-balance max-w-3xl">
+            I&#39;m <span class="text-brand-orange-dark">Jenny</span>,<br>Product Designer
+          </h1>
+        </div>
+
+        <!-- 3-Column Hero Visual Stage -->
+        <div class="grid grid-cols-1 md:grid-cols-12 items-end gap-gutter-lg mt-gutter-lg md:mt-gutter-xl">
+          <!-- Left Quote & Client Stat -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-lg pb-gutter-xl order-2 md:order-1 text-center md:text-left">
+            <div class="flex flex-col gap-gutter-xs items-center md:items-start">
+              <span class="font-display text-headline-lg text-light-on-surface leading-none" aria-hidden="true">“</span>
+              <p class="font-body text-body-md text-light-on-surface text-pretty max-w-xs" data-design-text-token="body-md">
+                Jenny&#39;s exceptional product design ensured our website&#39;s success. Highly recommended!
+              </p>
+            </div>
+            <div>
+              <p class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">450+</p>
+              <p class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Client Served</p>
+            </div>
+          </div>
+
+          <!-- Center Portrait Dome & Floating Pill CTAs -->
+          <div class="md:col-span-6 flex flex-col items-center relative order-1 md:order-2">
+            <div class="relative w-full max-w-md pt-gutter-lg flex flex-col items-center">
+              <!-- Vibrant Orange Semi-Circle Arch -->
+              <div class="w-80 h-80 sm:w-96 sm:h-96 rounded-t-full bg-brand-orange overflow-hidden flex items-end justify-center relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrARdBjF-0N-_ThVeDNz2wWh1_uPBfW1ADqAeCDQMZjgoSsvCkV8dU53iFk_8hMKF-mB5yxXojTIcozY5Evs9iDrnNL2L9_PXTW78tOoofbCOpuAW7PZs5s7mJXJf6hziRTqIwmZBsz1XmJuwUVjra3TImCjZ7Ow-om4-8X2vnFwW1Sq4tQUAL_3gKqx3Vosh-q1yS6My2XKQjsvU-P-9x245SDknpyp-b3o8T0zLcUmB2NMXgNrOfE4c-uvdHal" alt="Jenny, Product Designer smiling in a crisp white shirt" class="w-full h-full object-cover object-top">
+              </div>
+
+              <!-- Overlapping White Pill CTA Container -->
+              <div class="absolute bottom-gutter-md left-1/2 -translate-x-1/2 bg-light-surface/95 border border-light-outline rounded-full p-1.5 flex items-center gap-gutter-xs shadow-lg whitespace-nowrap">
+                <a href="#portfolio" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-brand-orange-dark text-on-charcoal font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Portfolio</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+                </a>
+                <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-light-surface text-light-on-surface font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Hire Me</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Rating & Years Stat -->
+          <div class="md:col-span-3 flex flex-col items-center md:items-end gap-gutter-xs pb-gutter-xl order-3">
+            <div class="flex items-center gap-0.5 text-brand-orange" aria-label="5 out of 5 stars">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            </div>
+            <p class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">10 Years</p>
+            <p class="font-label text-label-md text-on-surface-muted border-b border-light-on-surface pb-0.5" data-design-text-token="label-md">Experts</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. My Services Section (Dark Charcoal Band) -->
+      <section id="services" class="bg-charcoal text-on-charcoal rounded-xl mx-gutter-sm md:mx-gutter-lg py-section-sm md:py-section-lg px-gutter-md md:px-gutter-xl">
+        <div class="max-w-6xl mx-auto">
+          <!-- Header Row -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-charcoal" data-design-text-token="display-lg">
+              My <span class="text-brand-orange">Services</span>
+            </h2>
+            <p class="font-body text-body-md text-charcoal-muted max-w-md text-pretty" data-design-text-token="body-md">
+              Crafting intuitive digital experiences, responsive web interfaces, and high-converting landing pages tailored to your brand.
+            </p>
+          </div>
+
+          <!-- 3-Column Service Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Service Card 1: UI/UX Design -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative bg-charcoal-card border border-charcoal-border rounded-xl p-gutter-lg flex flex-col justify-between h-full">
+              <header class="pb-gutter-md border-b border-charcoal-border mb-gutter-md">
+                <h3 class="font-headline text-headline-sm text-on-charcoal" data-design-text-token="headline-sm">UI/UX Design</h3>
+              </header>
+              <div class="relative pt-gutter-sm flex-1 flex flex-col justify-end">
+                <div class="mx-gutter-md h-3 rounded-t-md bg-charcoal-border/60"></div>
+                <div class="mx-gutter-xs h-3 rounded-t-md bg-charcoal-border"></div>
+                <div class="relative rounded-lg overflow-hidden bg-light-surface h-52">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHFMQt0cNuhZUdbItS3s84Lkz_4ijdKK8yV3iNsNq5X8Ul7DMrwK75_Tc5iJkZ4NcHRW7tz285mfn9n7Ra_jKv_suW8mEOVhzIm6JZOXNKl9sJF22BXUsLmcGIe_5FP3z2GBNp-pgEr68LtPjrxYDONBnFXWy_pZNvqxpYhrO5nNEB5BxmcwQnG7lcYkLTdhK_QNWSMrKcEbPDKq7ehMDc6-dHwdYSRVt44r_ggX_CE2UEqajihMbuldJFrMuM" alt="UI/UX Design mobile app screens showcase" class="w-full h-full object-cover">
+                  <a href="#portfolio" aria-label="Explore UI/UX Design" class="absolute bottom-gutter-sm right-gutter-sm inline-flex items-center justify-center w-12 h-12 rounded-full bg-charcoal text-on-charcoal border border-charcoal-border hover:bg-brand-orange-dark transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Service Card 2: Web Design (Featured Orange) -->
+            <article data-component-id="card-action-featured" data-component-type="card" data-component-variant="filled" class="relative bg-brand-orange-dark rounded-xl p-gutter-lg flex flex-col justify-between h-full text-on-charcoal">
+              <header class="pb-gutter-md border-b border-on-charcoal/25 mb-gutter-md">
+                <h3 class="font-headline text-headline-sm text-on-charcoal" data-design-text-token="headline-sm">Web Design</h3>
+              </header>
+              <div class="relative pt-gutter-sm flex-1 flex flex-col justify-end">
+                <div class="mx-gutter-md h-3 rounded-t-md bg-on-charcoal/25"></div>
+                <div class="mx-gutter-xs h-3 rounded-t-md bg-on-charcoal/40"></div>
+                <div class="relative rounded-lg overflow-hidden bg-light-surface h-52">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsfzPP7kImOc8_IWZyVL5HLJItxL3BLna9UxPXOnZKAX--CeTJfQV0C1Jj1XMNsdTIMLNjYN7MPNl1_y4OPe6Dfft7y8cpBnFuiEjXHzwzvTVUN6w8MxU54VuGIs4ELByBuw6K6a48psfWp-jjiKzrdlS_Ai8152nzX_1Flag8G-S_JHkTTCWbOXfMQo6BocGm0fUvd-dMdBpAHAbS2Ost_uIdsZRkt9xDYX8RCv-GKq5CJ5YnRtJyTAipA8g" alt="Web Design responsive website layouts showcase" class="w-full h-full object-cover">
+                  <a href="#portfolio" aria-label="Explore Web Design" class="absolute bottom-gutter-sm right-gutter-sm inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-orange-dark text-on-charcoal border border-on-charcoal/30 hover:bg-light-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Service Card 3: Landing Page -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative bg-charcoal-card border border-charcoal-border rounded-xl p-gutter-lg flex flex-col justify-between h-full">
+              <header class="pb-gutter-md border-b border-charcoal-border mb-gutter-md">
+                <h3 class="font-headline text-headline-sm text-on-charcoal" data-design-text-token="headline-sm">Landing Page</h3>
+              </header>
+              <div class="relative pt-gutter-sm flex-1 flex flex-col justify-end">
+                <div class="mx-gutter-md h-3 rounded-t-md bg-charcoal-border/60"></div>
+                <div class="mx-gutter-xs h-3 rounded-t-md bg-charcoal-border"></div>
+                <div class="relative rounded-lg overflow-hidden bg-light-surface h-52">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_gMZGRGYON6f_Ju79Ouv6CMbBJ3QAKZr3Gx__m1_ZzyxIB2k9URNJ_TSgMwhL1bNf0dWqvwCSTVoE8FEH3jFCdf3U5x4a_C1jT_zLb8S9MQ3h37EV-qAaIVaa7BVeshubX3lZIL-UIrpFFNfq6X3N_9txH5Kga8gI6FESagwPAC5Hq92vk39eIdHLT2TkOWFSPr1vnKDjjNe8up_8JTjeY_xZN4H_GlTaHdakRKvd9yWYOWqflQhHFTZzMbuoLjo" alt="Landing Page conversion-focused web UI showcase" class="w-full h-full object-cover">
+                  <a href="#portfolio" aria-label="Explore Landing Page Design" class="absolute bottom-gutter-sm right-gutter-sm inline-flex items-center justify-center w-12 h-12 rounded-full bg-charcoal text-on-charcoal border border-charcoal-border hover:bg-brand-orange-dark transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. My Work Experience Section -->
+      <section id="experience" class="py-section-sm md:py-section-lg px-gutter-md md:px-gutter-xl max-w-5xl mx-auto">
+        <h2 class="font-display text-display-lg-mobile md:text-display-lg text-center text-light-on-surface mb-gutter-xl" data-design-text-token="display-lg">
+          My Work Experience
+        </h2>
+
+        <div class="relative flex flex-col gap-gutter-xl">
+          <!-- Vertical Dashed Timeline Line (Desktop) -->
+          <div class="hidden md:block absolute left-1/2 top-3 bottom-3 -translate-x-1/2 border-l-2 border-dashed border-light-outline-variant" aria-hidden="true"></div>
+
+          <!-- Experience Row 1 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 items-start gap-gutter-md">
+            <div class="md:col-span-5 md:text-right md:pr-gutter-lg">
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Self-Employed, NYC</h3>
+              <p class="font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">Sep 2020 - July 2023</p>
+            </div>
+            <div class="hidden md:flex md:col-span-2 justify-center pt-1 relative z-10">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border-2 border-dashed border-light-on-surface bg-light-surface">
+                <span class="w-4 h-4 rounded-full bg-brand-orange"></span>
+              </span>
+            </div>
+            <div class="md:col-span-5 md:pl-gutter-lg">
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Visual Designer</h3>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                Partnered with SaaS startups and consumer brands to ship cohesive design systems, marketing sites, and mobile products.
+              </p>
+            </div>
+          </div>
+
+          <!-- Experience Row 2 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 items-start gap-gutter-md">
+            <div class="md:col-span-5 md:text-right md:pr-gutter-lg">
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Insightancer</h3>
+              <p class="font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">Aug 2016 - Sep 2020</p>
+            </div>
+            <div class="hidden md:flex md:col-span-2 justify-center pt-1 relative z-10">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border-2 border-dashed border-light-on-surface bg-light-surface">
+                <span class="w-4 h-4 rounded-full bg-charcoal"></span>
+              </span>
+            </div>
+            <div class="md:col-span-5 md:pl-gutter-lg">
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">UI/UX Designer</h3>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                Led end-to-end user research, wireframing, and interactive prototyping for analytics dashboards and enterprise workflows.
+              </p>
+            </div>
+          </div>
+
+          <!-- Experience Row 3 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 items-start gap-gutter-md">
+            <div class="md:col-span-5 md:text-right md:pr-gutter-lg">
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">KG Design Studio</h3>
+              <p class="font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">Sep 2015 - Aug 2016</p>
+            </div>
+            <div class="hidden md:flex md:col-span-2 justify-center pt-1 relative z-10">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border-2 border-dashed border-light-on-surface bg-light-surface">
+                <span class="w-4 h-4 rounded-full bg-brand-orange"></span>
+              </span>
+            </div>
+            <div class="md:col-span-5 md:pl-gutter-lg">
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Web Designer</h3>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                Designed responsive landing pages, e-commerce storefronts, and brand identity assets for fast-growing studio clients.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Why You Hire Me Section (Soft Gray Band) -->
+      <section id="about" class="bg-surface-subtle rounded-xl mx-gutter-sm md:mx-gutter-lg py-section-sm md:py-section-lg px-gutter-md md:px-gutter-xl">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-xl">
+          <!-- Left Circular Portrait -->
+          <div class="md:col-span-5 flex justify-center relative">
+            <div class="relative w-72 h-72 sm:w-80 sm:h-80">
+              <div class="w-full h-full rounded-full bg-brand-orange overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQw84H9Ij25ZNDEWENqJg5HulRjffx2DyPMiUfpD90SkihpEO9ZD2-BherFWq-BqwbGLLU1ECnvzX1tABM-SOMvQJ5tfpF7lYfGBHWH0tWxVkXxonz3b_9HdJKf_WuFXOlSqnFaX444uCpzrUIEvyHNBvRDL7ektjJfC0HZqh3qWCJyPIqPPGNzHVY8Jt03oLDArLs0-ekhXNA4QgXy3eptjsY101-l3JFUUXMNNVZDhnRUF38qKWgd3AJHAac" alt="Jenny pointing toward project highlights" class="w-full h-full object-cover object-top">
+              </div>
+              <svg class="w-10 h-10 text-light-on-surface absolute -top-2 right-2" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                <path d="M8 14L14 8M18 18L26 10M24 26L34 22"></path>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Content & Metrics -->
+          <div class="md:col-span-7 flex flex-col gap-gutter-lg items-start">
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              Why You <span class="text-brand-orange-dark">Hire Me</span> for Your Next Projects?
+            </h2>
+            <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+              I combine strategic product thinking with high-craft visual execution so your users move effortlessly from first impression to conversion—backed by clean, developer-ready design systems.
+            </p>
+
+            <div class="grid grid-cols-2 gap-gutter-xl w-full max-w-md">
+              <div>
+                <p class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">600+</p>
+                <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Project Completed</p>
+              </div>
+              <div>
+                <p class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">50+</p>
+                <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Industry Covered</p>
+              </div>
+            </div>
+
+            <a href="#contact" data-component-id="button-outline-orange" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center px-gutter-xl py-3 rounded-full bg-transparent text-light-on-surface border border-brand-orange-dark font-label text-label-lg hover:bg-brand-orange-dark hover:text-on-charcoal transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Hire Me</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Let's Have a Look at my Portfolio Section -->
+      <section id="portfolio" class="py-section-sm md:py-section-lg px-gutter-md md:px-gutter-xl max-w-6xl mx-auto">
+        <!-- Header Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md mb-gutter-xl">
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+            Let&#39;s Have a Look at<br>my <span class="text-brand-orange-dark">Portfolio</span>
+          </h2>
+          <a href="#portfolio" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-brand-orange-dark text-on-charcoal font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change self-start sm:self-auto">
+            <span data-design-text-token="label-lg">See More</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+          </a>
+        </div>
+
+        <!-- 2-Up Portfolio Showcase Carousel -->
+        <div class="relative">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <div class="rounded-xl overflow-hidden bg-surface-subtle border border-light-outline h-72 md:h-80">
+              <img id="portfolio-img-1" src="https://lh3.googleusercontent.com/aida/ALJJyrCnM_dXkpCgbioPGWG2INZI_I3PDe00CmE0GDkG_fNSk6IX-wCRFcgQfkbxWdg_2-8OS4fwu35ElYXBApNiUiOA_gTqdqJoCNwwFHoGPjlDuNn5uK-kUD0jgLg6lN9oVwQTEBx05C9paiXp7rIlFnkTrnezKo4A-K5-k97CkkkzJf6ddcM-ATsanrSZhdCt5pHNy41dFm0innZ6o-zVQ-XBl8MvEOgymjhWAIpH1tdcYqmHyN6u7MOcj_bncA" alt="Food Express web application UI" class="w-full h-full object-cover">
+            </div>
+            <div class="rounded-xl overflow-hidden bg-surface-subtle border border-light-outline h-72 md:h-80">
+              <img id="portfolio-img-2" src="https://lh3.googleusercontent.com/aida/ALJJyrBexvvyQJHcR0IfrS81MlLSRKkazSonnw4iUyF3S90b0u_YaHzckMKtRb_CLJ2l_xolWZdaVi1JxspRFARu7YQQrlReshtF-Hsj5z3JNRgvr7uSiKhdHbVnLpKUdkWfEkXId_GS0FkjNwzGag-NqRTi8C8TmOQrIGkO3CxWxiYQvpWXIFiJmE2sRDgrclcN1-4R2FqMH01FQSiQLCLszqGCU0lBONHTfZ5LUvWIKyFdJ3xUTu3qLJBLi9OAgePqBwg" alt="Food Express mobile app screens" class="w-full h-full object-cover">
+            </div>
+          </div>
+
+          <!-- Left / Right Carousel Arrows -->
+          <button id="portfolio-prev" type="button" aria-label="Previous portfolio project" class="hidden md:inline-flex items-center justify-center w-11 h-11 rounded-full bg-charcoal text-on-charcoal shadow-md absolute -left-5 top-1/2 -translate-y-1/2 hover:bg-brand-orange-dark transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </button>
+          <button id="portfolio-next" type="button" aria-label="Next portfolio project" class="hidden md:inline-flex items-center justify-center w-11 h-11 rounded-full bg-brand-orange-dark text-on-charcoal shadow-md absolute -right-5 top-1/2 -translate-y-1/2 hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+
+        <!-- Project Tags, Title & Description -->
+        <div class="flex flex-col items-center text-center mt-gutter-xl gap-gutter-md">
+          <div id="portfolio-tags" class="flex flex-wrap items-center justify-center gap-gutter-sm">
+            <span class="px-gutter-md py-1.5 rounded-full bg-surface-subtle text-light-on-surface font-label text-label-md" data-design-text-token="label-md">UI/UX Design</span>
+            <span class="px-gutter-md py-1.5 rounded-full bg-surface-subtle text-light-on-surface font-label text-label-md" data-design-text-token="label-md">Landing Page</span>
+            <span class="px-gutter-md py-1.5 rounded-full bg-surface-subtle text-light-on-surface font-label text-label-md" data-design-text-token="label-md">Wireframe</span>
+          </div>
+
+          <div class="flex items-center justify-center gap-gutter-sm">
+            <h3 id="portfolio-title" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
+              Food Express - Food Delivery Solution
+            </h3>
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-orange-dark text-on-charcoal shrink-0">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">north_east</span>
+            </span>
+          </div>
+
+          <p id="portfolio-desc" class="font-body text-body-md text-on-surface-muted max-w-2xl text-pretty" data-design-text-token="body-md">
+            Designed a complete cross-platform ordering experience combining a high-converting marketing landing page with an intuitive mobile checkout flow that reduced cart drop-off by 32%.
+          </p>
+        </div>
+      </section>
+
+      <!-- 6. Testimonials Section (Dark Charcoal Band) -->
+      <section class="bg-charcoal text-on-charcoal rounded-xl mx-gutter-sm md:mx-gutter-lg py-section-sm md:py-section-lg px-gutter-md md:px-gutter-xl">
+        <div class="max-w-6xl mx-auto">
+          <!-- Centered Header -->
+          <div class="flex flex-col items-center text-center mb-gutter-xl gap-gutter-md">
+            <div class="relative inline-block">
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-charcoal text-balance" data-design-text-token="display-lg">
+                Testimonials that<br>Speak to <span class="text-brand-orange">My Results</span>
+              </h2>
+              <svg class="w-7 h-7 text-on-charcoal absolute -top-2 -right-8 hidden sm:block" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M6 12L10 4M12 15L20 9M15 21L24 20"></path>
+              </svg>
+            </div>
+            <p class="font-body text-body-md text-charcoal-muted max-w-lg text-pretty" data-design-text-token="body-md">
+              Real feedback from founders and product leaders who partnered with me to launch sharper digital experiences.
+            </p>
+          </div>
+
+          <!-- Testimonial Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Testimonial 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-charcoal-card border border-charcoal-border rounded-lg p-gutter-lg flex flex-col justify-between h-full relative">
+              <div>
+                <div class="flex items-center gap-gutter-xs mb-gutter-md">
+                  <div class="flex items-center gap-0.5 text-brand-orange" aria-label="5 stars">
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  </div>
+                  <span class="font-label text-label-md text-on-charcoal tabular-nums ml-1" data-design-text-token="label-md">5.0</span>
+                </div>
+                <p class="font-body text-body-md text-charcoal-muted mb-gutter-lg text-pretty" data-design-text-token="body-md">
+                  &#34;Jenny rebuilt our entire ordering flow from user interviews to final UI. Checkout completion jumped within the first month of launch.&#34;
+                </p>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFbE6Bx2EgtGDSpysN78GXFY4PRA-VLxGiKMEDRkfCoSRd5Zx1CVsY3bbLQjd71T7fMJUQAupz2B3jERyGQg3IR7IGGf__l9uSVhPc3nNQoA_zkQc7Y4MHN0QbhsZr9x9di8wYsNGnDvrzTbLE-HWWaY_msVYGJ0XnIbD3wyIu17sVjL9mVRb_pYA7M4YTbVlsi1M44zz4PqhCAvrdWRqVaW07EMrLIvxp1bhTkIDWPyEHIWuT" alt="Henry Arthur" class="w-10 h-10 rounded-full object-cover">
+                  <div>
+                    <h3 class="font-title text-label-lg text-on-charcoal" data-design-text-token="label-lg">Henry Arthur</h3>
+                    <p class="font-body text-label-sm text-charcoal-muted" data-design-text-token="label-sm">CEO, Food Express</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-headline-lg text-charcoal-muted/40 select-none" aria-hidden="true">format_quote</span>
+              </footer>
+            </article>
+
+            <!-- Testimonial 2 (Highlighted Center) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-charcoal-card border border-brand-orange/40 rounded-lg p-gutter-lg flex flex-col justify-between h-full relative">
+              <div>
+                <div class="flex items-center gap-gutter-xs mb-gutter-md">
+                  <div class="flex items-center gap-0.5 text-brand-orange" aria-label="5 stars">
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  </div>
+                  <span class="font-label text-label-md text-on-charcoal tabular-nums ml-1" data-design-text-token="label-md">5.0</span>
+                </div>
+                <p class="font-body text-body-md text-on-charcoal mb-gutter-lg text-pretty" data-design-text-token="body-md">
+                  &#34;Her attention to hierarchy and component consistency saved our engineering team weeks of back-and-forth. Easily the best product designer we&#39;ve worked with.&#34;
+                </p>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_ckwYol2MXm6cBSxUmGGEbqZYyLHn15TWmIKGlVhMT5g15JWD129x6xALccFvVts-MwiijfTHNzOL6ze3dTee3SGT3NPYlesiPUhx8x4-Vc5i6KCKoKbDrBPKTMbWvzqLMD5PxztbBKRpiJnvUOCSZYY2xOt06_Sr7-XwMYkDE826g3BQyRNzySztJ7sYxmXoIRHZBuSvR5frzEIxzV0ZCE0YDsN_YzA7DPApk4a8ReQ5U29ClK0H" alt="Joshua Arthur" class="w-10 h-10 rounded-full object-cover">
+                  <div>
+                    <h3 class="font-title text-label-lg text-on-charcoal" data-design-text-token="label-lg">Joshua Arthur</h3>
+                    <p class="font-body text-label-sm text-charcoal-muted" data-design-text-token="label-sm">CTO, EV Charger</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-headline-lg text-charcoal-muted/40 select-none" aria-hidden="true">format_quote</span>
+              </footer>
+            </article>
+
+            <!-- Testimonial 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-charcoal-card border border-charcoal-border rounded-lg p-gutter-lg flex flex-col justify-between h-full relative">
+              <div>
+                <div class="flex items-center gap-gutter-xs mb-gutter-md">
+                  <div class="flex items-center gap-0.5 text-brand-orange" aria-label="5 stars">
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  </div>
+                  <span class="font-label text-label-md text-on-charcoal tabular-nums ml-1" data-design-text-token="label-md">5.0</span>
+                </div>
+                <p class="font-body text-body-md text-charcoal-muted mb-gutter-lg text-pretty" data-design-text-token="body-md">
+                  &#34;From wireframes to final interactive prototypes, Jenny delivered clarity at every milestone and helped us double our landing page signups.&#34;
+                </p>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFbE6Bx2EgtGDSpysN78GXFY4PRA-VLxGiKMEDRkfCoSRd5Zx1CVsY3bbLQjd71T7fMJUQAupz2B3jERyGQg3IR7IGGf__l9uSVhPc3nNQoA_zkQc7Y4MHN0QbhsZr9x9di8wYsNGnDvrzTbLE-HWWaY_msVYGJ0XnIbD3wyIu17sVjL9mVRb_pYA7M4YTbVlsi1M44zz4PqhCAvrdWRqVaW07EMrLIvxp1bhTkIDWPyEHIWuT" alt="Marcus Vance" class="w-10 h-10 rounded-full object-cover">
+                  <div>
+                    <h3 class="font-title text-label-lg text-on-charcoal" data-design-text-token="label-lg">Marcus Vance</h3>
+                    <p class="font-body text-label-sm text-charcoal-muted" data-design-text-token="label-sm">Product Lead, PulsePay</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-headline-lg text-charcoal-muted/40 select-none" aria-hidden="true">format_quote</span>
+              </footer>
+            </article>
+          </div>
+
+          <!-- Carousel Controls -->
+          <div class="flex items-center justify-center gap-gutter-md mt-gutter-xl">
+            <button type="button" aria-label="Previous testimonial" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-charcoal-card border border-charcoal-border text-on-charcoal hover:bg-brand-orange-dark transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            </button>
+            <button type="button" aria-label="Next testimonial" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-brand-orange-dark text-on-charcoal hover:bg-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Have An Awesome Project Idea? Let's Discuss Section -->
+      <section class="py-section-sm md:py-section-lg px-gutter-md md:px-gutter-xl max-w-4xl mx-auto text-center">
+        <h2 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance mb-gutter-xl" data-design-text-token="display-lg">
+          Have An Awesome Project<br>Idea? <span class="text-brand-orange-dark">Let&#39;s Discuss</span>
+        </h2>
+
+        <!-- Email Input Pill Bar -->
+        <form id="project-cta-form" class="flex items-center justify-between gap-gutter-sm bg-light-surface border border-light-outline rounded-full p-1.5 max-w-xl mx-auto shadow-sm">
+          <label class="flex items-center gap-gutter-sm flex-1 min-w-0 cursor-text">
+            <span class="sr-only">Email Address</span>
+            <span aria-hidden="true" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-brand-orange-tint text-brand-orange-dark shrink-0">
+              <span class="material-symbols-outlined text-title-md">mail</span>
+            </span>
+            <input id="project-email-input" type="email" required placeholder="Enter Email Address" inputmode="email" class="w-full border-0 bg-transparent px-gutter-xs py-2 text-body-md text-light-on-surface placeholder:text-on-surface-muted focus:ring-0">
+          </label>
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-brand-orange-dark text-on-charcoal font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change shrink-0">
+            <span data-design-text-token="label-lg">Book Call</span>
+          </button>
+        </form>
+        <p id="project-cta-feedback" class="hidden font-label text-label-md text-brand-orange-dark mt-gutter-sm" role="status"></p>
+
+        <!-- 3 Trust Signals -->
+        <div class="flex flex-wrap items-center justify-center gap-gutter-lg md:gap-gutter-xl mt-gutter-lg">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-brand-orange-dark text-title-md" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">4.9/5 Average Ratings</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-brand-orange-dark text-title-md" aria-hidden="true">verified</span>
+            <span class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">25+ Winning Awards</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-brand-orange-dark text-title-md" aria-hidden="true">workspace_premium</span>
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Certified Product Designer</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Tilted Orange & White Marquee Banner -->
+      <div class="py-gutter-lg overflow-hidden">
+        <div class="bg-brand-orange py-gutter-md">
+          <div class="bg-light-surface py-gutter-md -rotate-2 scale-105 shadow-sm">
+            <div class="flex items-center justify-center gap-gutter-xl whitespace-nowrap">
+              <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">UX Design</span>
+              <span class="text-brand-orange-dark font-headline text-headline-sm" aria-hidden="true">✦</span>
+              <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">App Design</span>
+              <span class="text-brand-orange-dark font-headline text-headline-sm" aria-hidden="true">✦</span>
+              <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Dashboard</span>
+              <span class="text-brand-orange-dark font-headline text-headline-sm" aria-hidden="true">✦</span>
+              <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Wireframe</span>
+              <span class="text-brand-orange-dark font-headline text-headline-sm" aria-hidden="true">✦</span>
+              <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">User Research</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. From my blog post Section -->
+      <section class="py-section-sm md:py-section-lg px-gutter-md md:px-gutter-xl max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md mb-gutter-xl">
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface" data-design-text-token="display-lg">
+            From my<br>blog post
+          </h2>
+          <a href="#blog" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-brand-orange-dark text-on-charcoal font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change self-start sm:self-auto">
+            <span data-design-text-token="label-lg">View All</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+          </a>
+        </div>
+
+        <!-- 3-Column Blog Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Blog Card 1 -->
+          <a href="#blog" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col justify-between h-full">
+            <div>
+              <div class="relative rounded-lg overflow-hidden bg-surface-subtle h-56 mb-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQTFXQ65iK3lrzBH2e1HyFYX4c1-p_MXP0zUOQhMuIWz_OvxZVnC9S7g-DzS2VkXsXo08tDQ0A7ekukkCxM7IhV6Dp63q1bkZaZhCo2m-U3PrJ9NnSAceVCcjSq2pCrQt2IblWLlol6YVm6xlNFr_pS4lEanPg6HxhtSKrk9kgZ7emtCabHRGvz5pKurgJYT5zEyk8O5zFwpLBS_LQyJLrlo4WPluvhO0bAyP5mj0v_S5orcgCsA" alt="Designer workstation with UI dashboard and mobile stand" class="w-full h-full object-cover">
+                <span class="absolute bottom-gutter-sm right-gutter-sm inline-flex items-center justify-center w-11 h-11 rounded-full bg-charcoal text-on-charcoal group-hover:bg-brand-orange-dark transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+                </span>
+              </div>
+              <span class="inline-block px-gutter-md py-1 rounded-full bg-surface-subtle text-light-on-surface font-label text-label-sm mb-gutter-sm" data-design-text-token="label-sm">UI/UX Design</span>
+              <h3 class="font-headline text-title-md text-light-on-surface text-balance group-hover:text-brand-orange-dark transition-colors duration-state-change mb-gutter-sm" data-design-text-token="title-md">
+                Design Unraveled: Behind the Scenes of UI/UX Magic
+              </h3>
+            </div>
+            <p class="font-label text-label-sm text-on-surface-muted flex items-center gap-gutter-xs" data-design-text-token="label-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-orange-dark" aria-hidden="true"></span>
+              <span>Jenny Smith</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-orange-dark ml-1" aria-hidden="true"></span>
+              <span class="tabular-nums">22 July 2023</span>
+            </p>
+          </a>
+
+          <!-- Blog Card 2 -->
+          <a href="#blog" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col justify-between h-full">
+            <div>
+              <div class="relative rounded-lg overflow-hidden bg-surface-subtle h-56 mb-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVE5dFV1qX7oTBAq3qePTISe9oBhOCcZ9NKMMRhMCSHi4ymW-67PmJAKoEX1by2Yhzoyo_iPv9gZZYMMFeA4s3iWwrmbeKhw9gtbPu_UIIMeYwYf_ozW0vvPmoHpYUweX9L33553hZMEVfoWyGwUZTg1RFwNt111Ja66LpJNjK09yHDdzpn3ycfnemPNSD8RgSYFaUObyFHYTFNgNG_SQH9lONpurcRiMe9twovSdSC-Bgpkal1A" alt="Sketching wireframes on a tablet with stylus" class="w-full h-full object-cover">
+                <span class="absolute bottom-gutter-sm right-gutter-sm inline-flex items-center justify-center w-11 h-11 rounded-full bg-brand-orange-dark text-on-charcoal group-hover:bg-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+                </span>
+              </div>
+              <span class="inline-block px-gutter-md py-1 rounded-full bg-surface-subtle text-light-on-surface font-label text-label-sm mb-gutter-sm" data-design-text-token="label-sm">User Experience</span>
+              <h3 class="font-headline text-title-md text-light-on-surface text-balance group-hover:text-brand-orange-dark transition-colors duration-state-change mb-gutter-sm" data-design-text-token="title-md">
+                Beyond Aesthetics: Crafting Intuitive UX
+              </h3>
+            </div>
+            <p class="font-label text-label-sm text-on-surface-muted flex items-center gap-gutter-xs" data-design-text-token="label-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-orange-dark" aria-hidden="true"></span>
+              <span>Jenny Smith</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-orange-dark ml-1" aria-hidden="true"></span>
+              <span class="tabular-nums">22 July 2023</span>
+            </p>
+          </a>
+
+          <!-- Blog Card 3 -->
+          <a href="#blog" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col justify-between h-full">
+            <div>
+              <div class="relative rounded-lg overflow-hidden bg-surface-subtle h-56 mb-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdUHOnm6bHpntS_st33l2-SdXDYPq610dm4IBl_urDeDFwixjSAZKykzDu-B2bdCoRzLnUQNgs5XbiWs0NRQfXURqNuFCVg4x8QnKrGipXjJ9OfgYFPLKTSlNTYy0loLgfRs9Qej-Q_srHJALjl5BtSQXVWmq7HwqupHin8Wg0IX-lfF5RGHPFoFdf8bx1zQNC7BjiYiyS58UXBmTZ2fXiHGAIg5ajOza5GqKGuwYBz3rGR2EIFA" alt="Product designer testing mobile app beside dual monitors" class="w-full h-full object-cover">
+                <span class="absolute bottom-gutter-sm right-gutter-sm inline-flex items-center justify-center w-11 h-11 rounded-full bg-charcoal text-on-charcoal group-hover:bg-brand-orange-dark transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+                </span>
+              </div>
+              <span class="inline-block px-gutter-md py-1 rounded-full bg-surface-subtle text-light-on-surface font-label text-label-sm mb-gutter-sm" data-design-text-token="label-sm">Design</span>
+              <h3 class="font-headline text-title-md text-light-on-surface text-balance group-hover:text-brand-orange-dark transition-colors duration-state-change mb-gutter-sm" data-design-text-token="title-md">
+                Pixels &amp; Insights: Unveiling the Art of UI/UX
+              </h3>
+            </div>
+            <p class="font-label text-label-sm text-on-surface-muted flex items-center gap-gutter-xs" data-design-text-token="label-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-orange-dark" aria-hidden="true"></span>
+              <span>Jenny Smith</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-orange-dark ml-1" aria-hidden="true"></span>
+              <span class="tabular-nums">22 July 2023</span>
+            </p>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 10. Dark Rounded-Top Footer Section -->
+    <footer id="contact" class="bg-charcoal text-on-charcoal rounded-t-xl pt-section-sm pb-gutter-xl px-gutter-md md:px-gutter-xl mt-gutter-xl">
+      <div class="max-w-6xl mx-auto">
+        <!-- Top Connect CTA Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-xl border-b border-charcoal-border">
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-charcoal" data-design-text-token="display-lg">
+            Let&#39;s Connect there
+          </h2>
+          <a href="#project-cta-form" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-brand-orange-dark text-on-charcoal font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change self-start sm:self-auto">
+            <span data-design-text-token="label-lg">Hire me</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+          </a>
+        </div>
+
+        <!-- 4-Column Footer Links & Newsletter -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl py-gutter-xl border-b border-charcoal-border">
+          <!-- Brand Bio & Socials -->
+          <div class="md:col-span-4 flex flex-col gap-gutter-md">
+            <a href="#home" class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-orange-dark text-on-charcoal font-headline text-title-md">J</span>
+              <span class="font-headline text-title-md text-on-charcoal" data-design-text-token="title-md">Jenny</span>
+            </a>
+            <p class="font-body text-body-md text-charcoal-muted max-w-sm text-pretty" data-design-text-token="body-md">
+              Senior Product Designer helping ambitious teams turn complex workflows into clear, delightful web and mobile products.
+            </p>
+            <div class="flex items-center gap-gutter-sm">
+              <a href="#home" aria-label="Dribbble" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-charcoal-card text-on-charcoal hover:bg-brand-orange-dark transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">public</span>
+              </a>
+              <a href="#home" aria-label="Behance" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-charcoal-card text-on-charcoal hover:bg-brand-orange-dark transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">palette</span>
+              </a>
+              <a href="#home" aria-label="YouTube" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-charcoal-card text-on-charcoal hover:bg-brand-orange-dark transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">play_arrow</span>
+              </a>
+              <a href="#home" aria-label="LinkedIn" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-charcoal-card text-on-charcoal hover:bg-brand-orange-dark transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">share</span>
+              </a>
+              <a href="#home" aria-label="Instagram" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-charcoal-card text-on-charcoal hover:bg-brand-orange-dark transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">photo_camera</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Navigation -->
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-label-lg text-brand-orange mb-gutter-xs" data-design-text-token="label-lg">Navigation</h3>
+            <a href="#home" class="font-body text-body-md text-charcoal-muted hover:text-on-charcoal transition-colors">Home</a>
+            <a href="#about" class="font-body text-body-md text-charcoal-muted hover:text-on-charcoal transition-colors">About Us</a>
+            <a href="#services" class="font-body text-body-md text-charcoal-muted hover:text-on-charcoal transition-colors">Service</a>
+            <a href="#experience" class="font-body text-body-md text-charcoal-muted hover:text-on-charcoal transition-colors">Resume</a>
+            <a href="#portfolio" class="font-body text-body-md text-charcoal-muted hover:text-on-charcoal transition-colors">Project</a>
+          </div>
+
+          <!-- Contact -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-label-lg text-brand-orange mb-gutter-xs" data-design-text-token="label-lg">Contact</h3>
+            <p class="font-body text-body-md text-charcoal-muted tabular-nums" data-design-text-token="body-md">+0123-456-789</p>
+            <p class="font-body text-body-md text-charcoal-muted" data-design-text-token="body-md">jennydesign.studio</p>
+            <p class="font-body text-body-md text-charcoal-muted" data-design-text-token="body-md">hello@jennydesign.com</p>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-label-lg text-brand-orange mb-gutter-xs" data-design-text-token="label-lg">Get the latest information</h3>
+            <form class="flex items-center bg-light-surface rounded-sm overflow-hidden">
+              <label class="sr-only text-light-on-surface" for="footer-email">Email address</label>
+              <input id="footer-email" type="email" placeholder="Email address" class="w-full border-0 bg-transparent px-gutter-md py-2.5 text-body-md text-light-on-surface placeholder:text-on-surface-muted focus:ring-0">
+              <button type="submit" aria-label="Subscribe" class="inline-flex items-center justify-center px-3.5 py-2.5 bg-brand-orange-dark text-on-charcoal hover:bg-light-primary transition-colors duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Bottom Copyright Bar -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-gutter-sm pt-gutter-lg text-charcoal-muted font-label text-label-sm">
+          <p data-design-text-token="label-sm">Copyright © 2023 <span class="text-brand-orange">Jenny</span>. All Rights Reserved.</p>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="#home" class="hover:text-on-charcoal transition-colors">User Terms &amp; Conditions</a>
+            <span aria-hidden="true">|</span>
+            <a href="#home" class="hover:text-on-charcoal transition-colors">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="30463ef50ee3d4e1===../../images/portfolio_food_web.jpg|||77ab11de5447e765===../../images/portfolio_food_mobile.jpg|||4de02eafbbc39f76===../../images/service_landing_mockup.jpg|||1c6e80038739e33d===../../images/service_web_mockup.jpg">
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+
+      var projects = [
+        {
+          img1: 'https://lh3.googleusercontent.com/aida/ALJJyrCnM_dXkpCgbioPGWG2INZI_I3PDe00CmE0GDkG_fNSk6IX-wCRFcgQfkbxWdg_2-8OS4fwu35ElYXBApNiUiOA_gTqdqJoCNwwFHoGPjlDuNn5uK-kUD0jgLg6lN9oVwQTEBx05C9paiXp7rIlFnkTrnezKo4A-K5-k97CkkkzJf6ddcM-ATsanrSZhdCt5pHNy41dFm0innZ6o-zVQ-XBl8MvEOgymjhWAIpH1tdcYqmHyN6u7MOcj_bncA',
+          img2: 'https://lh3.googleusercontent.com/aida/ALJJyrBexvvyQJHcR0IfrS81MlLSRKkazSonnw4iUyF3S90b0u_YaHzckMKtRb_CLJ2l_xolWZdaVi1JxspRFARu7YQQrlReshtF-Hsj5z3JNRgvr7uSiKhdHbVnLpKUdkWfEkXId_GS0FkjNwzGag-NqRTi8C8TmOQrIGkO3CxWxiYQvpWXIFiJmE2sRDgrclcN1-4R2FqMH01FQSiQLCLszqGCU0lBONHTfZ5LUvWIKyFdJ3xUTu3qLJBLi9OAgePqBwg',
+          title: 'Food Express - Food Delivery Solution',
+          desc: 'Designed a complete cross-platform ordering experience combining a high-converting marketing landing page with an intuitive mobile checkout flow that reduced cart drop-off by 32%.',
+          tags: ['UI/UX Design', 'Landing Page', 'Wireframe']
+        },
+        {
+          img1: 'https://lh3.googleusercontent.com/aida/ALJJyrB_gMZGRGYON6f_Ju79Ouv6CMbBJ3QAKZr3Gx__m1_ZzyxIB2k9URNJ_TSgMwhL1bNf0dWqvwCSTVoE8FEH3jFCdf3U5x4a_C1jT_zLb8S9MQ3h37EV-qAaIVaa7BVeshubX3lZIL-UIrpFFNfq6X3N_9txH5Kga8gI6FESagwPAC5Hq92vk39eIdHLT2TkOWFSPr1vnKDjjNe8up_8JTjeY_xZN4H_GlTaHdakRKvd9yWYOWqflQhHFTZzMbuoLjo',
+          img2: 'https://lh3.googleusercontent.com/aida/ALJJyrCsfzPP7kImOc8_IWZyVL5HLJItxL3BLna9UxPXOnZKAX--CeTJfQV0C1Jj1XMNsdTIMLNjYN7MPNl1_y4OPe6Dfft7y8cpBnFuiEjXHzwzvTVUN6w8MxU54VuGIs4ELByBuw6K6a48psfWp-jjiKzrdlS_Ai8152nzX_1Flag8G-S_JHkTTCWbOXfMQo6BocGm0fUvd-dMdBpAHAbS2Ost_uIdsZRkt9xDYX8RCv-GKq5CJ5YnRtJyTAipA8g',
+          title: 'PulsePay - SaaS Analytics & Billing Suite',
+          desc: 'Crafted a unified B2B dashboard and marketing site with real-time revenue telemetry, modular component tokens, and streamlined onboarding for finance teams.',
+          tags: ['Web Design', 'Dashboard', 'Design System']
+        }
+      ];
+
+      var activeProject = 0;
+      var img1 = document.getElementById('portfolio-img-1');
+      var img2 = document.getElementById('portfolio-img-2');
+      var titleEl = document.getElementById('portfolio-title');
+      var descEl = document.getElementById('portfolio-desc');
+      var tagsEl = document.getElementById('portfolio-tags');
+      var prevBtn = document.getElementById('portfolio-prev');
+      var nextBtn = document.getElementById('portfolio-next');
+
+      function renderProject(index) {
+        var p = projects[index];
+        if (img1) img1.src = p.img1;
+        if (img2) img2.src = p.img2;
+        if (titleEl) titleEl.textContent = p.title;
+        if (descEl) descEl.textContent = p.desc;
+        if (tagsEl) {
+          tagsEl.innerHTML = p.tags.map(function (t) {
+            return '<span class="px-gutter-md py-1.5 rounded-full bg-surface-subtle text-light-on-surface font-label text-label-md" data-design-text-token="label-md">' + t + '</span>';
+          }).join('');
+        }
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          activeProject = (activeProject - 1 + projects.length) % projects.length;
+          renderProject(activeProject);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          activeProject = (activeProject + 1) % projects.length;
+          renderProject(activeProject);
+        });
+      }
+
+      var ctaForm = document.getElementById('project-cta-form');
+      var ctaInput = document.getElementById('project-email-input');
+      var ctaFeedback = document.getElementById('project-cta-feedback');
+      if (ctaForm && ctaInput && ctaFeedback) {
+        ctaForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var email = ctaInput.value.trim();
+          if (email) {
+            ctaFeedback.textContent = 'Thanks! Call invite details sent to ' + email + '.';
+            ctaFeedback.classList.remove('hidden');
+            ctaInput.value = '';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

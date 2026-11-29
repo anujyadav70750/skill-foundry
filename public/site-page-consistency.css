@@ -37,6 +37,17 @@ body.no-header {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+body:has(.home-page) {
+  background: #0B0B0C !important;
+  color: #FFFFFF;
+}
+
+:root[data-theme="light"] body:has(.home-page),
+html.light-theme body:has(.home-page) {
+  background: #FFFFFF !important;
+  color: #171717;
+}
+
 .about-page,
 .legal-page,
 .contact-page,
@@ -1296,28 +1307,28 @@ html.light-theme .sf-global-cta .cta-desc { color: #475569; }
   .home-page .skill-discipline-card:active .skill-discipline-icon-wrap {
     background: rgba(255, 255, 255, 0.05) !important;
     border-color: rgba(255, 255, 255, 0.1) !important;
-    color: #38BDF8 !important;
+    color: #FD5623 !important;
   }
 
   .home-page .skill-discipline-card:hover .skill-discipline-card-title,
   .home-page .skill-discipline-card:active .skill-discipline-card-title {
-    color: #F8FAFC !important;
+    color: #FFFFFF !important;
   }
 
   :root[data-theme="light"] .home-page .skill-discipline-card:hover .skill-discipline-icon-wrap,
   :root[data-theme="light"] .home-page .skill-discipline-card:active .skill-discipline-icon-wrap,
   html.light-theme .home-page .skill-discipline-card:hover .skill-discipline-icon-wrap,
   html.light-theme .home-page .skill-discipline-card:active .skill-discipline-icon-wrap {
-    background: #F1F5F9 !important;
-    border-color: #E2E8F0 !important;
-    color: #0284C7 !important;
+    background: #F2F4F7 !important;
+    border-color: #E4E7EC !important;
+    color: #D73B03 !important;
   }
 
   :root[data-theme="light"] .home-page .skill-discipline-card:hover .skill-discipline-card-title,
   :root[data-theme="light"] .home-page .skill-discipline-card:active .skill-discipline-card-title,
   html.light-theme .home-page .skill-discipline-card:hover .skill-discipline-card-title,
   html.light-theme .home-page .skill-discipline-card:active .skill-discipline-card-title {
-    color: #0F172A !important;
+    color: #171717 !important;
   }
 
   .explore-page .resource-card-prominent:hover .prominent-thumb-img,

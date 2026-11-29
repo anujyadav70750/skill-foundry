@@ -233,44 +233,47 @@
    -------------------------------------------------------------------------- */
 
 @media (min-width: 820px) {
-  /* Desktop navigation: keep the bar slightly inset from the main section edges. */
+  /* Desktop navigation: sleek 54px pill dock spanning wider (1280px / 14px outer margin) than all page sections. */
   .site-header {
-    padding-inline: 40px !important;
+    padding-inline: 14px !important;
   }
 
   .site-header .nav-bar-container {
     width: 100% !important;
-    max-width: 1040px !important;
-    height: 72px !important;
-    min-height: 72px !important;
-    padding: 0 18px 0 20px !important;
+    max-width: 1280px !important;
+    height: 54px !important;
+    min-height: 54px !important;
+    padding: 0 14px 0 14px !important;
+    border-radius: 999px !important;
     box-sizing: border-box !important;
   }
 
   .site-header .nav-brand {
-    gap: 14px !important;
+    gap: 11px !important;
   }
 
   .site-header .brand-mark {
-    width: 44px !important;
-    height: 44px !important;
-    min-width: 44px !important;
-    font-size: 16px !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    border-radius: 50% !important;
+    font-size: 13px !important;
   }
 
   .site-header .brand-name {
-    font-size: 22px !important;
+    font-size: 18px !important;
   }
 
   .site-header .header-search-box {
-    width: 148px !important;
-    height: 40px !important;
+    width: 176px !important;
+    height: 34px !important;
   }
 
   .site-header .nav-menu-btn {
-    width: 44px !important;
-    height: 44px !important;
-    min-width: 44px !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    border-radius: 50% !important;
   }
 
   /* Resource-page CTA: use the same left and right edges as the resource content. */
