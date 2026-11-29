@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
-import { resourceSlug, resourceThumbnail, resourceImageAlt, resourceDisplaySrcSet, resourceDisplayDate, formatResourceDate, resourceDisplayImage } from '../lib/resource';
+import { resourceSlug, resourceThumbnail, resourceImageAlt, resourceDisplaySrcSet, resourceDisplayDate, formatResourceDate } from '../lib/resource';
 import { FAQ_DATA } from '../data/faqs';
 
 const HOMEPAGE_FAQ_LIMIT = 6;
@@ -194,67 +194,62 @@ const allReviews = [
 >
   <div class="home-page">
     <!-- =======================================================================
-         SECTION 1 — SKILL FOUNDRY HERO (reference-led three-column composition)
+         SECTION 1 — HERO STAGE (Jenny 3-Column Layout + #FD5623 Arch + Floating Dock)
          ======================================================================= -->
     <section class="home-hero" id="home">
       <div class="sf-hero-shell">
         <div class="hero-intro">
           <div class="hero-hello-wrap">
             <span class="hero-hello-pill">Practical Learning</span>
+            <svg class="hero-hello-spark" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M5 13L10 4M12 16L20 9M14 22L24 19"></path>
+            </svg>
           </div>
+
           <h1 class="hero-title">
-            Build Practical Skills<br />
-            for Real-World Projects
+            Build Practical <span class="hero-highlight">Skills</span><br />
+            for Real-World Work
           </h1>
         </div>
 
         <div class="hero-stage-grid">
+          <!-- Left Column: Editorial Quote & Verified Resource Metric -->
           <div class="hero-stage-left">
-            <div class="hero-side-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 9.5 16 4l11 5.5-11 5.5L5 9.5Z"></path>
-                <path d="m5 16 11 5.5L27 16M5 22.5 16 28l11-5.5"></path>
-              </svg>
+            <div class="hero-quote-block">
+              <span class="hero-quote-mark" aria-hidden="true">“</span>
+              <p class="hero-lead">
+                Clear step-by-step tutorials, verified tools, and repeatable workflows built for real projects.
+              </p>
             </div>
-            <h2 class="hero-side-heading">Learn by Doing</h2>
-            <p class="hero-side-description">
-              Hands-on resources, useful tools and clear workflows you can understand and adapt to your own projects.
-            </p>
-            <div class="hero-side-note">
-              <span>Practical Resources</span>
+            <div class="hero-stat-left">
+              <p class="hero-stat-number">{resourceCountDisplay}</p>
+              <p class="hero-stat-label">Verified Resources</p>
             </div>
           </div>
 
+          <!-- Center Column: Vibrant #FD5623 Semi-Circle Arch & Floating Pill CTA Dock -->
           <div class="hero-stage-center">
             <div class="hero-arch-frame">
-              <div class="hero-arch-dome" aria-hidden="true"></div>
-              <div class="hero-image-stack" role="group" aria-label="Examples from Skill Foundry resources">
-                <figure class="hero-image-card hero-image-card-left">
-                  <img
-                    src={resourceDisplayImage('/images/neon-green-corvette-step-2.jpg', 480)}
-                    alt="Green sports car example from the car transition video resource"
-                    loading="eager"
-                    decoding="async"
-                  />
-                </figure>
-                <figure class="hero-image-card hero-image-card-right">
-                  <img
-                    src={resourceDisplayImage('/images/knight-character-sheet.jpg', 480)}
-                    alt="Medieval knight character reference sheet used in a step-by-step workflow"
-                    loading="eager"
-                    decoding="async"
-                  />
-                </figure>
-                <figure class="hero-image-card hero-image-card-main">
-                  <img
-                    src={resourceDisplayImage('/images/resting-medieval-knight-hero.jpg', 960)}
-                    alt="Cinematic medieval knight scene from a published Skill Foundry video guide"
-                    loading="eager"
-                    fetchpriority="high"
-                    decoding="async"
-                  />
-                  <figcaption>Practical learning resources</figcaption>
-                </figure>
+              <div class="hero-arch-dome">
+                <div class="hero-arch-cards" aria-hidden="true">
+                  <div class="arch-preview-card arch-preview-back">
+                    <div class="arch-preview-dots"><span></span><span></span><span></span></div>
+                    <div class="arch-preview-line long"></div>
+                    <div class="arch-preview-line short"></div>
+                  </div>
+                  <div class="arch-preview-card arch-preview-front">
+                    <div class="arch-preview-top">
+                      <span class="arch-preview-tag">Workflow Blueprint</span>
+                      <span class="arch-preview-check">Verified</span>
+                    </div>
+                    <p class="arch-preview-heading">Structured Tutorials &amp; Tools</p>
+                    <div class="arch-preview-steps">
+                      <div class="arch-step-row"><span class="arch-step-num">01</span><span>Understand key tools</span></div>
+                      <div class="arch-step-row"><span class="arch-step-num">02</span><span>Follow tested steps</span></div>
+                      <div class="arch-step-row"><span class="arch-step-num">03</span><span>Ship your output</span></div>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               <div class="hero-button-dock">
@@ -272,22 +267,17 @@ const allReviews = [
             </div>
           </div>
 
+          <!-- Right Column: 5 Solid Orange Stars & Underlined Practical Metric -->
           <div class="hero-stage-right">
-            <div class="hero-side-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="16" cy="16" r="11.5"></circle>
-                <circle cx="16" cy="16" r="6.5"></circle>
-                <circle cx="16" cy="16" r="1.8"></circle>
-                <path d="m19 13 8-8M22 5h5v5"></path>
-              </svg>
+            <div class="hero-stars" aria-label="5 out of 5 quality standard">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.58 5.22 5.76.84-4.17 4.06.98 5.74L10 14.65l-5.15 2.71.98-5.74-4.17-4.06 5.76-.84L10 1.5z"/></svg>
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.58 5.22 5.76.84-4.17 4.06.98 5.74L10 14.65l-5.15 2.71.98-5.74-4.17-4.06 5.76-.84L10 1.5z"/></svg>
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.58 5.22 5.76.84-4.17 4.06.98 5.74L10 14.65l-5.15 2.71.98-5.74-4.17-4.06 5.76-.84L10 1.5z"/></svg>
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.58 5.22 5.76.84-4.17 4.06.98 5.74L10 14.65l-5.15 2.71.98-5.74-4.17-4.06 5.76-.84L10 1.5z"/></svg>
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.58 5.22 5.76.84-4.17 4.06.98 5.74L10 14.65l-5.15 2.71.98-5.74-4.17-4.06 5.76-.84L10 1.5z"/></svg>
             </div>
-            <h2 class="hero-side-heading">For Learners &amp; Creators</h2>
-            <p class="hero-side-description">
-              Explore AI, automation, content creation, design and other useful digital skills at your own pace.
-            </p>
-            <div class="hero-side-note">
-              <span>Step-by-Step Guidance</span>
-            </div>
+            <p class="hero-stat-right">Step-by-Step</p>
+            <p class="hero-stat-right-sub">Practical Guides</p>
           </div>
         </div>
       </div>
@@ -1048,10 +1038,6 @@ const allReviews = [
     --sf-border: #2D2D32;
     --sf-border-strong: #404046;
     --sf-keyword: #FD5623;
-    --sf-hero-arch: linear-gradient(180deg, #242428 0%, #1A1A1D 100%);
-    --sf-hero-arch-border: #34343A;
-    --sf-hero-card-surface: #1A1A1D;
-    --sf-hero-card-border: #3A3A40;
 
     background: var(--sf-canvas);
     color: var(--sf-ink);
@@ -1074,10 +1060,6 @@ const allReviews = [
     --sf-border: #E4E7EC;
     --sf-border-strong: #D0D5DD;
     --sf-keyword: #D73B03;
-    --sf-hero-arch: linear-gradient(180deg, #EDF0F4 0%, #E2E6EC 100%);
-    --sf-hero-arch-border: #D8DEE7;
-    --sf-hero-card-surface: #FFFFFF;
-    --sf-hero-card-border: #E4E7EC;
 
     background: #FFFFFF;
     color: #171717;
@@ -1185,17 +1167,15 @@ const allReviews = [
   }
 
   /* =========================================================================
-     SECTION 1 — SKILL FOUNDRY HERO
-     Centered introduction, three-column stage, real resource imagery,
-     neutral arch and a floating two-button capsule.
+     SECTION 1 — HERO STAGE
      ========================================================================= */
   .home-page .home-hero {
-    padding: clamp(28px, 4vw, 48px) 0 8px;
+    padding: clamp(22px, 3.5vw, 44px) 0 0 0;
     background: transparent;
   }
 
   .home-page .sf-hero-shell {
-    width: min(1220px, calc(100% - 40px));
+    width: min(1160px, calc(100% - 32px));
     margin: 0 auto;
   }
 
@@ -1207,227 +1187,260 @@ const allReviews = [
   }
 
   .home-page .hero-hello-wrap {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .home-page .hero-hello-pill {
     display: inline-flex;
     align-items: center;
-    padding: 7px 18px;
-    border: 1px solid var(--sf-border-strong);
+    padding: 6px 16px;
     border-radius: 9999px;
-    background: var(--sf-surface);
+    border: 1px solid var(--sf-border-strong);
+    background: var(--sf-canvas);
     color: var(--sf-ink);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.3;
   }
 
+  .home-page .hero-hello-spark {
+    width: 24px;
+    height: 24px;
+    color: var(--sf-orange);
+    margin: -20px 0 0 -4px;
+    pointer-events: none;
+  }
+
   .home-page .hero-title {
-    max-width: 940px;
     margin: 0;
+    max-width: 780px;
+    font-size: clamp(30px, 5vw, 58px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
     color: var(--sf-ink);
-    font-size: clamp(34px, 5.4vw, 64px);
-    font-weight: 750;
-    line-height: 1.06;
-    letter-spacing: -0.045em;
     text-wrap: balance;
   }
 
+  .home-page .hero-highlight {
+    color: var(--sf-keyword);
+  }
+
+  /* 3-Column Hero Visual Stage */
   .home-page .hero-stage-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: 3fr 6fr 3fr;
     align-items: end;
-    gap: clamp(18px, 2.3vw, 32px);
-    margin-top: clamp(28px, 3.5vw, 42px);
+    gap: 24px;
+    margin-top: 22px;
   }
 
-  .home-page .hero-stage-left,
-  .home-page .hero-stage-right {
+  .home-page .hero-stage-left {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    min-width: 0;
-    padding-bottom: 58px;
-  }
-
-  .home-page .hero-stage-right {
+    gap: 20px;
+    padding-bottom: 34px;
     text-align: left;
   }
 
-  .home-page .hero-side-icon {
-    display: inline-flex;
-    width: 34px;
-    height: 34px;
-    align-items: center;
-    justify-content: center;
-    color: var(--sf-ink-muted);
+  .home-page .hero-quote-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
   }
 
-  .home-page .hero-side-icon svg {
-    display: block;
-    width: 30px;
-    height: 30px;
-  }
-
-  .home-page .hero-side-heading {
-    max-width: 250px;
-    margin: 0;
+  .home-page .hero-quote-mark {
+    font-size: 36px;
+    line-height: 0.9;
+    font-weight: 700;
     color: var(--sf-ink);
-    font-size: clamp(18px, 1.8vw, 23px);
-    font-weight: 750;
-    line-height: 1.2;
-    letter-spacing: -0.025em;
   }
 
-  .home-page .hero-side-description {
-    max-width: 265px;
+  .home-page .hero-lead {
     margin: 0;
-    color: var(--sf-ink-muted);
+    max-width: 260px;
     font-size: 14px;
-    font-weight: 400;
-    line-height: 1.6;
-  }
-
-  .home-page .hero-side-note {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    margin-top: 4px;
-    padding-top: 12px;
-    border-top: 1px solid var(--sf-border-strong);
+    line-height: 1.55;
     color: var(--sf-ink);
-    font-size: 13px;
-    font-weight: 650;
-    line-height: 1.35;
   }
 
+  .home-page .hero-stat-number {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: var(--sf-ink);
+  }
+
+  .home-page .hero-stat-label {
+    margin: 2px 0 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--sf-ink-muted);
+  }
+
+  /* Center Column: #FD5623 Semi-Circle Arch & Floating Pill CTA Dock */
   .home-page .hero-stage-center {
     display: flex;
-    min-width: 0;
     justify-content: center;
     align-items: flex-end;
   }
 
   .home-page .hero-arch-frame {
     position: relative;
-    width: min(100%, 520px);
-    height: 340px;
+    width: min(100%, 420px);
+    padding-top: 10px;
     display: flex;
-    justify-content: center;
-    align-items: flex-end;
+    flex-direction: column;
+    align-items: center;
   }
 
   .home-page .hero-arch-dome {
-    position: absolute;
-    right: 3%;
-    bottom: 0;
-    left: 3%;
-    height: 270px;
-    border: 1px solid var(--sf-hero-arch-border);
-    border-bottom: 0;
-    border-radius: 9999px 9999px 0 0;
-    background: var(--sf-hero-arch);
-    pointer-events: none;
-  }
-
-  .home-page .hero-image-stack {
     position: relative;
-    z-index: 1;
-    width: 100%;
-    height: 318px;
-  }
-
-  .home-page .hero-image-card {
-    position: absolute;
+    width: min(100%, 386px);
+    height: 292px;
+    border-radius: 9999px 9999px 0 0;
+    background: #FD5623;
     overflow: hidden;
-    margin: 0;
-    border: 1px solid var(--sf-hero-card-border);
-    border-radius: 20px;
-    background: var(--sf-hero-card-surface);
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
   }
 
-  .home-page .hero-image-card img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  .home-page .hero-arch-cards {
+    position: relative;
+    width: 78%;
+    height: 218px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 52px;
   }
 
-  .home-page .hero-image-card-left,
-  .home-page .hero-image-card-right {
-    bottom: 54px;
-    width: 43%;
-    height: 178px;
+  .home-page .arch-preview-card {
+    background: #FFFFFF;
+    color: #171717;
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(23, 23, 23, 0.22);
   }
 
-  .home-page .hero-image-card-left {
-    left: 1%;
-    transform: rotate(-10deg);
-    transform-origin: 50% 80%;
-  }
-
-  .home-page .hero-image-card-right {
-    right: 1%;
-    transform: rotate(10deg);
-    transform-origin: 50% 80%;
-  }
-
-  .home-page .hero-image-card-main {
-    z-index: 3;
-    bottom: 40px;
-    left: 50%;
-    width: 63%;
-    height: 236px;
-    transform: translateX(-50%);
-    border-radius: 22px;
-  }
-
-  .home-page .hero-image-card-main img {
-    object-position: center 38%;
-  }
-
-  .home-page .hero-image-card-main figcaption {
+  .home-page .arch-preview-back {
     position: absolute;
-    right: 10px;
-    bottom: 10px;
-    left: 10px;
-    width: max-content;
-    max-width: calc(100% - 20px);
-    padding: 6px 10px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    top: 4px;
+    width: 86%;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.85);
+    transform: scale(0.95);
+  }
+
+  .home-page .arch-preview-dots {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+
+  .home-page .arch-preview-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #FD5623;
+    opacity: 0.7;
+  }
+
+  .home-page .arch-preview-line {
+    height: 6px;
+    border-radius: 4px;
+    background: #E4E7EC;
+    margin-top: 5px;
+  }
+  .home-page .arch-preview-line.long { width: 70%; }
+  .home-page .arch-preview-line.short { width: 45%; }
+
+  .home-page .arch-preview-front {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 15px 17px 18px;
+    border: 1px solid #E4E7EC;
+  }
+
+  .home-page .arch-preview-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .home-page .arch-preview-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: #D73B03;
+    background: #FFEDE8;
+    padding: 3px 9px;
     border-radius: 9999px;
-    background: rgba(15, 17, 21, 0.78);
-    color: #FFFFFF;
-    font-size: 10.5px;
-    font-weight: 600;
-    line-height: 1.2;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    backdrop-filter: blur(8px);
   }
 
+  .home-page .arch-preview-check {
+    font-size: 11px;
+    font-weight: 600;
+    color: #667085;
+  }
+
+  .home-page .arch-preview-heading {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #171717;
+    letter-spacing: -0.01em;
+  }
+
+  .home-page .arch-preview-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .home-page .arch-step-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #344054;
+    background: #F2F4F7;
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+
+  .home-page .arch-step-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: #D73B03;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Overlapping Floating Pill CTA Dock */
   .home-page .hero-button-dock {
     position: absolute;
-    z-index: 5;
-    bottom: 2px;
+    bottom: 14px;
     left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    max-width: calc(100% - 12px);
     padding: 6px;
-    border: 1px solid #E4E7EC;
     border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.97);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2);
-    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #E4E7EC;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
     white-space: nowrap;
   }
 
@@ -1436,26 +1449,24 @@ const allReviews = [
     align-items: center;
     justify-content: center;
     gap: 6px;
-    min-height: 44px;
-    padding: 0 20px;
+    padding: 10px 20px;
     border-radius: 9999px;
     font-size: 14px;
-    font-weight: 650;
+    font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color 0.15s ease-out, color 0.15s ease-out, transform 0.15s ease-out;
+    transition: background-color 0.15s ease-out, color 0.15s ease-out;
   }
 
   .home-page .home-button-primary {
-    background: var(--sf-orange-dark);
+    background: #D73B03;
     color: #FFFFFF;
   }
 
   .home-page .home-button-primary:hover,
   .home-page .home-button-primary:focus-visible {
-    background: var(--sf-orange-hover);
+    background: #AC2D00;
     color: #FFFFFF;
-    transform: translateY(-1px);
   }
 
   .home-page .home-button-secondary {
@@ -1469,62 +1480,39 @@ const allReviews = [
     color: #171717;
   }
 
-  .home-page .home-button:focus-visible {
-    outline: 2px solid #667085;
-    outline-offset: 3px;
+  /* Right Column: 5 Solid Orange Stars & Guided Standard */
+  .home-page .hero-stage-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    padding-bottom: 34px;
+    text-align: right;
   }
 
-  @media (max-width: 960px) and (min-width: 769px) {
-    .home-page .sf-hero-shell {
-      width: calc(100% - 32px);
-    }
+  .home-page .hero-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: #FD5623;
+    margin-bottom: 2px;
+  }
 
-    .home-page .hero-stage-grid {
-      gap: 16px;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.8fr) minmax(0, 0.95fr);
-    }
+  .home-page .hero-stat-right {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--sf-ink);
+  }
 
-    .home-page .hero-arch-frame {
-      height: 310px;
-    }
-
-    .home-page .hero-arch-dome {
-      height: 245px;
-    }
-
-    .home-page .hero-image-stack {
-      height: 292px;
-    }
-
-    .home-page .hero-image-card-left,
-    .home-page .hero-image-card-right {
-      bottom: 48px;
-      height: 154px;
-    }
-
-    .home-page .hero-image-card-main {
-      bottom: 38px;
-      height: 210px;
-      width: 65%;
-    }
-
-    .home-page .hero-side-heading {
-      font-size: 18px;
-    }
-
-    .home-page .hero-side-description {
-      font-size: 12.5px;
-    }
-
-    .home-page .hero-side-note {
-      font-size: 11.5px;
-    }
-
-    .home-page .home-button {
-      min-height: 40px;
-      padding: 0 14px;
-      font-size: 12.5px;
-    }
+  .home-page .hero-stat-right-sub {
+    margin: 0;
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid var(--sf-ink);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--sf-ink-muted);
   }
 
   /* =========================================================================
@@ -3034,159 +3022,138 @@ const allReviews = [
       line-height: 1.45;
     }
 
-    /* Section 1: Responsive three-column hero composition */
-    .home-page .sf-hero-shell {
-      width: calc(100% - 28px);
-    }
-
-    .home-page .home-hero {
-      padding-top: 28px;
-      padding-bottom: 4px;
-    }
-
+    /* Section 1: Compact Mobile Hero Stage */
     .home-page .hero-hello-wrap {
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .home-page .hero-hello-pill {
-      padding: 5px 13px;
+      padding: 3px 11px;
       font-size: 11.5px;
     }
 
+    .home-page .hero-hello-spark {
+      width: 18px;
+      height: 18px;
+      margin: -14px 0 0 -3px;
+    }
+
     .home-page .hero-title {
-      max-width: 560px;
-      font-size: clamp(29px, 7.4vw, 42px);
-      line-height: 1.1;
-      letter-spacing: -0.04em;
+      font-size: clamp(23px, 6.4vw, 29px);
+      line-height: 1.14;
     }
 
     .home-page .hero-stage-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 14px 16px;
-      margin-top: 16px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 12px;
+      margin-top: 10px;
       align-items: start;
     }
 
     .home-page .hero-stage-center {
       grid-column: 1 / -1;
-      grid-row: 1;
-    }
-
-    .home-page .hero-stage-left {
-      grid-column: 1;
-      grid-row: 2;
-      padding: 0 2px 2px 0;
-      gap: 7px;
-    }
-
-    .home-page .hero-stage-right {
-      grid-column: 2;
-      grid-row: 2;
-      padding: 0 0 2px 2px;
-      gap: 7px;
-    }
-
-    .home-page .hero-side-icon {
-      width: 27px;
-      height: 27px;
-    }
-
-    .home-page .hero-side-icon svg {
-      width: 25px;
-      height: 25px;
-    }
-
-    .home-page .hero-side-heading {
-      max-width: 100%;
-      font-size: 14px;
-      line-height: 1.25;
-      letter-spacing: -0.015em;
-    }
-
-    .home-page .hero-side-description {
-      max-width: 100%;
-      font-size: 11.5px;
-      line-height: 1.48;
-    }
-
-    .home-page .hero-side-note {
-      margin-top: 2px;
-      padding-top: 8px;
-      font-size: 10.5px;
-      line-height: 1.3;
+      order: 1;
     }
 
     .home-page .hero-arch-frame {
-      width: min(100%, 400px);
-      height: 266px;
+      padding-top: 2px;
+      max-width: 280px;
     }
 
     .home-page .hero-arch-dome {
-      right: 2%;
-      left: 2%;
-      height: 208px;
+      height: 172px;
+      width: 100%;
     }
 
-    .home-page .hero-image-stack {
-      height: 246px;
+    .home-page .hero-arch-cards {
+      width: 86%;
+      height: 144px;
+      padding-bottom: 36px;
     }
 
-    .home-page .hero-image-card {
-      border-radius: 15px;
+    .home-page .arch-preview-back {
+      padding: 7px 10px;
     }
 
-    .home-page .hero-image-card-left,
-    .home-page .hero-image-card-right {
-      bottom: 45px;
-      height: 137px;
+    .home-page .arch-preview-front {
+      padding: 9px 11px 11px;
+      border-radius: 13px;
     }
 
-    .home-page .hero-image-card-left {
-      left: 0;
-      transform: rotate(-9deg);
+    .home-page .arch-preview-top {
+      margin-bottom: 4px;
     }
 
-    .home-page .hero-image-card-right {
-      right: 0;
-      transform: rotate(9deg);
+    .home-page .arch-preview-tag,
+    .home-page .arch-preview-check {
+      font-size: 9.5px;
     }
 
-    .home-page .hero-image-card-main {
-      bottom: 34px;
-      width: 63%;
-      height: 177px;
-      border-radius: 17px;
+    .home-page .arch-preview-heading {
+      font-size: 12px;
+      margin-bottom: 5px;
     }
 
-    .home-page .hero-image-card-main figcaption {
-      right: 7px;
-      bottom: 7px;
-      left: 7px;
-      max-width: calc(100% - 14px);
-      padding: 5px 8px;
-      font-size: 9px;
+    .home-page .arch-preview-steps {
+      gap: 3px;
+    }
+
+    .home-page .arch-step-row {
+      padding: 3px 7px;
+      font-size: 10.5px;
+      border-radius: 6px;
     }
 
     .home-page .hero-button-dock {
-      bottom: 0;
-      width: min(calc(100% - 8px), 370px);
+      bottom: 7px;
+      padding: 3.5px;
       gap: 4px;
-      padding: 4px;
     }
 
     .home-page .home-button {
-      flex: 1 1 0;
-      min-width: 0;
-      min-height: 38px;
-      gap: 4px;
-      padding: 0 8px;
+      padding: 6px 12px;
       font-size: 11.5px;
+      gap: 4px;
     }
 
-    .home-page .home-button svg {
+    .home-page .hero-stage-left {
+      order: 2;
+      padding-bottom: 4px;
+      gap: 4px;
+    }
+
+    .home-page .hero-quote-mark {
+      display: none;
+    }
+
+    .home-page .hero-lead {
+      font-size: 11.5px !important;
+      line-height: 1.38 !important;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .home-page .hero-stat-number,
+    .home-page .hero-stat-right {
+      font-size: 17px;
+    }
+
+    .home-page .hero-stat-label,
+    .home-page .hero-stat-right-sub {
+      font-size: 11px;
+    }
+
+    .home-page .hero-stage-right {
+      order: 3;
+      padding-bottom: 4px;
+      gap: 2px;
+    }
+
+    .home-page .hero-stars svg {
       width: 13px;
       height: 13px;
-      flex: 0 0 13px;
     }
 
     /* Section 2: Compact Horizontal Skill Categories on Mobile */

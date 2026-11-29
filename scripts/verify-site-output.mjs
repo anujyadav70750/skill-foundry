@@ -94,11 +94,7 @@ function walk(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     const full = path.join(directory, entry.name);
     if (entry.isDirectory()) walk(full);
-    else if (entry.isFile() && entry.name.endsWith('.html')) {
-      const relative = path.relative(dist, full).split(path.sep).join('/');
-      // The saved Jenny layout is a design reference asset, not a public website route.
-      if (!relative.startsWith('assets/aistudio/')) htmlFiles.push(full);
-    }
+    else if (entry.isFile() && entry.name.endsWith('.html')) htmlFiles.push(full);
   }
 }
 walk(dist);
