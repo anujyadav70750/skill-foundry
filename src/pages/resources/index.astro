@@ -3499,9 +3499,13 @@ const latestSlug = latestResource ? resourceSlug(latestResource) : null;
 
   // Homepage learning-domain links map to the existing resource categories.
   // Keep this mapping aligned with the five homepage skill-area cards.
+  // Homepage category cards map to the category values used by published resource frontmatter.
   const CATEGORY_GROUPS: Record<string, string[]> = {
     'ai & technology': ['ai image', 'ai video', 'prompt systems', 'prompt engineering', 'ai tools'],
+    'ai video': ['ai video', 'ai video creation'],
+    'ai images': ['ai image', 'ai image creation', 'ai images'],
     'automation': ['ai automation', 'creative workflows', 'workflows', 'automation'],
+    'video editing': ['video editing', 'video editing & motion'],
     'content creation & editing': ['content creation', 'video editing', 'video editing & motion', 'content creation & visuals', 'social media'],
     'design & templates': ['design', 'templates', 'graphic design', 'poster design', 'thumbnails'],
     'digital productivity': ['productivity', 'digital productivity', 'digital tools']
