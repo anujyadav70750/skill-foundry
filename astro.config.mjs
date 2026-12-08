@@ -109,13 +109,16 @@ function injectFooterStyles() {
 
           if (req.method !== 'GET') return next();
           const pathname = url.split('?')[0];
-          // Skip obvious static asset and internal Vite/Astro module paths
-          if (
-            pathname.startsWith('/@') ||
-            pathname.startsWith('/node_modules/') ||
-            pathname.startsWith('/src/') ||
-            /\.(?:js|mjs|cjs|ts|css|svg|png|jpe?g|webp|gif|ico|woff2?|ttf|json|xml|txt|map)$/i.test(pathname)
-          ) {
+          // Only legacy non-redesigned routes need dev-time stylesheet injection;
+          // let all redesigned public pages stream straight from Astro untouched.
+          const isLegacyInjectRoute =
+            pathname === '/author' ||
+            pathname.startsWith('/author/') ||
+            pathname === '/authors' ||
+            pathname.startsWith('/authors/') ||
+            pathname === '/admin' ||
+            pathname.startsWith('/admin/');
+          if (!isLegacyInjectRoute) {
             return next();
           }
 
@@ -182,12 +185,16 @@ function injectFooterStyles() {
                 const { statusCode, msg, hdrs } = pendingWriteHead;
                 const cleanHeaders = hdrs ? { ...hdrs } : {};
                 for (const key of Object.keys(cleanHeaders)) {
-                  if (key.toLowerCase() === 'content-length') delete cleanHeaders[key];
+                  const lower = key.toLowerCase();
+                  if (lower === 'content-length' || lower === 'transfer-encoding') {
+                    delete cleanHeaders[key];
+                  }
                 }
                 cleanHeaders['content-length'] = out.byteLength;
                 if (msg !== undefined) origWriteHead(statusCode, msg, cleanHeaders);
                 else origWriteHead(statusCode, cleanHeaders);
               } else if (!res.headersSent) {
+                res.removeHeader('transfer-encoding');
                 res.removeHeader('content-length');
                 res.setHeader('content-length', out.byteLength);
               }
@@ -227,20 +234,6 @@ function injectFooterStyles() {
   };
 }
 
-const envPreviewHosts = [process.env.APP_URL, process.env.SHARED_APP_URL]
-  .map((value) => {
-    try {
-      return value ? new URL(value).hostname : null;
-    } catch {
-      return null;
-    }
-  })
-  .filter(Boolean);
-
-const allowedPreviewHosts = [
-  ...new Set(['.run.app', '.workers.dev', '.googleusercontent.com', '.google.com', ...envPreviewHosts])
-];
-
 export default defineConfig({
   site: 'https://hub.skillfoundry-web.workers.dev',
   integrations: [sitemap(), fixDynamicRouteFilenames(), injectFooterStyles()],
@@ -249,18 +242,17 @@ export default defineConfig({
   },
   server: {
     host: true,
-    port: 3000,
-    allowedHosts: allowedPreviewHosts
+    port: 3000
   },
   vite: {
     server: {
       host: true,
-      allowedHosts: allowedPreviewHosts,
+      allowedHosts: true,
       hmr: false
     },
     preview: {
       host: true,
-      allowedHosts: allowedPreviewHosts
+      allowedHosts: true
     }
   }
 });
