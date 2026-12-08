@@ -1,0 +1,180 @@
+---
+import { getRedesignLatestResources } from '../../lib/redesign-data';
+import { wrapIndex } from '../../lib/redesign-carousel';
+
+const latestResources = await getRedesignLatestResources();
+const initialSlot = 0;
+const slotOffsets = [-3, -2, -1, 0, 1, 2, 3];
+---
+
+{latestResources.length > 0 && (
+  <section id="blog" class="rp-blog">
+    <div
+      class="rp-carousel-root"
+      data-rp-blog-carousel
+      data-rp-count={latestResources.length}
+    >
+      <div class="rp-section-head">
+        <h2 class="rp-blog-heading">
+          Latest
+          <br />
+          Resources
+        </h2>
+        <a href="/resources/" class="rp-section-cta-pill">
+          <span>View All</span>
+          <span class="rp-icon material-symbols-outlined" aria-hidden="true">
+            north_east
+          </span>
+        </a>
+      </div>
+
+      <div class="rp-carousel-stage">
+        <div
+          class="rp-carousel-viewport rp-blog-viewport"
+          data-rp-carousel-viewport
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Latest Resources Carousel"
+          tabindex="0"
+        >
+          <div class="rp-carousel-track" data-rp-carousel-track>
+            {slotOffsets.map((slotDelta) => {
+              const vSlot = initialSlot + slotDelta;
+              const itemIndex = wrapIndex(vSlot, latestResources.length);
+              const post = latestResources[itemIndex];
+              const isCenter = vSlot === initialSlot;
+
+              return (
+                <div
+                  class={`rp-carousel-slot${isCenter ? ' is-center' : ''}`}
+                  data-vslot={vSlot}
+                  data-item-index={itemIndex}
+                  data-is-center={isCenter ? 'true' : 'false'}
+                >
+                  <a
+                    href={post.href}
+                    data-rp-focus-on-click
+                    draggable="false"
+                    class="rp-blog-card"
+                  >
+                    <div class="rp-blog-card-top">
+                      <div class="rp-blog-media-wrap">
+                        <div class="rp-blog-card-cutout rp-blog-media-frame">
+                          <div class="rp-img-wrap" data-rp-img-wrap>
+                            <img
+                              src={post.thumbnail}
+                              alt={post.alt}
+                              loading={isCenter ? 'eager' : 'lazy'}
+                              decoding="async"
+                              draggable="false"
+                              referrerpolicy="no-referrer"
+                              data-rp-img
+                              class="rp-img"
+                            />
+                            <span class="rp-img-fallback rp-img-fallback-light" aria-hidden="true">
+                              <span class="rp-icon material-symbols-outlined">image</span>
+                            </span>
+                          </div>
+                        </div>
+
+                        <span class="rp-blog-arrow-btn" aria-hidden="true">
+                          <span class="rp-icon material-symbols-outlined">north_east</span>
+                        </span>
+                      </div>
+
+                      <span class="rp-blog-category-pill">{post.category}</span>
+                      <h3 class="rp-blog-card-title">{post.title}</h3>
+                    </div>
+
+                    <p class="rp-blog-meta">
+                      <span class="rp-blog-dot" aria-hidden="true"></span>
+                      <span>{post.author}</span>
+                      <span class="rp-blog-dot rp-blog-dot-second" aria-hidden="true"></span>
+                      <time class="rp-blog-date" datetime={post.dateIso}>{post.date}</time>
+                    </p>
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div class="rp-carousel-blueprints" hidden aria-hidden="true">
+        {latestResources.map((post, idx) => (
+          <div data-rp-carousel-item={idx}>
+            <a
+              href={post.href}
+              data-rp-focus-on-click
+              draggable="false"
+              class="rp-blog-card"
+            >
+              <div class="rp-blog-card-top">
+                <div class="rp-blog-media-wrap">
+                  <div class="rp-blog-card-cutout rp-blog-media-frame">
+                    <div class="rp-img-wrap" data-rp-img-wrap>
+                      <img
+                        src={post.thumbnail}
+                        alt={post.alt}
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                        referrerpolicy="no-referrer"
+                        data-rp-img
+                        class="rp-img"
+                      />
+                      <span class="rp-img-fallback rp-img-fallback-light" aria-hidden="true">
+                        <span class="rp-icon material-symbols-outlined">image</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <span class="rp-blog-arrow-btn" aria-hidden="true">
+                    <span class="rp-icon material-symbols-outlined">north_east</span>
+                  </span>
+                </div>
+
+                <span class="rp-blog-category-pill">{post.category}</span>
+                <h3 class="rp-blog-card-title">{post.title}</h3>
+              </div>
+
+              <p class="rp-blog-meta">
+                <span class="rp-blog-dot" aria-hidden="true"></span>
+                <span>{post.author}</span>
+                <span class="rp-blog-dot rp-blog-dot-second" aria-hidden="true"></span>
+                <time class="rp-blog-date" datetime={post.dateIso}>{post.date}</time>
+              </p>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  import { mountRedesignCarousel } from '../../lib/redesign-carousel';
+
+  const blogRoots = document.querySelectorAll<HTMLElement>('[data-rp-blog-carousel]');
+  blogRoots.forEach((rootEl) => {
+    const count = Number(rootEl.dataset.rpCount || '0');
+    if (count <= 0) return;
+
+    mountRedesignCarousel(rootEl, {
+      count,
+      initialIndex: 0,
+      mobileCardRatio: 0.56,
+      mobileGap: 12,
+      desktopVisibleCount: 3,
+      desktopGap: 28,
+      centerScale: 1.04,
+      desktopCenterScale: 1.04,
+      sideScale: 0.9,
+      desktopSideScale: 0.93,
+      sideOpacity: 0.78,
+      autoPlay: true,
+      autoPlayIntervalMs: 2800,
+      autoPlayGlideMs: 1100,
+    });
+  });
+</script>

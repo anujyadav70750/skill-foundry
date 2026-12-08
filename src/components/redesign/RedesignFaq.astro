@@ -1,0 +1,121 @@
+---
+import { FAQ_DATA } from '../../data/faqs';
+
+const HOMEPAGE_FAQ_LIMIT = 6;
+const homepageFaqs = FAQ_DATA.slice(0, HOMEPAGE_FAQ_LIMIT);
+---
+
+<section id="faq" class="rp-faq" aria-labelledby="rp-faq-heading">
+  <div class="rp-faq-inner">
+    <div class="rp-section-head rp-faq-head">
+      <h2 id="rp-faq-heading" class="rp-faq-heading">
+        Frequently Asked
+        <br />
+        <span class="rp-accent-text">Questions</span>
+      </h2>
+      <a href="/faq/" class="rp-section-cta-pill">
+        <span>All FAQs</span>
+        <span class="rp-icon material-symbols-outlined" aria-hidden="true">
+          north_east
+        </span>
+      </a>
+    </div>
+
+    <div class="rp-faq-list" data-rp-faq-accordion>
+      {homepageFaqs.map((item, index) => {
+        const triggerId = `rp-faq-trigger-${index}`;
+        const panelId = `rp-faq-panel-${index}`;
+
+        return (
+          <article class="rp-faq-item" data-rp-faq-item data-faq-id={item.id}>
+            <h3 class="rp-faq-item-title">
+              <button
+                type="button"
+                id={triggerId}
+                class="rp-faq-trigger"
+                aria-expanded="false"
+                aria-controls={panelId}
+                data-rp-faq-trigger
+              >
+                <span class="rp-faq-question">{item.question}</span>
+                <span class="rp-faq-toggle-icon" aria-hidden="true">
+                  <svg
+                    class="rp-faq-plus-svg"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                  >
+                    <line x1="10" y1="4.5" x2="10" y2="15.5" />
+                    <line x1="4.5" y1="10" x2="15.5" y2="10" />
+                  </svg>
+                </span>
+              </button>
+            </h3>
+
+            <div
+              id={panelId}
+              class="rp-faq-panel"
+              role="region"
+              aria-labelledby={triggerId}
+              aria-hidden="true"
+              data-rp-faq-panel
+            >
+              <div class="rp-faq-panel-inner">
+                <div class="rp-faq-divider" aria-hidden="true"></div>
+                <p class="rp-faq-answer">{item.answer}</p>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <p class="rp-faq-support">
+      <span>Still have a question?</span>{' '}
+      <a
+        href="/contact/?subject=Question%20not%20covered%20in%20FAQs"
+        class="rp-faq-support-link"
+      >
+        <span>Contact us</span>
+        <span class="rp-icon material-symbols-outlined" aria-hidden="true">
+          east
+        </span>
+      </a>
+    </p>
+  </div>
+</section>
+
+<script>
+  const faqAccordions = document.querySelectorAll<HTMLElement>('[data-rp-faq-accordion]');
+
+  faqAccordions.forEach((accordion) => {
+    if (accordion.dataset.rpFaqBound === 'true') return;
+    accordion.dataset.rpFaqBound = 'true';
+
+    const items = Array.from(accordion.querySelectorAll<HTMLElement>('[data-rp-faq-item]'));
+
+    const setItemOpen = (item: HTMLElement, open: boolean) => {
+      const trigger = item.querySelector<HTMLButtonElement>('[data-rp-faq-trigger]');
+      const panel = item.querySelector<HTMLElement>('[data-rp-faq-panel]');
+      if (!trigger || !panel) return;
+
+      item.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+    };
+
+    items.forEach((item) => {
+      const trigger = item.querySelector<HTMLButtonElement>('[data-rp-faq-trigger]');
+      if (!trigger) return;
+
+      trigger.addEventListener('click', () => {
+        const willOpen = !item.classList.contains('is-open');
+        items.forEach((otherItem) => {
+          setItemOpen(otherItem, otherItem === item ? willOpen : false);
+        });
+      });
+    });
+  });
+</script>

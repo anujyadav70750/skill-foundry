@@ -1,0 +1,314 @@
+---
+import { getRedesignFeaturedResources } from '../../lib/redesign-data';
+import { wrapIndex } from '../../lib/redesign-carousel';
+
+const featuredResources = await getRedesignFeaturedResources();
+const initialSlot = 0;
+const slotOffsets = [-3, -2, -1, 0, 1, 2, 3];
+const activeResource = featuredResources[0];
+const captionPayload = featuredResources.map((item) => ({
+  href: item.href,
+  title: item.title,
+  description: item.description,
+  tags: item.tags,
+}));
+---
+
+{featuredResources.length > 0 && activeResource && (
+  <section id="portfolio" class="rp-portfolio">
+    <div
+      class="rp-carousel-root"
+      data-rp-portfolio-carousel
+      data-rp-count={featuredResources.length}
+      data-rp-portfolio-items={JSON.stringify(captionPayload)}
+    >
+      <div class="rp-section-head">
+        <h2 class="rp-portfolio-heading">
+          Featured
+          <br />
+          <span class="rp-accent-text">Resources</span>
+        </h2>
+        <a href="/resources/" class="rp-section-cta-pill">
+          <span>See All</span>
+          <span class="rp-icon material-symbols-outlined" aria-hidden="true">
+            north_east
+          </span>
+        </a>
+      </div>
+
+      <div class="rp-carousel-stage">
+        <div
+          class="rp-carousel-viewport rp-portfolio-viewport"
+          data-rp-carousel-viewport
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Featured Resources Carousel"
+          tabindex="0"
+        >
+          <div class="rp-carousel-track" data-rp-carousel-track>
+            {slotOffsets.map((slotDelta) => {
+              const vSlot = initialSlot + slotDelta;
+              const itemIndex = wrapIndex(vSlot, featuredResources.length);
+              const item = featuredResources[itemIndex];
+              const isCenter = vSlot === initialSlot;
+
+              return (
+                <div
+                  class={`rp-carousel-slot${isCenter ? ' is-center' : ''}`}
+                  data-vslot={vSlot}
+                  data-item-index={itemIndex}
+                  data-is-center={isCenter ? 'true' : 'false'}
+                >
+                  <a
+                    href={item.href}
+                    data-rp-focus-on-click
+                    draggable="false"
+                    aria-label={`Open resource: ${item.title}`}
+                    class="rp-portfolio-card"
+                  >
+                    <div class="rp-service-card-cutout rp-portfolio-card-frame">
+                      <div class="rp-img-wrap" data-rp-img-wrap>
+                        <img
+                          src={item.thumbnail}
+                          alt={item.alt}
+                          loading={isCenter ? 'eager' : 'lazy'}
+                          decoding="async"
+                          draggable="false"
+                          referrerpolicy="no-referrer"
+                          data-rp-img
+                          class="rp-img rp-portfolio-img"
+                        />
+                        <span class="rp-img-fallback rp-img-fallback-light" aria-hidden="true">
+                          <span class="rp-icon material-symbols-outlined">image</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <span class="rp-portfolio-arrow-btn" aria-hidden="true">
+                      <span class="rp-icon material-symbols-outlined">north_east</span>
+                    </span>
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div class="rp-carousel-blueprints" hidden aria-hidden="true">
+        {featuredResources.map((item, idx) => (
+          <div data-rp-carousel-item={idx}>
+            <a
+              href={item.href}
+              data-rp-focus-on-click
+              draggable="false"
+              aria-label={`Open resource: ${item.title}`}
+              class="rp-portfolio-card"
+            >
+              <div class="rp-service-card-cutout rp-portfolio-card-frame">
+                <div class="rp-img-wrap" data-rp-img-wrap>
+                  <img
+                    src={item.thumbnail}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                    draggable="false"
+                    referrerpolicy="no-referrer"
+                    data-rp-img
+                    class="rp-img rp-portfolio-img"
+                  />
+                  <span class="rp-img-fallback rp-img-fallback-light" aria-hidden="true">
+                    <span class="rp-icon material-symbols-outlined">image</span>
+                  </span>
+                </div>
+              </div>
+
+              <span class="rp-portfolio-arrow-btn" aria-hidden="true">
+                <span class="rp-icon material-symbols-outlined">north_east</span>
+              </span>
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <div class="rp-portfolio-caption-viewport" aria-live="polite" data-rp-portfolio-caption-viewport>
+        <div class="rp-portfolio-caption rp-portfolio-caption-slide" data-rp-caption-slide="a">
+          <div id="portfolio-tags" class="rp-portfolio-tags" data-rp-slide-tags>
+            {activeResource.tags.map((tag) => (
+              <span class="rp-portfolio-tag">{tag}</span>
+            ))}
+          </div>
+
+          <div class="rp-portfolio-title-row">
+            <h3 id="portfolio-title" title={activeResource.title} class="rp-portfolio-title" data-rp-slide-heading>
+              <a
+                href={activeResource.href}
+                class="rp-portfolio-title-link"
+                data-rp-slide-link
+              >
+                {activeResource.title}
+              </a>
+            </h3>
+          </div>
+
+          <p
+            id="portfolio-desc"
+            title={activeResource.description}
+            class="rp-portfolio-desc"
+            data-rp-slide-desc
+          >
+            {activeResource.description}
+          </p>
+        </div>
+
+        <div
+          class="rp-portfolio-caption rp-portfolio-caption-slide is-overlay"
+          data-rp-caption-slide="b"
+          aria-hidden="true"
+        >
+          <div class="rp-portfolio-tags" data-rp-slide-tags></div>
+          <div class="rp-portfolio-title-row">
+            <h3 class="rp-portfolio-title" data-rp-slide-heading>
+              <a href={activeResource.href} class="rp-portfolio-title-link" data-rp-slide-link tabindex="-1">
+                {activeResource.title}
+              </a>
+            </h3>
+          </div>
+          <p class="rp-portfolio-desc" data-rp-slide-desc></p>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  import { mountRedesignCarousel, wrapIndex } from '../../lib/redesign-carousel';
+
+  interface PortfolioCaptionItem {
+    href: string;
+    title: string;
+    description: string;
+    tags: string[];
+  }
+
+  interface CaptionSlideRefs {
+    el: HTMLElement;
+    tagsEl: HTMLElement | null;
+    headingEl: HTMLElement | null;
+    linkEl: HTMLAnchorElement | null;
+    descEl: HTMLElement | null;
+    renderedIndex: number;
+  }
+
+  const portfolioRoots = document.querySelectorAll<HTMLElement>('[data-rp-portfolio-carousel]');
+  portfolioRoots.forEach((rootEl) => {
+    const count = Number(rootEl.dataset.rpCount || '0');
+    if (count <= 0) return;
+
+    let items: PortfolioCaptionItem[] = [];
+    try {
+      const parsed = JSON.parse(rootEl.dataset.rpPortfolioItems || '[]');
+      if (Array.isArray(parsed)) items = parsed;
+    } catch {
+      items = [];
+    }
+    if (items.length === 0) return;
+
+    const createSlideRefs = (selector: string): CaptionSlideRefs | null => {
+      const el = rootEl.querySelector<HTMLElement>(selector);
+      if (!el) return null;
+      return {
+        el,
+        tagsEl: el.querySelector<HTMLElement>('[data-rp-slide-tags]'),
+        headingEl: el.querySelector<HTMLElement>('[data-rp-slide-heading]'),
+        linkEl: el.querySelector<HTMLAnchorElement>('[data-rp-slide-link]'),
+        descEl: el.querySelector<HTMLElement>('[data-rp-slide-desc]'),
+        renderedIndex: -1,
+      };
+    };
+
+    const slideA = createSlideRefs('[data-rp-caption-slide="a"]');
+    const slideB = createSlideRefs('[data-rp-caption-slide="b"]');
+
+    const populateSlide = (slide: CaptionSlideRefs, itemIndex: number) => {
+      if (slide.renderedIndex === itemIndex) return;
+      const item = items[itemIndex] ?? items[0];
+      if (!item) return;
+      slide.renderedIndex = itemIndex;
+
+      if (slide.tagsEl) {
+        slide.tagsEl.textContent = '';
+        item.tags.forEach((tag) => {
+          const span = document.createElement('span');
+          span.className = 'rp-portfolio-tag';
+          span.textContent = tag;
+          slide.tagsEl?.appendChild(span);
+        });
+      }
+
+      if (slide.linkEl) {
+        slide.linkEl.href = item.href;
+        slide.linkEl.textContent = item.title;
+      }
+      if (slide.headingEl) {
+        slide.headingEl.title = item.title;
+      }
+      if (slide.descEl) {
+        slide.descEl.textContent = item.description;
+        slide.descEl.title = item.description;
+      }
+    };
+
+    const applySlideState = (slide: CaptionSlideRefs, offsetFromCenter: number, isPrimary: boolean) => {
+      const dist = Math.abs(offsetFromCenter);
+      const rawFocus = Math.max(0, 1 - dist * 1.25);
+      const opacity = rawFocus * rawFocus * (3 - 2 * rawFocus);
+      const translatePct = offsetFromCenter * 100;
+
+      slide.el.style.transform = `translate3d(${translatePct.toFixed(3)}%, 0, 0)`;
+      slide.el.style.opacity = opacity.toFixed(4);
+      slide.el.style.pointerEvents = isPrimary ? 'auto' : 'none';
+      slide.el.setAttribute('aria-hidden', isPrimary ? 'false' : 'true');
+      if (slide.linkEl) {
+        slide.linkEl.tabIndex = isPrimary ? 0 : -1;
+      }
+    };
+
+    const syncCaptionPosition = (pos: number) => {
+      if (!slideA || !slideB) return;
+
+      const slotA = Math.floor(pos);
+      const frac = pos - slotA;
+      const indexA = wrapIndex(slotA, items.length);
+      const indexB = wrapIndex(slotA + 1, items.length);
+
+      populateSlide(slideA, indexA);
+      populateSlide(slideB, indexB);
+
+      const aIsPrimary = frac <= 0.5;
+      applySlideState(slideA, -frac, aIsPrimary);
+      applySlideState(slideB, 1 - frac, !aIsPrimary);
+    };
+
+    if (slideA) slideA.renderedIndex = 0;
+
+    mountRedesignCarousel(rootEl, {
+      count,
+      initialIndex: 0,
+      mobileCardRatio: 0.62,
+      desktopVisibleCount: 1,
+      desktopCardRatio: 0.56,
+      mobileGap: 12,
+      desktopGap: 28,
+      centerScale: 1.03,
+      desktopCenterScale: 1.03,
+      sideScale: 0.9,
+      desktopSideScale: 0.91,
+      sideOpacity: 0.72,
+      autoPlay: true,
+      autoPlayIntervalMs: 2900,
+      autoPlayGlideMs: 1150,
+      onPositionChange: (pos) => syncCaptionPosition(pos),
+    });
+  });
+</script>

@@ -1,0 +1,258 @@
+---
+import avatarFounderMale from '../../../redesign-reference/new-homepage/src/assets/images/avatar_founder_male.webp';
+import avatarSophia from '../../../redesign-reference/new-homepage/src/assets/images/avatar_sophia.webp';
+import { wrapIndex } from '../../lib/redesign-carousel';
+
+interface SampleReviewItem {
+  id: number;
+  name: string;
+  role: string;
+  label: string;
+  quote: string;
+  avatar: string;
+  avatarWidth: number;
+  avatarHeight: number;
+}
+
+const SAMPLE_REVIEWS: SampleReviewItem[] = [
+  {
+    id: 0,
+    name: 'Sample Learner 01',
+    role: 'AI Video Workflow Preview',
+    label: 'Sample Preview',
+    quote:
+      '"Clear steps made it easy to follow the workflow from reference setup to final output without getting stuck on technical jargon."',
+    avatar: avatarFounderMale.src,
+    avatarWidth: avatarFounderMale.width,
+    avatarHeight: avatarFounderMale.height,
+  },
+  {
+    id: 1,
+    name: 'Sample Learner 02',
+    role: 'Beginner Learner Preview',
+    label: 'Sample Preview',
+    quote:
+      '"Having every prompt, tool setting, and step tested in one place saved hours of trial and error on my first AI project."',
+    avatar: avatarFounderMale.src,
+    avatarWidth: avatarFounderMale.width,
+    avatarHeight: avatarFounderMale.height,
+  },
+  {
+    id: 2,
+    name: 'Sample Learner 03',
+    role: 'Creative Workflow Preview',
+    label: 'Sample Preview',
+    quote:
+      '"The structured walkthrough helped me focus on creating my own version instead of guessing which settings to use next."',
+    avatar: avatarFounderMale.src,
+    avatarWidth: avatarFounderMale.width,
+    avatarHeight: avatarFounderMale.height,
+  },
+  {
+    id: 3,
+    name: 'Sample Learner 04',
+    role: 'Resource Library Preview',
+    label: 'Sample Preview',
+    quote:
+      '"Straightforward explanations and clean layout make it easy to jump straight into a guide and actually finish a project."',
+    avatar: avatarSophia.src,
+    avatarWidth: avatarSophia.width,
+    avatarHeight: avatarSophia.height,
+  },
+];
+
+const initialSlot = 1;
+const slotOffsets = [-3, -2, -1, 0, 1, 2, 3];
+const starIndexes = [0, 1, 2, 3, 4];
+---
+
+<section id="reviews" class="rp-testimonials">
+  <div class="rp-testimonials-inner">
+    <div class="rp-testimonials-head">
+      <div class="rp-testimonials-title-wrap">
+        <h2 class="rp-testimonials-heading">
+          What Learners
+          <br />
+          Say About <span class="rp-accent-text">Skill Foundry</span>
+        </h2>
+        <svg
+          class="rp-testimonials-burst"
+          viewBox="0 0 28 28"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 12L10 4M12 15L20 9M15 21L24 20" />
+        </svg>
+      </div>
+      <p class="rp-testimonials-subtitle">
+        Sample learner feedback shown as layout preview while real learner reviews are gathered.{' '}
+        <a href="/contact/?subject=Feedback%20or%20suggestion" class="rp-testimonials-inline-link">Share your review</a>.
+      </p>
+    </div>
+
+    <div
+      class="rp-carousel-root"
+      data-rp-testimonials-carousel
+      data-rp-count={SAMPLE_REVIEWS.length}
+    >
+      <div class="rp-carousel-stage">
+        <div
+          class="rp-carousel-viewport rp-testimonials-viewport"
+          data-rp-carousel-viewport
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Learner Feedback Preview Carousel"
+          tabindex="0"
+        >
+          <div class="rp-carousel-track" data-rp-carousel-track>
+            {slotOffsets.map((slotDelta) => {
+              const vSlot = initialSlot + slotDelta;
+              const itemIndex = wrapIndex(vSlot, SAMPLE_REVIEWS.length);
+              const item = SAMPLE_REVIEWS[itemIndex];
+              const isCenter = vSlot === initialSlot;
+
+              return (
+                <div
+                  class={`rp-carousel-slot${isCenter ? ' is-center' : ''}`}
+                  data-vslot={vSlot}
+                  data-item-index={itemIndex}
+                  data-is-center={isCenter ? 'true' : 'false'}
+                >
+                  <article class="rp-testimonial-card" data-rp-focus-on-click>
+                    <div>
+                      <div class="rp-testimonial-top">
+                        <div class="rp-testimonial-stars" aria-hidden="true">
+                          {starIndexes.map(() => (
+                            <span class="rp-icon rp-icon-filled material-symbols-outlined">
+                              star
+                            </span>
+                          ))}
+                        </div>
+                        <span class="rp-testimonial-label">{item.label}</span>
+                      </div>
+                      <p class="rp-testimonial-quote">{item.quote}</p>
+                    </div>
+
+                    <footer class="rp-testimonial-footer">
+                      <div class="rp-testimonial-author">
+                        <div class="rp-testimonial-avatar-wrap rp-img-wrap" data-rp-img-wrap>
+                          <img
+                            src={item.avatar}
+                            width={item.avatarWidth}
+                            height={item.avatarHeight}
+                            alt={item.name}
+                            loading={isCenter ? 'eager' : 'lazy'}
+                            decoding="async"
+                            draggable="false"
+                            data-rp-img
+                            class="rp-img"
+                          />
+                          <span class="rp-img-fallback" aria-hidden="true">
+                            <span class="rp-icon material-symbols-outlined">person</span>
+                          </span>
+                        </div>
+                        <div class="rp-testimonial-author-text">
+                          <h3 class="rp-testimonial-name">{item.name}</h3>
+                          <p class="rp-testimonial-role">{item.role}</p>
+                        </div>
+                      </div>
+                      <span
+                        class="rp-testimonial-quote-icon rp-icon material-symbols-outlined"
+                        aria-hidden="true"
+                      >
+                        format_quote
+                      </span>
+                    </footer>
+                  </article>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div class="rp-carousel-blueprints" hidden aria-hidden="true">
+        {SAMPLE_REVIEWS.map((item, idx) => (
+          <div data-rp-carousel-item={idx}>
+            <article class="rp-testimonial-card" data-rp-focus-on-click>
+              <div>
+                <div class="rp-testimonial-top">
+                  <div class="rp-testimonial-stars" aria-hidden="true">
+                    {starIndexes.map(() => (
+                      <span class="rp-icon rp-icon-filled material-symbols-outlined">
+                        star
+                      </span>
+                    ))}
+                  </div>
+                  <span class="rp-testimonial-label">{item.label}</span>
+                </div>
+                <p class="rp-testimonial-quote">{item.quote}</p>
+              </div>
+
+              <footer class="rp-testimonial-footer">
+                <div class="rp-testimonial-author">
+                  <div class="rp-testimonial-avatar-wrap rp-img-wrap" data-rp-img-wrap>
+                    <img
+                      src={item.avatar}
+                      width={item.avatarWidth}
+                      height={item.avatarHeight}
+                      alt={item.name}
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                      data-rp-img
+                      class="rp-img"
+                    />
+                    <span class="rp-img-fallback" aria-hidden="true">
+                      <span class="rp-icon material-symbols-outlined">person</span>
+                    </span>
+                  </div>
+                  <div class="rp-testimonial-author-text">
+                    <h3 class="rp-testimonial-name">{item.name}</h3>
+                    <p class="rp-testimonial-role">{item.role}</p>
+                  </div>
+                </div>
+                <span
+                  class="rp-testimonial-quote-icon rp-icon material-symbols-outlined"
+                  aria-hidden="true"
+                >
+                  format_quote
+                </span>
+              </footer>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mountRedesignCarousel } from '../../lib/redesign-carousel';
+
+  const testimonialRoots = document.querySelectorAll<HTMLElement>('[data-rp-testimonials-carousel]');
+  testimonialRoots.forEach((rootEl) => {
+    const count = Number(rootEl.dataset.rpCount || '0');
+    if (count <= 0) return;
+
+    mountRedesignCarousel(rootEl, {
+      count,
+      initialIndex: 1,
+      mobileCardRatio: 0.62,
+      mobileGap: 12,
+      desktopVisibleCount: 3,
+      desktopGap: 28,
+      centerScale: 1.04,
+      desktopCenterScale: 1.04,
+      sideScale: 0.9,
+      desktopSideScale: 0.93,
+      sideOpacity: 0.76,
+      autoPlay: true,
+      autoPlayIntervalMs: 3000,
+      autoPlayGlideMs: 1150,
+    });
+  });
+</script>

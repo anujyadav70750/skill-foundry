@@ -74,6 +74,9 @@ function injectFooterStyles() {
   };
 
   const injectLinks = (html, stylesheets) => {
+    if (html.includes('sf-redesign-root')) {
+      return html;
+    }
     let updated = html;
     for (const stylesheet of stylesheets) {
       const href = stylesheet.match(/href="([^"]+)"/)?.[1];
@@ -88,6 +91,15 @@ function injectFooterStyles() {
     name: 'inject-page-styles',
     hooks: {
       'astro:server:setup': ({ server }) => {
+        if (server.httpServer) {
+          server.httpServer.on('upgrade', (req, socket) => {
+            if (server.config.server.hmr === false || server.config.server.ws === false) {
+              socket.write('HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n');
+              socket.destroy();
+            }
+          });
+        }
+
         server.middlewares.use((req, res, next) => {
           const url = req.url || '/';
           if (url.startsWith('/media/images/')) {
@@ -132,7 +144,7 @@ function injectFooterStyles() {
               hdrs = statusMessage;
               msg = undefined;
             }
-            if (detectHtmlFromHeaders(hdrs)) {
+            if (statusCode !== 304 && !(statusCode >= 300 && statusCode < 400) && detectHtmlFromHeaders(hdrs)) {
               isHtml = true;
               pendingWriteHead = { statusCode, msg, hdrs };
               return res;
@@ -164,7 +176,7 @@ function injectFooterStyles() {
                 chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk, typeof encoding === 'string' ? encoding : 'utf8'));
               }
               const body = Buffer.concat(chunks).toString('utf8');
-              const injected = injectLinks(body, getStylesheetsForPath(pathname, true));
+              const injected = injectLinks(body, getStylesheetsForPath(pathname, true), pathname);
               const out = Buffer.from(injected, 'utf8');
               if (pendingWriteHead) {
                 const { statusCode, msg, hdrs } = pendingWriteHead;
@@ -203,7 +215,7 @@ function injectFooterStyles() {
               const stylesheets = getStylesheetsForPath(routePath, false);
 
               let html = fs.readFileSync(fullPath, 'utf8');
-              const updated = injectLinks(html, stylesheets);
+              const updated = injectLinks(html, stylesheets, routePath);
               if (updated !== html) fs.writeFileSync(fullPath, updated, 'utf8');
             }
           }
@@ -215,7 +227,40 @@ function injectFooterStyles() {
   };
 }
 
+const envPreviewHosts = [process.env.APP_URL, process.env.SHARED_APP_URL]
+  .map((value) => {
+    try {
+      return value ? new URL(value).hostname : null;
+    } catch {
+      return null;
+    }
+  })
+  .filter(Boolean);
+
+const allowedPreviewHosts = [
+  ...new Set(['.run.app', '.workers.dev', '.googleusercontent.com', '.google.com', ...envPreviewHosts])
+];
+
 export default defineConfig({
   site: 'https://hub.skillfoundry-web.workers.dev',
-  integrations: [sitemap(), fixDynamicRouteFilenames(), injectFooterStyles()]
+  integrations: [sitemap(), fixDynamicRouteFilenames(), injectFooterStyles()],
+  devToolbar: {
+    enabled: false
+  },
+  server: {
+    host: true,
+    port: 3000,
+    allowedHosts: allowedPreviewHosts
+  },
+  vite: {
+    server: {
+      host: true,
+      allowedHosts: allowedPreviewHosts,
+      hmr: false
+    },
+    preview: {
+      host: true,
+      allowedHosts: allowedPreviewHosts
+    }
+  }
 });

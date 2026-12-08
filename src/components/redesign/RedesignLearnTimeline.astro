@@ -1,0 +1,86 @@
+---
+interface LearnStep {
+  step: string;
+  phase: string;
+  title: string;
+  description: string;
+  dotColor: 'orange' | 'charcoal';
+}
+
+const LEARN_STEPS: LearnStep[] = [
+  {
+    step: 'Step 01',
+    phase: 'Start With Basics',
+    title: 'Understand the Basics',
+    description:
+      'Get clear, beginner-friendly explanations of the key ideas, required tools, and setup steps before you start creating anything.',
+    dotColor: 'orange',
+  },
+  {
+    step: 'Step 02',
+    phase: 'Hands-On Practice',
+    title: 'Put It Into Practice',
+    description:
+      'Follow tested, step-by-step workflows with practical examples and clear instructions so you can complete every stage start to finish.',
+    dotColor: 'charcoal',
+  },
+  {
+    step: 'Step 03',
+    phase: 'Real-World Use',
+    title: 'Adapt It to Your Needs',
+    description:
+      'Take what you build and customize it for your own creative projects, daily workflows, and long-term personal or professional goals.',
+    dotColor: 'orange',
+  },
+];
+---
+
+<section id="experience" class="rp-experience">
+  <div class="rp-experience-inner">
+    <h2 class="rp-experience-heading">How You&rsquo;ll Learn</h2>
+
+    <div class="rp-experience-list">
+      {LEARN_STEPS.map((item, index) => {
+        const isLast = index === LEARN_STEPS.length - 1;
+        return (
+          <div class={`rp-experience-row${isLast ? ' is-last' : ''}`}>
+            <!-- Left Column: Step & Phase -->
+            <div class="rp-experience-left">
+              <h3 class="rp-experience-col-title">{item.step}</h3>
+              <p class="rp-experience-phase">{item.phase}</p>
+            </div>
+
+            <!-- Center Column: Precision SVG Dotted Ring & Dot-Dot-Dot Vertical Line -->
+            <div class="rp-experience-axis" aria-hidden="true">
+              <svg viewBox="0 0 36 36" class="rp-experience-node">
+                <circle
+                  cx="18"
+                  cy="18"
+                  r="16"
+                  fill="#FFFFFF"
+                  stroke="#525252"
+                  stroke-width="1.8"
+                  stroke-dasharray="1.4 2.8"
+                  stroke-linecap="round"
+                />
+                <circle
+                  cx="18"
+                  cy="18"
+                  r="11.2"
+                  fill={item.dotColor === 'orange' ? '#FD5623' : '#262626'}
+                />
+              </svg>
+              {!isLast && <span class="rp-experience-dotted-line" />}
+            </div>
+
+            <!-- Right Column: Step Title & Description -->
+            <div class="rp-experience-right">
+              <h3 class="rp-experience-col-title">{item.title}</h3>
+              <p class="rp-experience-desc">{item.description}</p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

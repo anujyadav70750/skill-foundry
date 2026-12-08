@@ -1,36 +1,35 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import RedesignLayout from '../layouts/RedesignLayout.astro';
 ---
-<BaseLayout
+
+<RedesignLayout
   title="Page Not Found | Skill Foundry"
   description="The page you requested could not be found on Skill Foundry. Find your way back to the Skill Foundry homepage or resource library."
   canonical="https://hub.skillfoundry-web.workers.dev/"
   robots="noindex, follow"
 >
-  <section class="page-heading">
-    <div class="container">
-      <p class="eyebrow">404 • NOT FOUND</p>
-      <h1>That page doesn't exist.</h1>
-      <p>The link may be outdated or the page may have moved. You can continue from the resource library or head back home.</p>
-      <div class="hero-actions">
-        <a class="button button-primary explore-resources-primary" href="/resources/">Explore Resources</a>
-        <a class="button button-secondary" href="/">Go Home</a>
+  <div class="rp-inner-page">
+    <section class="rp-notfound-wrap">
+      <div class="rp-page-pill">
+        <span class="rp-page-pill-dot" aria-hidden="true"></span>
+        <span>404 • Not Found</span>
       </div>
-    </div>
-  </section>
-<style>
-  .explore-resources-primary {
-    background: linear-gradient(180deg, #238E8D 0%, #176E73 100%);
-    border-color: rgba(255, 255, 255, 0.2);
-    color: #FFFFFF;
-    box-shadow: none;
-  }
-
-  .explore-resources-primary:hover {
-    background: linear-gradient(180deg, #36A7A2 0%, #176E73 100%);
-    border-color: rgba(255, 255, 255, 0.25);
-    color: #FFFFFF;
-    box-shadow: none;
-  }
-</style>
-</BaseLayout>
+      <h1 class="rp-page-title">
+        That page doesn’t <span class="rp-accent-text">exist.</span>
+      </h1>
+      <p class="rp-page-lead">
+        The link may be outdated or the page may have moved. You can continue from the resource library or head back
+        home.
+      </p>
+      <div class="rp-notfound-actions">
+        <a class="rp-btn-primary" href="/resources/">
+          <span>Explore Resources</span>
+          <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span>
+        </a>
+        <a class="rp-btn-secondary" href="/">
+          <span>Go Home</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</RedesignLayout>

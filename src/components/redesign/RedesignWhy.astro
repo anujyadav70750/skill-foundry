@@ -1,0 +1,161 @@
+---
+import hirePortrait from '../../../redesign-reference/new-homepage/src/assets/images/hire_jenny_portrait.webp';
+import { getRedesignWhyStats } from '../../lib/redesign-data';
+
+const whyStats = await getRedesignWhyStats();
+const formatStatCount = (value: number) => String(value).padStart(2, '0');
+---
+
+<section id="about" class="rp-why">
+  <div class="rp-why-grid">
+    <!-- Left Preserved Circular Portrait -->
+    <div class="rp-why-media-col">
+      <div class="rp-why-portrait-box">
+        <div class="rp-why-portrait-circle">
+          <img
+            src={hirePortrait.src}
+            width={hirePortrait.width}
+            height={hirePortrait.height}
+            alt="Skill Foundry featured portrait"
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+            class="rp-why-portrait-img"
+          />
+        </div>
+        <svg
+          class="rp-why-spark"
+          viewBox="0 0 64 64"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M18 10L22 6M28 14L33 10M36 22L42 18M24 22L28 19M42 28L48 25M32 30L37 28M46 36L52 34M38 38L43 37M14 16L17 13M48 16L52 13" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Right Content & Live Animated Counters -->
+    <div class="rp-why-content-col">
+      <h2 class="rp-why-heading">
+        Why Learn With
+        <br />
+        <span class="rp-accent-text">Skill Foundry</span>?
+      </h2>
+
+      <p class="rp-why-desc">
+        Learn through clear, beginner-friendly explanations and practical, project-based workflows. Every workflow is
+        tested before publication, so you can follow the steps with confidence.
+      </p>
+
+      <div class="rp-why-highlights" data-rp-why-stats>
+        {whyStats.map((stat, index) => (
+          <div class={`rp-why-highlight-item${index === 1 ? ' is-second' : ''}`}>
+            <p
+              class="rp-why-highlight-head"
+              aria-label={String(stat.value)}
+              data-rp-count-target={stat.value}
+            >
+              {formatStatCount(stat.value)}
+            </p>
+            <p class="rp-why-highlight-label">{stat.label}</p>
+          </div>
+        ))}
+      </div>
+
+      <a href="/resources/" class="rp-why-cta">
+        <span>Start Learning</span>
+        <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const COUNT_DURATION_MS = 1600;
+
+  function easeOutCubic(t: number): number {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function formatCount(value: number): string {
+    return String(value).padStart(2, '0');
+  }
+
+  const statContainers = document.querySelectorAll<HTMLElement>('[data-rp-why-stats]');
+
+  statContainers.forEach((container) => {
+    if (container.dataset.rpCounterBound === 'true') return;
+    container.dataset.rpCounterBound = 'true';
+
+    const valueNodes = Array.from(
+      container.querySelectorAll<HTMLElement>('[data-rp-count-target]')
+    );
+    if (!valueNodes.length) return;
+
+    const targets = valueNodes.map((node) => {
+      const parsed = Number(node.dataset.rpCountTarget || '0');
+      return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+    });
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+      valueNodes.forEach((node, idx) => {
+        node.textContent = formatCount(targets[idx]);
+      });
+      return;
+    }
+
+    // Start from 00 until scrolled into view, matching WhyHireMeSection.tsx
+    valueNodes.forEach((node) => {
+      node.textContent = formatCount(0);
+    });
+
+    let hasTriggered = false;
+
+    const startCountAnimation = () => {
+      if (hasTriggered) return;
+      hasTriggered = true;
+
+      const startTime = performance.now();
+
+      const tick = (now: number) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / COUNT_DURATION_MS);
+        const eased = easeOutCubic(progress);
+
+        valueNodes.forEach((node, idx) => {
+          node.textContent = formatCount(Math.round(targets[idx] * eased));
+        });
+
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          valueNodes.forEach((node, idx) => {
+            node.textContent = formatCount(targets[idx]);
+          });
+        }
+      };
+
+      requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          startCountAnimation();
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(container);
+  });
+</script>

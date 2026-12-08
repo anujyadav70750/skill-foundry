@@ -1,0 +1,240 @@
+---
+import { getRedesignSkillCategories } from '../../lib/redesign-data';
+import { wrapIndex } from '../../lib/redesign-carousel';
+
+const categories = await getRedesignSkillCategories();
+const slotOffsets = [-3, -2, -1, 0, 1, 2, 3];
+const initialSlot = 0;
+---
+
+<section id="services" class="rp-services">
+  <div class="rp-services-inner">
+    <!-- Header Row (Side-by-side left title & right description with horizontal divider above slides) -->
+    <div class="rp-services-header">
+      <h2 class="rp-services-title">
+        Explore <span class="rp-accent-text">Skills</span>
+      </h2>
+      <p class="rp-services-desc">
+        Discover practical, step-by-step guides organized by skill area to help you learn clearly and create real-world projects.
+      </p>
+    </div>
+
+    <!-- Infinite Circular Skill Categories Carousel (3 visible on desktop, slim center + peeking sides on mobile) -->
+    <div
+      class="rp-carousel-root"
+      data-rp-services-carousel
+      data-rp-count={categories.length}
+    >
+      <div class="rp-carousel-stage">
+        <div
+          class="rp-carousel-viewport rp-services-viewport"
+          data-rp-carousel-viewport
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Skill Categories Carousel"
+          tabindex="0"
+        >
+          <div class="rp-carousel-track" data-rp-carousel-track>
+            {slotOffsets.map((slotDelta) => {
+              const vSlot = initialSlot + slotDelta;
+              const itemIndex = wrapIndex(vSlot, categories.length);
+              const service = categories[itemIndex];
+              const isCenter = vSlot === initialSlot;
+
+              return (
+                <div
+                  class={`rp-carousel-slot${isCenter ? ' is-center' : ''}`}
+                  data-vslot={vSlot}
+                  data-item-index={itemIndex}
+                  data-is-center={isCenter ? 'true' : 'false'}
+                >
+                  <a
+                    href={service.href}
+                    aria-label={`Browse ${service.title} resources`}
+                    class="rp-service-card"
+                  >
+                    <div class="rp-service-card-body rp-service-card-cutout">
+                      <header class="rp-service-card-header">
+                        <h3 class="rp-service-card-title">{service.title}</h3>
+                      </header>
+
+                      <div class="rp-service-stack-wrap">
+                        <div class="rp-service-stack">
+                          <div class="rp-service-layer-back">
+                            <div class="rp-service-layer-media rp-img-wrap" data-rp-img-wrap>
+                              <img
+                                src={service.thumbnails[2].src}
+                                alt={service.thumbnails[2].alt}
+                                loading="lazy"
+                                decoding="async"
+                                draggable="false"
+                                referrerpolicy="no-referrer"
+                                data-rp-img
+                                class="rp-img"
+                              />
+                              <span class="rp-img-fallback" aria-hidden="true">
+                                <span class="rp-icon material-symbols-outlined">image</span>
+                              </span>
+                            </div>
+                          </div>
+
+                          <div class="rp-service-layer-mid">
+                            <div class="rp-service-layer-media rp-img-wrap" data-rp-img-wrap>
+                              <img
+                                src={service.thumbnails[1].src}
+                                alt={service.thumbnails[1].alt}
+                                loading="lazy"
+                                decoding="async"
+                                draggable="false"
+                                referrerpolicy="no-referrer"
+                                data-rp-img
+                                class="rp-img"
+                              />
+                              <span class="rp-img-fallback" aria-hidden="true">
+                                <span class="rp-icon material-symbols-outlined">image</span>
+                              </span>
+                            </div>
+                          </div>
+
+                          <div class="rp-service-layer-front">
+                            <div class="rp-service-layer-media rp-img-wrap" data-rp-img-wrap>
+                              <img
+                                src={service.thumbnails[0].src}
+                                alt={service.thumbnails[0].alt}
+                                loading={isCenter ? 'eager' : 'lazy'}
+                                decoding="async"
+                                draggable="false"
+                                referrerpolicy="no-referrer"
+                                data-rp-img
+                                class="rp-img"
+                              />
+                              <span class="rp-img-fallback" aria-hidden="true">
+                                <span class="rp-icon material-symbols-outlined">image</span>
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <span class="rp-service-arrow-btn" aria-hidden="true">
+                      <span class="rp-icon material-symbols-outlined">north_east</span>
+                    </span>
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <!-- Reusable hidden card blueprints for infinite virtual-slot cloning -->
+      <div class="rp-carousel-blueprints" hidden aria-hidden="true">
+        {categories.map((service, idx) => (
+          <div data-rp-carousel-item={idx}>
+            <a
+              href={service.href}
+              aria-label={`Browse ${service.title} resources`}
+              class="rp-service-card"
+            >
+              <div class="rp-service-card-body rp-service-card-cutout">
+                <header class="rp-service-card-header">
+                  <h3 class="rp-service-card-title">{service.title}</h3>
+                </header>
+
+                <div class="rp-service-stack-wrap">
+                  <div class="rp-service-stack">
+                    <div class="rp-service-layer-back">
+                      <div class="rp-service-layer-media rp-img-wrap" data-rp-img-wrap>
+                        <img
+                          src={service.thumbnails[2].src}
+                          alt={service.thumbnails[2].alt}
+                          loading="lazy"
+                          decoding="async"
+                          draggable="false"
+                          referrerpolicy="no-referrer"
+                          data-rp-img
+                          class="rp-img"
+                        />
+                        <span class="rp-img-fallback" aria-hidden="true">
+                          <span class="rp-icon material-symbols-outlined">image</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="rp-service-layer-mid">
+                      <div class="rp-service-layer-media rp-img-wrap" data-rp-img-wrap>
+                        <img
+                          src={service.thumbnails[1].src}
+                          alt={service.thumbnails[1].alt}
+                          loading="lazy"
+                          decoding="async"
+                          draggable="false"
+                          referrerpolicy="no-referrer"
+                          data-rp-img
+                          class="rp-img"
+                        />
+                        <span class="rp-img-fallback" aria-hidden="true">
+                          <span class="rp-icon material-symbols-outlined">image</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="rp-service-layer-front">
+                      <div class="rp-service-layer-media rp-img-wrap" data-rp-img-wrap>
+                        <img
+                          src={service.thumbnails[0].src}
+                          alt={service.thumbnails[0].alt}
+                          loading="lazy"
+                          decoding="async"
+                          draggable="false"
+                          referrerpolicy="no-referrer"
+                          data-rp-img
+                          class="rp-img"
+                        />
+                        <span class="rp-img-fallback" aria-hidden="true">
+                          <span class="rp-icon material-symbols-outlined">image</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <span class="rp-service-arrow-btn" aria-hidden="true">
+                <span class="rp-icon material-symbols-outlined">north_east</span>
+              </span>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mountRedesignCarousel } from '../../lib/redesign-carousel';
+
+  const servicesRoots = document.querySelectorAll<HTMLElement>('[data-rp-services-carousel]');
+  servicesRoots.forEach((rootEl) => {
+    const count = Number(rootEl.dataset.rpCount || '0');
+    if (count <= 0) return;
+
+    mountRedesignCarousel(rootEl, {
+      count,
+      initialIndex: 0,
+      mobileCardRatio: 0.54,
+      mobileGap: 12,
+      desktopVisibleCount: 3,
+      desktopGap: 28,
+      centerScale: 1.04,
+      desktopCenterScale: 1.05,
+      sideScale: 0.9,
+      desktopSideScale: 0.93,
+      sideOpacity: 0.82,
+      autoPlay: true,
+      autoPlayIntervalMs: 2600,
+      autoPlayGlideMs: 1100,
+    });
+  });
+</script>

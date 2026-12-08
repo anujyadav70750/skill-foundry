@@ -1,0 +1,114 @@
+---
+import '../styles/redesign-preview.css';
+import RedesignHeader from '../components/redesign/RedesignHeader.astro';
+import RedesignFooter from '../components/redesign/RedesignFooter.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  robots?: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  jsonLd?: string;
+}
+
+const siteUrl = 'https://hub.skillfoundry-web.workers.dev';
+const siteName = 'Skill Foundry';
+
+const {
+  title,
+  description,
+  canonical,
+  robots = 'index, follow',
+  image = '/og-image.svg',
+  imageAlt = 'Skill Foundry — Practical learning resources, tutorials, and workflows',
+  type = 'website',
+  jsonLd,
+} = Astro.props;
+
+const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteUrl).href;
+const socialImage = new URL(image, siteUrl).href;
+---
+
+<!doctype html>
+<html lang="en" class="sf-redesign-root">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, minimum-scale=0.25, maximum-scale=5.0, user-scalable=yes"
+    />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="robots" content={robots} />
+    <meta
+      name="google-site-verification"
+      content="GXf2_3wVUXh_mn_etbUJ4XFGqHSLrV3-BP6y-ZhbWRY"
+    />
+    <meta name="msvalidate.01" content="026F898938268FE75DA66ED96740DCFA" />
+    <link rel="canonical" href={canonicalUrl} />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Urbanist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+    <style is:inline>
+      html.sf-redesign-root,
+      html.sf-redesign-root body.sf-redesign-preview {
+        margin: 0;
+        padding: 0;
+        background-color: #FFFFFF;
+        color: #171717;
+        overscroll-behavior: none;
+      }
+      html.sf-redesign-root [hidden] {
+        display: none !important;
+      }
+      .rp-shell {
+        opacity: 0;
+      }
+    </style>
+    <noscript>
+      <style is:inline>
+        .rp-shell {
+          opacity: 1 !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body class="sf-redesign-preview">
+    <div class="rp-shell">
+      <RedesignHeader />
+      <main class="rp-main">
+        <slot />
+      </main>
+      <RedesignFooter />
+    </div>
+  </body>
+</html>

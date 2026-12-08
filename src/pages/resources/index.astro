@@ -1,3958 +1,1182 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
-import { resourceSlug, resourceThumbnail, resourceImageAlt, resourceDisplaySrcSet, resourceDisplayDate, formatResourceDate } from '../../lib/resource';
+import RedesignLayout from '../../layouts/RedesignLayout.astro';
+import { getPublishedResources } from '../../lib/redesign-data';
+import {
+  formatResourceDate,
+  resourceDisplayDate,
+  resourceDisplaySrcSet,
+  resourceImageAlt,
+  resourceSlug,
+  resourceThumbnail,
+} from '../../lib/resource';
 
-// 1. SINGLE SOURCE OF TRUTH: Published resources sorted by date descending (Newest first)
-const allResources = await getCollection('resources');
-const publishedResources = allResources
-  .filter((r) => !('draft' in r.data && r.data.draft === true))
-  .sort((a, b) => resourceDisplayDate(b).valueOf() - resourceDisplayDate(a).valueOf());
+const publishedResources = await getPublishedResources();
 
-// 2. DYNAMIC CATEGORIES: Display ONLY categories containing at least ONE published resource
-const categoryCounts = new Map<string, number>();
-publishedResources.forEach((resource) => {
-  const cat = resource.data.category?.trim();
-  if (cat) {
-    categoryCounts.set(cat, (categoryCounts.get(cat) || 0) + 1);
-  }
-});
+interface CategoryDefinition {
+  key: string;
+  label: string;
+  aliases: string[];
+}
 
-const PREFERRED_CATEGORY_ORDER = [
-  'AI Image',
-  'AI Video',
-  'AI Automation',
-  'Prompt Systems',
-  'AI Tools',
-  'Creative Workflows',
-  'Productivity',
-  'Other'
+const KNOWN_CATEGORIES: CategoryDefinition[] = [
+  { key: 'ai-video', label: 'AI Video', aliases: ['ai video'] },
+  { key: 'ai-images', label: 'AI Images', aliases: ['ai images', 'ai image'] },
+  { key: 'automation', label: 'Automation', aliases: ['automation', 'ai automation'] },
+  {
+    key: 'video-editing',
+    label: 'Video Editing',
+    aliases: ['video editing', 'content creation & editing'],
+  },
 ];
 
-const dynamicCategories = Array.from(categoryCounts.entries())
-  .filter(([_, count]) => count > 0)
-  .sort(([a], [b]) => {
-    const idxA = PREFERRED_CATEGORY_ORDER.indexOf(a);
-    const idxB = PREFERRED_CATEGORY_ORDER.indexOf(b);
-    if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-    if (idxA !== -1) return -1;
-    if (idxB !== -1) return 1;
-    return a.localeCompare(b);
-  })
-  .map(([name]) => ({ name }));
+function normalizeCategory(raw: string | undefined): { key: string; label: string } {
+  const cleaned = (raw ?? '').trim();
+  const lower = cleaned.toLowerCase();
+  const matched = KNOWN_CATEGORIES.find(
+    (item) => item.key === lower || item.aliases.includes(lower)
+  );
+  if (matched) {
+    return { key: matched.key, label: matched.label };
+  }
+  const slugKey = lower.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'other';
+  return { key: slugKey, label: cleaned || 'Other' };
+}
 
-// 3. LATEST RESOURCE: Strictly determined from publication date (Newest first)
-const latestResource = publishedResources[0] || null;
-const latestSlug = latestResource ? resourceSlug(latestResource) : null;
+interface CatalogItem {
+  slug: string;
+  href: string;
+  title: string;
+  categoryKey: string;
+  categoryLabel: string;
+  dateLabel: string;
+  dateIso: string;
+  timestamp: number;
+  thumbnail: string;
+  srcset: string;
+  alt: string;
+  searchBlob: string;
+}
+
+const catalogItems: CatalogItem[] = publishedResources.map((resource) => {
+  const slug = resourceSlug(resource);
+  const displayDate = resourceDisplayDate(resource);
+  const normalizedCat = normalizeCategory(resource.data.category);
+  const toolNames = Array.from(
+    new Set(
+      [
+        resource.data.tool,
+        ...(Array.isArray(resource.data.toolsUsed)
+          ? resource.data.toolsUsed.map((tool) => tool.name)
+          : []),
+      ]
+        .map((name) => name?.trim())
+        .filter((name): name is string => Boolean(name))
+    )
+  );
+
+  const searchBlob = [
+    resource.data.title,
+    resource.data.description,
+    resource.data.category,
+    normalizedCat.label,
+    ...toolNames,
+    ...(resource.data.tags ?? []),
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+
+  return {
+    slug,
+    href: `/resources/${slug}/`,
+    title: resource.data.title,
+    categoryKey: normalizedCat.key,
+    categoryLabel: normalizedCat.label,
+    dateLabel: formatResourceDate(displayDate),
+    dateIso: displayDate.toISOString(),
+    timestamp: displayDate.getTime(),
+    thumbnail: resourceThumbnail(resource),
+    srcset:
+      resourceDisplaySrcSet(
+        resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage
+      ) ?? '',
+    alt: resourceImageAlt(resource),
+    searchBlob,
+  };
+});
+
+interface PopulatedCategory {
+  key: string;
+  label: string;
+  aliases: string[];
+  items: CatalogItem[];
+  count: number;
+}
+
+const groupedByCategory = new Map<string, { label: string; items: CatalogItem[] }>();
+
+for (const item of catalogItems) {
+  const existing = groupedByCategory.get(item.categoryKey);
+  if (existing) {
+    existing.items.push(item);
+  } else {
+    groupedByCategory.set(item.categoryKey, {
+      label: item.categoryLabel,
+      items: [item],
+    });
+  }
+}
+
+const knownOrder = new Map(KNOWN_CATEGORIES.map((cat, idx) => [cat.key, idx]));
+
+// Only include categories with at least 1 published resource
+const populatedCategories: PopulatedCategory[] = Array.from(groupedByCategory.entries())
+  .filter(([, group]) => group.items.length > 0)
+  .map(([key, group]) => {
+    const known = KNOWN_CATEGORIES.find((cat) => cat.key === key);
+    return {
+      key,
+      label: known ? known.label : group.label,
+      aliases: known ? known.aliases : [group.label.toLowerCase()],
+      items: group.items,
+      count: group.items.length,
+    };
+  })
+  .sort((a, b) => {
+    const orderA = knownOrder.get(a.key) ?? 999;
+    const orderB = knownOrder.get(b.key) ?? 999;
+    if (orderA !== orderB) return orderA - orderB;
+    if (b.count !== a.count) return b.count - a.count;
+    return a.label.localeCompare(b.label);
+  });
+
+const SHELF_LIMIT = 8;
+const recentItems = catalogItems.slice(0, SHELF_LIMIT);
+const totalCount = catalogItems.length;
+
+const clientPayload = {
+  items: catalogItems,
+  categories: populatedCategories.map(({ key, label, aliases, count }) => ({
+    key,
+    label,
+    aliases,
+    count,
+  })),
+  knownCategories: KNOWN_CATEGORIES,
+};
+
+const serializedPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
 ---
 
-<BaseLayout
-  title="Explore Practical Resources & Workflows | Skill Foundry"
-  description="Browse, search, and discover practical workflows, tutorials, and step-by-step blueprints across AI, video editing, design, automation, and digital skills."
+<RedesignLayout
+  title="Resources Library | Skill Foundry"
+  description="Browse and search tested AI video, image, automation, and creative workflows organized by category."
   canonical="https://hub.skillfoundry-web.workers.dev/resources/"
-  hideHeaderSearch={true}
-  hideHeader={true}
-  hideFooter={true}
-  hideBackButton={true}
 >
-  <div class="explore-page">
-    <!-- 1. PRIMARY SEARCH BAR AT TOP OF CONTENT AREA -->
-    <section class="explore-toolbar-section">
-      <div class="container narrow">
-        <div class="search-bar-wrapper">
-          <form class="search-form" id="resource-search-form" role="search" onsubmit="return false;">
-            <!-- LEFT: Permanent Circular Filter/Sliders Control -->
-            <button
-              class="search-bar-circle-btn filter-toggle-btn"
-              id="filter-toggle-btn"
-              type="button"
-              aria-label="Filter and Sort Options"
-              aria-expanded="false"
-              aria-haspopup="dialog"
-              aria-controls="filter-dialog"
-              title="Filter & Sort"
-            >
-              <svg class="filter-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="4" y1="6" x2="20" y2="6"></line>
-                <circle cx="9" cy="6" r="2.5" class="filter-slider-dot" fill="#0D1628"></circle>
-                <line x1="4" y1="12" x2="20" y2="12"></line>
-                <circle cx="16" cy="12" r="2.5" class="filter-slider-dot" fill="#0D1628"></circle>
-                <line x1="4" y1="18" x2="20" y2="18"></line>
-                <circle cx="8" cy="18" r="2.5" class="filter-slider-dot" fill="#0D1628"></circle>
-              </svg>
-            </button>
+  <div class="rp-lib" data-rp-library>
+    <div class="rp-lib-inner">
+      <!-- Compact Top Utility Bar (White Canvas — Immediate Content Focus) -->
+      <header class="rp-lib-header" aria-label="Resources controls">
+        <div class="rp-lib-heading-group">
+          <h1 class="rp-lib-title">Resources</h1>
+          <span class="rp-lib-total" aria-label={`${totalCount} published resources`}>
+            {totalCount} {totalCount === 1 ? 'workflow' : 'workflows'}
+          </span>
+        </div>
 
-            <!-- CENTER: Search Input Field (No extra clear/X controls) -->
-            <label class="sr-only" for="resource-search-input">Search workflows, tools, or topics</label>
-            <input
-              id="resource-search-input"
-              name="q"
-              type="text"
-              inputmode="search"
-              placeholder="Search workflows, tools, or topics…"
-              autocomplete="off"
-              spellcheck="false"
-              enterkeyhint="search"
-            />
+        <div class="rp-lib-controls">
+          <div class="rp-lib-bar" role="search" aria-label="Search and filter resources">
+            <div class="rp-lib-filter-anchor">
+              <button
+                type="button"
+                id="lib-filter-toggle"
+                class="rp-lib-filter-btn"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="lib-filter-popover"
+              >
+                <span class="rp-icon material-symbols-outlined" aria-hidden="true">tune</span>
+                <span class="rp-lib-filter-label">Filter</span>
+                <span class="rp-lib-filter-dot" id="lib-filter-dot" hidden aria-hidden="true"></span>
+              </button>
 
-            <!-- RIGHT: Permanent Circular Search Control -->
-            <button
-              class="search-bar-circle-btn search-submit-btn"
-              id="search-submit-btn"
-              type="button"
-              aria-label="Submit Search"
-              title="Search"
-            >
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </button>
-          </form>
-          <div class="resource-results-divider" id="resource-results-divider" aria-hidden="true" hidden></div>
-
-          <!-- COMPACT FILTER MENU: anchored below the filter control, like the Contact Subject selector -->
-          <div
-            class="filter-dialog"
-            id="filter-dialog"
-            role="dialog"
-            aria-label="Filter and Sort Resources"
-            aria-labelledby="filter-dialog-title"
-            hidden
-          >
-            <div class="filter-dialog-header">
-              <h3 class="filter-dialog-title" id="filter-dialog-title">Filter &amp; Sort</h3>
-              <div class="filter-dialog-header-actions">
-                <button class="filter-reset-action-btn" id="filter-reset-action-btn" type="button" aria-label="Reset filters" title="Reset filters" disabled>
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"></path>
-                    <path d="M3 3v5h5"></path>
-                  </svg>
-                </button>
-                <button class="filter-dialog-close-btn" id="filter-dialog-close-btn" type="button" aria-label="Close filters without applying" title="Close">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="filter-dialog-content">
-              <!-- CATEGORIES (Clean names ONLY, NO resource count numbers) -->
-              <div class="filter-section">
-                <span class="filter-section-title">Categories</span>
-                <div class="filter-chips-grid">
-                  <button
-                    class="filter-chip-option is-selected"
-                    type="button"
-                    data-category="all"
-                  >
-                    <span>All</span>
-                  </button>
-                  {dynamicCategories.map((cat) => (
+              <!-- Anchored Filter & Sort Popover (Scales cleanly to 15+ categories) -->
+              <div
+                id="lib-filter-popover"
+                class="rp-lib-popover"
+                role="dialog"
+                aria-label="Filter and sort resources"
+                hidden
+              >
+                <div class="rp-lib-popover-section">
+                  <div class="rp-lib-popover-label">Categories</div>
+                  <div class="rp-lib-popover-list" role="radiogroup" aria-label="Filter by category">
                     <button
-                      class="filter-chip-option"
                       type="button"
-                      data-category={cat.name}
+                      role="radio"
+                      aria-checked="true"
+                      class="rp-lib-cat-option is-selected"
+                      data-lib-cat="all"
+                      data-lib-cat-label="All Resources"
                     >
-                      <span>{cat.name}</span>
+                      <span class="rp-lib-cat-left">
+                        <span class="rp-lib-cat-radio" aria-hidden="true"></span>
+                        <span class="rp-lib-cat-name">All Resources</span>
+                      </span>
+                      <span class="rp-lib-cat-count">{totalCount}</span>
                     </button>
-                  ))}
-                </div>
-              </div>
 
-              <!-- SORT BY -->
-              <div class="filter-section">
-                <span class="filter-section-title">Sort by</span>
-                <div class="sort-options-list">
-                  <button class="sort-option-btn is-selected" type="button" data-sort="newest">
-                    <span class="sort-radio-circle"></span>
-                    <span class="sort-label-text">Newest first</span>
+                    {populatedCategories.map((cat) => (
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked="false"
+                        class="rp-lib-cat-option"
+                        data-lib-cat={cat.key}
+                        data-lib-cat-label={cat.label}
+                      >
+                        <span class="rp-lib-cat-left">
+                          <span class="rp-lib-cat-radio" aria-hidden="true"></span>
+                          <span class="rp-lib-cat-name">{cat.label}</span>
+                        </span>
+                        <span class="rp-lib-cat-count">{cat.count}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="rp-lib-popover-section rp-lib-popover-sort-sec">
+                  <div class="rp-lib-popover-label">Sort by</div>
+                  <div class="rp-lib-sort-group" role="radiogroup" aria-label="Sort resources">
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="true"
+                      class="rp-lib-sort-pill is-selected"
+                      data-lib-sort="newest"
+                    >
+                      Newest
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="false"
+                      class="rp-lib-sort-pill"
+                      data-lib-sort="oldest"
+                    >
+                      Oldest
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="false"
+                      class="rp-lib-sort-pill"
+                      data-lib-sort="title"
+                    >
+                      A–Z
+                    </button>
+                  </div>
+                </div>
+
+                <div class="rp-lib-popover-foot">
+                  <button type="button" id="lib-popover-reset" class="rp-lib-popover-reset" disabled>
+                    Reset
                   </button>
-                  <button class="sort-option-btn" type="button" data-sort="oldest">
-                    <span class="sort-radio-circle"></span>
-                    <span class="sort-label-text">Oldest first</span>
-                  </button>
-                  <button class="sort-option-btn" type="button" data-sort="title">
-                    <span class="sort-radio-circle"></span>
-                    <span class="sort-label-text">Alphabetical (A–Z)</span>
+                  <button type="button" id="lib-popover-done" class="rp-lib-popover-done">
+                    Done
                   </button>
                 </div>
               </div>
             </div>
 
-            <div class="filter-dialog-footer">
-              <button class="filter-apply-action-btn" id="filter-apply-action-btn" type="button" disabled>
-                Apply
+            <span class="rp-lib-bar-divider" aria-hidden="true"></span>
+
+            <div class="rp-lib-search-field">
+              <span class="rp-lib-search-icon" aria-hidden="true">
+                <span class="rp-icon material-symbols-outlined">search</span>
+              </span>
+              <input
+                id="lib-search-input"
+                class="rp-lib-search-input"
+                type="text"
+                inputmode="search"
+                placeholder="Search workflows, tools, or topics..."
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Search workflows, tools, or topics"
+              />
+              <button
+                type="button"
+                id="lib-search-clear"
+                class="rp-lib-search-clear"
+                aria-label="Clear search"
+                hidden
+              >
+                <span class="rp-icon material-symbols-outlined" aria-hidden="true">close</span>
               </button>
             </div>
           </div>
-          <p class="resource-results-hint" id="resource-results-hint" aria-live="polite" hidden></p>
         </div>
+      </header>
+
+      <!-- Active Filter Chips Strip (Visible ONLY when filtered or sorted) -->
+      <div id="lib-active-strip" class="rp-lib-active-strip" hidden aria-live="polite">
+        <div id="lib-active-chips" class="rp-lib-active-chips"></div>
+        <button type="button" id="lib-reset-all" class="rp-lib-reset-link">Reset all</button>
       </div>
-    </section>
 
-    <!-- 2. RESOURCE LIBRARY CONTAINER -->
-    <section class="explore-section library-grid-section">
-      <div class="container narrow">
-
-        <!-- ==================================================================
-             VIEW A: CURATED CATEGORY-BASED VIEW (Default when "All" & no search)
-             ================================================================== -->
-        <div id="curated-library-view" class="curated-library-view">
-          {publishedResources.length > 0 ? (
-            <>
-              <!-- RECENT SECTION — aligned with the homepage Recent carousel -->
-              <section class="curated-section recent-curated-section">
-                <div class="recent-works-header">
-                  <a class="recent-works-header-link" href="/resources/" aria-label="View all resources">
-                    <h2 class="recent-works-title">Recent</h2>
-                    <svg class="recent-works-chevron" aria-hidden="true" viewBox="0 0 16 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M3 5L10 12L3 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </a>
+      <!-- MODE A: Default Discovery Shelves (Horizontal Scroll Rails per Category) -->
+      <div id="lib-shelves-view" class="rp-lib-shelves" aria-label="Browse resources by category">
+        {totalCount > 0 && (
+          <section class="rp-lib-shelf" data-lib-shelf aria-labelledby="shelf-recent-heading">
+            <div class="rp-lib-shelf-head">
+              <div class="rp-lib-shelf-title-wrap">
+                <h2 id="shelf-recent-heading" class="rp-lib-shelf-title">Recent</h2>
+                <span class="rp-lib-shelf-count">{totalCount}</span>
+              </div>
+              <div class="rp-lib-shelf-actions">
+                <div class="rp-lib-rail-nav" data-rail-nav hidden>
+                  <button
+                    type="button"
+                    class="rp-lib-rail-btn"
+                    data-rail-prev
+                    aria-label="Scroll Recent left"
+                    disabled
+                  >
+                    <span class="rp-icon material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="rp-lib-rail-btn"
+                    data-rail-next
+                    aria-label="Scroll Recent right"
+                  >
+                    <span class="rp-icon material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                  </button>
                 </div>
-
-                <div class="recent-scroll-wrapper">
-                  {publishedResources.slice(0, 4).map((resource, index) => {
-                    const slug = resourceSlug(resource);
-                    const dateStr = formatResourceDate(resourceDisplayDate(resource));
-                    return (
-                      <a
-                        class="recent-resource-card"
-                        href={`/resources/${slug}/`}
-                        aria-label={`Open ${resource.data.title}`}
-                      >
-                        <div class="recent-resource-thumb-wrap">
-                          <img
-                            class="recent-resource-thumb-img"
-                            src={resourceThumbnail(resource)}
-                            srcset={resourceDisplaySrcSet(resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage)}
-                            sizes="(max-width: 600px) 78vw, 420px"
-                            alt={resourceImageAlt(resource)}
-                            loading={index === 0 ? "eager" : "lazy"}
-                            fetchpriority={index === 0 ? "high" : "auto"}
-                            decoding="async"
-                          />
-                        </div>
-                        <div class="recent-resource-card-body">
-                          <div class="recent-resource-meta-row">
-                            <span class="recent-resource-meta-category">{resource.data.category}</span>
-                            <span class="recent-resource-meta-date">
-                              <svg class="recent-resource-meta-calendar" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                                <line x1="16" y1="2" x2="16" y2="6"></line>
-                                <line x1="8" y1="2" x2="8" y2="6"></line>
-                                <line x1="3" y1="10" x2="21" y2="10"></line>
-                              </svg>
-                              <span>{dateStr}</span>
-                            </span>
-                          </div>
-                          <h3 class="recent-resource-card-title">{resource.data.title}</h3>
-                        </div>
-                      </a>
-                    );
-                  })}
-                </div>
-              </section>
-              <div class="recent-section-divider" aria-hidden="true"></div>
-
-              <!-- CATEGORY SECTIONS — YouTube-style heading arrows and clean vertical resource rows -->
-              {dynamicCategories.map((cat) => {
-                const catResources = publishedResources.filter((r) => r.data.category?.trim() === cat.name);
-                return (
-                  <section class="curated-section category-curated-section" data-section-category={cat.name}>
-                    <div class="category-section-heading">
-                      <h2 class="recent-works-title">
-                        <button
-                          class="category-heading-link"
-                          type="button"
-                          data-category-open={cat.name}
-                          aria-label={`View all ${cat.name} resources`}
-                        >
-                          <span>{cat.name}</span>
-                          <svg class="category-heading-chevron" aria-hidden="true" viewBox="0 0 16 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M3 5L10 12L3 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                          </svg>
-                        </button>
-                      </h2>
-                    </div>
-
-                    <div class="curated-h-cards-stack">
-                      {catResources.map((resource, index) => {
-                        const slug = resourceSlug(resource);
-                        const dateLabel = formatResourceDate(resourceDisplayDate(resource));
-                        return (
-                          <a
-                            class="resource-card resource-card-horizontal category-resource-row"
-                            href={`/resources/${slug}/`}
-                            aria-label={`Open ${resource.data.title}`}
-                            hidden={index >= 4}
-                          >
-                            <div class="h-thumb-wrap">
-                              <img
-                                class="h-thumb-img"
-                                src={resourceThumbnail(resource)}
-                                srcset={resourceDisplaySrcSet(resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage)}
-                                sizes="(max-width: 600px) 46vw, 280px"
-                                alt={resourceImageAlt(resource)}
-                                loading="lazy"
-                                decoding="async"
-                              />
-                            </div>
-
-                            <div class="h-content">
-                              <div class="category-row-meta">
-                                <time class="h-meta-date" datetime={resourceDisplayDate(resource).toISOString()}>
-                                  <svg class="h-meta-calendar-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                                  </svg>
-                                  <span>{dateLabel}</span>
-                                </time>
-                              </div>
-                              <h3 class="h-title">{resource.data.title}</h3>
-                            </div>
-                          </a>
-                        );
-                      })}
-                    </div>
-
-                    {catResources.length > 0 && (
-                      <div class="category-bottom-action">
-                        <button
-                          class="category-expand-btn"
-                          type="button"
-                          data-category-toggle
-                          data-category-name={cat.name}
-                          aria-label={catResources.length > 4 ? `Show all ${cat.name} resources` : `Open all ${cat.name} resources`}
-                          aria-expanded="false"
-                        >
-                          <svg class="category-expand-chevron" aria-hidden="true" viewBox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M5 5L12 12L19 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                          </svg>
-                        </button>
-                      </div>
-                    )}
-                  </section>
-                );
-              })}
-            </>
-          ) : (
-            <div class="empty-state-box">
-              <h3 class="empty-state-title">No published resources yet</h3>
-              <p class="empty-state-text">New step-by-step tutorials and verified workflows are currently being crafted. Check back soon.</p>
-            </div>
-          )}
-        </div>
-
-        <!-- ==================================================================
-             VIEW B: FULL FILTERED / CATEGORY / SEARCH VIEW (When filtering or searching)
-             ================================================================== -->
-        <div id="flat-library-view" class="flat-library-view" hidden>
-          <div class="resources-list" id="resources-grid">
-            {publishedResources.map((resource) => {
-              const slug = resourceSlug(resource);
-              const thumbnail = resourceThumbnail(resource);
-              const alt = resourceImageAlt(resource);
-              const dateLabel = formatResourceDate(resourceDisplayDate(resource));
-              const toolsList = Array.isArray(resource.data.toolsUsed)
-                ? resource.data.toolsUsed.map((t) => t.name).join(' ')
-                : '';
-              const searchBlob = [
-                resource.data.title,
-                resource.data.description,
-                resource.data.category,
-                resource.data.tool,
-                toolsList,
-                ...(resource.data.tags || [])
-              ]
-                .filter(Boolean)
-                .join(' ')
-                .toLowerCase();
-
-              const timestamp = resourceDisplayDate(resource).getTime();
-
-              return (
-                <a
-                  class="resource-card resource-card-horizontal"
-                  href={`/resources/${slug}/`}
-                  aria-label={`Open ${resource.data.title}`}
-                  data-category={resource.data.category}
-                  data-search={searchBlob}
-                  data-date={timestamp}
-                  data-title={resource.data.title.toLowerCase()}
-                  data-slug={slug}
+                <button
+                  type="button"
+                  class="rp-lib-see-all"
+                  data-see-all="all"
+                  aria-label="See all recent resources"
                 >
-                  <div class="h-thumb-wrap">
-                    <img class="h-thumb-img" src={thumbnail} srcset={resourceDisplaySrcSet(resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage)} sizes="(max-width: 600px) 46vw, 280px" alt={alt} loading="lazy" decoding="async" />
-                  </div>
+                  <span>See All</span>
+                  <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span>
+                </button>
+              </div>
+            </div>
 
-                  <div class="h-content">
-                    <div class="h-meta">
-                      <span class="h-meta-category">{resource.data.category}</span>
-                      <time class="h-meta-date" datetime={resourceDisplayDate(resource).toISOString()}>
-                        <svg class="h-meta-calendar-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                          <line x1="16" y1="2" x2="16" y2="6"></line>
-                          <line x1="8" y1="2" x2="8" y2="6"></line>
-                          <line x1="3" y1="10" x2="21" y2="10"></line>
-                        </svg>
-                        <span>{dateLabel}</span>
-                      </time>
+            <div class="rp-lib-rail" data-lib-rail tabindex="0" aria-label="Recent workflows">
+              {recentItems.map((item, idx) => (
+                <a href={item.href} class="rp-lib-card rp-lib-rail-card" aria-label={item.title}>
+                  <div class="rp-lib-card-media">
+                    <img
+                      src={item.thumbnail}
+                      srcset={item.srcset || undefined}
+                      sizes="(max-width: 639px) 84vw, (max-width: 1023px) 46vw, 368px"
+                      alt={item.alt}
+                      loading={idx < 3 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                    />
+                    <span class="rp-lib-card-arrow" aria-hidden="true">
+                      <span class="rp-icon material-symbols-outlined">north_east</span>
+                    </span>
+                  </div>
+                  <div class="rp-lib-card-body">
+                    <div class="rp-lib-card-meta">
+                      <span class="rp-lib-card-cat">{item.categoryLabel}</span>
+                      <span class="rp-lib-meta-dot" aria-hidden="true"></span>
+                      <time datetime={item.dateIso} class="rp-lib-card-date">{item.dateLabel}</time>
                     </div>
-                    <h3 class="h-title">
-                      <span class="searchable-target">{resource.data.title}</span>
-                    </h3>
+                    <h3 class="rp-lib-card-title">{item.title}</h3>
                   </div>
                 </a>
-              );
-            })}
-          </div>
+              ))}
 
-          <!-- 4. INTENTIONAL SEARCH EMPTY STATE (Shown ONLY inside filtered view when 0 results match) -->
-          <div class="empty-state-box" id="empty-search-state" hidden>
-            <div class="empty-icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                <line x1="8" y1="11" x2="14" y2="11"></line>
-              </svg>
+              {totalCount > SHELF_LIMIT && (
+                <button
+                  type="button"
+                  class="rp-lib-endcap rp-lib-rail-card"
+                  data-see-all="all"
+                >
+                  <span class="rp-lib-endcap-icon" aria-hidden="true">
+                    <span class="rp-icon material-symbols-outlined">north_east</span>
+                  </span>
+                  <span class="rp-lib-endcap-title">See all {totalCount} resources</span>
+                  <span class="rp-lib-endcap-sub">Open full library</span>
+                </button>
+              )}
             </div>
-            <h3 class="empty-state-title" id="empty-state-title">No matching resources found</h3>
-            <p class="empty-state-text" id="empty-state-desc">
-              We couldn't find any resources matching your search. Try different keywords or reset your filters.
-            </p>
-            <button class="empty-reset-btn" id="empty-reset-btn" type="button">
-              Clear all filters &amp; search
-            </button>
+          </section>
+        )}
+
+        {populatedCategories.map((cat) => {
+          const shelfItems = cat.items.slice(0, SHELF_LIMIT);
+          const headingId = `shelf-${cat.key}-heading`;
+          return (
+            <section class="rp-lib-shelf" data-lib-shelf aria-labelledby={headingId}>
+              <div class="rp-lib-shelf-head">
+                <div class="rp-lib-shelf-title-wrap">
+                  <h2 id={headingId} class="rp-lib-shelf-title">{cat.label}</h2>
+                  <span class="rp-lib-shelf-count">{cat.count}</span>
+                </div>
+                <div class="rp-lib-shelf-actions">
+                  <div class="rp-lib-rail-nav" data-rail-nav hidden>
+                    <button
+                      type="button"
+                      class="rp-lib-rail-btn"
+                      data-rail-prev
+                      aria-label={`Scroll ${cat.label} left`}
+                      disabled
+                    >
+                      <span class="rp-icon material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="rp-lib-rail-btn"
+                      data-rail-next
+                      aria-label={`Scroll ${cat.label} right`}
+                    >
+                      <span class="rp-icon material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    class="rp-lib-see-all"
+                    data-see-all={cat.key}
+                    data-see-all-label={cat.label}
+                    aria-label={`See all ${cat.label} resources`}
+                  >
+                    <span>See All</span>
+                    <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="rp-lib-rail" data-lib-rail tabindex="0" aria-label={`${cat.label} workflows`}>
+                {shelfItems.map((item) => (
+                  <a href={item.href} class="rp-lib-card rp-lib-rail-card" aria-label={item.title}>
+                    <div class="rp-lib-card-media">
+                      <img
+                        src={item.thumbnail}
+                        srcset={item.srcset || undefined}
+                        sizes="(max-width: 639px) 84vw, (max-width: 1023px) 46vw, 368px"
+                        alt={item.alt}
+                        loading="lazy"
+                        decoding="async"
+                        referrerpolicy="no-referrer"
+                      />
+                      <span class="rp-lib-card-arrow" aria-hidden="true">
+                        <span class="rp-icon material-symbols-outlined">north_east</span>
+                      </span>
+                    </div>
+                    <div class="rp-lib-card-body">
+                      <div class="rp-lib-card-meta">
+                        <time datetime={item.dateIso} class="rp-lib-card-date">{item.dateLabel}</time>
+                      </div>
+                      <h3 class="rp-lib-card-title">{item.title}</h3>
+                    </div>
+                  </a>
+                ))}
+
+                {cat.count > SHELF_LIMIT && (
+                  <button
+                    type="button"
+                    class="rp-lib-endcap rp-lib-rail-card"
+                    data-see-all={cat.key}
+                    data-see-all-label={cat.label}
+                  >
+                    <span class="rp-lib-endcap-icon" aria-hidden="true">
+                      <span class="rp-icon material-symbols-outlined">north_east</span>
+                    </span>
+                    <span class="rp-lib-endcap-title">See all {cat.count} in {cat.label}</span>
+                    <span class="rp-lib-endcap-sub">View full category</span>
+                  </button>
+                )}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+
+      <!-- MODE B: Full Category / Search / Filtered Vertical Grid -->
+      <section
+        id="lib-grid-view"
+        class="rp-lib-full"
+        aria-labelledby="lib-full-heading"
+        hidden
+      >
+        <div class="rp-lib-full-head">
+          <button type="button" id="lib-back-btn" class="rp-lib-back-btn">
+            <span class="rp-icon material-symbols-outlined" aria-hidden="true">arrow_back</span>
+            <span>All Resources</span>
+          </button>
+
+          <div class="rp-lib-full-title-row">
+            <h2 id="lib-full-heading" class="rp-lib-full-title">All Resources</h2>
+            <span id="lib-full-count" class="rp-lib-full-count" aria-live="polite"></span>
           </div>
         </div>
 
-      </div>
-    </section>
+        <div id="lib-vertical-grid" class="rp-lib-grid" aria-label="Filtered resources"></div>
+
+        <div id="lib-loadmore-wrap" class="rp-lib-loadmore-wrap" hidden>
+          <button type="button" id="lib-loadmore-btn" class="rp-lib-loadmore-btn">
+            Load More
+          </button>
+        </div>
+
+        <div id="lib-empty-state" class="rp-lib-empty" hidden>
+          <span class="rp-lib-empty-icon" aria-hidden="true">
+            <span id="lib-empty-icon" class="rp-icon material-symbols-outlined">search_off</span>
+          </span>
+          <h3 id="lib-empty-title" class="rp-lib-empty-title">No matching resources</h3>
+          <p id="lib-empty-desc" class="rp-lib-empty-desc">
+            Try a different keyword or return to browse all available categories.
+          </p>
+          <button type="button" id="lib-empty-reset" class="rp-lib-empty-btn">
+            Back to All Resources
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script id="lib-catalog-data" type="application/json" set:html={serializedPayload}></script>
   </div>
-</BaseLayout>
-
-<style>
-  /* ==========================================================================
-     SKILL FOUNDRY CURATED RESOURCE LIBRARY STYLES
-     ========================================================================== */
-
-  :global(body.no-header) {
-    background: var(--sf-page-bg, #050505) !important;
-    color: var(--sf-page-heading, #F5F5F5);
-    padding-top: 0 !important;
-    min-height: 100vh;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-
-  .explore-page {
-    background: transparent;
-    color: var(--sf-page-heading, #F5F5F5);
-    min-height: 100vh;
-    padding-top: clamp(20px, 4vw, 32px);
-    margin-top: 0;
-    padding-bottom: 48px;
-    overflow-x: hidden;
-  }
-
-  /* Tightened Section Spacing */
-  .explore-section {
-    padding: 14px 0 22px;
-  }
-
-  @media (max-width: 640px) {
-    .explore-section {
-      padding: 10px 0 18px;
-    }
-  }
-
-  /* 1. PRIMARY SINGLE-ROW SEARCH BAR: [ circular Filter ] [ search input ] [ circular Search ] */
-  .explore-toolbar-section {
-    padding: 4px 0 16px;
-  }
-
-  .search-bar-wrapper {
-    position: relative;
-    max-width: 580px;
-    margin: 0 auto;
-    width: 100%;
-  }
-
-  .resource-results-hint {
-    margin: 0 auto 0;
-    padding: 10px 8px 0;
-    color: var(--sf-page-copy, #A1A9B6);
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: 12.5px;
-    font-weight: 400;
-    line-height: 1.45;
-    text-align: center;
-  }
-
-  .resource-results-divider {
-    width: 100%;
-    height: 1px;
-    margin: 12px auto 0;
-    background: var(--sf-page-border, rgba(255, 255, 255, 0.10));
-  }
-
-  .resource-results-divider[hidden] {
-    display: none !important;
-  }
-
-  .resource-results-hint[hidden] {
-    display: none !important;
-  }
-
-  .search-form {
-    position: relative;
-    display: flex;
-    align-items: center;
-    background: rgba(13, 22, 38, 0.92);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 12px;
-    padding: 4px 6px;
-    min-height: 44px;
-    height: 44px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    box-sizing: border-box;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .search-form:focus-within {
-    border-color: rgba(56, 189, 248, 0.55);
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14), 0 8px 24px rgba(0, 0, 0, 0.45);
-  }
-
-  /* SHARED SQUARE-CURVED BUTTON CONTROLS (Permanent square with curved corners boundary) */
-  .search-bar-circle-btn {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    background: rgba(56, 189, 248, 0.05);
-    border: 1px solid rgba(56, 189, 248, 0.22);
-    color: #7DD3FC;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    flex-shrink: 0;
-    padding: 0;
-    box-sizing: border-box;
-    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-    outline: none;
-    user-select: none;
-  }
-
-  .search-bar-circle-btn:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.25);
-    color: #FFFFFF;
-  }
-
-  .search-bar-circle-btn:active {
-    transform: scale(0.95);
-  }
-
-  /* ACTIVE STATE: Clean border & background highlight without glow/shiny light */
-  .filter-toggle-btn.is-active,
-  .search-submit-btn:active,
-  .search-submit-btn.is-active {
-    background: rgba(56, 189, 248, 0.18);
-    border-color: rgba(56, 189, 248, 0.65);
-    color: #38BDF8;
-    box-shadow: none;
-  }
-
-  /* CENTER: Search Input (Remove all browser clear buttons & extra decorations) */
-  .search-form input {
-    flex: 1 1 auto;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: #FFFFFF;
-    font-size: 14px;
-    font-family: inherit;
-    padding: 0 10px;
-    min-width: 0;
-    height: 100%;
-    box-sizing: border-box;
-  }
-
-  .search-form input::placeholder {
-    color: #64748B;
-  }
-
-  /* Suppress native search clear (X) buttons across Webkit/Blink browsers */
-  .search-form input::-webkit-search-cancel-button,
-  .search-form input::-webkit-search-decoration,
-  .search-form input::-webkit-search-results-button,
-  .search-form input::-webkit-search-results-decoration {
-    -webkit-appearance: none;
-    appearance: none;
-    display: none;
-  }
-
-  /* CONTACT-STYLE FILTER MENU — compact, anchored and never page-covering. */
-  .search-bar-wrapper {
-    position: relative;
-    z-index: 30;
-  }
-
-  .filter-dialog {
-    position: absolute;
-    top: calc(100% + 7px);
-    left: 0;
-    width: min(340px, calc(100vw - 32px));
-    max-width: calc(100vw - 32px);
-    max-height: min(72vh, 560px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    background: var(--sf-page-surface-raised, #111318);
-    border: 1px solid var(--sf-page-border, rgba(255, 255, 255, 0.08));
-    border-radius: 10px;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
-    z-index: 150;
-    padding: 14px;
-    box-sizing: border-box;
-    scrollbar-width: thin;
-  }
-
-  .filter-dialog[hidden] {
-    display: none !important;
-  }
-
-  .filter-dialog-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 12px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--sf-page-border, rgba(255, 255, 255, 0.08));
-  }
-
-  .filter-dialog-header-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    flex: 0 0 auto;
-  }
-
-  .filter-dialog-title {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--sf-page-heading, #F5F5F5);
-    margin: 0;
-  }
-
-  .filter-dialog-close-btn,
-  .filter-reset-action-btn {
-    width: 34px;
-    height: 34px;
-    flex: 0 0 34px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    border: 1px solid var(--sf-page-border, rgba(255, 255, 255, 0.08));
-    border-radius: 8px;
-    background: var(--sf-page-surface, #0B0D12);
-    color: var(--sf-page-copy, #A1A9B6);
-    cursor: pointer;
-    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-  }
-
-  .filter-dialog-close-btn:hover,
-  .filter-reset-action-btn:not(:disabled):hover {
-    background: var(--sf-page-surface-raised, #111318);
-    border-color: rgba(255, 255, 255, 0.16);
-    color: var(--sf-page-heading, #F5F5F5);
-  }
-
-  .filter-reset-action-btn:disabled {
-    color: var(--sf-page-copy-soft, #8C92A0);
-    cursor: not-allowed;
-    opacity: 0.55;
-  }
-
-  .filter-reset-action-btn:not(:disabled) {
-    color: var(--sf-page-accent, #35C9C1);
-  }
-
-  .filter-dialog-close-btn svg,
-  .filter-reset-action-btn svg {
-    display: block;
-    width: 16px;
-    height: 16px;
-  }
-
-  .filter-dialog-content {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .filter-section {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .filter-section-title {
-    display: block;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #64748B;
-    margin-bottom: 8px;
-  }
-
-  .filter-chips-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .filter-chip-option {
-    display: inline-flex;
-    min-height: 36px;
-    align-items: center;
-    background: var(--sf-page-surface, #0B0D12);
-    border: 1px solid var(--sf-page-border, rgba(255, 255, 255, 0.08));
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--sf-page-copy, #A1A9B6);
-    cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    user-select: none;
-  }
-
-  .filter-chip-option:hover {
-    background: var(--sf-page-surface-raised, #111318);
-    border-color: rgba(255, 255, 255, 0.16);
-    color: var(--sf-page-heading, #F5F5F5);
-  }
-
-  .filter-chip-option.is-selected {
-    background: rgba(53, 201, 193, 0.08);
-    border-color: rgba(53, 201, 193, 0.34);
-    color: var(--sf-page-accent, #35C9C1);
-  }
-
-  .sort-options-list {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .sort-option-btn {
-    display: flex;
-    min-height: 42px;
-    align-items: center;
-    gap: 10px;
-    background: var(--sf-page-surface, #0B0D12);
-    border: 1px solid var(--sf-page-border, rgba(255, 255, 255, 0.08));
-    border-radius: 8px;
-    padding: 8px 11px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--sf-page-copy, #A1A9B6);
-    cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    text-align: left;
-    width: 100%;
-  }
-
-  .sort-option-btn:hover {
-    background: var(--sf-page-surface-raised, #111318);
-    border-color: rgba(255, 255, 255, 0.16);
-    color: var(--sf-page-heading, #F5F5F5);
-  }
-
-  .sort-option-btn.is-selected {
-    background: rgba(53, 201, 193, 0.07);
-    border-color: rgba(53, 201, 193, 0.32);
-    color: var(--sf-page-heading, #F5F5F5);
-  }
-
-  .sort-radio-circle {
-    width: 14px;
-    height: 14px;
-    border-radius: 9999px;
-    border: 1.5px solid var(--sf-page-copy-soft, #8C92A0);
-    position: relative;
-    flex-shrink: 0;
-    transition: border-color 0.15s ease, background 0.15s ease;
-  }
-
-  .sort-option-btn.is-selected .sort-radio-circle {
-    border-color: var(--sf-page-accent, #35C9C1);
-    background: var(--sf-page-accent, #35C9C1);
-    box-shadow: inset 0 0 0 3px var(--sf-page-surface-raised, #111318);
-  }
-
-  /* Apply-only footer; Reset lives beside Close in the header. */
-  .filter-dialog-footer {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid var(--sf-page-border, rgba(255, 255, 255, 0.08));
-  }
-
-  .filter-apply-action-btn {
-    min-height: 40px;
-    padding: 0 18px;
-    border: 1px solid var(--sf-page-border, rgba(255, 255, 255, 0.08));
-    border-radius: 8px;
-    background: var(--sf-page-surface-raised, #111318);
-    color: var(--sf-page-copy-soft, #8C92A0);
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 650;
-    line-height: 1.3;
-    cursor: not-allowed;
-    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-    box-shadow: none;
-  }
-
-  .filter-apply-action-btn:disabled {
-    opacity: 0.72;
-  }
-
-  .filter-apply-action-btn:not(:disabled) {
-    background: #176E73;
-    border-color: #258E8B;
-    color: #FFFFFF;
-    cursor: pointer;
-  }
-
-  .filter-apply-action-btn:not(:disabled):hover {
-    background: #0F5F63;
-    border-color: #1B817D;
-    box-shadow: none;
-  }
-
-  .filter-reset-action-btn:focus-visible,
-  .filter-dialog-close-btn:focus-visible,
-  .filter-chip-option:focus-visible,
-  .sort-option-btn:focus-visible,
-  .filter-apply-action-btn:focus-visible {
-    outline: 2px solid var(--sf-page-focus, rgba(53, 201, 193, 0.45));
-    outline-offset: 2px;
-  }
-
-  /* Force hidden elements to never show */
-  :global([hidden]) {
-    display: none !important;
-  }
-
-  /* ==========================================================================
-     3. CURATED SECTIONS & CATEGORY LABEL CAPSULES
-     ========================================================================== */
-  .curated-section {
-    margin-bottom: 24px;
-  }
-
-  .curated-section-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-    padding-bottom: 0;
-  }
-
-  /* Upgraded Compact Category Label Capsule */
-  .category-capsule {
-    display: inline-flex;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #CBD5E1;
-    border-radius: 6px;
-    padding: 3px 10px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin: 0;
-    line-height: 1.35;
-    box-shadow: none;
-    user-select: none;
-  }
-
-  /* Restrained category accent variations */
-  .capsule-recent {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.14);
-    color: #CBD5E1;
-  }
-
-  .capsule-ai-video {
-    background: rgba(99, 102, 241, 0.09);
-    border-color: rgba(99, 102, 241, 0.32);
-    color: #818CF8;
-    box-shadow: 0 0 12px rgba(99, 102, 241, 0.08);
-  }
-
-  .capsule-ai-image {
-    background: rgba(56, 189, 248, 0.08);
-    border-color: rgba(56, 189, 248, 0.3);
-    color: #38BDF8;
-  }
-
-  .capsule-ai-automation {
-    background: rgba(16, 185, 129, 0.08);
-    border-color: rgba(16, 185, 129, 0.3);
-    color: #34D399;
-    box-shadow: 0 0 12px rgba(16, 185, 129, 0.08);
-  }
-
-  .capsule-prompt-systems {
-    background: rgba(61, 214, 208, 0.08);
-    border-color: rgba(61, 214, 208, 0.3);
-    color: #75D8D2;
-    box-shadow: 0 0 12px rgba(61, 214, 208, 0.08);
-  }
-
-  .curated-h-cards-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 10px;
-  }
-
-  /* MORE > BUTTON (Compact rectangular, visible border, right-aligned) */
-  .category-more-row {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 8px;
-    width: 100%;
-  }
-
-  .category-more-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #CBD5E1;
-    font-family: inherit;
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.18s ease;
-    box-sizing: border-box;
-    user-select: none;
-    letter-spacing: 0.02em;
-  }
-
-  .category-more-btn:hover {
-    background: rgba(56, 189, 248, 0.12);
-    border-color: rgba(56, 189, 248, 0.4);
-    color: #38BDF8;
-    transform: translateX(2px);
-    box-shadow: none;
-  }
-
-  /* ==========================================================================
-     4. FLAT FILTERED / SEARCH VIEW
-     ========================================================================== */
-  .section-heading-row {
-    margin-bottom: 12px;
-  }
-
-  .flat-heading-capsule-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    margin-bottom: 4px;
-  }
-
-  .section-subcopy,
-  #flat-view-subcopy {
-    color: #94A3B8;
-    font-size: 14.5px;
-    font-weight: 450;
-    line-height: 1.55;
-    margin: 0;
-    opacity: 1;
-  }
-
-  :global([data-theme="light"]) .section-subcopy,
-  :global(html.light-theme) .section-subcopy,
-  :global([data-theme="light"]) #flat-view-subcopy,
-  :global(html.light-theme) #flat-view-subcopy {
-    color: #475569 !important;
-  }
-
-  :global([data-theme="light"]) .h-meta-category,
-  :global(html.light-theme) .h-meta-category,
-  :global([data-theme="light"]) .h-meta-date,
-  :global(html.light-theme) .h-meta-date,
-  :global([data-theme="light"]) .h-meta-calendar-icon,
-  :global(html.light-theme) .h-meta-calendar-icon {
-    color: #64748B;
-  }
-
-  .resources-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: 100%;
-  }
-
-  /* ==========================================================================
-     5. FLAT RESOURCE CARDS (THUMBNAIL, CATEGORY, DATE, TITLE & DESCRIPTION)
-     ========================================================================== */
-  .resource-card {
-    text-decoration: none;
-    color: inherit;
-    display: flex;
-    cursor: pointer;
-    user-select: none;
-    box-sizing: border-box;
-    outline: none;
-  }
-
-  .resource-card:focus-visible {
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.5);
-  }
-
-  /* --------------------------------------------------------------------------
-     A. PROMINENT LATEST RESOURCE CARD (Large 16:9 Vertical Card)
-     -------------------------------------------------------------------------- */
-  .resource-card-prominent {
-    background: linear-gradient(180deg, rgba(18, 28, 48, 0.8) 0%, rgba(9, 16, 28, 0.92) 100%);
-    border: 1px solid rgba(56, 189, 248, 0.24);
-    border-radius: 15px;
-    padding: clamp(9px, 1.1vw, 13px);
-    overflow: hidden;
-    flex-direction: column;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    width: 100%;
-  }
-
-  .resource-card-prominent:hover {
-    transform: translateY(-2px);
-    border-color: rgba(56, 189, 248, 0.5);
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 25px rgba(56, 189, 248, 0.1);
-  }
-
-  .prominent-thumb-wrap {
-    position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #04070D;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
-    overflow: hidden;
-  }
-
-  .prominent-thumb-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.3s ease;
-  }
-
-  .resource-card-prominent:hover .prominent-thumb-img {
-    transform: scale(1.025);
-  }
-
-  .prominent-content {
-    padding: 8px 3px 2px 3px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .prominent-title {
-    font-family: 'Newsreader', 'Playfair Display', Georgia, serif;
-    font-size: clamp(18px, 2.1vw, 22px);
-    font-weight: 500;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    color: #FFFFFF;
-    margin: 0 0 4px 0;
-    transition: color 0.15s ease;
-  }
-
-  .resource-card-prominent:hover .prominent-title {
-    color: #38BDF8;
-  }
-
-  .prominent-desc {
-    color: #94A3B8;
-    font-size: 13px;
-    line-height: 1.48;
-    margin: 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  /* --------------------------------------------------------------------------
-     B. COMPACT HORIZONTAL CARDS (For all other previews & collection items)
-     -------------------------------------------------------------------------- */
-  .resource-card-horizontal {
-    background: linear-gradient(180deg, rgba(16, 26, 44, 0.75) 0%, rgba(9, 15, 27, 0.9) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 13px;
-    padding: clamp(7px, 0.9vw, 10px);
-    gap: clamp(10px, 1.5vw, 16px);
-    overflow: hidden;
-    flex-direction: row;
-    align-items: center;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    width: 100%;
-  }
-
-  .resource-card-horizontal:hover {
-    transform: translateY(-2px);
-    border-color: rgba(56, 189, 248, 0.35);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 16px rgba(56, 189, 248, 0.06);
-  }
-
-  .h-thumb-wrap {
-    position: relative;
-    flex: 0 0 clamp(230px, 35%, 320px);
-    aspect-ratio: 16 / 9;
-    background: #04070D;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 8px;
-    overflow: hidden;
-    display: block;
-  }
-
-  .h-thumb-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.3s ease;
-  }
-
-  .resource-card-horizontal:hover .h-thumb-img {
-    transform: scale(1.03);
-  }
-
-  .h-content {
-    padding: 1px 2px 1px 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    flex: 1 1 auto;
-    min-width: 0;
-    box-sizing: border-box;
-  }
-
-  .h-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    min-width: 0;
-    margin-bottom: 5px;
-  }
-
-  .h-meta-category {
-    min-width: 0;
-    overflow: hidden;
-    color: #9298A4;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9.5px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    line-height: 1.2;
-    text-overflow: ellipsis;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .h-meta-date {
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 4px;
-    flex-shrink: 0;
-    color: #9298A4;
-    font-size: 11px;
-    line-height: 1.2;
-    white-space: nowrap;
-  }
-
-  .h-meta-calendar-icon {
-    width: 14px;
-    height: 14px;
-    color: #7E8492;
-    flex-shrink: 0;
-    display: block;
-  }
-
-  .flat-library-view.is-category-view .h-meta-category {
-    display: none;
-  }
-
-  .h-title {
-    font-family: 'Newsreader', 'Playfair Display', Georgia, serif;
-    font-size: clamp(16px, 1.5vw, 18.5px);
-    font-weight: 500;
-    color: #FFFFFF;
-    margin: 0 0 3px 0;
-    line-height: 1.26;
-    letter-spacing: -0.012em;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    transition: color 0.15s ease;
-  }
-
-  .resource-card-horizontal:hover .h-title {
-    color: #38BDF8;
-  }
-
-  .h-desc {
-    color: #94A3B8;
-    font-size: 13px;
-    line-height: 1.48;
-    margin: 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  /* ==========================================================================
-     6. EMPTY STATE
-     ========================================================================== */
-  .empty-state-box {
-    background: linear-gradient(180deg, rgba(16, 26, 44, 0.5) 0%, rgba(9, 15, 27, 0.7) 100%);
-    border: 1px dashed rgba(255, 255, 255, 0.14);
-    border-radius: 16px;
-    padding: clamp(32px, 4.5vw, 44px) 18px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .empty-icon-box {
-    color: #64748B;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 12px;
-  }
-
-  .empty-state-title {
-    font-family: 'Newsreader', 'Playfair Display', Georgia, serif;
-    font-size: 20px;
-    font-weight: 500;
-    color: #FFFFFF;
-    margin: 0 0 6px 0;
-  }
-
-  .empty-state-text {
-    color: #94A3B8;
-    font-size: 13.5px;
-    max-width: 440px;
-    margin: 0 0 16px 0;
-    line-height: 1.5;
-  }
-
-  .empty-reset-btn {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: #CBD5E1;
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 7px 16px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-
-  .empty-reset-btn:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.28);
-    color: #FFFFFF;
-  }
-
-  /* Search Highlight */
-  :global(.search-hl) {
-    background: rgba(56, 189, 248, 0.25);
-    color: #7DD3FC;
-    padding: 0 2px;
-    border-radius: 3px;
-  }
-
-  /* ==========================================================================
-     RESPONSIVE BREAKPOINTS (Mobile, Tablet, Desktop)
-     ========================================================================== */
-  @media (max-width: 640px) {
-    .resources-back-home-fixed {
-      top: max(14px, env(safe-area-inset-top, 14px));
-      left: max(15px, env(safe-area-inset-left, 15px));
-    }
-
-    .resources-back-home-btn {
-      min-height: 29px;
-      padding: 4px 11px;
-      font-size: 12px;
-      gap: 5px;
-    }
-
-    .explore-hero {
-      padding: clamp(44px, 10vw, 56px) 0 clamp(12px, 2vw, 18px);
-    }
-
-    /* Keep the compact Contact-style filter menu within the mobile viewport. */
-    .filter-dialog {
-      top: calc(100% + 7px);
-      left: 0;
-      width: min(340px, calc(100vw - 32px));
-      max-width: calc(100vw - 32px);
-      max-height: 72vh;
-      padding: 14px;
-      border-radius: 10px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
-    }
-
-    .curated-section {
-      margin-bottom: 20px;
-    }
-
-    .curated-section-header {
-      margin-bottom: 8px;
-    }
-
-    /* MOBILE HORIZONTAL SCROLLING ROW FOR RECENT SECTION ONLY */
-    .recent-scroll-wrapper {
-      display: flex !important;
-      flex-direction: row !important;
-      overflow-x: auto !important;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      gap: 10px !important;
-      padding: 4px 16px 12px 16px !important;
-      margin-left: -16px !important;
-      margin-right: -16px !important;
-      scroll-padding-left: 16px;
-      scrollbar-width: none;
-    }
-
-    .recent-scroll-wrapper::-webkit-scrollbar {
-      display: none !important;
-    }
-
-    /* Compact Library Tiles on Mobile (~2 cards visible at once) for Recent Section */
-    .recent-scroll-wrapper .resource-card {
-      flex: 0 0 clamp(155px, 44vw, 205px) !important;
-      width: clamp(155px, 44vw, 205px) !important;
-      scroll-snap-align: start;
-      flex-direction: column !important;
-      background: linear-gradient(180deg, rgba(16, 26, 44, 0.85) 0%, rgba(9, 15, 27, 0.95) 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.1) !important;
-      border-radius: 12px !important;
-      padding: 7px !important;
-      align-items: stretch !important;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
-      text-decoration: none !important;
-    }
-
-    .recent-scroll-wrapper .prominent-thumb-wrap,
-    .recent-scroll-wrapper .h-thumb-wrap {
-      width: 100% !important;
-      flex: 0 0 auto !important;
-      aspect-ratio: 16 / 9 !important;
-      border-radius: 7px !important;
-    }
-
-    .recent-scroll-wrapper .prominent-content,
-    .recent-scroll-wrapper .h-content {
-      padding: 6px 2px 2px 2px !important;
-      display: flex !important;
-      flex-direction: column !important;
-    }
-
-    .recent-scroll-wrapper .prominent-title,
-    .recent-scroll-wrapper .h-title {
-      font-size: 13px !important;
-      line-height: 1.25 !important;
-      margin: 0 0 3px 0 !important;
-      color: #FFFFFF !important;
-      display: -webkit-box !important;
-      -webkit-line-clamp: 2 !important;
-      -webkit-box-orient: vertical !important;
-      overflow: hidden !important;
-    }
-
-    .recent-scroll-wrapper .prominent-desc,
-    .recent-scroll-wrapper .h-desc {
-      font-size: 11.5px !important;
-      line-height: 1.35 !important;
-      margin: 0 !important;
-      color: #94A3B8 !important;
-      display: -webkit-box !important;
-      -webkit-line-clamp: 2 !important;
-      -webkit-box-orient: vertical !important;
-      overflow: hidden !important;
-    }
-
-    /* Recovered Category Sections as Vertical Stack of Horizontal Cards */
-    .curated-h-cards-stack,
-    .resources-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    /* Mobile Prominent Card */
-    .resource-card-prominent {
-      border-radius: 13px;
-      padding: 8px;
-    }
-
-    .prominent-thumb-wrap {
-      border-radius: 8px;
-    }
-
-    .prominent-content {
-      padding: 7px 2px 2px 2px;
-    }
-
-    .prominent-title {
-      font-size: 17px;
-      margin-bottom: 3px;
-    }
-
-    .prominent-desc {
-      font-size: 12px;
-      line-height: 1.4;
-    }
-
-    /* Mobile Horizontal Cards for Category Sections */
-    .resource-card-horizontal {
-      border-radius: 12px;
-      padding: 7px;
-      gap: 9px;
-      flex-direction: row !important;
-      align-items: center;
-    }
-
-    .h-thumb-wrap {
-      flex: 0 0 clamp(118px, 38%, 145px);
-      border-radius: 7px;
-      aspect-ratio: 16 / 9;
-    }
-
-    .h-content {
-      padding: 1px 0;
-    }
-
-    .h-title {
-      font-size: 13px;
-      line-height: 1.24;
-      margin: 0 0 2px 0;
-      -webkit-line-clamp: 2;
-    }
-
-    /* Search results use the same readable title scale as category resource rows. */
-    .flat-library-view.is-search-view .h-title {
-      font-size: 15px;
-      line-height: 1.3;
-      margin-bottom: 0;
-    }
-
-    .h-desc {
-      font-size: 11.5px;
-      line-height: 1.35;
-      margin: 0;
-      -webkit-line-clamp: 2;
-    }
-
-    .category-more-btn {
-      font-size: 11px;
-      padding: 3px 9px;
-    }
-  }
-
-  /* Light Theme Overrides for Resources Explore Page */
-  :global([data-theme="light"]) .explore-page,
-  :global(html.light-theme) .explore-page {
-    color: #0F172A;
-  }
-  :global([data-theme="light"]) .explore-title,
-  :global(html.light-theme) .explore-title {
-    color: #0F172A;
-  }
-  :global([data-theme="light"]) .explore-lead,
-  :global(html.light-theme) .explore-lead {
-    color: #475569;
-  }
-  :global([data-theme="light"]) .explore-capsule,
-  :global(html.light-theme) .explore-capsule {
-    background: rgba(2, 132, 199, 0.08);
-    border-color: rgba(2, 132, 199, 0.3);
-    color: #0284C7;
-    box-shadow: none;
-  }
-
-  /* Search bar light theme */
-  :global([data-theme="light"]) .search-form,
-  :global(html.light-theme) .search-form {
-    background: #FFFFFF;
-    border-color: #CBD5E1;
-    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
-  }
-  :global([data-theme="light"]) .search-form:focus-within,
-  :global(html.light-theme) .search-form:focus-within {
-    border-color: rgba(2, 132, 199, 0.6);
-    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14), 0 8px 24px rgba(15, 23, 42, 0.08);
-  }
-  :global([data-theme="light"]) .search-form input,
-  :global(html.light-theme) .search-form input {
-    color: #0F172A;
-  }
-  :global([data-theme="light"]) .search-form input::placeholder,
-  :global(html.light-theme) .search-form input::placeholder {
-    color: #94A3B8;
-  }
-  :global([data-theme="light"]) .search-bar-circle-btn,
-  :global(html.light-theme) .search-bar-circle-btn {
-    background: rgba(2, 132, 199, 0.06);
-    border-color: rgba(2, 132, 199, 0.25);
-    color: #0284C7;
-  }
-  :global([data-theme="light"]) .search-bar-circle-btn:hover,
-  :global(html.light-theme) .search-bar-circle-btn:hover {
-    background: rgba(2, 132, 199, 0.14);
-    border-color: rgba(2, 132, 199, 0.5);
-    color: #0369A1;
-  }
-  :global([data-theme="light"]) .filter-toggle-btn.is-active,
-  :global(html.light-theme) .filter-toggle-btn.is-active,
-  :global([data-theme="light"]) .search-submit-btn:active,
-  :global(html.light-theme) .search-submit-btn:active,
-  :global([data-theme="light"]) .search-submit-btn.is-active,
-  :global(html.light-theme) .search-submit-btn.is-active {
-    background: rgba(2, 132, 199, 0.16);
-    border-color: rgba(2, 132, 199, 0.7);
-    color: #0284C7;
-    box-shadow: none;
-  }
-  :global([data-theme="light"]) .filter-slider-dot,
-  :global(html.light-theme) .filter-slider-dot {
-    fill: #FFFFFF !important;
-  }
-  :global([data-theme="light"]) .filter-toggle-btn.is-active .filter-slider-dot,
-  :global(html.light-theme) .filter-toggle-btn.is-active .filter-slider-dot {
-    fill: #E0F2FE !important;
-  }
-
-  /* Filter dialog light theme */
-  :global([data-theme="light"]) .filter-dialog,
-  :global(html.light-theme) .filter-dialog {
-    background: var(--sf-page-surface-raised, #F1F5F9);
-    border-color: var(--sf-page-border, #E2E8F0);
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
-  }
-  :global([data-theme="light"]) .filter-dialog-header,
-  :global(html.light-theme) .filter-dialog-header {
-    border-bottom-color: #E2E8F0;
-  }
-  :global([data-theme="light"]) .filter-dialog-title,
-  :global(html.light-theme) .filter-dialog-title {
-    color: #0F172A;
-  }
-  :global([data-theme="light"]) .filter-dialog-close-btn,
-  :global(html.light-theme) .filter-dialog-close-btn {
-    background: #F1F5F9;
-    border-color: #CBD5E1;
-    color: #64748B;
-  }
-  :global([data-theme="light"]) .filter-dialog-close-btn:hover,
-  :global(html.light-theme) .filter-dialog-close-btn:hover {
-    background: #E2E8F0;
-    color: #0F172A;
-  }
-  :global([data-theme="light"]) .filter-section-title,
-  :global(html.light-theme) .filter-section-title {
-    color: #64748B;
-  }
-  :global([data-theme="light"]) .filter-chip-option,
-  :global([data-theme="light"]) .sort-option-btn,
-  :global(html.light-theme) .filter-chip-option,
-  :global(html.light-theme) .sort-option-btn {
-    background: #F8FAFC;
-    border-color: #CBD5E1;
-    color: #475569;
-  }
-  :global([data-theme="light"]) .filter-chip-option:hover,
-  :global([data-theme="light"]) .sort-option-btn:hover,
-  :global(html.light-theme) .filter-chip-option:hover,
-  :global(html.light-theme) .sort-option-btn:hover {
-    background: #F1F5F9;
-    border-color: #94A3B8;
-    color: #0F172A;
-  }
-  :global([data-theme="light"]) .filter-chip-option.is-selected,
-  :global(html.light-theme) .filter-chip-option.is-selected {
-    background: rgba(8, 127, 131, 0.08);
-    border-color: rgba(8, 127, 131, 0.34);
-    color: #087F83;
-  }
-  :global([data-theme="light"]) .sort-option-btn.is-selected,
-  :global(html.light-theme) .sort-option-btn.is-selected {
-    background: rgba(8, 127, 131, 0.06);
-    border-color: rgba(8, 127, 131, 0.30);
-    color: #0F172A;
-  }
-  :global([data-theme="light"]) .sort-radio-circle,
-  :global(html.light-theme) .sort-radio-circle {
-    border-color: #94A3B8;
-  }
-  :global([data-theme="light"]) .sort-option-btn.is-selected .sort-radio-circle,
-  :global(html.light-theme) .sort-option-btn.is-selected .sort-radio-circle {
-    border-color: #087F83;
-    background: #087F83;
-    box-shadow: inset 0 0 0 3px #FFFFFF;
-  }
-  :global([data-theme="light"]) .filter-dialog-footer,
-  :global(html.light-theme) .filter-dialog-footer {
-    border-top-color: #E2E8F0;
-  }
-  :global([data-theme="light"]) .filter-reset-action-btn,
-  :global(html.light-theme) .filter-reset-action-btn,
-  :global([data-theme="light"]) .filter-dialog-close-btn,
-  :global(html.light-theme) .filter-dialog-close-btn {
-    background: #FFFFFF;
-    border-color: #E2E8F0;
-    color: #64748B;
-  }
-  :global([data-theme="light"]) .filter-reset-action-btn:not(:disabled) {
-    color: #087F83;
-  }
-  :global([data-theme="light"]) .filter-reset-action-btn:not(:disabled):hover,
-  :global(html.light-theme) .filter-reset-action-btn:not(:disabled):hover,
-  :global([data-theme="light"]) .filter-dialog-close-btn:hover,
-  :global(html.light-theme) .filter-dialog-close-btn:hover {
-    background: #F1F5F9;
-    border-color: #CBD5E1;
-    color: #0F172A;
-  }
-  :global([data-theme="light"]) .filter-apply-action-btn,
-  :global(html.light-theme) .filter-apply-action-btn {
-    background: #F1F5F9;
-    border-color: #E2E8F0;
-    color: #94A3B8;
-  }
-  :global([data-theme="light"]) .filter-apply-action-btn:not(:disabled),
-  :global(html.light-theme) .filter-apply-action-btn:not(:disabled) {
-    background: #087F83;
-    border-color: #087F83;
-    color: #FFFFFF;
-    box-shadow: none;
-  }
-  :global([data-theme="light"]) .filter-apply-action-btn:not(:disabled):hover,
-  :global(html.light-theme) .filter-apply-action-btn:not(:disabled):hover {
-    background: #066C70;
-    border-color: #066C70;
-    box-shadow: none;
-  }
-
-  /* Category Capsules in light theme */
-  :global([data-theme="light"]) .category-capsule,
-  :global(html.light-theme) .category-capsule {
-    background: #F1F5F9;
-    border-color: #CBD5E1;
-    color: #475569;
-    box-shadow: none;
-  }
-  :global([data-theme="light"]) .capsule-recent,
-  :global(html.light-theme) .capsule-recent {
-    background: #F1F5F9;
-    border-color: #CBD5E1;
-    color: #475569;
-  }
-  :global([data-theme="light"]) .capsule-ai-video,
-  :global(html.light-theme) .capsule-ai-video {
-    background: rgba(79, 70, 229, 0.08);
-    border-color: rgba(79, 70, 229, 0.25);
-    color: #4F46E5;
-    box-shadow: none;
-  }
-  :global([data-theme="light"]) .capsule-ai-image,
-  :global(html.light-theme) .capsule-ai-image {
-    background: rgba(2, 132, 199, 0.08);
-    border-color: rgba(2, 132, 199, 0.25);
-    color: #0284C7;
-  }
-  :global([data-theme="light"]) .capsule-ai-automation,
-  :global(html.light-theme) .capsule-ai-automation {
-    background: rgba(5, 150, 105, 0.08);
-    border-color: rgba(5, 150, 105, 0.25);
-    color: #059669;
-    box-shadow: none;
-  }
-  :global([data-theme="light"]) .capsule-prompt-systems,
-  :global(html.light-theme) .capsule-prompt-systems {
-    background: rgba(18, 140, 135, 0.08);
-    border-color: rgba(18, 140, 135, 0.25);
-    color: #128C87;
-    box-shadow: none;
-  }
-  :global([data-theme="light"]) .category-more-btn,
-  :global(html.light-theme) .category-more-btn {
-    background: #FFFFFF;
-    border: 1px solid #CBD5E1;
-    color: #475569;
-  }
-  :global([data-theme="light"]) .category-more-btn:hover,
-  :global(html.light-theme) .category-more-btn:hover {
-    background: #F8FAFC;
-    border-color: #0284C7;
-    color: #0284C7;
-    box-shadow: none;
-  }
-
-  /* Resource Cards light theme */
-  :global([data-theme="light"]) .resource-card,
-  :global(html.light-theme) .resource-card,
-  :global([data-theme="light"]) .recent-scroll-wrapper .resource-card,
-  :global(html.light-theme) .recent-scroll-wrapper .resource-card {
-    background: #FFFFFF !important;
-    border-color: #E2E8F0 !important;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04) !important;
-  }
-  :global([data-theme="light"]) .resource-card-prominent,
-  :global(html.light-theme) .resource-card-prominent {
-    background: #FFFFFF;
-    border-color: #CBD5E1;
-    box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
-  }
-  :global([data-theme="light"]) .resource-card-prominent:hover,
-  :global(html.light-theme) .resource-card-prominent:hover {
-    border-color: rgba(2, 132, 199, 0.45);
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1), 0 0 20px rgba(2, 132, 199, 0.06);
-  }
-  :global([data-theme="light"]) .resource-card-horizontal,
-  :global(html.light-theme) .resource-card-horizontal {
-    background: #FFFFFF;
-    border-color: #E2E8F0;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-  }
-  :global([data-theme="light"]) .resource-card-horizontal:hover,
-  :global(html.light-theme) .resource-card-horizontal:hover {
-    border-color: rgba(2, 132, 199, 0.4);
-    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08), 0 0 16px rgba(2, 132, 199, 0.05);
-  }
-  :global([data-theme="light"]) .prominent-thumb-wrap,
-  :global(html.light-theme) .prominent-thumb-wrap,
-  :global([data-theme="light"]) .h-thumb-wrap,
-  :global(html.light-theme) .h-thumb-wrap {
-    background: #F1F5F9;
-    border-color: #E2E8F0;
-  }
-  :global([data-theme="light"]) .prominent-title,
-  :global([data-theme="light"]) .h-title,
-  :global(html.light-theme) .prominent-title,
-  :global(html.light-theme) .h-title,
-  :global([data-theme="light"]) .recent-scroll-wrapper .prominent-title,
-  :global(html.light-theme) .recent-scroll-wrapper .prominent-title,
-  :global([data-theme="light"]) .recent-scroll-wrapper .h-title,
-  :global(html.light-theme) .recent-scroll-wrapper .h-title {
-    color: #0F172A !important;
-  }
-  :global([data-theme="light"]) .resource-card-prominent:hover .prominent-title,
-  :global(html.light-theme) .resource-card-prominent:hover .prominent-title,
-  :global([data-theme="light"]) .resource-card-horizontal:hover .h-title,
-  :global(html.light-theme) .resource-card-horizontal:hover .h-title {
-    color: #0284C7 !important;
-  }
-  :global([data-theme="light"]) .prominent-desc,
-  :global([data-theme="light"]) .h-desc,
-  :global(html.light-theme) .prominent-desc,
-  :global(html.light-theme) .h-desc,
-  :global([data-theme="light"]) .recent-scroll-wrapper .prominent-desc,
-  :global(html.light-theme) .recent-scroll-wrapper .prominent-desc,
-  :global([data-theme="light"]) .recent-scroll-wrapper .h-desc,
-  :global(html.light-theme) .recent-scroll-wrapper .h-desc {
-    color: #475569 !important;
-  }
-
-  /* Empty state light theme */
-  :global([data-theme="light"]) .empty-state-box,
-  :global(html.light-theme) .empty-state-box {
-    background: #FFFFFF;
-    border: 1px dashed #CBD5E1;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-  }
-  :global([data-theme="light"]) .empty-icon-box,
-  :global(html.light-theme) .empty-icon-box {
-    color: #64748B;
-    background: #F1F5F9;
-    border-color: #CBD5E1;
-  }
-  :global([data-theme="light"]) .empty-state-title,
-  :global(html.light-theme) .empty-state-title {
-    color: #0F172A;
-  }
-  :global([data-theme="light"]) .empty-state-text,
-  :global(html.light-theme) .empty-state-text {
-    color: #475569;
-  }
-  :global([data-theme="light"]) .empty-reset-btn,
-  :global(html.light-theme) .empty-reset-btn {
-    background: rgba(2, 132, 199, 0.08);
-    border-color: rgba(2, 132, 199, 0.35);
-    color: #0284C7;
-  }
-  :global([data-theme="light"]) .empty-reset-btn:hover,
-  :global(html.light-theme) .empty-reset-btn:hover {
-    background: rgba(2, 132, 199, 0.16);
-    border-color: #0284C7;
-    color: #0369A1;
-  }
-
-  /* Search Highlight */
-  :global([data-theme="light"]) .search-hl,
-  :global(html.light-theme) .search-hl {
-    background: rgba(2, 132, 199, 0.18);
-    color: #0284C7;
-    font-weight: 700;
-  }
-
-  /* Fixed Back Home Button */
-  :global([data-theme="light"]) .resources-back-home-btn,
-  :global(html.light-theme) .resources-back-home-btn {
-    background: #FFFFFF;
-    border-color: #CBD5E1;
-    color: #334155;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-  }
-  :global([data-theme="light"]) .resources-back-home-btn:hover,
-  :global(html.light-theme) .resources-back-home-btn:hover {
-    background: #F8FAFC;
-    border-color: #0284C7;
-    color: #0284C7;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12), 0 0 10px rgba(2, 132, 199, 0.15);
-  }
-
-  /* Recent carousel: mirror the homepage's typography, spacing and card treatment.
-     Scoped to this section so category cards below remain unchanged. */
-  .recent-curated-section {
-    margin-bottom: 28px;
-  }
-
-  .recent-curated-section .recent-works-header {
-    display: flex;
-    align-items: center;
-    margin-bottom: 13px;
-  }
-
-  .recent-curated-section .recent-works-header-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: #FFFFFF;
-    text-decoration: none;
-    transition: color 0.18s ease;
-  }
-
-  .recent-curated-section .recent-works-title {
-    margin: 0;
-    color: #FFFFFF;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: clamp(20px, 3.2vw, 25px);
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-  }
-
-  .recent-curated-section .recent-works-chevron {
-    display: block;
-    width: 16px;
-    height: 24px;
-    flex: 0 0 16px;
-    color: currentColor;
-    opacity: 0.58;
-    align-self: center;
-    transform: translateY(1px);
-    transition: transform 0.2s ease, opacity 0.2s ease;
-  }
-
-  .recent-curated-section .recent-works-header-link:hover {
-    color: var(--brand-accent, #38BDF8);
-  }
-
-  .recent-curated-section .recent-works-header-link:hover .recent-works-chevron {
-    transform: translate(4px, 1px);
-    opacity: 1;
-  }
-
-  .recent-curated-section .recent-scroll-wrapper {
-    display: flex;
-    gap: 18px;
-    overflow-x: auto;
-    padding: 3px 1px 8px;
-    scroll-snap-type: x mandatory;
-    scroll-padding-left: 1px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .recent-curated-section .recent-scroll-wrapper::-webkit-scrollbar {
-    display: none;
-  }
-
-  .recent-curated-section .recent-resource-card {
-    flex: 0 0 calc((100% - 40px) / 3.25);
-    min-width: 250px;
-    max-width: 380px;
-    display: flex;
-    flex-direction: column;
-    padding: 14px;
-    border-radius: 16px;
-    background: #0B0D12;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: inherit;
-    text-decoration: none;
-    scroll-snap-align: start;
-    transition: border-color 0.2s ease;
-  }
-
-  .recent-curated-section .recent-resource-card:hover {
-    border-color: rgba(255, 255, 255, 0.18);
-  }
-
-  .recent-curated-section .recent-resource-thumb-wrap {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    border-radius: 10px;
-    background: #04070D;
-  }
-
-  .recent-curated-section .recent-resource-thumb-img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.3s ease;
-  }
-
-  .recent-curated-section .recent-resource-card:hover .recent-resource-thumb-img {
-    transform: scale(1.03);
-  }
-
-  .recent-curated-section .recent-resource-card-body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    padding-top: 12px;
-  }
-
-  .recent-curated-section .recent-resource-meta-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 9px;
-  }
-
-  .recent-curated-section .recent-resource-meta-category {
-    color: #CBD5E1;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 9999px;
-    padding: 3px 9px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1.2;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .recent-curated-section .recent-resource-meta-date {
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 4px;
-    color: #9298A4;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
-    font-weight: 500;
-    line-height: 1.2;
-    white-space: nowrap;
-  }
-
-  .recent-curated-section .recent-resource-meta-calendar {
-    width: 14px;
-    height: 14px;
-    color: #7E8492;
-    flex-shrink: 0;
-    display: block;
-  }
-
-  .recent-curated-section .recent-resource-card-title {
-    margin: 0;
-    color: #F8FAFC;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.35;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  :global([data-theme="light"]) .recent-curated-section .recent-works-header-link,
-  :global(html.light-theme) .recent-curated-section .recent-works-header-link,
-  :global([data-theme="light"]) .recent-curated-section .recent-works-title,
-  :global(html.light-theme) .recent-curated-section .recent-works-title {
-    color: #0F172A;
-  }
-
-  :global([data-theme="light"]) .recent-curated-section .recent-resource-card,
-  :global(html.light-theme) .recent-curated-section .recent-resource-card {
-    background: #FFFFFF;
-    border-color: #E2E8F0;
-  }
-
-  :global([data-theme="light"]) .recent-curated-section .recent-resource-meta-category,
-  :global(html.light-theme) .recent-curated-section .recent-resource-meta-category {
-    background: #F1F5F9;
-    border-color: #CBD5E1;
-    color: #475569;
-  }
-
-  :global([data-theme="light"]) .recent-curated-section .recent-resource-meta-date,
-  :global(html.light-theme) .recent-curated-section .recent-resource-meta-date {
-    color: #64748B;
-  }
-
-  :global([data-theme="light"]) .recent-curated-section .recent-resource-card-title,
-  :global(html.light-theme) .recent-curated-section .recent-resource-card-title {
-    color: #0F172A;
-  }
-
-  @media (max-width: 640px) {
-    .recent-curated-section {
-      margin-bottom: 24px;
-    }
-
-    .recent-curated-section .recent-works-header {
-      margin-bottom: 13px;
-    }
-
-    .recent-curated-section .recent-scroll-wrapper {
-      gap: 18px;
-      padding: 3px 1px 8px;
-    }
-
-    .recent-curated-section .recent-resource-card {
-      flex: 0 0 72%;
-      width: 72%;
-      min-width: 0;
-      max-width: 380px;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-    }
-
-    .recent-curated-section .recent-resource-thumb-wrap {
-      border-radius: 12px;
-    }
-
-    .recent-curated-section .recent-resource-card-body {
-      padding: 10px 12px 2px;
-      box-sizing: border-box;
-    }
-
-    .recent-curated-section .recent-resource-meta-row {
-      margin-bottom: 8px;
-    }
-
-    .recent-curated-section .recent-resource-card-title {
-      font-size: 14px;
-      line-height: 1.35;
-      -webkit-line-clamp: 3;
-    }
-
-    :global([data-theme="light"]) .recent-curated-section .recent-resource-card,
-    :global(html.light-theme) .recent-curated-section .recent-resource-card {
-      background: transparent;
-      border: 0;
-      box-shadow: none;
-    }
-  }
-
-
-  /* Keep the resource search controls on the same neutral surface as the homepage.
-     Category-specific cards and their accent colours below are intentionally untouched. */
-  .explore-toolbar-section .search-form {
-    background: #0B0D12;
-    border-color: rgba(255, 255, 255, 0.10);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
-  }
-
-  .explore-toolbar-section .search-form:focus-within {
-    border-color: rgba(255, 255, 255, 0.24);
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.045), 0 6px 18px rgba(0, 0, 0, 0.24);
-  }
-
-  .explore-toolbar-section .search-bar-circle-btn {
-    background: rgba(255, 255, 255, 0.045);
-    border-color: rgba(255, 255, 255, 0.10);
-    color: #AAB2BF;
-  }
-
-  .explore-toolbar-section .search-bar-circle-btn:hover,
-  .explore-toolbar-section .search-bar-circle-btn.is-active {
-    background: rgba(255, 255, 255, 0.09);
-    border-color: rgba(255, 255, 255, 0.20);
-    color: #F8FAFC;
-    box-shadow: none;
-  }
-
-  .explore-toolbar-section .search-form input {
-    color: #F8FAFC;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  }
-
-  .explore-toolbar-section .search-form input::placeholder {
-    color: #87909E;
-  }
-
-  :global([data-theme="light"]) .explore-toolbar-section .search-form,
-  :global(html.light-theme) .explore-toolbar-section .search-form {
-    background: #FFFFFF;
-    border-color: #E2E8F0;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-  }
-
-  :global([data-theme="light"]) .explore-toolbar-section .search-form:focus-within,
-  :global(html.light-theme) .explore-toolbar-section .search-form:focus-within {
-    border-color: #CBD5E1;
-    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.035), 0 4px 14px rgba(15, 23, 42, 0.05);
-  }
-
-  :global([data-theme="light"]) .explore-toolbar-section .search-bar-circle-btn,
-  :global(html.light-theme) .explore-toolbar-section .search-bar-circle-btn {
-    background: #F8FAFC;
-    border-color: #E2E8F0;
-    color: #64748B;
-  }
-
-  :global([data-theme="light"]) .explore-toolbar-section .search-form input,
-  :global(html.light-theme) .explore-toolbar-section .search-form input {
-    color: #0F172A;
-  }
-
-  :global([data-theme="light"]) .explore-toolbar-section .search-form input::placeholder,
-  :global(html.light-theme) .explore-toolbar-section .search-form input::placeholder {
-    color: #94A3B8;
-  }
-
-
-  /* RECENT CAROUSEL — exact homepage visual language; category sections below are untouched. */
-  .recent-curated-section .recent-resource-card {
-    min-width: 280px;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    box-sizing: border-box;
-  }
-  .recent-curated-section .recent-resource-thumb-wrap {
-    border-radius: 12px;
-  }
-  .recent-curated-section .recent-resource-card-body {
-    padding-top: 12px;
-  }
-  .recent-curated-section .recent-resource-meta-row {
-    margin-bottom: 7px;
-  }
-  .recent-curated-section .recent-resource-meta-category {
-    color: #9298A4;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    padding: 0;
-    font-size: 10px;
-    letter-spacing: 0.07em;
-  }
-  .recent-curated-section .recent-resource-meta-date {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    color: #9298A4;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
-    font-weight: 500;
-    line-height: 1.2;
-  }
-  .recent-curated-section .recent-resource-meta-calendar {
-    display: block;
-    width: 14px;
-    height: 14px;
-    flex: 0 0 14px;
-  }
-  .recent-curated-section .recent-resource-card-title {
-    color: #F5F5F5;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.38;
-    -webkit-line-clamp: 2;
-  }
-  .recent-curated-section .recent-resource-card:hover {
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-  }
-  :global([data-theme="light"]) .recent-curated-section .recent-resource-card,
-  :global(html.light-theme) .recent-curated-section .recent-resource-card {
-    background: transparent;
-    border: 0;
-    box-shadow: none;
-  }
-  :global([data-theme="light"]) .recent-curated-section .recent-resource-card-title,
-  :global(html.light-theme) .recent-curated-section .recent-resource-card-title {
-    color: #0F172A;
-  }
-  :global([data-theme="light"]) .recent-curated-section .recent-resource-meta-category,
-  :global(html.light-theme) .recent-curated-section .recent-resource-meta-category,
-  :global([data-theme="light"]) .recent-curated-section .recent-resource-meta-date,
-  :global(html.light-theme) .recent-curated-section .recent-resource-meta-date {
-    color: #64748B;
-  }
-  @media (max-width: 640px) {
-    .recent-curated-section .recent-scroll-wrapper {
-      gap: 18px !important;
-      padding: 3px 1px 8px !important;
-      margin-left: 0 !important;
-      margin-right: 0 !important;
-      scroll-padding-left: 1px;
-    }
-    .recent-curated-section .recent-resource-card {
-      flex: 0 0 72%;
-      width: 72%;
-      min-width: 0;
-      max-width: 380px;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-    }
-    .recent-curated-section .recent-resource-thumb-wrap {
-      border-radius: 10px;
-    }
-    .recent-curated-section .recent-resource-card-title {
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.38;
-      -webkit-line-clamp: 2;
-    }
-    :global([data-theme="light"]) .recent-curated-section .recent-resource-card,
-    :global(html.light-theme) .recent-curated-section .recent-resource-card {
-      background: transparent;
-      border: 0;
-      box-shadow: none;
-    }
-  }
-
-
-  /* YouTube-style category lists. These rules are scoped to category sections;
-     the Recent carousel above is intentionally left unchanged. */
-  .category-curated-section {
-    margin-top: 34px;
-    margin-bottom: 34px;
-  }
-  .category-curated-section .category-section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    margin-bottom: 16px;
-  }
-  .category-curated-section .recent-works-title {
-    margin: 0;
-    color: #FFFFFF;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: clamp(20px, 3.2vw, 25px);
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-  }
-  .category-heading-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 6px;
-    width: auto;
-    min-height: 24px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    line-height: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-  .category-heading-link:hover {
-    color: inherit;
-  }
-  .category-heading-chevron {
-    display: block;
-    flex: 0 0 16px;
-    width: 16px;
-    height: 24px;
-    color: currentColor;
-    opacity: 0.58;
-    transform: translateY(1px);
-    transition: transform 0.2s ease, opacity 0.2s ease;
-  }
-  .category-heading-link:hover .category-heading-chevron {
-    transform: translate(4px, 1px);
-    opacity: 1;
-  }
-  .category-bottom-action {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    margin-top: 18px;
-  }
-  .category-expand-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 32px;
-    width: 32px;
-    height: 28px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: #FFFFFF;
-    opacity: 0.62;
-    cursor: pointer;
-    transition: opacity 0.18s ease, background 0.18s ease;
-  }
-  .category-expand-btn:hover {
-    opacity: 1;
-    background: rgba(255,255,255,0.06);
-  }
-  .category-expand-chevron {
-    display: block;
-    width: 20px;
-    height: 14px;
-    transition: transform 0.22s ease;
-  }
-  .category-curated-section.is-expanded .category-expand-chevron {
-    transform: rotate(180deg);
-  }
-  .category-curated-section .curated-h-cards-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    margin-top: 0;
-  }
-  .category-curated-section .category-resource-row {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 14px;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 8px 10px;
-    margin: 0;
-    border: 1px solid rgba(255, 255, 255, 0.075);
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.015);
-    box-shadow: none;
-    overflow: visible;
-    text-decoration: none;
-    transition: opacity 0.18s ease;
-  }
-  .category-curated-section .category-resource-row:hover {
-    transform: none;
-    border-color: rgba(255, 255, 255, 0.075);
-    background: rgba(255, 255, 255, 0.015);
-    box-shadow: none;
-    opacity: 0.92;
-  }
-  .category-curated-section .h-thumb-wrap {
-    flex: 0 0 42%;
-    width: 42%;
-    max-width: 260px;
-    aspect-ratio: 16 / 9;
-    border: 0;
-    border-radius: 8px;
-    background: #090B10;
-    overflow: hidden;
-  }
-  .category-curated-section .h-content {
-    flex: 1 1 auto;
-    min-width: 0;
-    padding: 4px 8px;
-    box-sizing: border-box;
-  }
-  .category-curated-section .category-row-meta {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    margin: 0 0 5px;
-    min-width: 0;
-  }
-  .category-curated-section .category-row-meta .h-meta-date {
-    justify-content: flex-start;
-    font-size: 11px;
-  }
-  .category-curated-section .category-row-meta .h-meta-calendar-icon {
-    width: 14px;
-    height: 14px;
-  }
-  .category-curated-section .h-title {
-    margin: 0 0 5px;
-    color: #F5F5F5;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: 15px;
-    font-weight: 650;
-    line-height: 1.32;
-    letter-spacing: -0.01em;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  :global([data-theme="light"]) .category-curated-section .recent-works-title,
-  :global(html.light-theme) .category-curated-section .recent-works-title {
-    color: #0F172A;
-  }
-  :global([data-theme="light"]) .category-expand-btn,
-  :global(html.light-theme) .category-expand-btn,
-  :global([data-theme="light"]) .category-heading-link,
-  :global(html.light-theme) .category-heading-link {
-    color: #0F172A;
-  }
-  :global([data-theme="light"]) .category-curated-section .h-title,
-  :global(html.light-theme) .category-curated-section .h-title {
-    color: #0F172A;
-  }
-  :global(html[data-theme="light"]) .category-curated-section .category-resource-row,
-  :global(html.light-theme) .category-curated-section .category-resource-row {
-    border-color: #E2E8F0;
-    background: #FFFFFF;
-  }
-
-  @media (max-width: 640px) {
-    .category-curated-section {
-      margin-top: 30px;
-      margin-bottom: 30px;
-    }
-    .category-curated-section .category-section-heading {
-      margin-bottom: 15px;
-    }
-    .category-curated-section .curated-h-cards-stack {
-      gap: 17px;
-    }
-    .category-curated-section .category-resource-row {
-      gap: 12px;
-      padding: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.075);
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.015);
-      box-shadow: none;
-    }
-    .category-curated-section .h-thumb-wrap {
-      flex: 0 0 42%;
-      width: 42%;
-      max-width: none;
-      aspect-ratio: 16 / 9;
-      border-radius: 7px;
-    }
-    .category-curated-section .h-content {
-      padding: 4px 6px;
-    }
-    .category-curated-section .h-title {
-      font-size: 15px;
-      line-height: 1.3;
-      margin-bottom: 0;
-      -webkit-line-clamp: 2;
-    }
-  }
-
-
-  /* Category landing results: match the new unboxed category rows used on the library page.
-     Search-result styling remains on its original capsule + card presentation. */
-  .flat-library-view.is-category-view .flat-heading-capsule-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    margin: 0 0 20px;
-  }
-  .flat-library-view.is-category-view .flat-view-title {
-    display: block;
-    margin: 0;
-    color: #FFFFFF;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: clamp(22px, 3.4vw, 28px);
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-  }
-  .flat-library-view.is-category-view .flat-view-title[hidden] {
-    display: none !important;
-  }
-  .flat-library-view.is-category-view .section-subcopy {
-    margin: 0;
-    color: #9298A4;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: 14px;
-    line-height: 1.55;
-  }
-  .flat-library-view.is-category-view #flat-view-subcopy[hidden] {
-    display: none !important;
-  }
-  .flat-library-view.is-category-view .resources-list {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-  .flat-library-view.is-category-view .resource-card-horizontal {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 14px;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    overflow: visible;
-    text-decoration: none;
-    transition: opacity 0.18s ease;
-  }
-  .flat-library-view.is-category-view .resource-card-horizontal:hover {
-    transform: none;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-    opacity: 0.88;
-  }
-  .flat-library-view.is-category-view .h-thumb-wrap {
-    flex: 0 0 42%;
-    width: 42%;
-    max-width: 300px;
-    aspect-ratio: 16 / 9;
-    border: 0;
-    border-radius: 8px;
-    background: #090B10;
-    overflow: hidden;
-  }
-  .flat-library-view.is-category-view .h-content {
-    flex: 1 1 auto;
-    min-width: 0;
-    padding: 8px 14px;
-    box-sizing: border-box;
-  }
-  .flat-library-view.is-category-view .h-title {
-    margin: 0 0 5px;
-    color: #F5F5F5;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: 15px;
-    font-weight: 650;
-    line-height: 1.32;
-    letter-spacing: -0.01em;
-    -webkit-line-clamp: 2;
-  }
-  .flat-library-view.is-category-view .h-desc {
-    margin: 0;
-    color: #9298A4;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: 12.5px;
-    line-height: 1.4;
-    -webkit-line-clamp: 2;
-  }
-  :global([data-theme="light"]) .flat-library-view.is-category-view .flat-view-title,
-  :global(html.light-theme) .flat-library-view.is-category-view .flat-view-title,
-  :global([data-theme="light"]) .flat-library-view.is-category-view .h-title,
-  :global(html.light-theme) .flat-library-view.is-category-view .h-title {
-    color: #0F172A;
-  }
-  :global([data-theme="light"]) .flat-library-view.is-category-view .section-subcopy,
-  :global(html.light-theme) .flat-library-view.is-category-view .section-subcopy,
-  :global([data-theme="light"]) .flat-library-view.is-category-view .h-desc,
-  :global(html.light-theme) .flat-library-view.is-category-view .h-desc {
-    color: #64748B;
-  }
-  @media (max-width: 640px) {
-    .flat-library-view.is-category-view .flat-heading-capsule-wrap {
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .flat-library-view.is-category-view .flat-view-title {
-      font-size: 22px;
-    }
-    .flat-library-view.is-category-view .section-subcopy {
-      font-size: 13.5px;
-      line-height: 1.5;
-    }
-    .flat-library-view.is-category-view .resources-list {
-      gap: 17px;
-    }
-    .flat-library-view.is-category-view .resource-card-horizontal {
-      gap: 12px;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-    }
-    .flat-library-view.is-category-view .h-thumb-wrap {
-      flex: 0 0 42%;
-      width: 42%;
-      max-width: none;
-      aspect-ratio: 16 / 9;
-      border-radius: 7px;
-    }
-    .flat-library-view.is-category-view .h-content {
-      padding: 8px 12px;
-    }
-    .flat-library-view.is-category-view .h-title {
-      font-size: 15px;
-      line-height: 1.3;
-      margin-bottom: 0;
-    }
-  }
-
-
-  /* Recent section: use the homepage's exact heading, carousel and card system.
-     This is scoped only to Recent; category sections below remain untouched. */
-  .recent-curated-section {
-    width: min(var(--max, 1180px), calc(100vw - 48px));
-    position: relative;
-    left: 50%;
-    transform: translateX(-50%);
-    margin: 0 0 32px;
-  }
-
-  .recent-curated-section .recent-works-header {
-    display: flex;
-    align-items: center;
-    margin-bottom: 18px;
-  }
-
-  .recent-curated-section .recent-works-header-link,
-  .recent-curated-section .recent-works-header-link:hover,
-  .recent-curated-section .recent-works-header-link:hover .recent-works-chevron {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: #F5F5F5;
-    text-decoration: none;
-    transition: none;
-  }
-
-  .recent-curated-section .recent-works-title {
-    margin: 0;
-    color: #F5F5F5;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: clamp(20px, 3.2vw, 25px);
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-  }
-
-  .recent-curated-section .recent-works-chevron {
-    display: block;
-    width: 16px;
-    height: 24px;
-    flex: 0 0 16px;
-    color: currentColor;
-    opacity: 0.58;
-    align-self: center;
-    transform: translateY(1px);
-    transition: none;
-  }
-
-  .recent-curated-section .recent-scroll-wrapper {
-    display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    gap: 20px;
-    width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 4px 2px 12px;
-    scroll-snap-type: x mandatory;
-    scroll-padding-left: 2px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-
-  .recent-curated-section .recent-scroll-wrapper::-webkit-scrollbar {
-    display: none;
-  }
-
-  .recent-curated-section .recent-resource-card,
-  .recent-curated-section .recent-resource-card:hover,
-  .recent-curated-section .recent-resource-card:active,
-  .recent-curated-section .recent-resource-card:focus {
-    flex: 0 0 calc((100% - 40px) / 3.25);
-    min-width: 280px;
-    max-width: 380px;
-    display: flex;
-    flex-direction: column;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    color: inherit;
-    text-decoration: none;
-    scroll-snap-align: start;
-    transform: none;
-    transition: none;
-  }
-
-  .recent-curated-section .recent-resource-thumb-wrap {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    border: 0;
-    border-radius: 12px;
-    background: #04070D;
-  }
-
-  .recent-curated-section .recent-resource-thumb-img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: none;
-  }
-
-  .recent-curated-section .recent-resource-card-body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    padding-top: 12px;
-  }
-
-  .recent-curated-section .recent-resource-meta-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    width: 100%;
-    margin-bottom: 7px;
-  }
-
-  .recent-curated-section .recent-resource-meta-category {
-    color: #9298A4;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    padding: 0;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.07em;
-    line-height: 1.2;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .recent-curated-section .recent-resource-meta-date {
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 5px;
-    color: #9298A4;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
-    font-weight: 500;
-    line-height: 1.2;
-    white-space: nowrap;
-  }
-
-  .recent-curated-section .recent-resource-meta-calendar {
-    display: block;
-    width: 14px;
-    height: 14px;
-    flex: 0 0 14px;
-    color: currentColor;
-  }
-
-  .recent-curated-section .recent-resource-card-title,
-  .recent-curated-section .recent-resource-card:hover .recent-resource-card-title {
-    margin: 0;
-    color: #F5F5F5;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.38;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    transition: none;
-  }
-
-  :global([data-theme="light"]) .recent-curated-section .recent-works-header-link,
-  :global(html.light-theme) .recent-curated-section .recent-works-header-link,
-  :global([data-theme="light"]) .recent-curated-section .recent-works-header-link:hover,
-  :global(html.light-theme) .recent-curated-section .recent-works-header-link:hover,
-  :global([data-theme="light"]) .recent-curated-section .recent-works-title,
-  :global(html.light-theme) .recent-curated-section .recent-works-title,
-  :global([data-theme="light"]) .recent-curated-section .recent-resource-card-title,
-  :global(html.light-theme) .recent-curated-section .recent-resource-card-title,
-  :global([data-theme="light"]) .recent-curated-section .recent-resource-card:hover .recent-resource-card-title,
-  :global(html.light-theme) .recent-curated-section .recent-resource-card:hover .recent-resource-card-title {
-    color: #0F172A;
-  }
-
-  :global([data-theme="light"]) .recent-curated-section .recent-resource-meta-category,
-  :global(html.light-theme) .recent-curated-section .recent-resource-meta-category,
-  :global([data-theme="light"]) .recent-curated-section .recent-resource-meta-date,
-  :global(html.light-theme) .recent-curated-section .recent-resource-meta-date {
-    color: #64748B;
-  }
-
-  :global([data-theme="light"]) .recent-curated-section .recent-resource-thumb-wrap,
-  :global(html.light-theme) .recent-curated-section .recent-resource-thumb-wrap {
-    background: #F1F5F9;
-  }
-
-  @media (max-width: 640px) {
-    .recent-curated-section {
-      width: calc(100vw - 32px);
-      margin-bottom: 24px;
-    }
-
-    .recent-curated-section .recent-works-header {
-      margin-bottom: 18px;
-    }
-
-    .recent-curated-section .recent-scroll-wrapper {
-      gap: 14px;
-      padding: 4px 2px 8px;
-      scroll-padding-left: 2px;
-    }
-
-    .recent-curated-section .recent-resource-card,
-    .recent-curated-section .recent-resource-card:hover,
-    .recent-curated-section .recent-resource-card:active,
-    .recent-curated-section .recent-resource-card:focus {
-      flex: 0 0 84vw;
-      width: 84vw;
-      min-width: 260px;
-      max-width: 360px;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-    }
-
-    .recent-curated-section .recent-resource-thumb-wrap {
-      border-radius: 12px;
-    }
-
-    .recent-curated-section .recent-resource-card-body {
-      padding-top: 12px;
-    }
-
-    .recent-curated-section .recent-resource-meta-row {
-      margin-bottom: 7px;
-    }
-
-    .recent-curated-section .recent-resource-card-title {
-      font-size: 15px;
-      line-height: 1.38;
-    }
-  }
-
-
-
-  /* FINAL OVERRIDE: remove inherited card frames from every Recent carousel slide. */
-  .curated-library-view .recent-curated-section .recent-resource-card,
-  .curated-library-view .recent-curated-section .recent-resource-card:hover,
-  .curated-library-view .recent-curated-section .recent-resource-card:active,
-  .curated-library-view .recent-curated-section .recent-resource-card:focus,
-  .curated-library-view .recent-curated-section .recent-resource-card:focus-visible {
-    border: 0 !important;
-    outline: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-  }
-  .curated-library-view .recent-curated-section .recent-resource-thumb-wrap {
-    border: 0 !important;
-    outline: 0 !important;
-    border-radius: 12px !important;
-    box-shadow: none !important;
-  }
-  .curated-library-view .recent-curated-section .recent-scroll-wrapper {
-    border: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-
-  /* One date treatment throughout Explore: calendar first, date second. */
-  .curated-library-view .recent-resource-meta-date,
-  .curated-library-view .h-meta-date,
-  .curated-library-view .category-row-meta .h-meta-date {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 5px !important;
-    color: #9298A4 !important;
-    font-family: 'JetBrains Mono', monospace !important;
-    font-size: 10.5px !important;
-    font-weight: 500 !important;
-    line-height: 1.2 !important;
-    white-space: nowrap !important;
-  }
-  .curated-library-view .recent-resource-meta-calendar,
-  .curated-library-view .h-meta-calendar-icon {
-    display: block !important;
-    width: 14px !important;
-    height: 14px !important;
-    flex: 0 0 14px !important;
-    color: #9298A4 !important;
-  }
-  :global([data-theme="light"]) .curated-library-view .recent-resource-meta-date,
-  :global(html.light-theme) .curated-library-view .recent-resource-meta-date,
-  :global([data-theme="light"]) .curated-library-view .h-meta-date,
-  :global(html.light-theme) .curated-library-view .h-meta-date {
-    color: #64748B !important;
-  }
-  :global([data-theme="light"]) .curated-library-view .recent-resource-meta-calendar,
-  :global(html.light-theme) .curated-library-view .recent-resource-meta-calendar,
-  :global([data-theme="light"]) .curated-library-view .h-meta-calendar-icon,
-  :global(html.light-theme) .curated-library-view .h-meta-calendar-icon {
-    color: #64748B !important;
-  }
-
-  /* Match the homepage Recent slide size on mobile.
-     The older 84vw rule made Explore cards noticeably wider. */
-  @media (max-width: 640px) {
-    .curated-library-view .recent-curated-section .recent-scroll-wrapper {
-      gap: 18px !important;
-      padding: 3px 1px 8px !important;
-      scroll-padding-left: 1px !important;
-    }
-
-    .curated-library-view .recent-curated-section .recent-resource-card,
-    .curated-library-view .recent-curated-section .recent-resource-card:hover,
-    .curated-library-view .recent-curated-section .recent-resource-card:active,
-    .curated-library-view .recent-curated-section .recent-resource-card:focus {
-      flex: 0 0 72% !important;
-      width: 72% !important;
-      min-width: 0 !important;
-      max-width: 380px !important;
-      padding: 0 !important;
-      border: 0 !important;
-      border-radius: 0 !important;
-      background: transparent !important;
-      box-shadow: none !important;
-    }
-
-    .curated-library-view .recent-curated-section .recent-resource-card-body {
-      padding: 10px 0 2px !important;
-    }
-
-    .curated-library-view .recent-curated-section .recent-resource-card-title {
-      font-size: 15px !important;
-      line-height: 1.38 !important;
-      -webkit-line-clamp: 2 !important;
-    }
-  }
-
-
-  /* Recent-to-category divider: use the same width, tone and balanced spacing
-     as the divider on resource detail pages. */
-  .curated-library-view .recent-section-divider {
-    display: block;
-    position: relative;
-    left: 50%;
-    width: 100vw;
-    height: 1px;
-    margin: 24px 0 24px -50vw;
-    box-sizing: border-box;
-    background: rgba(255, 255, 255, 0.08);
-  }
-  :global([data-theme="light"]) .curated-library-view .recent-section-divider,
-  :global(html.light-theme) .curated-library-view .recent-section-divider {
-    background: rgba(15, 23, 42, 0.10);
-  }
-
-  /* Category slides keep their existing horizontal layout and dimensions.
-     Remove only the visible card frame and align metadata with the site-wide date style. */
-  .curated-library-view .category-curated-section .category-resource-row,
-  .curated-library-view .category-curated-section .category-resource-row:hover,
-  .curated-library-view .category-curated-section .category-resource-row:active {
-    border: 0 !important;
-    box-shadow: none !important;
-  }
-
-  .curated-library-view .category-curated-section .category-section-heading {
-    margin-bottom: 16px;
-  }
-  .curated-library-view .category-curated-section .recent-works-title,
-  .curated-library-view .category-curated-section .category-heading-link {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: clamp(20px, 3.2vw, 25px);
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-  }
-
-  .curated-library-view .category-curated-section .category-row-meta .h-meta-date {
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 5px;
-    color: #9298A4;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: 0;
-    white-space: nowrap;
-  }
-  .curated-library-view .category-curated-section .category-row-meta .h-meta-calendar-icon {
-    display: block;
-    flex: 0 0 14px;
-    width: 14px;
-    height: 14px;
-    color: #7E8492;
-  }
-  .curated-library-view .category-curated-section .h-title {
-    margin-top: 0;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
-  }
-  :global([data-theme="light"]) .curated-library-view .category-curated-section .category-row-meta .h-meta-date,
-  :global(html.light-theme) .curated-library-view .category-curated-section .category-row-meta .h-meta-date {
-    color: #64748B;
-  }
-  :global([data-theme="light"]) .curated-library-view .category-curated-section .category-row-meta .h-meta-calendar-icon,
-  :global(html.light-theme) .curated-library-view .category-curated-section .category-row-meta .h-meta-calendar-icon {
-    color: #64748B;
-  }
-
-
-
-  /* Shared resource metadata standard — matched to Author resource rows. */
-  .curated-library-view .recent-resource-meta-category,
-  .curated-library-view .h-meta-category {
-    color: #AEB7C4 !important;
-    background: transparent !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-    font-family: 'JetBrains Mono', monospace !important;
-    font-size: 9.5px !important;
-    font-weight: 600 !important;
-    line-height: 1.2 !important;
-    letter-spacing: 0.05em !important;
-    text-transform: uppercase !important;
-    white-space: nowrap !important;
-  }
-  .curated-library-view .recent-resource-meta-date,
-  .curated-library-view .h-meta-date,
-  .curated-library-view .category-row-meta .h-meta-date {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 5px !important;
-    color: #AEB7C4 !important;
-    font-family: 'JetBrains Mono', monospace !important;
-    font: 500 10.5px/1.2 'JetBrains Mono', monospace !important;
-    letter-spacing: 0 !important;
-    white-space: nowrap !important;
-  }
-  .curated-library-view .recent-resource-meta-calendar,
-  .curated-library-view .h-meta-calendar-icon {
-    display: block !important;
-    width: 14px !important;
-    height: 14px !important;
-    flex: 0 0 14px !important;
-    color: #AEB7C4 !important;
-  }
-  :global([data-theme="light"]) .curated-library-view .recent-resource-meta-category,
-  :global(html.light-theme) .curated-library-view .recent-resource-meta-category,
-  :global([data-theme="light"]) .curated-library-view .h-meta-category,
-  :global(html.light-theme) .curated-library-view .h-meta-category,
-  :global([data-theme="light"]) .curated-library-view .recent-resource-meta-date,
-  :global(html.light-theme) .curated-library-view .recent-resource-meta-date,
-  :global([data-theme="light"]) .curated-library-view .h-meta-date,
-  :global(html.light-theme) .curated-library-view .h-meta-date,
-  :global([data-theme="light"]) .curated-library-view .recent-resource-meta-calendar,
-  :global(html.light-theme) .curated-library-view .recent-resource-meta-calendar,
-  :global([data-theme="light"]) .curated-library-view .h-meta-calendar-icon,
-  :global(html.light-theme) .curated-library-view .h-meta-calendar-icon {
-    color: #64748B !important;
-  }
-
-  /* Match Author Home category resource cards: no redundant category label.
-     The enclosing section already identifies the category; show only the date above the title. */
-  .curated-library-view .category-curated-section .category-row-meta {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    flex-wrap: nowrap !important;
-    gap: 8px !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    margin: 0 0 6px !important;
-  }
-  .curated-library-view .category-curated-section .h-meta-date {
-    display: inline-flex !important;
-    flex: 0 0 auto !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    gap: 5px !important;
-    color: #9298A4 !important;
-    font: 500 10.5px/1.2 'JetBrains Mono', monospace !important;
-    letter-spacing: 0 !important;
-    white-space: nowrap !important;
-  }
-  .curated-library-view .category-curated-section .h-meta-calendar-icon {
-    display: block !important;
-    flex: 0 0 14px !important;
-    width: 14px !important;
-    height: 14px !important;
-    color: #7E8492 !important;
-  }
-  .curated-library-view .category-curated-section .h-title {
-    display: -webkit-box !important;
-    margin: 0 0 5px !important;
-    overflow: hidden !important;
-    color: var(--sf-page-heading, #F5F5F5) !important;
-    font: 600 13.5px/1.35 'Plus Jakarta Sans', system-ui, sans-serif !important;
-    letter-spacing: -.01em !important;
-    -webkit-box-orient: vertical !important;
-    -webkit-line-clamp: 2 !important;
-  }
-  :global([data-theme="light"]) .curated-library-view .category-curated-section .h-meta-date,
-  :global(html.light-theme) .curated-library-view .category-curated-section .h-meta-date { color: #64748B !important; }
-  :global([data-theme="light"]) .curated-library-view .category-curated-section .h-meta-calendar-icon,
-  :global(html.light-theme) .curated-library-view .category-curated-section .h-meta-calendar-icon { color: #64748B !important; }
-  :global([data-theme="light"]) .curated-library-view .category-curated-section .h-title,
-  :global(html.light-theme) .curated-library-view .category-curated-section .h-title { color: #0F172A !important; }
-  @media (max-width: 640px) {
-    .curated-library-view .category-curated-section .category-row-meta { gap: 5px !important; margin-bottom: 5px !important; }
-    .curated-library-view .category-curated-section .h-title { margin-bottom: 0 !important; font-size: 13.5px !important; line-height: 1.35 !important; }
-  }
-
-  /* FINAL Author Home parity for Explore Resources category sections.
-     Keep this scoped to Explore Resources; do not alter AuthorChannelPage. */
-  .curated-library-view .category-curated-section {
-    margin: 0 !important;
-    padding: 24px 0 !important;
-    border: 0 !important;
-    border-bottom: 1px solid var(--sf-page-border, rgba(255,255,255,.08)) !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-  .curated-library-view .category-curated-section .category-section-heading {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    margin: 0 0 15px !important;
-    padding: 0 !important;
-    background: transparent !important;
-  }
-  .curated-library-view .category-curated-section .recent-works-title,
-  .curated-library-view .category-curated-section .category-heading-link {
-    margin: 0 !important;
-    color: var(--sf-page-heading, #F5F5F5) !important;
-    font: 700 clamp(18px, 2.5vw, 21px)/1.25 'Plus Jakarta Sans', system-ui, sans-serif !important;
-    letter-spacing: -.015em !important;
-    background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
-  }
-  .curated-library-view .category-curated-section .curated-h-cards-stack {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 18px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: transparent !important;
-  }
-  .curated-library-view .category-curated-section .category-resource-row,
-  .curated-library-view .category-curated-section .category-resource-row:hover,
-  .curated-library-view .category-curated-section .category-resource-row:active,
-  .curated-library-view .category-curated-section .category-resource-row:focus {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    gap: 14px !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    transform: none !important;
-    color: var(--sf-page-heading, #F5F5F5) !important;
-    text-decoration: none !important;
-  }
-  .curated-library-view .category-curated-section .category-resource-row:hover { opacity: .92 !important; }
-  .curated-library-view .category-curated-section .h-thumb-wrap {
-    flex: 0 0 42% !important;
-    width: 42% !important;
-    max-width: 300px !important;
-    aspect-ratio: 16 / 9 !important;
-    border: 0 !important;
-    border-radius: 7px !important;
-    background: #090B10 !important;
-    overflow: hidden !important;
-  }
-  .curated-library-view .category-curated-section .h-thumb-img {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-  }
-  .curated-library-view .category-curated-section .h-content {
-    display: flex !important;
-    flex: 1 1 auto !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    min-width: 0 !important;
-    padding: 0 4px !important;
-    background: transparent !important;
-    box-sizing: border-box !important;
-  }
-  .curated-library-view .category-curated-section .category-row-meta {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    flex-wrap: nowrap !important;
-    gap: 8px !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    margin: 0 0 6px !important;
-    padding: 0 !important;
-    background: transparent !important;
-  }
-  .curated-library-view .category-curated-section .h-meta-date {
-    display: inline-flex !important;
-    flex: 0 0 auto !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    gap: 5px !important;
-    color: #9298A4 !important;
-    font: 500 10.5px/1.2 'JetBrains Mono', monospace !important;
-    letter-spacing: 0 !important;
-    white-space: nowrap !important;
-  }
-  .curated-library-view .category-curated-section .h-meta-calendar-icon {
-    display: block !important;
-    flex: 0 0 14px !important;
-    width: 14px !important;
-    height: 14px !important;
-    color: #7E8492 !important;
-  }
-  .curated-library-view .category-curated-section .h-title {
-    display: -webkit-box !important;
-    margin: 0 0 5px !important;
-    overflow: hidden !important;
-    color: var(--sf-page-heading, #F5F5F5) !important;
-    font: 600 13.5px/1.35 'Plus Jakarta Sans', system-ui, sans-serif !important;
-    letter-spacing: -.01em !important;
-    -webkit-box-orient: vertical !important;
-    -webkit-line-clamp: 2 !important;
-  }
-  :global([data-theme="light"]) .curated-library-view .category-curated-section,
-  :global(html.light-theme) .curated-library-view .category-curated-section {
-    background: transparent !important;
-  }
-  :global([data-theme="light"]) .curated-library-view .category-curated-section .recent-works-title,
-  :global(html.light-theme) .curated-library-view .category-curated-section .recent-works-title,
-  :global([data-theme="light"]) .curated-library-view .category-curated-section .category-heading-link,
-  :global(html.light-theme) .curated-library-view .category-curated-section .category-heading-link,
-  :global([data-theme="light"]) .curated-library-view .category-curated-section .h-title,
-  :global(html.light-theme) .curated-library-view .category-curated-section .h-title {
-    color: #0F172A !important;
-  }
-  :global([data-theme="light"]) .curated-library-view .category-curated-section .h-meta-date,
-  :global(html.light-theme) .curated-library-view .category-curated-section .h-meta-date,
-  :global([data-theme="light"]) .curated-library-view .category-curated-section .h-meta-calendar-icon,
-  :global(html.light-theme) .curated-library-view .category-curated-section .h-meta-calendar-icon {
-    color: #64748B !important;
-  }
-  @media (max-width: 640px) {
-    .curated-library-view .category-curated-section { padding: 20px 0 !important; }
-    .curated-library-view .category-curated-section .category-section-heading { margin-bottom: 15px !important; }
-    .curated-library-view .category-curated-section .curated-h-cards-stack { gap: 18px !important; }
-    .curated-library-view .category-curated-section .category-resource-row,
-    .curated-library-view .category-curated-section .category-resource-row:hover,
-    .curated-library-view .category-curated-section .category-resource-row:active,
-    .curated-library-view .category-curated-section .category-resource-row:focus { gap: 12px !important; }
-    .curated-library-view .category-curated-section .h-thumb-wrap {
-      flex-basis: 42% !important;
-      width: 42% !important;
-      max-width: none !important;
-      border-radius: 7px !important;
-    }
-    .curated-library-view .category-curated-section .h-content { padding: 0 4px !important; }
-    .curated-library-view .category-curated-section .category-row-meta { margin-bottom: 5px !important; }
-    .curated-library-view .category-curated-section .h-title { margin-bottom: 0 !important; }
-  }
-
-  /* Match the Author Home section rhythm around the Recent/category boundary.
-     Keep the Recent carousel content unchanged; remove stacked outer margins. */
-  .curated-library-view .recent-curated-section {
-    margin: 0 !important;
-    padding: 0 0 26px !important;
-  }
-  .curated-library-view .recent-curated-section .recent-scroll-wrapper {
-    padding-bottom: 8px !important;
-  }
-  .curated-library-view .recent-section-divider {
-    margin: 0 0 0 -50vw !important;
-  }
-  .curated-library-view .category-curated-section:first-of-type {
-    padding-top: 24px !important;
-  }
-  @media (max-width: 640px) {
-    .curated-library-view .recent-curated-section {
-      padding-bottom: 21px !important;
-    }
-    .curated-library-view .recent-curated-section .recent-scroll-wrapper {
-      padding-bottom: 8px !important;
-    }
-    .curated-library-view .category-curated-section:first-of-type {
-      padding-top: 20px !important;
-    }
-  }
-
-
-  /* Force the resource date to begin at the left edge, like Author Home. */
-  .curated-library-view .category-curated-section .category-row-meta {
-    display: flex !important;
-    justify-content: flex-start !important;
-    align-self: stretch !important;
-    text-align: left !important;
-    width: 100% !important;
-  }
-  .curated-library-view .category-curated-section .category-row-meta .h-meta-date {
-    margin: 0 auto 0 0 !important;
-    justify-content: flex-start !important;
-    text-align: left !important;
-  }
-
-
-  /* Match Author Home's top-aligned resource copy, not vertically centered cards. */
-  .curated-library-view .category-curated-section .category-resource-row {
-    align-items: flex-start !important;
-  }
-  .curated-library-view .category-curated-section .h-content {
-    align-items: stretch !important;
-    justify-content: flex-start !important;
-    align-self: flex-start !important;
-    padding-top: 2px !important;
-  }
-  .curated-library-view .category-curated-section .category-row-meta {
-    justify-content: flex-start !important;
-    align-items: flex-start !important;
-    text-align: left !important;
-    margin: 0 0 5px !important;
-  }
-  .curated-library-view .category-curated-section .category-row-meta .h-meta-date {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    margin: 0 !important;
-    text-align: left !important;
-  }
-  .curated-library-view .category-curated-section .h-title {
-    align-self: stretch !important;
-    text-align: left !important;
-    margin: 0 !important;
-  }
-  @media (max-width: 640px) {
-    .curated-library-view .category-curated-section .h-content {
-      padding-top: 2px !important;
-    }
-  }
-
-
-  /* Exact Author Home date and calendar treatment for Explore category rows. */
-  .curated-library-view .category-curated-section .category-row-meta .h-meta-date {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 5px !important;
-    color: #AEB7C4 !important;
-    font-family: 'JetBrains Mono', monospace !important;
-    font: 500 10.5px/1.2 'JetBrains Mono', monospace !important;
-    letter-spacing: 0 !important;
-    white-space: nowrap !important;
-    text-transform: none !important;
-  }
-  .curated-library-view .category-curated-section .category-row-meta .h-meta-calendar-icon {
-    display: block !important;
-    flex: 0 0 14px !important;
-    width: 14px !important;
-    height: 14px !important;
-    color: #AEB7C4 !important;
-    opacity: 1 !important;
-  }
-  :global([data-theme="light"]) .curated-library-view .category-curated-section .category-row-meta .h-meta-date,
-  :global(html.light-theme) .curated-library-view .category-curated-section .category-row-meta .h-meta-date,
-  :global([data-theme="light"]) .curated-library-view .category-curated-section .category-row-meta .h-meta-calendar-icon,
-  :global(html.light-theme) .curated-library-view .category-curated-section .category-row-meta .h-meta-calendar-icon {
-    color: #64748B !important;
-  }
-
-</style>
+</RedesignLayout>
 
 <script>
-  // CLIENT-SIDE SEARCH, FILTER & SORT CONTROLLER (TWO-STATE DRAFT / SAVED MODEL)
-  const searchInput = document.getElementById('resource-search-input') as HTMLInputElement | null;
-  const searchSubmitBtn = document.getElementById('search-submit-btn') as HTMLButtonElement | null;
-  const filterToggleBtn = document.getElementById('filter-toggle-btn') as HTMLButtonElement | null;
-  const filterDialog = document.getElementById('filter-dialog') as HTMLElement | null;
-  const filterDialogCloseBtn = document.getElementById('filter-dialog-close-btn') as HTMLButtonElement | null;
-  const filterChipOptions = Array.from(document.querySelectorAll('.filter-chip-option')) as HTMLButtonElement[];
-  const sortOptionBtns = Array.from(document.querySelectorAll('.sort-option-btn')) as HTMLButtonElement[];
-  const filterResetActionBtn = document.getElementById('filter-reset-action-btn') as HTMLButtonElement | null;
-  const filterApplyActionBtn = document.getElementById('filter-apply-action-btn') as HTMLButtonElement | null;
-
-  const categoryToggleButtons = Array.from(document.querySelectorAll('[data-category-toggle]')) as HTMLButtonElement[];
-  const emptyResetBtn = document.getElementById('empty-reset-btn') as HTMLButtonElement | null;
-  const emptySearchState = document.getElementById('empty-search-state') as HTMLElement | null;
-  const emptyStateTitle = document.getElementById('empty-state-title') as HTMLElement | null;
-  const emptyStateDesc = document.getElementById('empty-state-desc') as HTMLElement | null;
-  const emptyResetBtnLabel = emptyResetBtn;
-  const resourcesGrid = document.getElementById('resources-grid') as HTMLElement | null;
-  const curatedLibraryView = document.getElementById('curated-library-view') as HTMLElement | null;
-  const flatLibraryView = document.getElementById('flat-library-view') as HTMLElement | null;
-  const resourceResultsHint = document.getElementById('resource-results-hint') as HTMLElement | null;
-  const resourceResultsDivider = document.getElementById('resource-results-divider') as HTMLElement | null;
-
-  const cardElements = Array.from(document.querySelectorAll('#flat-library-view .resource-card')) as HTMLElement[];
-  const searchableTargets = Array.from(document.querySelectorAll('.searchable-target')) as HTMLElement[];
-
-  // Store original text for search highlighting
-  searchableTargets.forEach((el) => {
-    el.dataset.original = el.textContent || '';
-  });
-
-  // Homepage learning-domain links map to the existing resource categories.
-  // Keep this mapping aligned with the five homepage skill-area cards.
-  const CATEGORY_GROUPS: Record<string, string[]> = {
-    'ai & technology': ['ai image', 'ai video', 'prompt systems', 'prompt engineering', 'ai tools'],
-    'automation': ['ai automation', 'creative workflows', 'workflows', 'automation'],
-    'content creation & editing': ['content creation', 'video editing', 'video editing & motion', 'content creation & visuals', 'social media'],
-    'design & templates': ['design', 'templates', 'graphic design', 'poster design', 'thumbnails'],
-    'digital productivity': ['productivity', 'digital productivity', 'digital tools']
-  };
-
-  // 1. SAVED / APPLIED STATE (Controls the actual resource listing)
-  const urlParams = new URLSearchParams(window.location.search);
-  let savedCategory = urlParams.get('category') || 'all';
-  let savedSort = urlParams.get('sort') || 'newest';
-  let activeQuery = urlParams.get('q') || '';
-
-  // 2. TEMPORARY / DRAFT STATE (Modified only while filter panel is open until Apply)
-  let draftCategory = savedCategory;
-  let draftSort = savedSort;
-
-  // Apply initial values to controls
-  if (searchInput && activeQuery) {
-    searchInput.value = activeQuery;
+  interface CatalogItem {
+    slug: string;
+    href: string;
+    title: string;
+    categoryKey: string;
+    categoryLabel: string;
+    dateLabel: string;
+    dateIso: string;
+    timestamp: number;
+    thumbnail: string;
+    srcset: string;
+    alt: string;
+    searchBlob: string;
   }
 
-  // Update visual state on filter icon for SAVED/APPLIED state only (NO separate dot)
-  const syncSavedFilterIcon = () => {
-    const isSavedNonDefault = savedCategory.toLowerCase() !== 'all' || savedSort !== 'newest';
-    if (filterToggleBtn) {
-      filterToggleBtn.classList.toggle('is-active', isSavedNonDefault);
-    }
-  };
+  interface PopulatedCategoryInfo {
+    key: string;
+    label: string;
+    aliases: string[];
+    count: number;
+  }
 
-  // Sync Draft UI selections inside the open panel and evaluate Apply/Reset button states
-  const syncDialogDraftUI = () => {
-    // 1. Category selection chips
-    filterChipOptions.forEach((opt) => {
-      const cat = opt.dataset.category || 'all';
-      const isSelected = cat.toLowerCase() === draftCategory.toLowerCase();
-      opt.classList.toggle('is-selected', isSelected);
-      opt.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-    });
+  interface KnownCategoryInfo {
+    key: string;
+    label: string;
+    aliases: string[];
+  }
 
-    // 2. Sort option buttons
-    sortOptionBtns.forEach((opt) => {
-      const sort = opt.dataset.sort || 'newest';
-      const isSelected = sort === draftSort;
-      opt.classList.toggle('is-selected', isSelected);
-      opt.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-    });
+  interface LibraryPayload {
+    items: CatalogItem[];
+    categories: PopulatedCategoryInfo[];
+    knownCategories: KnownCategoryInfo[];
+  }
 
-    // 3. APPLY BUTTON: Enabled and glowing ONLY when draft differs from saved state
-    const isDraftChanged = (draftCategory.toLowerCase() !== savedCategory.toLowerCase()) || (draftSort !== savedSort);
-    if (filterApplyActionBtn) {
-      filterApplyActionBtn.disabled = !isDraftChanged;
-    }
+  const root = document.querySelector<HTMLElement>('[data-rp-library]');
+  const payloadEl = document.getElementById('lib-catalog-data');
 
-    // 4. RESET BUTTON: Enabled when draft is non-default (i.e. not 'all' + 'newest')
-    const isDraftNonDefault = (draftCategory.toLowerCase() !== 'all') || (draftSort !== 'newest');
-    if (filterResetActionBtn) {
-      filterResetActionBtn.disabled = !isDraftNonDefault;
-    }
-  };
+  if (root && payloadEl && root.dataset.initialized !== 'true') {
+    root.dataset.initialized = 'true';
 
-  // Open Filter Dialog (Always loads current SAVED state as starting draft)
-  const openFilterDialog = () => {
-    if (!filterDialog) return;
-    draftCategory = savedCategory;
-    draftSort = savedSort;
-    syncDialogDraftUI();
-
-    filterDialog.hidden = false;
-    filterToggleBtn?.setAttribute('aria-expanded', 'true');
-
-  };
-
-  // Close Filter Dialog (Discards uncommitted draft changes)
-  const closeFilterDialog = () => {
-    if (!filterDialog) return;
-    // Discard any unsaved draft modifications
-    draftCategory = savedCategory;
-    draftSort = savedSort;
-    syncDialogDraftUI();
-
-    filterDialog.hidden = true;
-    filterToggleBtn?.setAttribute('aria-expanded', 'false');
-  };
-
-  filterToggleBtn?.addEventListener('click', () => {
-    if (filterDialog?.hidden) {
-      openFilterDialog();
-    } else {
-      closeFilterDialog();
-    }
-  });
-
-  filterDialogCloseBtn?.addEventListener('click', closeFilterDialog);
-
-  document.addEventListener('click', (event) => {
-    const target = event.target as Node | null;
-    if (
-      filterDialog &&
-      !filterDialog.hidden &&
-      target &&
-      !filterDialog.contains(target) &&
-      !filterToggleBtn?.contains(target)
-    ) {
-      closeFilterDialog();
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && filterDialog && !filterDialog.hidden) {
-      closeFilterDialog();
-    }
-  });
-
-  // DRAFT CHANGE: Selecting category chip changes only draft state (resource list NOT changed yet)
-  filterChipOptions.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      draftCategory = btn.dataset.category || 'all';
-      syncDialogDraftUI();
-    });
-  });
-
-  // DRAFT CHANGE: Selecting sort option changes only draft state (resource list NOT changed yet)
-  sortOptionBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      draftSort = btn.dataset.sort || 'newest';
-      syncDialogDraftUI();
-    });
-  });
-
-  // DRAFT RESET: Resets draft to default 'all' + 'newest' (User can then press Apply to commit)
-  filterResetActionBtn?.addEventListener('click', () => {
-    if (filterResetActionBtn.disabled) return;
-    draftCategory = 'all';
-    draftSort = 'newest';
-    syncDialogDraftUI();
-  });
-
-  // APPLY: Commits draft state to saved state, closes panel, and updates resource list
-  filterApplyActionBtn?.addEventListener('click', () => {
-    if (filterApplyActionBtn.disabled) return;
-    savedCategory = draftCategory;
-    savedSort = draftSort;
-
-    syncSavedFilterIcon();
-
-    // Close panel
-    filterDialog!.hidden = true;
-    filterToggleBtn?.setAttribute('aria-expanded', 'false');
-
-    updateLibrary();
-  });
-
-  // Escape special chars for RegExp
-  const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-  // Highlight matches in card titles & descriptions
-  const applyHighlights = (query: string) => {
-    const terms = query
-      .trim()
-      .split(/\s+/)
-      .filter((t) => t.length > 1)
-      .map(escapeRegex);
-
-    if (!terms.length) {
-      searchableTargets.forEach((el) => {
-        el.textContent = el.dataset.original || '';
-      });
-      return;
+    let payload: LibraryPayload = { items: [], categories: [], knownCategories: [] };
+    try {
+      payload = JSON.parse(payloadEl.textContent || '{}') as LibraryPayload;
+    } catch {
+      payload = { items: [], categories: [], knownCategories: [] };
     }
 
-    const regex = new RegExp(`(${terms.join('|')})`, 'gi');
+    const PAGE_SIZE = 12;
 
-    searchableTargets.forEach((el) => {
-      const original = el.dataset.original || '';
-      const parts = original.split(regex);
-      el.innerHTML = '';
-      parts.forEach((part) => {
-        if (regex.test(part)) {
-          const mark = document.createElement('mark');
-          mark.className = 'search-hl';
-          mark.textContent = part;
-          el.appendChild(mark);
-        } else {
-          el.appendChild(document.createTextNode(part));
-        }
-      });
-    });
-  };
+    const filterToggleBtn = root.querySelector<HTMLButtonElement>('#lib-filter-toggle');
+    const filterDot = root.querySelector<HTMLElement>('#lib-filter-dot');
+    const popover = root.querySelector<HTMLElement>('#lib-filter-popover');
+    const popoverResetBtn = root.querySelector<HTMLButtonElement>('#lib-popover-reset');
+    const popoverDoneBtn = root.querySelector<HTMLButtonElement>('#lib-popover-done');
+    const catOptionBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-lib-cat]'));
+    const sortOptionBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-lib-sort]'));
 
-  // Sort resources in DOM based on savedSort
-  const sortCards = (cards: HTMLElement[], sortType: string) => {
-    if (!resourcesGrid) return;
-    cards.sort((a, b) => {
-      if (sortType === 'oldest') {
-        const dateA = Number(a.dataset.date || 0);
-        const dateB = Number(b.dataset.date || 0);
-        return dateA - dateB;
+    const searchInput = root.querySelector<HTMLInputElement>('#lib-search-input');
+    const searchClearBtn = root.querySelector<HTMLButtonElement>('#lib-search-clear');
+
+    const activeStrip = root.querySelector<HTMLElement>('#lib-active-strip');
+    const activeChipsEl = root.querySelector<HTMLElement>('#lib-active-chips');
+    const resetAllBtn = root.querySelector<HTMLButtonElement>('#lib-reset-all');
+
+    const shelvesView = root.querySelector<HTMLElement>('#lib-shelves-view');
+    const gridView = root.querySelector<HTMLElement>('#lib-grid-view');
+    const backBtn = root.querySelector<HTMLButtonElement>('#lib-back-btn');
+    const fullHeading = root.querySelector<HTMLElement>('#lib-full-heading');
+    const fullCount = root.querySelector<HTMLElement>('#lib-full-count');
+    const verticalGrid = root.querySelector<HTMLElement>('#lib-vertical-grid');
+    const loadMoreWrap = root.querySelector<HTMLElement>('#lib-loadmore-wrap');
+    const loadMoreBtn = root.querySelector<HTMLButtonElement>('#lib-loadmore-btn');
+    const emptyState = root.querySelector<HTMLElement>('#lib-empty-state');
+    const emptyIcon = root.querySelector<HTMLElement>('#lib-empty-icon');
+    const emptyTitle = root.querySelector<HTMLElement>('#lib-empty-title');
+    const emptyDesc = root.querySelector<HTMLElement>('#lib-empty-desc');
+    const emptyResetBtn = root.querySelector<HTMLButtonElement>('#lib-empty-reset');
+
+    const seeAllBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-see-all]'));
+
+    let state = {
+      category: 'all',
+      categoryLabel: 'All Resources',
+      sort: 'newest' as 'newest' | 'oldest' | 'title',
+      query: '',
+      viewAll: false,
+      visibleLimit: PAGE_SIZE,
+    };
+
+    const resolveCategoryParam = (raw: string): { key: string; label: string } => {
+      const cleaned = raw.trim();
+      const lower = cleaned.toLowerCase();
+      if (!lower || lower === 'all') {
+        return { key: 'all', label: 'All Resources' };
       }
-      if (sortType === 'title') {
-        const titleA = a.dataset.title || '';
-        const titleB = b.dataset.title || '';
-        return titleA.localeCompare(titleB);
-      }
-      // default: newest
-      const dateA = Number(a.dataset.date || 0);
-      const dateB = Number(b.dataset.date || 0);
-      return dateB - dateA;
-    });
-
-    cards.forEach((card) => resourcesGrid.appendChild(card));
-  };
-
-  // Main resource list filter & update function (Controlled strictly by SAVED state)
-  const updateLibrary = (syncUrl = true) => {
-    const trimmedQuery = (searchInput?.value || '').trim();
-    const lowerQuery = trimmedQuery.toLowerCase();
-    const queryTerms = lowerQuery.split(/\s+/).filter(Boolean);
-
-    const isSearching = queryTerms.length > 0;
-    const isCategoryFiltered = savedCategory.toLowerCase() !== 'all';
-    const isSortCustom = savedSort !== 'newest';
-    const isCuratedDefault = !isSearching && !isCategoryFiltered && !isSortCustom;
-    const isCategoryLanding = isCategoryFiltered && !isSearching;
-
-    // Keep the divider and context line in sync on every update, including when the query is cleared.
-    const showContextLine = isSearching || isCategoryFiltered;
-    if (resourceResultsHint) {
-      resourceResultsHint.hidden = !showContextLine;
-      resourceResultsHint.textContent = isSearching
-        ? (isCategoryFiltered
-            ? `Showing matching resources in ${savedCategory}.`
-            : 'Showing resources that match your search.')
-        : (isCategoryFiltered ? `Showing resources in ${savedCategory}.` : '');
-    }
-    if (resourceResultsDivider) resourceResultsDivider.hidden = !showContextLine;
-
-    if (searchInput) {
-      searchInput.placeholder = isCategoryFiltered
-        ? `Search ${savedCategory} resources…`
-        : 'Search workflows, tools, or topics…';
-      searchInput.setAttribute(
-        'aria-label',
-        isCategoryFiltered ? `Search ${savedCategory} resources` : 'Search workflows, tools, or topics'
+      const populatedMatch = payload.categories.find(
+        (cat) =>
+          cat.key === lower ||
+          cat.label.toLowerCase() === lower ||
+          cat.aliases.includes(lower)
       );
-    }
-    const searchLabel = document.querySelector<HTMLLabelElement>('label[for="resource-search-input"]');
-    if (searchLabel) {
-      searchLabel.textContent = isCategoryFiltered
-        ? `Search ${savedCategory} resources`
-        : 'Search workflows, tools, or topics';
-    }
+      if (populatedMatch) {
+        return { key: populatedMatch.key, label: populatedMatch.label };
+      }
+      const knownMatch = payload.knownCategories.find(
+        (cat) =>
+          cat.key === lower ||
+          cat.label.toLowerCase() === lower ||
+          cat.aliases.includes(lower)
+      );
+      if (knownMatch) {
+        return { key: knownMatch.key, label: knownMatch.label };
+      }
+      const slugKey = lower.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'other';
+      return { key: slugKey, label: cleaned };
+    };
 
-    let matchCount = 0;
+    const setPopoverOpen = (open: boolean) => {
+      if (!popover || !filterToggleBtn) return;
+      popover.hidden = !open;
+      filterToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      filterToggleBtn.classList.toggle('is-open', open);
+    };
 
-    if (isCuratedDefault) {
-      // 1. Curated Default View
-      if (curatedLibraryView) curatedLibraryView.hidden = false;
-      if (flatLibraryView) flatLibraryView.hidden = true;
-      if (emptySearchState) emptySearchState.hidden = true;
+    const isPopoverOpen = () => Boolean(popover && !popover.hidden);
 
-      // Reset highlights
-      searchableTargets.forEach((el) => {
-        el.textContent = el.dataset.original || '';
+    const buildHighlightedTitle = (title: string, terms: string[]): DocumentFragment => {
+      const frag = document.createDocumentFragment();
+      if (!terms.length) {
+        frag.appendChild(document.createTextNode(title));
+        return frag;
+      }
+      const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).filter(Boolean);
+      if (!escaped.length) {
+        frag.appendChild(document.createTextNode(title));
+        return frag;
+      }
+      const regex = new RegExp(`(${escaped.join('|')})`, 'gi');
+      const parts = title.split(regex);
+      for (const part of parts) {
+        if (!part) continue;
+        if (terms.some((term) => part.toLowerCase() === term)) {
+          const mark = document.createElement('mark');
+          mark.className = 'rp-lib-mark';
+          mark.textContent = part;
+          frag.appendChild(mark);
+        } else {
+          frag.appendChild(document.createTextNode(part));
+        }
+      }
+      return frag;
+    };
+
+    const createCardElement = (
+      item: CatalogItem,
+      terms: string[],
+      hideCategory: boolean
+    ): HTMLAnchorElement => {
+      const link = document.createElement('a');
+      link.href = item.href;
+      link.className = 'rp-lib-card';
+      link.setAttribute('aria-label', item.title);
+
+      const media = document.createElement('div');
+      media.className = 'rp-lib-card-media';
+
+      const img = document.createElement('img');
+      img.src = item.thumbnail;
+      if (item.srcset) {
+        img.srcset = item.srcset;
+        img.sizes = '(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 368px';
+      }
+      img.alt = item.alt;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.referrerPolicy = 'no-referrer';
+      media.appendChild(img);
+
+      const arrow = document.createElement('span');
+      arrow.className = 'rp-lib-card-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      const arrowIcon = document.createElement('span');
+      arrowIcon.className = 'rp-icon material-symbols-outlined';
+      arrowIcon.textContent = 'north_east';
+      arrow.appendChild(arrowIcon);
+      media.appendChild(arrow);
+
+      const body = document.createElement('div');
+      body.className = 'rp-lib-card-body';
+
+      const meta = document.createElement('div');
+      meta.className = 'rp-lib-card-meta';
+
+      if (!hideCategory) {
+        const catSpan = document.createElement('span');
+        catSpan.className = 'rp-lib-card-cat';
+        catSpan.textContent = item.categoryLabel;
+        meta.appendChild(catSpan);
+
+        const dot = document.createElement('span');
+        dot.className = 'rp-lib-meta-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        meta.appendChild(dot);
+      }
+
+      const timeEl = document.createElement('time');
+      timeEl.dateTime = item.dateIso;
+      timeEl.className = 'rp-lib-card-date';
+      timeEl.textContent = item.dateLabel;
+      meta.appendChild(timeEl);
+
+      const titleEl = document.createElement('h3');
+      titleEl.className = 'rp-lib-card-title';
+      titleEl.appendChild(buildHighlightedTitle(item.title, terms));
+
+      body.appendChild(meta);
+      body.appendChild(titleEl);
+
+      link.appendChild(media);
+      link.appendChild(body);
+      return link;
+    };
+
+    const syncUrl = (pushHistory = false) => {
+      try {
+        const url = new URL(window.location.href);
+        if (state.category !== 'all') {
+          url.searchParams.set('category', state.categoryLabel);
+        } else {
+          url.searchParams.delete('category');
+        }
+        if (state.query.trim()) {
+          url.searchParams.set('q', state.query.trim());
+        } else {
+          url.searchParams.delete('q');
+        }
+        if (state.sort !== 'newest') {
+          url.searchParams.set('sort', state.sort);
+        } else {
+          url.searchParams.delete('sort');
+        }
+        if (state.viewAll && state.category === 'all' && !state.query.trim() && state.sort === 'newest') {
+          url.searchParams.set('view', 'all');
+        } else {
+          url.searchParams.delete('view');
+        }
+
+        if (pushHistory) {
+          window.history.pushState({}, '', url.toString());
+        } else {
+          window.history.replaceState({}, '', url.toString());
+        }
+      } catch {
+        // Ignore history restrictions in sandboxed iframes
+      }
+    };
+
+    const syncControlsUI = () => {
+      const hasCustomFilterOrSort = state.category !== 'all' || state.sort !== 'newest';
+
+      if (filterDot) {
+        filterDot.hidden = !hasCustomFilterOrSort;
+      }
+      if (filterToggleBtn) {
+        filterToggleBtn.classList.toggle('has-active', hasCustomFilterOrSort);
+      }
+      if (popoverResetBtn) {
+        popoverResetBtn.disabled = !hasCustomFilterOrSort;
+      }
+      if (searchClearBtn) {
+        searchClearBtn.hidden = state.query.length === 0;
+      }
+
+      catOptionBtns.forEach((btn) => {
+        const selected = (btn.dataset.libCat || 'all') === state.category;
+        btn.classList.toggle('is-selected', selected);
+        btn.setAttribute('aria-checked', selected ? 'true' : 'false');
       });
 
-      matchCount = cardElements.length;
-    } else {
-      // 2. Flat Filtered / Search View
-      if (curatedLibraryView) curatedLibraryView.hidden = true;
-      if (flatLibraryView) {
-        flatLibraryView.hidden = false;
-        flatLibraryView.classList.toggle('is-category-view', isCategoryLanding);
-        flatLibraryView.classList.toggle('is-search-view', isSearching);
-      }
-
-      // Search and category views share the same resource list and card structure.
-      cardElements.forEach((card) => {
-        const cardCategory = (card.dataset.category || '').toLowerCase();
-        const cardSearchBlob = card.dataset.search || '';
-
-        // Category check against SAVED category
-        const selectedCategory = savedCategory.toLowerCase();
-        const groupedCategories = CATEGORY_GROUPS[selectedCategory];
-        const matchesCategory =
-          selectedCategory === 'all' ||
-          cardCategory === selectedCategory ||
-          Boolean(groupedCategories?.includes(cardCategory));
-
-        // Search query check
-        const matchesQuery =
-          !queryTerms.length || queryTerms.every((term) => cardSearchBlob.includes(term));
-
-        const isVisible = matchesCategory && matchesQuery;
-        card.hidden = !isVisible;
-        if (isVisible) matchCount += 1;
+      sortOptionBtns.forEach((btn) => {
+        const selected = (btn.dataset.libSort || 'newest') === state.sort;
+        btn.classList.toggle('is-selected', selected);
+        btn.setAttribute('aria-checked', selected ? 'true' : 'false');
       });
 
-      // Sort matching cards by the selected order (without pinning the latest item).
-      sortCards(cardElements, savedSort);
+      // Render active filter chips strip (only when filter/sort is active)
+      if (activeStrip && activeChipsEl) {
+        activeChipsEl.replaceChildren();
+        const chips: Array<{ label: string; onClear: () => void }> = [];
 
-      // Apply search highlights
-      applyHighlights(trimmedQuery);
-
-      // Empty state: explain whether the selected category is awaiting its first resource
-      // or the current search simply has no matches.
-      if (emptySearchState) {
-        emptySearchState.hidden = matchCount > 0;
-      }
-      if (matchCount === 0 && isCategoryLanding) {
-        if (emptyStateTitle) emptyStateTitle.textContent = 'New resources are on the way';
-        if (emptyStateDesc) {
-          emptyStateDesc.textContent = `We're preparing practical guides and step-by-step resources for ${savedCategory}. This section is being built, so please check back soon.`;
+        if (state.category !== 'all') {
+          chips.push({
+            label: state.categoryLabel,
+            onClear: () => {
+              state.category = 'all';
+              state.categoryLabel = 'All Resources';
+              state.viewAll = false;
+              state.visibleLimit = PAGE_SIZE;
+              render(true);
+            },
+          });
         }
-        if (emptyResetBtnLabel) emptyResetBtnLabel.textContent = 'Browse all resources';
-      } else {
-        if (emptyStateTitle) emptyStateTitle.textContent = 'No matching resources found';
-        if (emptyStateDesc) {
-          emptyStateDesc.textContent = `We couldn't find any resources matching your search. Try different keywords or reset your filters.`;
+
+        if (state.sort !== 'newest') {
+          const sortLabel = state.sort === 'oldest' ? 'Sort: Oldest' : 'Sort: A–Z';
+          chips.push({
+            label: sortLabel,
+            onClear: () => {
+              state.sort = 'newest';
+              state.visibleLimit = PAGE_SIZE;
+              render(true);
+            },
+          });
         }
-        if (emptyResetBtnLabel) emptyResetBtnLabel.textContent = 'Clear all filters & search';
+
+        if (chips.length > 0) {
+          chips.forEach((chip) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'rp-lib-active-chip';
+            btn.setAttribute('aria-label', `Remove ${chip.label}`);
+
+            const text = document.createElement('span');
+            text.textContent = chip.label;
+            const icon = document.createElement('span');
+            icon.className = 'rp-icon material-symbols-outlined';
+            icon.setAttribute('aria-hidden', 'true');
+            icon.textContent = 'close';
+
+            btn.appendChild(text);
+            btn.appendChild(icon);
+            btn.addEventListener('click', chip.onClear);
+            activeChipsEl.appendChild(btn);
+          });
+          activeStrip.hidden = false;
+        } else {
+          activeStrip.hidden = true;
+        }
       }
-    }
+    };
 
-    syncSavedFilterIcon();
+    const render = (shouldSyncUrl = true, pushHistory = false) => {
+      syncControlsUI();
 
-    // URL parameter synchronization
-    if (syncUrl) {
-      const url = new URL(window.location.href);
-      if (trimmedQuery) url.searchParams.set('q', trimmedQuery);
-      else url.searchParams.delete('q');
+      const trimmedQuery = state.query.trim();
+      const terms = trimmedQuery.toLowerCase().split(/\s+/).filter(Boolean);
+      const hasSearch = terms.length > 0;
+      const isModeB =
+        state.viewAll ||
+        state.category !== 'all' ||
+        hasSearch ||
+        state.sort !== 'newest';
 
-      if (savedCategory.toLowerCase() !== 'all') url.searchParams.set('category', savedCategory);
-      else url.searchParams.delete('category');
-
-      if (savedSort !== 'newest') url.searchParams.set('sort', savedSort);
-      else url.searchParams.delete('sort');
-      url.searchParams.delete('focus');
-
-      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
-    }
-  };
-
-  // Search Input Listeners (Real-time library search)
-  searchInput?.addEventListener('input', () => {
-    updateLibrary();
-  });
-
-  searchInput?.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (searchInput.value) {
-        searchInput.value = '';
-        updateLibrary();
+      if (shelvesView) {
+        shelvesView.hidden = isModeB;
       }
-    }
-    if (e.key === 'Enter') {
-      searchInput.blur();
-    }
-  });
+      if (gridView) {
+        gridView.hidden = !isModeB;
+      }
 
-  // Search button action: activates search button and focuses input or runs search
-  searchSubmitBtn?.addEventListener('click', () => {
-    updateLibrary();
-    searchInput?.focus();
-  });
-
-  // Open the complete category as a browser-history entry so Back returns to the library view.
-  const openCategory = (category: string) => {
-    if (searchInput) searchInput.value = '';
-    savedCategory = category;
-    draftCategory = category;
-
-    const categoryUrl = new URL(window.location.href);
-    categoryUrl.searchParams.set('category', category);
-    categoryUrl.searchParams.delete('q');
-    if (categoryUrl.href !== window.location.href) {
-      window.history.pushState({ resourceCategoryView: true }, '', categoryUrl);
-    }
-
-    syncSavedFilterIcon();
-    updateLibrary();
-    const toolbar = document.querySelector('.explore-toolbar-section');
-    if (toolbar) toolbar.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  document.querySelectorAll<HTMLButtonElement>('[data-category-open]').forEach((btn) => {
-    btn.addEventListener('click', () => openCategory(btn.dataset.categoryOpen || 'all'));
-  });
-
-  // Bottom arrow expands beyond the first four items; for shorter categories it opens the full category listing.
-  categoryToggleButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const section = btn.closest('.category-curated-section') as HTMLElement | null;
-      if (!section) return;
-      const resources = Array.from(section.querySelectorAll<HTMLElement>('.category-resource-row'));
-      const hasMoreThanPreview = resources.length > 4;
-      if (!hasMoreThanPreview) {
-        openCategory(btn.dataset.categoryName || section.dataset.sectionCategory || 'all');
+      if (!isModeB) {
+        updateAllRailControls();
+        if (shouldSyncUrl) syncUrl(pushHistory);
         return;
       }
-      const expanded = section.classList.toggle('is-expanded');
-      resources.forEach((resource, index) => {
-        resource.hidden = !expanded && index >= 4;
+
+      // Compute filtered & sorted list for Mode B
+      const filtered = payload.items
+        .filter((item) => {
+          const catMatch = state.category === 'all' || item.categoryKey === state.category;
+          const queryMatch = !hasSearch || terms.every((term) => item.searchBlob.includes(term));
+          return catMatch && queryMatch;
+        })
+        .sort((a, b) => {
+          if (state.sort === 'oldest') return a.timestamp - b.timestamp;
+          if (state.sort === 'title') return a.title.localeCompare(b.title);
+          return b.timestamp - a.timestamp;
+        });
+
+      // Contextual heading & count
+      if (fullHeading) {
+        if (hasSearch && state.category !== 'all') {
+          fullHeading.textContent = `${state.categoryLabel} — “${trimmedQuery}”`;
+        } else if (hasSearch) {
+          fullHeading.textContent = `Results for “${trimmedQuery}”`;
+        } else if (state.category !== 'all') {
+          fullHeading.textContent = state.categoryLabel;
+        } else {
+          fullHeading.textContent = 'All Resources';
+        }
+      }
+
+      if (fullCount) {
+        const count = filtered.length;
+        fullCount.textContent = `${count} ${count === 1 ? 'workflow' : 'workflows'}`;
+      }
+
+      if (verticalGrid) {
+        verticalGrid.replaceChildren();
+        const hideCategory = state.category !== 'all';
+        const visibleSlice = filtered.slice(0, state.visibleLimit);
+        const frag = document.createDocumentFragment();
+        visibleSlice.forEach((item) => {
+          frag.appendChild(createCardElement(item, terms, hideCategory));
+        });
+        verticalGrid.appendChild(frag);
+        verticalGrid.hidden = filtered.length === 0;
+      }
+
+      // Progressive Load More
+      const remaining = Math.max(0, filtered.length - state.visibleLimit);
+      if (loadMoreWrap && loadMoreBtn) {
+        loadMoreWrap.hidden = remaining === 0;
+        if (remaining > 0) {
+          loadMoreBtn.textContent = `Load More (${remaining} remaining)`;
+        }
+      }
+
+      // Clean empty state
+      if (emptyState && emptyIcon && emptyTitle && emptyDesc) {
+        emptyState.hidden = filtered.length > 0;
+        if (filtered.length === 0) {
+          if (!hasSearch && state.category !== 'all') {
+            emptyIcon.textContent = 'inventory_2';
+            emptyTitle.textContent = `${state.categoryLabel} workflows coming soon`;
+            emptyDesc.textContent = `No published ${state.categoryLabel} workflows yet. Browse our live categories in the meantime.`;
+          } else {
+            emptyIcon.textContent = 'search_off';
+            emptyTitle.textContent = 'No matching workflows';
+            emptyDesc.textContent =
+              'Try another keyword or clear your filters to browse all categories.';
+          }
+        }
+      }
+
+      if (shouldSyncUrl) syncUrl(pushHistory);
+    };
+
+    const hydrateFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const rawCat = params.get('category') || '';
+      const rawQ = params.get('q') || '';
+      const rawSort = params.get('sort') || 'newest';
+      const rawView = params.get('view') || '';
+
+      const resolvedCat = resolveCategoryParam(rawCat);
+      state.category = resolvedCat.key;
+      state.categoryLabel = resolvedCat.label;
+      state.query = rawQ;
+      state.sort = rawSort === 'oldest' || rawSort === 'title' ? rawSort : 'newest';
+      state.viewAll = rawView === 'all';
+      state.visibleLimit = PAGE_SIZE;
+
+      if (searchInput) {
+        searchInput.value = rawQ;
+      }
+    };
+
+    const resetToDiscovery = (pushHistory = true) => {
+      state.category = 'all';
+      state.categoryLabel = 'All Resources';
+      state.sort = 'newest';
+      state.query = '';
+      state.viewAll = false;
+      state.visibleLimit = PAGE_SIZE;
+      if (searchInput) searchInput.value = '';
+      setPopoverOpen(false);
+      render(true, pushHistory);
+    };
+
+    // Horizontal shelf rail navigation (only shown on desktop when cards overflow)
+    const shelfControllers: Array<() => void> = [];
+    const shelves = Array.from(root.querySelectorAll<HTMLElement>('[data-lib-shelf]'));
+
+    shelves.forEach((shelf) => {
+      const rail = shelf.querySelector<HTMLElement>('[data-lib-rail]');
+      const nav = shelf.querySelector<HTMLElement>('[data-rail-nav]');
+      const prevBtn = shelf.querySelector<HTMLButtonElement>('[data-rail-prev]');
+      const nextBtn = shelf.querySelector<HTMLButtonElement>('[data-rail-next]');
+      if (!rail || !nav || !prevBtn || !nextBtn) return;
+
+      const updateRail = () => {
+        const overflow = rail.scrollWidth - rail.clientWidth > 8;
+        nav.hidden = !overflow;
+        if (!overflow) return;
+        prevBtn.disabled = rail.scrollLeft <= 4;
+        nextBtn.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 6;
+      };
+
+      const scrollRail = (direction: -1 | 1) => {
+        const step = Math.max(300, Math.floor(rail.clientWidth * 0.8));
+        rail.scrollBy({ left: direction * step, behavior: 'smooth' });
+      };
+
+      prevBtn.addEventListener('click', () => scrollRail(-1));
+      nextBtn.addEventListener('click', () => scrollRail(1));
+      rail.addEventListener('scroll', updateRail, { passive: true });
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const observer = new ResizeObserver(updateRail);
+        observer.observe(rail);
+      }
+
+      shelfControllers.push(updateRail);
+    });
+
+    const updateAllRailControls = () => {
+      shelfControllers.forEach((fn) => fn());
+    };
+
+    // Popover open/close behavior
+    filterToggleBtn?.addEventListener('click', (event) => {
+      event.stopPropagation();
+      setPopoverOpen(!isPopoverOpen());
+    });
+
+    popoverDoneBtn?.addEventListener('click', () => setPopoverOpen(false));
+
+    document.addEventListener('click', (event) => {
+      if (!isPopoverOpen()) return;
+      const target = event.target as Node | null;
+      if (target && (popover?.contains(target) || filterToggleBtn?.contains(target))) {
+        return;
+      }
+      setPopoverOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isPopoverOpen()) {
+        setPopoverOpen(false);
+        filterToggleBtn?.focus();
+      }
+    });
+
+    // Category selection inside popover
+    catOptionBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.category = btn.dataset.libCat || 'all';
+        state.categoryLabel = btn.dataset.libCatLabel || 'All Resources';
+        state.viewAll = false;
+        state.visibleLimit = PAGE_SIZE;
+        render(true, false);
       });
-      btn.setAttribute('aria-expanded', String(expanded));
-      btn.setAttribute(
-        'aria-label',
-        expanded
-          ? `Show fewer ${section.dataset.sectionCategory || ''} resources`
-          : `Show all ${section.dataset.sectionCategory || ''} resources`
-      );
     });
-  });
 
-  // Restore resource state when browser Back or Forward is used.
-  window.addEventListener('popstate', () => {
-    const params = new URLSearchParams(window.location.search);
-    savedCategory = params.get('category') || 'all';
-    savedSort = params.get('sort') || 'newest';
-    if (searchInput) searchInput.value = params.get('q') || '';
-    draftCategory = savedCategory;
-    draftSort = savedSort;
-    syncSavedFilterIcon();
-    syncDialogDraftUI();
-    updateLibrary(false);
-  });
-
-  // Empty Search State Reset Button
-  const resetAllFilters = () => {
-    if (searchInput) searchInput.value = '';
-    savedCategory = 'all';
-    savedSort = 'newest';
-    draftCategory = 'all';
-    draftSort = 'newest';
-    syncSavedFilterIcon();
-    updateLibrary();
-  };
-
-  emptyResetBtn?.addEventListener('click', resetAllFilters);
-
-  // Initial render on load
-  syncSavedFilterIcon();
-  updateLibrary(false);
-
-  // Header search links and legacy /search/ redirects land here with focus=search.
-  const shouldFocusSearch = urlParams.get('focus') === 'search';
-  if (shouldFocusSearch && searchInput) {
-    window.requestAnimationFrame(() => {
-      searchInput.focus({ preventScroll: true });
-      searchInput.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    // Sort selection inside popover
+    sortOptionBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextSort = btn.dataset.libSort;
+        state.sort = nextSort === 'oldest' || nextSort === 'title' ? nextSort : 'newest';
+        state.visibleLimit = PAGE_SIZE;
+        render(true, false);
+      });
     });
-    const cleanUrl = new URL(window.location.href);
-    cleanUrl.searchParams.delete('focus');
-    window.history.replaceState({}, '', `${cleanUrl.pathname}${cleanUrl.search}${cleanUrl.hash}`);
+
+    popoverResetBtn?.addEventListener('click', () => {
+      state.category = 'all';
+      state.categoryLabel = 'All Resources';
+      state.sort = 'newest';
+      state.viewAll = false;
+      state.visibleLimit = PAGE_SIZE;
+      render(true, false);
+    });
+
+    // Live search input
+    searchInput?.addEventListener('input', () => {
+      state.query = searchInput.value;
+      state.visibleLimit = PAGE_SIZE;
+      render(true, false);
+    });
+
+    searchInput?.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && searchInput.value) {
+        searchInput.value = '';
+        state.query = '';
+        state.visibleLimit = PAGE_SIZE;
+        render(true, false);
+      }
+    });
+
+    searchClearBtn?.addEventListener('click', () => {
+      if (!searchInput) return;
+      searchInput.value = '';
+      state.query = '';
+      state.visibleLimit = PAGE_SIZE;
+      render(true, false);
+      searchInput.focus();
+    });
+
+    // "See All" shelf buttons & end-cap cards
+    seeAllBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetCat = btn.dataset.seeAll || 'all';
+        if (targetCat === 'all') {
+          state.category = 'all';
+          state.categoryLabel = 'All Resources';
+          state.viewAll = true;
+        } else {
+          state.category = targetCat;
+          state.categoryLabel = btn.dataset.seeAllLabel || targetCat;
+          state.viewAll = false;
+        }
+        state.visibleLimit = PAGE_SIZE;
+        render(true, true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Mode B back, load more, and reset buttons
+    backBtn?.addEventListener('click', () => {
+      resetToDiscovery(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    resetAllBtn?.addEventListener('click', () => resetToDiscovery(true));
+    emptyResetBtn?.addEventListener('click', () => resetToDiscovery(true));
+
+    loadMoreBtn?.addEventListener('click', () => {
+      state.visibleLimit += PAGE_SIZE;
+      render(false, false);
+    });
+
+    window.addEventListener('popstate', () => {
+      hydrateFromUrl();
+      render(false, false);
+    });
+
+    // Initial render
+    hydrateFromUrl();
+    render(false, false);
+    requestAnimationFrame(updateAllRailControls);
   }
 </script>

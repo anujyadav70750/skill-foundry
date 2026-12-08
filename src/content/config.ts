@@ -42,7 +42,8 @@ const workflowStep = z.object({
   outputPreviewSrc: z.string().optional(),
   handoff: z.string().optional(),
   downloadUrl: z.string().url().optional(),
-  downloadLabel: z.string().optional()
+  downloadLabel: z.string().optional(),
+  detailsNote: z.string().optional()
 });
 
 const resourceTool = z.object({
@@ -83,6 +84,11 @@ const resources = defineCollection({
     prompt: z.string(),
     videoEmbedUrl: z.string().nullish(),
     originalVideoUrl: z.string().nullish(),
+    instagramReelUrl: z.string().nullish(),
+    instagramHandle: z.string().optional(),
+    instagramAudio: z.string().optional(),
+    finalTitle: z.string().optional(),
+    finalDescription: z.string().optional(),
     steps: z.array(workflowStep).default([]),
     tips: z.array(z.string()).default([]),
     relatedResources: z.array(z.string()).default([]),

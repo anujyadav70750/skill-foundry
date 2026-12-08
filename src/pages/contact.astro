@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import RedesignLayout from '../layouts/RedesignLayout.astro';
 
 const subjectOptions = [
   'General question',
@@ -15,76 +15,324 @@ const subjectOptions = [
   'Request to access, correct or delete personal information',
   'Question about information handling',
   'Report a privacy concern',
-  'Other'
+  'Other',
+];
+
+const QUICK_TOPICS = [
+  {
+    label: 'Resource Question',
+    icon: 'menu_book',
+    subject: 'Question about a resource',
+  },
+  {
+    label: 'Suggest a Topic',
+    icon: 'lightbulb',
+    subject: 'Feedback or suggestion',
+  },
+  {
+    label: 'Report an Issue',
+    icon: 'bug_report',
+    subject: 'Website or technical issue',
+  },
+  {
+    label: 'Collaboration',
+    icon: 'handshake',
+    subject: 'Collaboration or business enquiry',
+  },
+];
+
+const HELP_GUIDES = [
+  {
+    icon: 'menu_book',
+    title: 'Resource & Workflow Help',
+    description:
+      'Stuck on a step or getting unexpected results? Mention the resource name and where things differed.',
+  },
+  {
+    icon: 'lightbulb',
+    title: 'Topic & Tool Suggestions',
+    description:
+      'Tell us which AI, editing, or automation workflow you want tested hands-on and broken down next.',
+  },
+  {
+    icon: 'handshake',
+    title: 'Issues & Collaborations',
+    description:
+      'Report a site bug, request content permission, or reach out about a practical collaboration.',
+  },
+];
+
+const EXPLORE_CARDS = [
+  {
+    index: '01',
+    title: 'Frequently Asked Questions',
+    description:
+      'Instant answers on free access, tool requirements, testing standards, and usage rights.',
+    action: 'Browse FAQ',
+    href: '/faq/',
+  },
+  {
+    index: '02',
+    title: 'Resource Library',
+    description:
+      'Explore hands-on AI video, image, automation, and video editing walkthroughs ready to build.',
+    action: 'Open library',
+    href: '/resources/',
+  },
+  {
+    index: '03',
+    title: 'About Skill Foundry',
+    description:
+      'Learn how every workflow is built, tested end-to-end, and structured for real skill building.',
+    action: 'Read our story',
+    href: '/about/',
+  },
 ];
 
 const requestedSubject = Astro.url.searchParams.get('subject') || '';
 const selectedSubject = subjectOptions.includes(requestedSubject) ? requestedSubject : '';
 ---
-<BaseLayout
+
+<RedesignLayout
   title="Contact | Skill Foundry"
-  description="Have a question, found an issue, or want to share feedback? Send us a message."
+  description="Have a question about a workflow, found an issue, or want to suggest a topic? Send a message directly to Skill Foundry."
   canonical="https://hub.skillfoundry-web.workers.dev/contact/"
 >
-  <div class="contact-page">
-    <section class="contact-hero">
-      <div class="contact-container">
-        <p class="contact-eyebrow">CONTACT</p>
-        <h1 class="contact-title">Contact Skill Foundry</h1>
-        <p class="contact-lead">Have a question about a resource, need help with the website, want to share feedback or discuss a collaboration? Send us an enquiry using the form below.</p>
+  <div class="rp-contactpage" data-rp-contact-page>
+    <!-- 1. Editorial Opening & Quick-Topic Shortcuts (White #FFFFFF Canvas) -->
+    <section class="rp-contactpage-hero" aria-labelledby="contact-hero-heading">
+      <div class="rp-contactpage-inner">
+        <div class="rp-contactpage-hero-head">
+          <h1 id="contact-hero-heading" class="rp-contactpage-title">
+            Get in Touch With <span class="rp-accent-text">Skill Foundry</span>
+          </h1>
+          <p class="rp-contactpage-lead">
+            Have a question about a workflow, spotted a broken step, want to suggest a topic, or discuss a
+            collaboration? Choose a shortcut below or send us a message directly.
+          </p>
+        </div>
+
+        <div class="rp-contactpage-shortcuts" role="group" aria-label="Quick enquiry topics">
+          {QUICK_TOPICS.map((topic) => (
+            <button
+              type="button"
+              class={`rp-contactpage-shortcut${selectedSubject === topic.subject ? ' is-active' : ''}`}
+              data-quick-subject={topic.subject}
+              aria-pressed={selectedSubject === topic.subject ? 'true' : 'false'}
+            >
+              <span class="rp-icon material-symbols-outlined" aria-hidden="true">{topic.icon}</span>
+              <span>{topic.label}</span>
+            </button>
+          ))}
+        </div>
       </div>
     </section>
 
-    <section class="contact-body">
-      <div class="contact-container">
-        <div class="contact-form-section">
-        <div class="contact-form-card">
-        <form class="contact-form" id="contact-form" novalidate>
-          <label class="contact-field">
-            <span class="contact-field-title">Name <span class="contact-required" aria-hidden="true">*</span></span>
-            <input name="name" type="text" autocomplete="name" maxlength="100" placeholder="Your name" required />
-          </label>
+    <!-- 2. Balanced 2-Column Contact Studio Band (Soft Grey #F2F4F7 Rounded Band) -->
+    <section class="rp-contactpage-band" aria-label="Contact form and guidance">
+      <div class="rp-contactpage-inner">
+        <div class="rp-contactpage-grid">
+          <!-- Left Guidance Panel (Dark Charcoal #171717 Card) -->
+          <aside class="rp-contactpage-aside" aria-labelledby="contact-help-heading">
+            <div class="rp-contactpage-aside-head">
+              <h2 id="contact-help-heading" class="rp-contactpage-aside-title">
+                How We Can <span class="rp-accent-text">Help</span>
+              </h2>
+              <p class="rp-contactpage-aside-lead">
+                Every message goes straight to the Skill Foundry team. Including the resource title or tool name helps
+                us give you a clearer, faster reply.
+              </p>
+            </div>
 
-          <label class="contact-field">
-            <span class="contact-field-title">Email <span class="contact-required" aria-hidden="true">*</span></span>
-            <input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required />
-          </label>
-
-          <div class="contact-field" id="contact-subject-field">
-            <span class="contact-field-title" id="contact-subject-label">Subject <span class="contact-required" aria-hidden="true">*</span></span>
-            <input type="hidden" name="subject" id="contact-subject" value={selectedSubject} />
-            <button type="button" class="contact-subject-trigger" id="contact-subject-trigger" aria-labelledby="contact-subject-label contact-subject-value" aria-haspopup="listbox" aria-expanded="false">
-              <span id="contact-subject-value">{selectedSubject || 'Choose a subject'}</span>
-              <svg class="contact-subject-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-            </button>
-            <div class="contact-subject-menu" id="contact-subject-menu" role="listbox" aria-labelledby="contact-subject-label" hidden>
-              {subjectOptions.map((subject) => (
-                <button type="button" class="contact-subject-option" role="option" aria-selected={selectedSubject === subject} data-subject={subject}>{subject}</button>
+            <div class="rp-contactpage-aside-list">
+              {HELP_GUIDES.map((item) => (
+                <div class="rp-contactpage-aside-item">
+                  <span class="rp-contactpage-aside-icon" aria-hidden="true">
+                    <span class="rp-icon material-symbols-outlined">{item.icon}</span>
+                  </span>
+                  <div class="rp-contactpage-aside-body">
+                    <h3 class="rp-contactpage-aside-item-title">{item.title}</h3>
+                    <p class="rp-contactpage-aside-item-copy">{item.description}</p>
+                  </div>
+                </div>
               ))}
             </div>
+
+            <div class="rp-contactpage-aside-foot">
+              <p class="rp-contactpage-aside-note">Looking for a quick answer first?</p>
+              <a href="/faq/" class="rp-contactpage-aside-link">
+                <span>Check the FAQ</span>
+                <span class="rp-icon material-symbols-outlined" aria-hidden="true">east</span>
+              </a>
+            </div>
+          </aside>
+
+          <!-- Right Elevated White Form Card -->
+          <div class="rp-contact-card">
+            <div class="rp-contact-card-head">
+              <h2 class="rp-contact-card-title">Send a Direct Message</h2>
+              <p class="rp-contact-card-note">
+                Fields marked <span class="rp-contact-req" aria-hidden="true">*</span> are required.
+              </p>
+            </div>
+
+            <form class="rp-contact-form" id="contact-form" novalidate>
+              <div class="rp-contact-row">
+                <label class="rp-contact-field">
+                  <span class="rp-contact-label">
+                    Name <span class="rp-contact-req" aria-hidden="true">*</span>
+                  </span>
+                  <input
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    maxlength="100"
+                    placeholder="Your name"
+                    required
+                    class="rp-contact-input"
+                  />
+                </label>
+
+                <label class="rp-contact-field">
+                  <span class="rp-contact-label">
+                    Email <span class="rp-contact-req" aria-hidden="true">*</span>
+                  </span>
+                  <input
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    maxlength="254"
+                    placeholder="you@example.com"
+                    required
+                    class="rp-contact-input"
+                  />
+                </label>
+              </div>
+
+              <div class="rp-contact-field" id="contact-subject-field">
+                <span class="rp-contact-label" id="contact-subject-label">
+                  Subject <span class="rp-contact-req" aria-hidden="true">*</span>
+                </span>
+                <input type="hidden" name="subject" id="contact-subject" value={selectedSubject} />
+                <button
+                  type="button"
+                  class="rp-contact-select-btn"
+                  id="contact-subject-trigger"
+                  aria-labelledby="contact-subject-label contact-subject-value"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                >
+                  <span
+                    id="contact-subject-value"
+                    class={selectedSubject ? '' : 'is-placeholder'}
+                  >
+                    {selectedSubject || 'Choose a subject'}
+                  </span>
+                  <svg class="rp-contact-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+                <div
+                  class="rp-contact-menu"
+                  id="contact-subject-menu"
+                  role="listbox"
+                  aria-labelledby="contact-subject-label"
+                  hidden
+                >
+                  {subjectOptions.map((subject) => (
+                    <button
+                      type="button"
+                      class="rp-contact-option"
+                      role="option"
+                      aria-selected={selectedSubject === subject}
+                      data-subject={subject}
+                    >
+                      {subject}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <label class="rp-contact-field" id="contact-other-wrap" hidden>
+                <span class="rp-contact-label">
+                  Enter your subject <span class="rp-contact-req" aria-hidden="true">*</span>
+                </span>
+                <input
+                  name="otherSubject"
+                  id="contact-other"
+                  type="text"
+                  maxlength="160"
+                  placeholder="Write your subject"
+                  class="rp-contact-input"
+                />
+              </label>
+
+              <label class="rp-contact-field">
+                <span class="rp-contact-label-row">
+                  <span class="rp-contact-label">
+                    Message <span class="rp-contact-req" aria-hidden="true">*</span>
+                  </span>
+                  <span class="rp-contact-charcount" id="contact-charcount" aria-live="off">
+                    0 / 5000
+                  </span>
+                </span>
+                <textarea
+                  name="message"
+                  id="contact-message"
+                  rows="5"
+                  maxlength="5000"
+                  placeholder="Share your question, resource name, or idea here..."
+                  required
+                  class="rp-contact-textarea"
+                ></textarea>
+              </label>
+
+              <label class="rp-contact-honey" aria-hidden="true">
+                Website
+                <input name="website" type="text" tabindex="-1" autocomplete="off" />
+              </label>
+
+              <div class="rp-contact-actions">
+                <button type="submit" class="rp-about-btn-primary rp-contact-submit" id="contact-submit">
+                  <span>Send Message</span>
+                  <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span>
+                </button>
+                <p class="rp-contact-status" id="contact-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
           </div>
-
-          <label class="contact-field" id="contact-other-wrap" hidden>
-            <span class="contact-field-title">Enter your subject <span class="contact-required" aria-hidden="true">*</span></span>
-            <input name="otherSubject" id="contact-other" type="text" maxlength="160" placeholder="Write your subject" />
-          </label>
-
-          <label class="contact-field">
-            <span class="contact-field-title">Message <span class="contact-required" aria-hidden="true">*</span></span>
-            <textarea name="message" rows="4" maxlength="5000" placeholder="Write your message here…" required></textarea>
-          </label>
-
-          <label class="contact-honey" aria-hidden="true">
-            Website
-            <input name="website" type="text" tabindex="-1" autocomplete="off" />
-          </label>
-
-          <div class="contact-actions">
-            <button type="submit" class="contact-submit" id="contact-submit">Send message <span aria-hidden="true">→</span></button>
-            <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
-          </div>
-        </form>
         </div>
+      </div>
+    </section>
+
+    <!-- 3. Quick Answers & Explore Strip (White #FFFFFF Canvas — Cleanly Above Dark Footer) -->
+    <section class="rp-contactpage-explore" aria-labelledby="contact-explore-heading">
+      <div class="rp-contactpage-inner">
+        <div class="rp-about-split-head">
+          <h2 id="contact-explore-heading" class="rp-about-h2">
+            Before You Write, <span class="rp-accent-text">Explore More</span>
+          </h2>
+          <p class="rp-about-section-desc">
+            Many common questions about free access, workflows, and tools are answered directly across our library.
+          </p>
+        </div>
+
+        <div class="rp-contactpage-explore-grid" aria-label="Helpful Skill Foundry destinations">
+          {EXPLORE_CARDS.map((card) => (
+            <a href={card.href} class="rp-about-area-card">
+              <div class="rp-about-area-top">
+                <span class="rp-about-area-index" aria-hidden="true">{card.index}</span>
+                <h3 class="rp-about-area-title">{card.title}</h3>
+                <p class="rp-about-area-copy">{card.description}</p>
+              </div>
+              <div class="rp-about-area-footer">
+                <span class="rp-about-area-action">{card.action}</span>
+                <span class="rp-about-area-arrow" aria-hidden="true">
+                  <span class="rp-icon material-symbols-outlined">north_east</span>
+                </span>
+              </div>
+            </a>
+          ))}
         </div>
       </div>
     </section>
@@ -96,43 +344,81 @@ const selectedSubject = subjectOptions.includes(requestedSubject) ? requestedSub
       if (!form || form.dataset.ready) return;
       form.dataset.ready = 'true';
 
+      const pageRoot = document.querySelector('[data-rp-contact-page]');
+      const quickButtons = pageRoot ? [...pageRoot.querySelectorAll('[data-quick-subject]')] : [];
       const subject = form.querySelector('#contact-subject');
       const subjectField = form.querySelector('#contact-subject-field');
       const subjectTrigger = form.querySelector('#contact-subject-trigger');
       const subjectValue = form.querySelector('#contact-subject-value');
       const subjectMenu = form.querySelector('#contact-subject-menu');
-      const subjectOptions = [...form.querySelectorAll('.contact-subject-option')];
+      const subjectOptions = [...form.querySelectorAll('.rp-contact-option')];
       const otherWrap = form.querySelector('#contact-other-wrap');
       const other = form.querySelector('#contact-other');
+      const messageField = form.querySelector('#contact-message');
+      const charCount = form.querySelector('#contact-charcount');
       const submit = form.querySelector('#contact-submit');
       const status = form.querySelector('#contact-status');
+
+      const syncQuickButtons = (value) => {
+        quickButtons.forEach((btn) => {
+          const isMatch = btn.dataset.quickSubject === value;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-pressed', String(isMatch));
+        });
+      };
+
+      const syncCharCount = () => {
+        if (!messageField || !charCount) return;
+        charCount.textContent = `${messageField.value.length} / 5000`;
+      };
 
       const closeSubjectMenu = () => {
         subjectMenu.hidden = true;
         subjectField.classList.remove('is-menu-open');
         subjectTrigger.setAttribute('aria-expanded', 'false');
-        subjectTrigger.querySelector('svg').classList.remove('is-open');
+        subjectTrigger.querySelector('svg')?.classList.remove('is-open');
       };
 
       const openSubjectMenu = () => {
         subjectMenu.hidden = false;
         subjectField.classList.add('is-menu-open');
         subjectTrigger.setAttribute('aria-expanded', 'true');
-        subjectTrigger.querySelector('svg').classList.add('is-open');
+        subjectTrigger.querySelector('svg')?.classList.add('is-open');
       };
 
       const updateSubject = (value) => {
         subject.value = value;
         subjectValue.textContent = value || 'Choose a subject';
+        subjectValue.classList.toggle('is-placeholder', !value);
         subjectOptions.forEach((option) => {
           option.setAttribute('aria-selected', String(option.dataset.subject === value));
         });
+        syncQuickButtons(value);
         const isOther = value === 'Other';
         otherWrap.hidden = !isOther;
         other.required = isOther;
         if (!isOther) other.value = '';
         closeSubjectMenu();
       };
+
+      quickButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextSubject = btn.dataset.quickSubject || '';
+          updateSubject(nextSubject);
+          const nameInput = form.elements.name;
+          const emailInput = form.elements.email;
+          if (nameInput && !nameInput.value.trim()) {
+            nameInput.focus();
+          } else if (emailInput && !emailInput.value.trim()) {
+            emailInput.focus();
+          } else if (messageField) {
+            messageField.focus();
+          }
+        });
+      });
+
+      messageField?.addEventListener('input', syncCharCount);
+      syncCharCount();
 
       subjectTrigger.addEventListener('click', () => {
         if (subjectMenu.hidden) openSubjectMenu();
@@ -171,11 +457,24 @@ const selectedSubject = subjectOptions.includes(requestedSubject) ? requestedSub
 
       subject.addEventListener('change', () => updateSubject(subject.value));
 
+      const params = new URLSearchParams(window.location.search);
+      const querySubject = params.get('subject')?.trim() || '';
+      if (querySubject && subjectOptions.some((option) => option.dataset.subject === querySubject)) {
+        updateSubject(querySubject);
+      }
+
+      const queryEmail = params.get('email')?.trim() || '';
+      if (queryEmail && queryEmail.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(queryEmail)) {
+        if (form.elements.email && !form.elements.email.value) {
+          form.elements.email.value = queryEmail;
+        }
+      }
+
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (!subject.value) {
           status.textContent = 'Please choose a subject.';
-          status.className = 'contact-status error';
+          status.className = 'rp-contact-status error';
           subjectTrigger.focus();
           return;
         }
@@ -184,7 +483,7 @@ const selectedSubject = subjectOptions.includes(requestedSubject) ? requestedSub
         const email = form.elements.email.value.trim();
         if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
           status.textContent = 'Enter a valid email address.';
-          status.className = 'contact-status error';
+          status.className = 'rp-contact-status error';
           form.elements.email.focus();
           return;
         }
@@ -197,21 +496,21 @@ const selectedSubject = subjectOptions.includes(requestedSubject) ? requestedSub
 
         submit.disabled = true;
         status.textContent = 'Sending message…';
-        status.className = 'contact-status';
+        status.className = 'rp-contact-status';
 
         const data = {
           name: form.elements.name.value.trim(),
           email,
           subject: chosenSubject,
           message: form.elements.message.value.trim(),
-          website: form.elements.website.value
+          website: form.elements.website.value,
         };
 
         try {
           const response = await fetch('/api/contact', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
+            body: JSON.stringify(data),
           });
           const result = await response.json().catch(() => ({}));
           if (!response.ok || !result.ok) {
@@ -220,314 +519,18 @@ const selectedSubject = subjectOptions.includes(requestedSubject) ? requestedSub
 
           form.reset();
           updateSubject('');
+          syncCharCount();
           otherWrap.hidden = true;
           other.required = false;
           status.textContent = 'Message sent successfully. Thanks for reaching out.';
-          status.className = 'contact-status success';
+          status.className = 'rp-contact-status success';
         } catch (error) {
           status.textContent = error?.message || 'We could not send your message. Please try again later.';
-          status.className = 'contact-status error';
+          status.className = 'rp-contact-status error';
         } finally {
           submit.disabled = false;
         }
       });
     })();
   </script>
-</BaseLayout>
-
-<style>
-  .contact-page {
-    min-height: 70vh;
-    padding-bottom: 0;
-    color: var(--sf-page-heading, #F5F5F5);
-  }
-
-  .contact-form-section {
-    width: 100%;
-    max-width: 720px;
-  }
-
-  .contact-form-card {
-    width: 100%;
-    max-width: 720px;
-    box-sizing: border-box;
-    padding: 24px;
-    border: 1px solid var(--sf-page-border, rgba(255,255,255,.08));
-    border-radius: 15px;
-    background: var(--sf-page-surface, #0B0D12);
-    box-shadow: none;
-  }
-
-  .contact-form {
-    display: flex;
-    width: 100%;
-    max-width: 720px;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .contact-field {
-    position: relative;
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: 8px;
-    color: var(--sf-page-copy, #A1A9B6);
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 650;
-  }
-
-  .contact-field-title {
-    display: inline-flex;
-    width: fit-content;
-    align-items: center;
-    gap: 4px;
-    min-height: 20px;
-    color: var(--sf-page-copy, #A1A9B6);
-    line-height: 1.35;
-  }
-
-  .contact-required {
-    flex: 0 0 auto;
-    color: #F87171;
-    font-size: 14px;
-    font-weight: 800;
-  }
-
-  .contact-form input,
-  .contact-form textarea {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-    min-height: 46px;
-    margin: 0;
-    padding: 11px 13px;
-    border: 1px solid var(--sf-page-border, rgba(255,255,255,.08));
-    border-radius: 9px;
-    background-color: var(--sf-page-bg, #050505);
-    color: var(--sf-page-heading, #F5F5F5);
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 14.5px;
-    font-weight: 400;
-    line-height: 1.5;
-    outline: none;
-    color-scheme: dark;
-  }
-
-  .contact-subject-trigger {
-    display: flex;
-    width: 100%;
-    min-height: 46px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    box-sizing: border-box;
-    padding: 11px 13px;
-    border: 1px solid var(--sf-page-border, rgba(255,255,255,.08));
-    border-radius: 9px;
-    background: var(--sf-page-bg, #050505);
-    color: var(--sf-page-heading, #F5F5F5);
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 14.5px;
-    font-weight: 400;
-    line-height: 1.5;
-    text-align: left;
-    cursor: pointer;
-  }
-
-  .contact-subject-trigger:focus-visible {
-    outline: none;
-    border-color: var(--sf-page-focus, rgba(53,201,193,.45));
-    box-shadow: 0 0 0 3px rgba(53, 201, 193, .10);
-  }
-
-  .contact-subject-chevron {
-    flex: 0 0 16px;
-    width: 16px;
-    height: 16px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transition: transform .18s ease;
-  }
-
-  .contact-subject-chevron.is-open { transform: rotate(180deg); }
-
-  .contact-field.is-menu-open { z-index: 20; }
-
-  .contact-subject-menu {
-    position: absolute;
-    top: calc(100% + 6px);
-    left: 0;
-    z-index: 30;
-    width: 100%;
-    max-height: 260px;
-    margin-top: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    border: 1px solid var(--sf-page-border, rgba(148,163,184,.24));
-    border-radius: 10px;
-    background: var(--sf-page-surface-raised, #111318);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, .32);
-    scrollbar-width: thin;
-  }
-
-  .contact-subject-menu[hidden] { display: none !important; }
-
-  .contact-subject-option {
-    display: block;
-    width: 100%;
-    min-height: 42px;
-    padding: 11px 13px;
-    border: 0;
-    border-bottom: 1px solid var(--sf-page-border, rgba(255,255,255,.07));
-    background: transparent;
-    color: var(--sf-page-heading, #F5F5F5);
-    font: inherit;
-    font-size: 13px;
-    line-height: 1.4;
-    text-align: left;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    cursor: pointer;
-  }
-
-  .contact-subject-option:last-child { border-bottom: 0; }
-
-  .contact-subject-option:hover,
-  .contact-subject-option:focus-visible,
-  .contact-subject-option[aria-selected="true"] {
-    outline: none;
-    background: rgba(53, 201, 193, .10);
-    color: var(--sf-page-accent, #35C9C1);
-  }
-
-  .contact-form textarea { min-height: 160px; resize: vertical; }
-
-  /* Match the Privacy page's 24px divider-to-content spacing and let the
-     shared CTA control the gap after the form card. */
-  :global(main:has(.contact-page) .contact-body) {
-    padding-top: 24px !important;
-    padding-bottom: 0 !important;
-  }
-
-  :global(main:has(.contact-page) > .sf-global-cta) {
-    padding-top: 36px !important;
-  }
-
-  .contact-form input:focus,
-  .contact-form textarea:focus {
-    border-color: var(--sf-page-focus, rgba(53,201,193,.45));
-    box-shadow: 0 0 0 3px rgba(53, 201, 193, .10);
-  }
-
-  .contact-form input::placeholder,
-  .contact-form textarea::placeholder { color: var(--sf-page-copy-soft, #8C92A0); opacity: 1; }
-
-  .contact-form input:-webkit-autofill,
-  .contact-form input:-webkit-autofill:hover,
-  .contact-form input:-webkit-autofill:focus {
-    -webkit-text-fill-color: var(--sf-page-heading, #F5F5F5);
-    caret-color: var(--sf-page-heading, #F5F5F5);
-    -webkit-box-shadow: 0 0 0 1000px var(--sf-page-bg, #050505) inset;
-    box-shadow: 0 0 0 1000px var(--sf-page-bg, #050505) inset;
-  }
-
-  /* Use native light controls and matching autofill colours in day theme. */
-  :global([data-theme="light"]) .contact-form input,
-  :global([data-theme="light"]) .contact-form textarea,
-  :global(html.light-theme) .contact-form input,
-  :global(html.light-theme) .contact-form textarea {
-    color-scheme: light;
-  }
-  :global([data-theme="light"]) .contact-form input:-webkit-autofill,
-  :global([data-theme="light"]) .contact-form input:-webkit-autofill:hover,
-  :global([data-theme="light"]) .contact-form input:-webkit-autofill:focus,
-  :global(html.light-theme) .contact-form input:-webkit-autofill,
-  :global(html.light-theme) .contact-form input:-webkit-autofill:hover,
-  :global(html.light-theme) .contact-form input:-webkit-autofill:focus {
-    -webkit-text-fill-color: #0F172A;
-    caret-color: #0F172A;
-    -webkit-box-shadow: 0 0 0 1000px #F8FAFC inset;
-    box-shadow: 0 0 0 1000px #F8FAFC inset;
-  }
-
-  .contact-form [hidden] { display: none !important; }
-
-  .contact-honey {
-    position: absolute !important;
-    left: -10000px !important;
-    width: 1px !important;
-    height: 1px !important;
-    overflow: hidden !important;
-  }
-
-  .contact-actions {
-    display: flex;
-    min-width: 0;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    padding-top: 2px;
-  }
-
-  .contact-submit {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-height: 44px;
-    padding: 0 20px;
-    border: 1px solid #A8C8DF;
-    border-radius: 9px;
-    background: #C5DDED;
-    color: #183247;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 750;
-    cursor: pointer;
-    transition: opacity .15s ease, transform .15s ease;
-  }
-
-  .contact-submit:hover:not(:disabled) {
-    background: #C5DDED;
-    border-color: #A8C8DF;
-    color: #183247;
-    transform: translateY(-1px);
-  }
-
-  .contact-submit:disabled { opacity: .55; cursor: wait; }
-
-  .contact-status {
-    min-width: 0;
-    margin: 0;
-    color: var(--sf-page-copy, #A1A9B6);
-    font-size: 12px;
-    line-height: 1.4;
-  }
-
-  .contact-status.success { color: #34D399; }
-  .contact-status.error { color: #F87171; }
-
-  @media (max-width: 520px) {
-    .contact-form-card { padding: 18px; border-radius: 13px; }
-    .contact-page { padding-bottom: 0; }
-    .contact-body { padding-bottom: 28px; }
-    .contact-form { gap: 16px; }
-    .contact-field { gap: 6px; }
-    .contact-form input,
-    .contact-subject-trigger { min-height: 44px; }
-    .contact-form textarea { min-height: 145px; }
-
-    :global(main:has(.contact-page) > .sf-global-cta) {
-      padding-top: 24px !important;
-    }
-    .contact-actions { align-items: stretch; flex-direction: column; }
-    .contact-submit { width: 100%; min-height: 46px; }
-  }
-</style>
-
+</RedesignLayout>

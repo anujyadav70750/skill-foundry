@@ -1,0 +1,171 @@
+---
+const currentPath = Astro.url.pathname;
+const isHome = currentPath === '/' || currentPath === '';
+const homeHref = isHome ? '#home' : '/';
+
+const activeId = isHome
+  ? 'home'
+  : currentPath.startsWith('/resources')
+    ? 'resources'
+    : currentPath.startsWith('/guides')
+      ? 'guides'
+      : currentPath.startsWith('/about')
+        ? 'about'
+        : currentPath.startsWith('/faq')
+          ? 'faq'
+          : currentPath.startsWith('/contact')
+            ? 'contact'
+            : '';
+
+const leftLinks = [
+  { id: 'home', label: 'Home', href: homeHref, active: activeId === 'home' },
+  { id: 'resources', label: 'Resources', href: '/resources/', active: activeId === 'resources' },
+  { id: 'guides', label: 'Guides', href: '/guides/', active: activeId === 'guides' },
+];
+
+const rightLinks = [
+  { id: 'about', label: 'About', href: '/about/', active: activeId === 'about' },
+  { id: 'faq', label: 'FAQ', href: '/faq/', active: activeId === 'faq' },
+  { id: 'contact', label: 'Contact', href: '/contact/', active: activeId === 'contact' },
+];
+
+const allLinks = [...leftLinks, ...rightLinks];
+---
+
+<header class="rp-header">
+  <nav aria-label="Primary Navigation" class="rp-nav">
+    <!-- Left Desktop Links -->
+    <div class="rp-nav-group">
+      {leftLinks.map((link) => (
+        <a
+          href={link.href}
+          data-rp-nav-id={link.id}
+          aria-current={link.active ? 'page' : undefined}
+          class={`rp-nav-link${link.active ? ' is-active' : ''}`}
+        >
+          <span>{link.label}</span>
+        </a>
+      ))}
+    </div>
+
+    <!-- Center Brand Mark -->
+    <a href={homeHref} data-rp-brand-home class="rp-brand">
+      <span class="rp-brand-badge" aria-hidden="true">SF</span>
+      <span class="rp-brand-name">Skill Foundry</span>
+    </a>
+
+    <!-- Right Desktop Links -->
+    <div class="rp-nav-group">
+      {rightLinks.map((link) => (
+        <a
+          href={link.href}
+          data-rp-nav-id={link.id}
+          aria-current={link.active ? 'page' : undefined}
+          class={`rp-nav-link${link.active ? ' is-active' : ''}`}
+        >
+          <span>{link.label}</span>
+        </a>
+      ))}
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      class="rp-mobile-menu-btn"
+    >
+      <span id="mobile-menu-icon" class="rp-icon material-symbols-outlined" aria-hidden="true">
+        menu
+      </span>
+    </button>
+  </nav>
+
+  <!-- Mobile Dropdown -->
+  <div id="mobile-menu" class="rp-mobile-menu" hidden>
+    <div class="rp-mobile-menu-list">
+      {allLinks.map((link) => (
+        <a
+          href={link.href}
+          data-rp-mobile-id={link.id}
+          aria-current={link.active ? 'page' : undefined}
+          class={`rp-mobile-link${link.active ? ' is-active' : ''}`}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</header>
+
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn') as HTMLButtonElement | null;
+  const menuIcon = document.getElementById('mobile-menu-icon') as HTMLSpanElement | null;
+  const mobileMenu = document.getElementById('mobile-menu') as HTMLDivElement | null;
+  const brandLink = document.querySelector<HTMLAnchorElement>('[data-rp-brand-home]');
+  const desktopLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-rp-nav-id]'));
+  const mobileLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-rp-mobile-id]'));
+
+  let menuOpen = false;
+
+  const setMenuOpen = (open: boolean) => {
+    menuOpen = open;
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (menuIcon) menuIcon.textContent = open ? 'close' : 'menu';
+    if (mobileMenu) mobileMenu.hidden = !open;
+  };
+
+  const setActiveNav = (id: string) => {
+    desktopLinks.forEach((el) => {
+      const active = el.dataset.rpNavId === id;
+      el.classList.toggle('is-active', active);
+      if (active) el.setAttribute('aria-current', 'page');
+      else el.removeAttribute('aria-current');
+    });
+    mobileLinks.forEach((el) => {
+      const active = el.dataset.rpMobileId === id;
+      el.classList.toggle('is-active', active);
+      if (active) el.setAttribute('aria-current', 'page');
+      else el.removeAttribute('aria-current');
+    });
+  };
+
+  menuBtn?.addEventListener('click', () => {
+    setMenuOpen(!menuOpen);
+  });
+
+  brandLink?.addEventListener('click', () => {
+    setActiveNav('home');
+    setMenuOpen(false);
+  });
+
+  desktopLinks.forEach((el) => {
+    el.addEventListener('click', () => {
+      if (el.dataset.rpNavId) setActiveNav(el.dataset.rpNavId);
+    });
+  });
+
+  mobileLinks.forEach((el) => {
+    el.addEventListener('click', () => {
+      if (el.dataset.rpMobileId) setActiveNav(el.dataset.rpMobileId);
+      setMenuOpen(false);
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuOpen) {
+      setMenuOpen(false);
+      menuBtn?.focus();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!menuOpen) return;
+    const target = event.target as Node | null;
+    if (!target) return;
+    if (mobileMenu?.contains(target) || menuBtn?.contains(target)) return;
+    setMenuOpen(false);
+  });
+</script>

@@ -66,7 +66,7 @@ export function resourceDisplaySrcSet(image: string | null | undefined, widths: 
   const source = image?.trim() || PLACEHOLDER_IMAGE;
   if (!source.startsWith('/images/') || source.startsWith('/media/')) return undefined;
   const pathname = source.split(/[?#]/, 1)[0];
-  if (!/\\.(?:png|jpe?g|webp)$/i.test(pathname)) return undefined;
+  if (!/\.(?:png|jpe?g|webp)$/i.test(pathname)) return undefined;
   return [...new Set(widths)]
     .sort((a, b) => a - b)
     .map((width) => `/media${pathname}?w=${width} ${width}w`)

@@ -1,315 +1,401 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import RedesignLayout from '../layouts/RedesignLayout.astro';
+import { getRedesignSkillCategories, getRedesignWhyStats } from '../lib/redesign-data';
+import aboutMissionStudio from '../assets/images/about_mission_studio_1796655293677.jpg';
+import aboutCraftDark from '../assets/images/about_craft_dark_1796655296614.jpg';
+import aboutTestingBench from '../assets/images/about_testing_bench_1796655296554.jpg';
+
+const [liveStats, skillCategories] = await Promise.all([
+  getRedesignWhyStats(),
+  getRedesignSkillCategories(),
+]);
+
+const formatStatCount = (value: number) => String(value).padStart(2, '0');
+
+const AUDIENCE_PILLARS = [
+  {
+    icon: 'auto_awesome',
+    title: 'Curious Beginners & Self-Taught Creators',
+    description:
+      'Plain-language starting points that skip jargon and take you straight to your first working result.',
+  },
+  {
+    icon: 'layers',
+    title: 'Makers Tired of Fragmented Tutorials',
+    description:
+      'Complete end-to-end workflows instead of scattered clips, missing settings, or dead-end tips.',
+  },
+  {
+    icon: 'architecture',
+    title: 'Built for Lasting Skill, Not One Tool',
+    description:
+      'Interfaces change every month; knowing why each decision works keeps your creative judgment transferable.',
+  },
+];
+
+const LEARNING_STAGES = [
+  {
+    number: '01',
+    title: 'Understand the Why',
+    description:
+      'See the reasoning behind every prompt, edit, or automation step before you copy a single setting.',
+  },
+  {
+    number: '02',
+    title: 'Build Something Real',
+    description:
+      'Follow tested, reproducible steps designed to finish with an actual asset or working system.',
+  },
+  {
+    number: '03',
+    title: 'Adapt It Yourself',
+    description:
+      'Take the underlying structure and shape it around your own projects, creative taste, and goals.',
+  },
+];
+
+const TESTING_STEPS = [
+  {
+    step: '01',
+    title: 'Built & Run End-to-End',
+    description:
+      'We run every workflow ourselves to catch broken steps, hidden limits, and edge cases before publishing.',
+  },
+  {
+    step: '02',
+    title: 'Real Decisions Documented',
+    description:
+      'We keep the trade-offs, settings, and adjustments that actually made the difference in practice.',
+  },
+  {
+    step: '03',
+    title: 'Edited for Speed & Clarity',
+    description:
+      'Stripped of filler so you can scan quickly, build smoothly, and return to it as a clean reference.',
+  },
+];
+
+const CATEGORY_DESCRIPTIONS: Record<string, string> = {
+  'AI Video': 'Scene direction, motion consistency, and end-to-end AI video workflows.',
+  'AI Images': 'Prompt craft, lighting control, and repeatable visual asset systems.',
+  Automation: 'Practical no-code and AI automations that remove repetitive busywork.',
+  'Video Editing': 'Pacing, transitions, and clean finishing workflows for modern creators.',
+};
 ---
-<BaseLayout
-  title="About Skill Foundry | Practical Skills Platform"
-  description="Skill Foundry helps people understand practical digital skills, learn how tools and workflows work, and create independently."
+
+<RedesignLayout
+  title="About Skill Foundry | Practical Creative & AI Learning Hub"
+  description="Skill Foundry is a free creative and AI learning hub built around hands-on workflows, plain-language breakdowns, and tested techniques you can apply right away."
   canonical="https://hub.skillfoundry-web.workers.dev/about/"
 >
-  <div class="about-page">
-    <section class="about-hero">
-      <div class="about-container">
-        <h1 class="about-title">Practical skills. Real understanding. Independent creation.</h1>
-        <p class="about-lead">Skill Foundry helps you understand useful digital skills, learn how tools and workflows work, and turn that knowledge into something you can create and apply independently.</p>
+  <div class="rp-about-page">
+    <!-- 1. Visual Mission Showcase (White #FFFFFF Canvas) -->
+    <section class="rp-about-hero" aria-labelledby="about-hero-heading">
+      <div class="rp-about-inner">
+        <div class="rp-about-hero-grid">
+          <div class="rp-about-hero-copy">
+            <h1 id="about-hero-heading" class="rp-about-title">
+              Built for People Who Want to <span class="rp-accent-text">Create,</span> Not Just Watch
+            </h1>
+            <p class="rp-about-lead">
+              Skill Foundry is a free creative and AI learning hub built around real workflows. We turn complex tools
+              into clear, repeatable steps so you can finish actual projects—not collect endless bookmarks.
+            </p>
+            <div class="rp-about-actions">
+              <a href="/resources/" class="rp-about-btn-primary">
+                <span>Explore Resources</span>
+                <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span>
+              </a>
+              <a href="/contact/" class="rp-about-link-inline">
+                <span>Get in Touch</span>
+                <span class="rp-icon material-symbols-outlined" aria-hidden="true">east</span>
+              </a>
+            </div>
+          </div>
+
+          <figure class="rp-about-hero-media">
+            <img
+              src={aboutMissionStudio.src}
+              width={aboutMissionStudio.width}
+              height={aboutMissionStudio.height}
+              alt="Minimalist creative studio workspace with a color-grading timeline monitor, matte charcoal desk controller, and architectural orange accent sculpture"
+              loading="eager"
+              decoding="async"
+              referrerpolicy="no-referrer"
+            />
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section class="about-body">
-      <div class="about-container">
-        <div class="about-content">
-          <section class="about-section-block">
-            <h2>Why Skill Foundry exists</h2>
-            <p>Technology is evolving quickly, bringing new tools, possibilities and ways to work. But having access to powerful tools does not automatically mean knowing how to use them effectively.</p>
-            <p>Many people follow tutorials, copy prompts and repeat workflows without understanding the decisions behind them. When something changes or does not work as expected, they can struggle to adapt.</p>
-            <p>Skill Foundry exists to bridge that gap by turning useful skills and techniques into clear, practical learning experiences.</p>
-          </section>
+    <!-- 2. Who It's Built For & Why It Works (Dark Charcoal #171717 Rounded Band) -->
+    <section class="rp-about-dark-band" aria-labelledby="about-audience-heading">
+      <div class="rp-about-inner">
+        <div class="rp-about-dark-header">
+          <h2 id="about-audience-heading" class="rp-about-h2 rp-about-h2-light">
+            Who It&rsquo;s Built For &amp; <span class="rp-accent-text">Why It Works</span>
+          </h2>
+          <p class="rp-about-dark-desc">
+            Designed for makers who want lasting judgment and repeatable craft—not fragile one-click tricks.
+          </p>
+        </div>
 
-          <section class="about-section-block">
-            <h2>How we help you learn</h2>
-            <p>We believe learning should go beyond following instructions. Every workflow should help you build understanding, practise a process and become capable of adapting it.</p>
-
-            <div class="about-learning-grid" aria-label="Skill Foundry learning approach">
-              <article class="about-learning-card">
-                <h3>Understand</h3>
-                <p>Learn the concepts, tools and techniques behind a process.</p>
-              </article>
-              <article class="about-learning-card">
-                <h3>Execute</h3>
-                <p>Follow practical instructions and learn through real examples and projects.</p>
-              </article>
-              <article class="about-learning-card">
-                <h3>Adapt</h3>
-                <p>Modify what you have learned to suit your own needs, goals and projects.</p>
-              </article>
+        <div class="rp-about-bento">
+          <figure class="rp-about-bento-visual">
+            <div class="rp-about-bento-frame">
+              <img
+                src={aboutCraftDark.src}
+                width={aboutCraftDark.width}
+                height={aboutCraftDark.height}
+                alt="Three precision matte-black and frosted-glass studio blocks rising in sequence with a warm orange architectural edge glow"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
             </div>
-          </section>
+            <figcaption class="rp-about-bento-caption">
+              <p class="rp-about-bento-caption-title">Principles outlast interfaces.</p>
+              <p class="rp-about-bento-caption-copy">
+                Learn the creative and technical reasoning behind each workflow so your skills stay useful as tools evolve.
+              </p>
+            </figcaption>
+          </figure>
 
-          <section class="about-section-block">
-            <h2>What you’ll find here</h2>
-            <p>Skill Foundry brings together practical learning resources in formats that help turn ideas into real work.</p>
+          <div class="rp-about-pillars" aria-label="Who Skill Foundry is built for">
+            {AUDIENCE_PILLARS.map((pillar) => (
+              <article class="rp-about-pillar-card">
+                <span class="rp-about-pillar-icon" aria-hidden="true">
+                  <span class="rp-icon material-symbols-outlined">{pillar.icon}</span>
+                </span>
+                <div class="rp-about-pillar-body">
+                  <h3 class="rp-about-pillar-title">{pillar.title}</h3>
+                  <p class="rp-about-pillar-copy">{pillar.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div class="about-formats-grid" aria-label="Types of learning resources">
-              <article class="about-format-card">
-                <h3>Practical tutorials</h3>
-                <p>Clear explanations that guide you through useful tasks.</p>
-              </article>
-              <article class="about-format-card">
-                <h3>Step-by-step blueprints</h3>
-                <p>Structured workflows that show how a process fits together.</p>
-              </article>
-              <article class="about-format-card">
-                <h3>Prompts and tool guidance</h3>
-                <p>Understand the choices behind the tools and instructions you use.</p>
-              </article>
-              <article class="about-format-card">
-                <h3>Creative workflows</h3>
-                <p>Combine techniques to develop practical results of your own.</p>
-              </article>
+    <!-- 3. How Learning Works Here (White #FFFFFF Canvas) -->
+    <section class="rp-about-white-section" aria-labelledby="about-learning-heading">
+      <div class="rp-about-inner">
+        <div class="rp-about-split-head">
+          <h2 id="about-learning-heading" class="rp-about-h2">
+            A Simpler Way to Build <span class="rp-accent-text">Real Skills</span>
+          </h2>
+          <p class="rp-about-section-desc">
+            Every guide follows three clear stages designed to move you from watching tutorials to creating independently.
+          </p>
+        </div>
+
+        <ol class="rp-about-steps" aria-label="Skill Foundry three-stage learning progression">
+          {LEARNING_STAGES.map((stage) => (
+            <li class="rp-about-step">
+              <span class="rp-about-step-num" aria-hidden="true">{stage.number}</span>
+              <h3 class="rp-about-step-title">{stage.title}</h3>
+              <p class="rp-about-step-copy">{stage.description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Inside Our Hands-On Testing Process & Live Stats (Soft Grey #F2F4F7 Rounded Band) -->
+    <section class="rp-about-grey-band" aria-labelledby="about-testing-heading">
+      <div class="rp-about-inner">
+        <div class="rp-about-testing-grid">
+          <figure class="rp-about-testing-media">
+            <img
+              src={aboutTestingBench.src}
+              width={aboutTestingBench.width}
+              height={aboutTestingBench.height}
+              alt="Clean hands-on creative testing bench with a matte charcoal control deck, three modular frosted glass cards, and precision orange drafting instruments"
+              loading="lazy"
+              decoding="async"
+              referrerpolicy="no-referrer"
+            />
+          </figure>
+
+          <div class="rp-about-testing-content">
+            <h2 id="about-testing-heading" class="rp-about-h2">
+              Tested Hands-On
+              <br />
+              <span class="rp-accent-text">Before It&rsquo;s Published</span>
+            </h2>
+            <p class="rp-about-testing-lead">
+              Every resource on Skill Foundry is built, run, and verified in real creative and AI workflows before a
+              single step goes live.
+            </p>
+
+            <ol class="rp-about-process-list">
+              {TESTING_STEPS.map((item) => (
+                <li class="rp-about-process-item">
+                  <span class="rp-about-process-badge" aria-hidden="true">{item.step}</span>
+                  <div class="rp-about-process-text">
+                    <h3 class="rp-about-process-title">{item.title}</h3>
+                    <p class="rp-about-process-copy">{item.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        <div class="rp-about-proof-bar" data-rp-about-stats aria-label="Live Skill Foundry platform metrics">
+          {liveStats.map((stat) => (
+            <div class="rp-about-proof-cell">
+              <p
+                class="rp-about-proof-value"
+                aria-label={String(stat.value)}
+                data-rp-about-count={stat.value}
+              >
+                {formatStatCount(stat.value)}
+              </p>
+              <p class="rp-about-proof-label">{stat.label}</p>
             </div>
+          ))}
+          <div class="rp-about-proof-cell">
+            <p class="rp-about-proof-value rp-about-proof-value-accent">100%</p>
+            <p class="rp-about-proof-label">Free &amp; Open Access</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <p class="about-growth-copy">The focus is on helping you create, solve problems, improve everyday work and turn ideas into practical results. As the library grows, it will cover more tools, techniques and skill areas that help people stay capable and adaptable.</p>
-          </section>
+    <!-- 5. Explore Skill Areas & Next Step (White #FFFFFF Canvas — Cleanly Above Dark Footer) -->
+    <section class="rp-about-white-section rp-about-areas-section" aria-labelledby="about-explore-heading">
+      <div class="rp-about-inner">
+        <div class="rp-section-head">
+          <h2 id="about-explore-heading" class="rp-about-h2">
+            Explore What You Can <span class="rp-accent-text">Learn Next</span>
+          </h2>
+          <a href="/resources/" class="rp-section-cta-pill">
+            <span>Browse All Resources</span>
+            <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span>
+          </a>
+        </div>
 
-          <section class="about-section-block about-section-last">
-            <h2>Our approach to practical learning</h2>
-            <h3 class="about-trust-heading">Personally tested through actual execution.</h3>
-            <p>We aim to make every published resource useful, understandable and actionable. Every published resource is personally tested through actual execution before it is published.</p>
-            <p>Instructions are designed to explain the process, not just reproduce an output. The goal is to help you develop skills you can continue using, improving and adapting beyond a single tutorial.</p>
-          </section>
+        <div class="rp-about-areas-grid" aria-label="Skill Foundry learning categories">
+          {skillCategories.map((category, index) => (
+            <a href={category.href} class="rp-about-area-card">
+              <div class="rp-about-area-top">
+                <span class="rp-about-area-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 class="rp-about-area-title">{category.title}</h3>
+                <p class="rp-about-area-copy">
+                  {CATEGORY_DESCRIPTIONS[category.title] ??
+                    `Hands-on guides, workflows, and practical techniques for ${category.title}.`}
+                </p>
+              </div>
+              <div class="rp-about-area-footer">
+                <span class="rp-about-area-action">Explore area</span>
+                <span class="rp-about-area-arrow" aria-hidden="true">
+                  <span class="rp-icon material-symbols-outlined">north_east</span>
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <div class="rp-about-closing-bar">
+          <p class="rp-about-closing-prompt">
+            Have a workflow question or topic you want us to test next?
+          </p>
+          <a href="/contact/" class="rp-about-link-inline">
+            <span>Contact Skill Foundry</span>
+            <span class="rp-icon material-symbols-outlined" aria-hidden="true">east</span>
+          </a>
         </div>
       </div>
     </section>
   </div>
-</BaseLayout>
+</RedesignLayout>
 
-<style>
-  .about-page {
-    padding-bottom: 0;
+<script>
+  const COUNT_DURATION_MS = 1500;
+
+  function easeOutCubic(t: number): number {
+    return 1 - Math.pow(1 - t, 3);
   }
 
-  .about-container {
-    width: min(780px, calc(100% - 48px));
-    margin-inline: auto;
+  function formatCount(value: number): string {
+    return String(value).padStart(2, '0');
   }
 
-  /* Keep the About-to-CTA transition on the same single spacing rhythm
-     as the homepage and Resource pages. Remove the inherited body bottom
-     padding, then let the shared CTA own the visible gap. */
-  :global(main:has(.about-page) .about-body) {
-    padding-bottom: 0 !important;
-  }
+  const aboutStatContainers = document.querySelectorAll<HTMLElement>('[data-rp-about-stats]');
 
-  :global(main:has(.about-page) > .sf-global-cta) {
-    padding-top: 36px !important;
-  }
+  aboutStatContainers.forEach((container) => {
+    if (container.dataset.rpCounterBound === 'true') return;
+    container.dataset.rpCounterBound = 'true';
 
-  /* Match the hero's title, description and divider rhythm to the
-     spacing used between editorial section headings and their copy. */
-  :global(.about-page .about-hero) {
-    padding-bottom: 22px !important;
-  }
+    const valueNodes = Array.from(
+      container.querySelectorAll<HTMLElement>('[data-rp-about-count]')
+    );
+    if (!valueNodes.length) return;
 
-  :global(.about-page .about-hero .about-title) {
-    margin: 0 0 16px !important;
-  }
+    const targets = valueNodes.map((node) => {
+      const parsed = Number(node.dataset.rpAboutCount || '0');
+      return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+    });
 
-  :global(.about-page .about-hero .about-lead) {
-    margin: 0 !important;
-  }
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  :global(.about-page .about-section-block h2) {
-    margin: 0 0 18px !important;
-  }
-
-  :global(.about-section-block p) {
-    margin: 0 0 14px !important;
-  }
-
-  :global(.about-section-block p:last-child) {
-    margin-bottom: 0 !important;
-  }
-
-  /* Keep equal breathing room on both sides of each section divider. */
-  :global(.about-section-block) {
-    padding-bottom: 22px;
-  }
-
-  :global(.about-section-block:last-child) {
-    padding-bottom: 0;
-  }
-
-  .about-trust-heading {
-    margin: 0 0 16px !important;
-    color: var(--sf-page-heading, #F5F5F5);
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 16px;
-    font-weight: 750;
-    line-height: 1.4;
-    letter-spacing: -0.015em;
-  }
-
-  :global(.about-section-last p + p) {
-    margin-top: 14px !important;
-  }
-
-  :global(.about-section-last p:last-child) {
-    margin-bottom: 0 !important;
-  }
-
-  /* The shared page stylesheet controls hero and body spacing. */
-  .about-page.about-page .about-content {
-    display: flex;
-    flex-direction: column;
-    gap: 0 !important;
-  }
-
-  .about-learning-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    margin-top: 18px;
-    width: 100%;
-  }
-
-  .about-learning-card,
-  .about-format-card,
-  .about-trust-panel {
-    box-sizing: border-box;
-    min-width: 0;
-    background: var(--sf-page-surface, #0B0D12);
-    border: 1px solid var(--sf-page-border, rgba(255, 255, 255, 0.08));
-    border-radius: 14px;
-    box-shadow: none;
-  }
-
-  .about-learning-card {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 20px 18px;
-    min-height: 132px;
-  }
-
-  .about-learning-card h3,
-  .about-format-card h3 {
-    margin: 0;
-    color: var(--sf-page-heading, #F5F5F5);
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
-  }
-
-  .about-page.about-page .about-learning-card p,
-  .about-page.about-page .about-format-card p {
-    margin: 0 !important;
-    color: var(--sf-page-copy, #A1A9B6) !important;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
-    font-size: 13.5px !important;
-    line-height: 1.58 !important;
-  }
-
-  .about-formats-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 18px;
-    width: 100%;
-  }
-
-  .about-format-card {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    padding: 18px 16px;
-  }
-
-  :global(.about-section-last p) {
-    color: var(--sf-page-copy) !important;
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-size: 14.5px !important;
-    line-height: 1.68 !important;
-  }
-
-  .about-growth-copy {
-    margin-top: 16px !important;
-  }
-
-  @media (max-width: 640px) {
-    :global(.about-page .about-hero) {
-      padding-bottom: 20px !important;
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+      valueNodes.forEach((node, idx) => {
+        node.textContent = formatCount(targets[idx]);
+      });
+      return;
     }
 
-    :global(.about-page .about-hero .about-title) {
-      margin-bottom: 14px !important;
-    }
+    valueNodes.forEach((node) => {
+      node.textContent = formatCount(0);
+    });
 
-    :global(main:has(.about-page) > .sf-global-cta) {
-      padding-top: 24px !important;
-    }
+    let hasTriggered = false;
 
-    :global(.about-section-block) {
-      padding-bottom: 20px;
-    }
+    const startCountAnimation = () => {
+      if (hasTriggered) return;
+      hasTriggered = true;
 
-    :global(.about-section-block:last-child) {
-      padding-bottom: 0;
-    }
+      const startTime = performance.now();
 
-    .about-trust-heading {
-      margin-bottom: 14px !important;
-    }
+      const tick = (now: number) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / COUNT_DURATION_MS);
+        const eased = easeOutCubic(progress);
 
-    .about-container {
-      width: min(780px, calc(100% - 32px));
-    }
+        valueNodes.forEach((node, idx) => {
+          node.textContent = formatCount(Math.round(targets[idx] * eased));
+        });
 
-    /* Zero the flex gap so the shared divider and its padding are the
-       single source of vertical spacing between editorial sections. */
-    .about-page.about-page .about-content {
-      gap: 0 !important;
-    }
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          valueNodes.forEach((node, idx) => {
+            node.textContent = formatCount(targets[idx]);
+          });
+        }
+      };
 
-    .about-learning-grid {
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 15px;
-    }
+      requestAnimationFrame(tick);
+    };
 
-    .about-learning-card {
-      min-height: 0;
-      padding: 18px 16px;
-      gap: 6px;
-    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          startCountAnimation();
+        }
+      },
+      { threshold: 0.3 }
+    );
 
-    .about-formats-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 15px;
-    }
-
-    .about-format-card {
-      padding: 16px 13px;
-      gap: 6px;
-    }
-
-    .about-learning-card p,
-    .about-format-card p {
-      font-size: 13px;
-      line-height: 1.55;
-    }
-
-    .about-growth-copy {
-      margin-top: 14px !important;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .about-learning-card,
-    .about-format-card {
-      scroll-behavior: auto;
-      transition: none;
-    }
-  }
-</style>
+    observer.observe(container);
+  });
+</script>

@@ -1,0 +1,143 @@
+---
+const TRUST_SIGNALS: readonly string[] = [
+  'Step-by-Step Guides',
+  'Tested Workflows',
+  'Beginner-Friendly',
+];
+
+const MARQUEE_ITEMS: readonly string[] = [
+  'AI Video',
+  'AI Images',
+  'Automation',
+  'Video Editing',
+  'Tested Workflows',
+];
+
+const copies = [0, 1];
+const repeats = [0, 1, 2];
+---
+
+<section id="contact-cta" class="rp-discuss">
+  <h2 class="rp-discuss-heading">
+    Have a Question or
+    <br />
+    Topic Idea? <span class="rp-accent-text">Let&rsquo;s Talk</span>
+  </h2>
+
+  <div class="rp-discuss-box">
+    <form
+      id="project-cta-form"
+      class="rp-discuss-form"
+      action="/contact/"
+      method="get"
+      data-rp-discuss-form
+    >
+      <input type="hidden" name="subject" value="Feedback or suggestion" />
+      <label class="rp-discuss-input-label">
+        <span class="rp-sr-only">Email Address</span>
+        <span class="rp-discuss-mail-badge" aria-hidden="true">
+          <svg
+            class="rp-discuss-mail-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect x="2" y="4" width="20" height="16" rx="4" fill="#FD5623" />
+            <path
+              d="M5.5 7.5L12 12.25L18.5 7.5"
+              stroke="#FFFFFF"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span class="rp-discuss-input-wrap">
+          <input
+            id="project-email-input"
+            name="email"
+            type="email"
+            required
+            placeholder=" "
+            aria-label="Enter email address"
+            inputmode="email"
+            autocomplete="email"
+            class="rp-discuss-input"
+          />
+          <span class="rp-discuss-placeholder" aria-hidden="true">
+            <span class="rp-discuss-placeholder-text">Enter email address</span><span class="rp-discuss-typing-dots"><span>.</span><span>.</span><span>.</span></span>
+          </span>
+        </span>
+      </label>
+      <button type="submit" class="rp-discuss-submit">
+        <span>Get in Touch</span>
+      </button>
+    </form>
+
+    <div class="rp-discuss-signals">
+      {TRUST_SIGNALS.map((signal, idx) => (
+        <div
+          class={`rp-discuss-signal${idx === 1 ? ' is-end' : ''}${idx === 2 ? ' is-center' : ''}`}
+        >
+          <svg
+            class="rp-discuss-check"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 8.2L6.3 11.5L13 4.5"
+              stroke="currentColor"
+              stroke-width="2.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="rp-discuss-signal-text">{signal}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<div class="rp-marquee-banner" aria-label="Skill Foundry learning areas">
+  <div class="rp-marquee-outer">
+    <div class="rp-marquee-ribbon">
+      <div class="rp-marquee-track">
+        {copies.map((copyIdx) => (
+          <div class="rp-marquee-group" aria-hidden={copyIdx === 1 ? 'true' : undefined}>
+            {repeats.map(() =>
+              MARQUEE_ITEMS.map((item) => (
+                <>
+                  <span class="rp-marquee-item">{item}</span>
+                  <span class="rp-marquee-star" aria-hidden="true">✦</span>
+                </>
+              )),
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const discussForm = document.querySelector<HTMLFormElement>('[data-rp-discuss-form]');
+  if (discussForm) {
+    discussForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!discussForm.reportValidity()) return;
+      const emailInput = discussForm.querySelector<HTMLInputElement>('#project-email-input');
+      const trimmed = emailInput?.value.trim() ?? '';
+      if (!trimmed) {
+        emailInput?.focus();
+        return;
+      }
+      const params = new URLSearchParams({
+        subject: 'Feedback or suggestion',
+        email: trimmed,
+      });
+      window.location.assign(`/contact/?${params.toString()}`);
+    });
+  }
+</script>
