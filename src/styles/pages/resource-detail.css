@@ -661,8 +661,18 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
 }
 
 .rp-detail-media-stage.is-instagram {
-  background-color: var(--rp-surface-subtle);
-  padding: 14px;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .rp-detail-step-img {
@@ -688,22 +698,77 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
   gap: 10px;
 }
 
-.rp-detail-ig-shell {
-  min-height: 360px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Shared Instagram embed portrait crop with curved corners (matches historical resource-instagram-embed-shell) */
+.rp-detail-ig-shell,
+.rp-detail-ig-shell.is-tutorial,
+.rp-detail .resource-instagram-embed-shell {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  max-width: 540px !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 14px auto 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  border: 1px solid transparent !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+  aspect-ratio: auto !important;
+  transition: none !important;
   overflow-anchor: none;
 }
 
-.rp-detail-ig-shell.is-tutorial {
-  margin-top: 22px;
-  min-height: 520px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  overflow-anchor: none;
+.rp-detail-media-stage.is-instagram .rp-detail-ig-shell {
+  margin-top: 0 !important;
+}
+
+.rp-detail-ig-shell > blockquote.instagram-media,
+.rp-detail .resource-instagram-embed-shell > blockquote.instagram-media {
+  display: block !important;
+  width: 100% !important;
+  max-width: 540px !important;
+  min-width: min(326px, 100%) !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+.rp-detail-ig-shell iframe,
+.rp-detail-ig-shell iframe.instagram-media-rendered,
+.rp-detail .resource-instagram-embed-shell iframe,
+.rp-detail .resource-instagram-embed-shell iframe.instagram-media-rendered {
+  display: block !important;
+  width: 100% !important;
+  max-width: 540px !important;
+  min-width: min(326px, 100%) !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  vertical-align: top !important;
+  transition: none !important;
+}
+
+@media (max-width: 360px) {
+  .rp-detail-ig-shell,
+  .rp-detail-ig-shell.is-tutorial,
+  .rp-detail .resource-instagram-embed-shell {
+    max-width: 100% !important;
+    border-radius: 12px !important;
+  }
 }
 
 .rp-detail-embed-box {

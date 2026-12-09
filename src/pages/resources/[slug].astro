@@ -918,22 +918,21 @@ const schema = {
                               </div>
                             </div>
                           ) : isInstagramStep ? (
-                            <div class="rp-detail-ig-shell">
+                            <div class="rp-detail-ig-shell resource-instagram-embed-shell">
                               <blockquote
-                                class={index === 0 ? 'instagram-media' : 'rp-detail-ig-deferred'}
-                                data-instgrm-permalink={index === 0 ? getInstaPermalink(mediaUrl) : undefined}
-                                data-deferred-ig-permalink={index === 0 ? undefined : getInstaPermalink(mediaUrl)}
+                                class="instagram-media"
+                                data-instgrm-permalink={getInstaPermalink(mediaUrl)}
                                 data-instgrm-version="14"
-                                style="background:#FFF; border:0; border-radius:12px; box-shadow:0 1px 4px rgba(16,24,40,0.08); margin:0 auto; max-width:540px; min-width:280px; padding:0; width:100%; display:block;"
+                                style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:0 auto; max-width:540px; min-width:326px; padding:0; width:calc(100% - 2px); display:block;"
                               >
-                                <div style="padding:18px; text-align:center;">
+                                <div style="padding:16px; text-align:center;">
                                   <a
                                     href={getInstaPermalink(mediaUrl)}
-                                    style="color:#171717; text-decoration:none; font-weight:600;"
+                                    style="background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%; color:#000;"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                   >
-                                    View this Reel on Instagram
+                                    View this post on Instagram
                                   </a>
                                 </div>
                               </blockquote>
@@ -1285,21 +1284,21 @@ const schema = {
           </p>
 
           {data.videoEmbedUrl.includes('instagram.com') ? (
-            <div class="rp-detail-ig-shell is-tutorial">
+            <div class="rp-detail-ig-shell is-tutorial resource-instagram-embed-shell">
               <blockquote
                 class="instagram-media"
                 data-instgrm-permalink={getInstaPermalink(data.videoEmbedUrl)}
                 data-instgrm-version="14"
-                style="background:#FFF; border:0; border-radius:16px; margin:0 auto; max-width:540px; min-width:280px; padding:0; width:100%; display:block;"
+                style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:0 auto; max-width:540px; min-width:326px; padding:0; width:calc(100% - 2px); display:block;"
               >
-                <div style="padding:18px; text-align:center;">
+                <div style="padding:16px; text-align:center;">
                   <a
                     href={getInstaPermalink(data.videoEmbedUrl)}
-                    style="color:#171717; text-decoration:none; font-weight:600;"
+                    style="background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%; color:#000;"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    View this Reel on Instagram
+                    View this post on Instagram
                   </a>
                 </div>
               </blockquote>
@@ -1469,7 +1468,7 @@ const schema = {
   if (detailRoot && detailRoot.dataset.initialized !== 'true') {
     detailRoot.dataset.initialized = 'true';
 
-    // 1. Instagram embed processing & guarded responsive height sync (prevents scroll jump loops)
+    // 1. Instagram embed processing & exact historical height sync
     const processInstagram = () => {
       try {
         const w = window as unknown as { instgrm?: { Embeds?: { process?: () => void } } };
@@ -1491,9 +1490,11 @@ const schema = {
       if (!event.origin || !event.origin.includes('instagram.com')) return;
       try {
         const payload = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-        const rawHeight = payload?.details?.height ?? payload?.height;
+        if (!payload) return;
+        const detailsHeight = payload?.details?.height;
+        const rawHeight = detailsHeight ?? payload?.height;
         const reportedHeight = Number(rawHeight);
-        if (!Number.isFinite(reportedHeight) || reportedHeight <= 240 || reportedHeight > 2400) {
+        if (!Number.isFinite(reportedHeight) || reportedHeight <= 200 || reportedHeight > 3000) {
           return;
         }
         const targetIframe = Array.from(
@@ -1501,10 +1502,11 @@ const schema = {
         ).find((iframe) => iframe.contentWindow === event.source);
         if (!targetIframe) return;
         const targetHeight = Math.ceil(reportedHeight);
-        const currentHeight = parseInt(targetIframe.style.height || '0', 10);
-        if (Math.abs(targetHeight - currentHeight) < 32) return;
-        targetIframe.style.height = `${targetHeight}px`;
-        targetIframe.style.maxHeight = 'none';
+        const currentHeight = Number.parseFloat(targetIframe.style.height || '');
+        if (!Number.isFinite(currentHeight) || Math.abs(currentHeight - targetHeight) > 1) {
+          targetIframe.style.setProperty('height', `${targetHeight}px`, 'important');
+          targetIframe.style.setProperty('max-height', 'none', 'important');
+        }
       } catch {
         // Ignore malformed cross-origin messages
       }
