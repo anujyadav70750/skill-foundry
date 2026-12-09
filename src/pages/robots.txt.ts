@@ -8,6 +8,7 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /api/
 
+# AI Search & Citation Crawlers — Allowed for public discovery
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin
@@ -19,9 +20,6 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/
 Disallow: /api/
-
-User-agent: GPTBot
-Disallow: /
 
 User-agent: Claude-SearchBot
 Allow: /
@@ -35,7 +33,29 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /api/
 
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+# AI Training Crawlers — Disallowed
+User-agent: GPTBot
+Disallow: /
+
 User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
 Disallow: /
 
 Sitemap: ${sitemap.href}

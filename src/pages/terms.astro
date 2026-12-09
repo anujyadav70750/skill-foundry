@@ -1,11 +1,32 @@
 ---
 import RedesignLayout from '../layouts/RedesignLayout.astro';
+
+const termsUrl = 'https://hub.skillfoundry-web.workers.dev/terms/';
+const termsSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: 'Terms of Use | Skill Foundry',
+      description: 'Read the terms for using Skill Foundry, its educational resources, and original materials.',
+      url: termsUrl,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hub.skillfoundry-web.workers.dev/' },
+        { '@type': 'ListItem', position: 2, name: 'Terms of Use', item: termsUrl },
+      ],
+    },
+  ],
+};
 ---
 
 <RedesignLayout
   title="Terms of Use | Skill Foundry"
   description="Read the terms for using Skill Foundry, its educational resources, and original materials."
-  canonical="https://hub.skillfoundry-web.workers.dev/terms/"
+  canonical={termsUrl}
+  jsonLd={termsSchema}
 >
   <div class="rp-inner-page">
     <section class="rp-page-hero">

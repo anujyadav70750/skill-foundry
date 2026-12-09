@@ -234,9 +234,46 @@ function injectFooterStyles() {
   };
 }
 
+const envPreviewHosts = [
+  process.env.APP_URL,
+  process.env.SHARED_APP_URL,
+  ...(process.env.NG_ALLOWED_HOSTS ? process.env.NG_ALLOWED_HOSTS.split(',') : [])
+]
+  .map((value) => {
+    const trimmed = String(value || '').trim();
+    if (!trimmed) return null;
+    try {
+      return trimmed.includes('://') ? new URL(trimmed).hostname : trimmed;
+    } catch {
+      return null;
+    }
+  })
+  .filter(Boolean);
+
+const allowedPreviewHosts = [
+  ...new Set([
+    'localhost',
+    '127.0.0.1',
+    '.run.app',
+    '.workers.dev',
+    '.googleusercontent.com',
+    '.google.com',
+    ...envPreviewHosts
+  ])
+];
+
 export default defineConfig({
   site: 'https://hub.skillfoundry-web.workers.dev',
-  integrations: [sitemap(), fixDynamicRouteFilenames(), injectFooterStyles()],
+  integrations: [
+    sitemap({
+      filter: (page) =>
+        !page.includes('/admin') &&
+        !page.includes('/search') &&
+        !page.includes('/404')
+    }),
+    fixDynamicRouteFilenames(),
+    injectFooterStyles()
+  ],
   devToolbar: {
     enabled: false
   },
@@ -247,12 +284,12 @@ export default defineConfig({
   vite: {
     server: {
       host: true,
-      allowedHosts: true,
+      allowedHosts: allowedPreviewHosts,
       hmr: false
     },
     preview: {
       host: true,
-      allowedHosts: true
+      allowedHosts: allowedPreviewHosts
     }
   }
 });

@@ -428,10 +428,20 @@ const schema = {
         '@type': 'Person',
         name: authorName,
         url: new URL('/author/', site).href,
-        image: new URL('/images/skill-foundry-author.jpg', site).href,
-        sameAs: 'https://www.instagram.com/skillfoundry.ai/',
+        image: new URL(authorAvatar, site).href,
       },
-      publisher: { '@type': 'Organization', name: 'Skill Foundry' },
+      publisher: {
+        '@type': 'Organization',
+        '@id': `${site.origin}/#organization`,
+        name: 'Skill Foundry',
+        url: new URL('/', site).href,
+        logo: {
+          '@type': 'ImageObject',
+          url: new URL('/favicon-96x96.png', site).href,
+          width: 96,
+          height: 96,
+        },
+      },
       keywords: data.tags.join(', '),
     },
     {
@@ -452,8 +462,13 @@ const schema = {
   canonical={canonicalUrl}
   image={heroImage}
   imageAlt={imageAlt}
+  imageWidth={1280}
+  imageHeight={720}
   type="article"
-  jsonLd={JSON.stringify(schema)}
+  publishedTime={data.date.toISOString()}
+  modifiedTime={displayDate.toISOString()}
+  section={data.category}
+  jsonLd={schema}
 >
   <article class="rp-detail" data-rp-resource-detail data-resource-slug={slug}>
     <!-- Band 1 (White Canvas): Resource Header + What's Included -->

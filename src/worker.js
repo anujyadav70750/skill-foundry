@@ -132,13 +132,45 @@ function detectImageType(bytes) {
   return null;
 }
 
+const CSP_REPORT_ONLY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.instagram.com https://platform.instagram.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com data:",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' https: blob:",
+  "frame-src 'self' https://www.instagram.com https://instagram.com",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'"
+].join('; ');
+
+async function timingSafeStringEqual(a, b) {
+  const encoder = new TextEncoder();
+  const [digestA, digestB] = await Promise.all([
+    crypto.subtle.digest('SHA-256', encoder.encode(String(a ?? ''))),
+    crypto.subtle.digest('SHA-256', encoder.encode(String(b ?? '')))
+  ]);
+  const viewA = new Uint8Array(digestA);
+  const viewB = new Uint8Array(digestB);
+  if (typeof crypto.subtle.timingSafeEqual === 'function') {
+    return crypto.subtle.timingSafeEqual(viewA, viewB);
+  }
+  let diff = 0;
+  for (let i = 0; i < viewA.length; i++) diff |= viewA[i] ^ viewB[i];
+  return diff === 0;
+}
+
 function safePublicHttpUrl(raw) {
   if (String(raw || '').length > 2048) return null;
   let target;
   try { target = new URL(String(raw || '')); } catch { return null; }
   if (!['http:', 'https:'].includes(target.protocol) || target.username || target.password) return null;
   const host = target.hostname.toLowerCase().replace(/\.$/, '');
-  if (!host || host.length > 253 || !host.includes('.') || host.includes(':') || /^\d+(?:\.\d+){0,3}$/.test(host)) return null;
+  if (!host || host.length > 253 || !host.includes('.') || host.includes(':') || !/^[a-z0-9.-]+$/.test(host) || host.startsWith('.') || host.includes('..')) return null;
+  if (/^(?:\d+|0x[0-9a-f]+)(?:\.(?:\d+|0x[0-9a-f]+)){0,3}$/i.test(host)) return null;
   if (/(^|\.)(localhost|local|internal|lan|home|corp|test|invalid|example|onion|localdomain)$/.test(host)) return null;
   if (target.port && !((target.protocol === 'http:' && target.port === '80') || (target.protocol === 'https:' && target.port === '443'))) return null;
   target.hash = '';
@@ -167,7 +199,12 @@ async function readImage(request) {
   const contentType = request.headers.get('Content-Type') || '';
   const isMultipart = contentType.toLowerCase().startsWith('multipart/form-data');
   const bytes = await readBoundedStream(request.body, MAX_IMAGE_BYTES + (isMultipart ? 256 * 1024 : 0), 'Image upload is too large.');
-  let fileName = decodeURIComponent(request.headers.get('X-File-Name') || 'image');
+  let fileName = 'image';
+  try {
+    fileName = decodeURIComponent(request.headers.get('X-File-Name') || 'image');
+  } catch {
+    throw Object.assign(new Error('Invalid file name encoding.'), { status: 400 });
+  }
   let fileBytes = bytes;
   let declaredMime = contentType.split(';')[0].trim().toLowerCase();
 
@@ -191,11 +228,12 @@ async function readImage(request) {
   if (fileBytes.byteLength > MAX_IMAGE_BYTES) throw Object.assign(new Error('Image is too large. Maximum size is 8 MB.'), { status: 413 });
   return { bytes: fileBytes, fileName, mimeType: detected.mimeType, extension: detected.extension };
 }
-async function uploadImage(request, env) { if (!isAdminApiRequest(request, env)) return json({ error: 'Image uploads are available only from the admin builder.' }, 403, request); const limited = await enforceRateLimit(request, env, 'admin-upload', [{ key: 'hour', limit: 30, windowSeconds: 3600 }]); if (limited) return limited; if (!env.GITHUB_TOKEN) return json({ error: 'GitHub upload is not configured. Add the GITHUB_TOKEN secret in Cloudflare.' }, 503, request); const { bytes, fileName, extension } = await readImage(request); const filename = `${safeFilename(fileName.replace(/\.[^.]+$/, ''))}-${Date.now()}.${extension}`; const path = `public/images/${filename}`; const response = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`, { method: 'PUT', headers: githubHeaders(env.GITHUB_TOKEN), body: JSON.stringify({ message: `Add resource image ${filename}`, content: toBase64(bytes), branch: DEFAULT_BRANCH, committer: { name: 'Skill Foundry Resource Builder', email: '41898282+github-actions[bot]@users.noreply.github.com' } }) }); const result = await response.json().catch(() => ({})); if (!response.ok) return json({ error: result.message || `GitHub rejected the image upload (${response.status}).` }, response.status, request); return json({ path: `/images/${filename}`, name: filename }, 200, request); }
+async function uploadImage(request, env) { if (!(await isAdminApiRequest(request, env))) return json({ error: 'Image uploads are available only from the admin builder.' }, 403, request); const limited = await enforceRateLimit(request, env, 'admin-upload', [{ key: 'hour', limit: 30, windowSeconds: 3600 }]); if (limited) return limited; if (!env.GITHUB_TOKEN) return json({ error: 'GitHub upload is not configured. Add the GITHUB_TOKEN secret in Cloudflare.' }, 503, request); const { bytes, fileName, extension } = await readImage(request); const filename = `${safeFilename(fileName.replace(/\.[^.]+$/, ''))}-${Date.now()}.${extension}`; const path = `public/images/${filename}`; const response = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`, { method: 'PUT', headers: githubHeaders(env.GITHUB_TOKEN), body: JSON.stringify({ message: `Add resource image ${filename}`, content: toBase64(bytes), branch: DEFAULT_BRANCH, committer: { name: 'Skill Foundry Resource Builder', email: '41898282+github-actions[bot]@users.noreply.github.com' } }) }); const result = await response.json().catch(() => ({})); if (!response.ok) return json({ error: result.message || `GitHub rejected the image upload (${response.status}).` }, response.status, request); return json({ path: `/images/${filename}`, name: filename }, 200, request); }
 const isSameOriginAdminRequest = (request) => { const origin = request.headers.get('Origin'); const referer = request.headers.get('Referer'); const requestOrigin = new URL(request.url).origin; if (origin !== requestOrigin || !referer) return false; try { return new URL(referer).origin === requestOrigin && new URL(referer).pathname.startsWith('/admin'); } catch { return false; } };
-const hasAdminBasicAuth = (request, env) => { if (!env.ADMIN_PASSWORD) return false; const authorization = request.headers.get('Authorization') || ''; const match = authorization.match(/^Basic\s+(.+)$/i); if (!match) return false; try { const decoded = atob(match[1]); const separator = decoded.indexOf(':'); if (separator < 0) return false; const username = decoded.slice(0, separator); const password = decoded.slice(separator + 1); return username === 'admin' && password === env.ADMIN_PASSWORD; } catch { return false; } };
+const isSameOriginAdminGetRequest = (request) => { const requestOrigin = new URL(request.url).origin; const secFetchSite = request.headers.get('Sec-Fetch-Site'); if (secFetchSite && secFetchSite !== 'same-origin') return false; const referer = request.headers.get('Referer'); if (!referer) return secFetchSite === 'same-origin'; try { return new URL(referer).origin === requestOrigin && new URL(referer).pathname.startsWith('/admin'); } catch { return false; } };
+const hasAdminBasicAuth = async (request, env) => { if (!env.ADMIN_PASSWORD) return false; const authorization = request.headers.get('Authorization') || ''; const match = authorization.match(/^Basic\s+(.+)$/i); if (!match) return false; try { const decoded = atob(match[1]); const separator = decoded.indexOf(':'); if (separator < 0) return false; const username = decoded.slice(0, separator); const password = decoded.slice(separator + 1); const [userOk, passOk] = await Promise.all([timingSafeStringEqual(username, 'admin'), timingSafeStringEqual(password, env.ADMIN_PASSWORD)]); return userOk && passOk; } catch { return false; } };
 const adminUnauthorized = () => new Response('Admin authentication required.', { status: 401, headers: { 'WWW-Authenticate': 'Basic realm="Skill Foundry Admin", charset="UTF-8"', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow, noarchive', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' } });
-const isAdminApiRequest = (request, env) => hasAdminBasicAuth(request, env) && isSameOriginAdminRequest(request) && request.headers.get('Sec-Fetch-Site') === 'same-origin' && request.headers.get('Sec-Fetch-Mode') === 'cors';
+const isAdminApiRequest = async (request, env) => (await hasAdminBasicAuth(request, env)) && isSameOriginAdminRequest(request) && request.headers.get('Sec-Fetch-Site') === 'same-origin' && request.headers.get('Sec-Fetch-Mode') === 'cors';
 const isSameOriginRequest = (request) => { const origin = request.headers.get('Origin'); const requestOrigin = new URL(request.url).origin; if (origin) return origin === requestOrigin; const referer = request.headers.get('Referer'); if (!referer) return false; try { return new URL(referer).origin === requestOrigin; } catch { return false; } };
 
 async function recordResourceView(request, env) {
@@ -212,6 +250,8 @@ async function recordResourceView(request, env) {
 }
 
 async function getResourceViews(request, env) {
+  const limited = await enforceRateLimit(request, env, 'resource-views-read', [{ key: 'hour', limit: 300, windowSeconds: 3600 }]);
+  if (limited) return limited;
   if (!env.DB) return json({ error: 'Resource analytics are not connected yet.' }, 503, request);
   const raw = new URL(request.url).searchParams.get('slugs') || '';
   const slugs = [...new Set(raw.split(',').map((slug) => slug.trim()).filter((slug) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)))].slice(0, 100);
@@ -226,7 +266,7 @@ async function getResourceViews(request, env) {
 const validEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 const disposableEmailDomains = new Set(['10minutemail.com','10minutemail.net','guerrillamail.com','guerrillamail.net','mailinator.com','maildrop.cc','tempmail.com','temp-mail.org','throwawaymail.com','yopmail.com','yopmail.fr','getnada.com','dispostable.com','trashmail.com','fakeinbox.com','sharklasers.com','grr.la','emailondeck.com','mohmal.com','mintemail.com','mytemp.email','33mail.com','inboxkitten.com','mailnesia.com','tempr.email','discard.email','mailcatch.com','spamgourmet.com']);
 async function sendContactMessage(request, env) { if (!isSameOriginRequest(request)) return json({ error: 'Contact requests must come from the Skill Foundry website.' }, 403, request); const limited = await enforceRateLimit(request, env, 'contact', [{ key: 'short', limit: 5, windowSeconds: 900 }, { key: 'day', limit: 20, windowSeconds: 86400 }]); if (limited) return limited; if (!env.RESEND_API_KEY || !env.CONTACT_EMAIL || !env.CONTACT_FROM_EMAIL) return json({ error: 'Contact email delivery is not configured yet.' }, 503, request); let body; try { body = await readJsonLimited(request, 8192); } catch (error) { return json({ error: error?.message || 'Invalid contact request.' }, error?.status || 400, request); } const name = String(body?.name || '').trim(); const email = String(body?.email || '').trim().toLowerCase(); const subject = String(body?.subject || '').trim(); const message = String(body?.message || '').trim(); const honeypot = String(body?.website || '').trim(); if (honeypot) return json({ ok: true }, 200, request); if (!name || name.length > MAX_CONTACT_NAME) return json({ error: 'Please enter a valid name.' }, 400, request); if (!email || email.length > MAX_CONTACT_EMAIL || !validEmail(email)) return json({ error: 'Please enter a valid email address.' }, 400, request); if (disposableEmailDomains.has(email.split('@')[1])) return json({ error: 'Please use a regular email address. Temporary email services are not accepted.' }, 400, request); if (!subject || subject.length > MAX_CONTACT_SUBJECT) return json({ error: 'Please enter a subject.' }, 400, request); if (!message || message.length > MAX_CONTACT_MESSAGE) return json({ error: 'Please enter a message of up to 5,000 characters.' }, 400, request); const text = ['New message from the Skill Foundry contact form', '', `Name: ${name}`, `Email: ${email}`, `Subject: ${subject}`, '', message].join('\n'); const response = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: env.CONTACT_FROM_EMAIL, to: [env.CONTACT_EMAIL], reply_to: email, subject: `[Skill Foundry Contact] ${subject}`, text }), signal: AbortSignal.timeout(10000) }); const result = await response.json().catch(() => ({})); if (!response.ok) return json({ error: result?.message || 'We could not send your message right now. Please try again later.' }, 502, request); return json({ ok: true }, 200, request); }
-async function publishResource(request, env) { if (!isAdminApiRequest(request, env)) return json({ error: 'Publishing is available only from the admin builder.' }, 403, request); const limited = await enforceRateLimit(request, env, 'admin-publish', [{ key: 'hour', limit: 20, windowSeconds: 3600 }]); if (limited) return limited; if (!env.GITHUB_TOKEN) return json({ error: 'GitHub publishing is not configured. Add the GITHUB_TOKEN secret in Cloudflare.' }, 503, request); let body; try { body = await readJsonLimited(request, MAX_RESOURCE_BYTES + 8192); } catch (error) { return json({ error: error?.message || 'Invalid publish request.' }, error?.status || 400, request); } const slug = String(body?.slug || '').trim(); const content = String(body?.content || ''); if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return json({ error: 'Invalid resource slug.' }, 400, request); if (!content.startsWith('---')) return json({ error: 'Resource content is missing frontmatter.' }, 400, request); if (new TextEncoder().encode(content).byteLength > MAX_RESOURCE_BYTES) return json({ error: 'Resource content is too large.' }, 413, request); const path = `src/content/resources/${slug}.md`; const endpoint = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`; const existing = await fetch(`${endpoint}?ref=${DEFAULT_BRANCH}`, { headers: githubHeaders(env.GITHUB_TOKEN) }); if (existing.ok) return json({ error: `A resource with the slug \"${slug}\" already exists. Choose a different slug.` }, 409, request); if (existing.status !== 404) { const result = await existing.json().catch(() => ({})); return json({ error: result.message || `Could not check the resource path (${existing.status}).` }, existing.status, request); } const response = await fetch(endpoint, { method: 'PUT', headers: githubHeaders(env.GITHUB_TOKEN), body: JSON.stringify({ message: `Publish resource ${slug}`, content: toBase64(new TextEncoder().encode(content)), branch: DEFAULT_BRANCH, committer: { name: 'Skill Foundry Resource Builder', email: '41898282+github-actions[bot]@users.noreply.github.com' } }) }); const result = await response.json().catch(() => ({})); if (!response.ok) return json({ error: result.message || `GitHub rejected the resource publish (${response.status}).` }, response.status, request); return json({ path, slug, url: `/resources/${slug}/` }, 201, request); }
+async function publishResource(request, env) { if (!(await isAdminApiRequest(request, env))) return json({ error: 'Publishing is available only from the admin builder.' }, 403, request); const limited = await enforceRateLimit(request, env, 'admin-publish', [{ key: 'hour', limit: 20, windowSeconds: 3600 }]); if (limited) return limited; if (!env.GITHUB_TOKEN) return json({ error: 'GitHub publishing is not configured. Add the GITHUB_TOKEN secret in Cloudflare.' }, 503, request); let body; try { body = await readJsonLimited(request, MAX_RESOURCE_BYTES + 8192); } catch (error) { return json({ error: error?.message || 'Invalid publish request.' }, error?.status || 400, request); } const slug = String(body?.slug || '').trim(); const content = String(body?.content || ''); if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return json({ error: 'Invalid resource slug.' }, 400, request); if (!content.startsWith('---')) return json({ error: 'Resource content is missing frontmatter.' }, 400, request); if (new TextEncoder().encode(content).byteLength > MAX_RESOURCE_BYTES) return json({ error: 'Resource content is too large.' }, 413, request); const path = `src/content/resources/${slug}.md`; const endpoint = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`; const existing = await fetch(`${endpoint}?ref=${DEFAULT_BRANCH}`, { headers: githubHeaders(env.GITHUB_TOKEN) }); if (existing.ok) return json({ error: `A resource with the slug \"${slug}\" already exists. Choose a different slug.` }, 409, request); if (existing.status !== 404) { const result = await existing.json().catch(() => ({})); return json({ error: result.message || `Could not check the resource path (${existing.status}).` }, existing.status, request); } const response = await fetch(endpoint, { method: 'PUT', headers: githubHeaders(env.GITHUB_TOKEN), body: JSON.stringify({ message: `Publish resource ${slug}`, content: toBase64(new TextEncoder().encode(content)), branch: DEFAULT_BRANCH, committer: { name: 'Skill Foundry Resource Builder', email: '41898282+github-actions[bot]@users.noreply.github.com' } }) }); const result = await response.json().catch(() => ({})); if (!response.ok) return json({ error: result.message || `GitHub rejected the resource publish (${response.status}).` }, response.status, request); return json({ path, slug, url: `/resources/${slug}/` }, 201, request); }
 
 const getToolIconUrl = async (targetUrl) => {
   const target = safePublicHttpUrl(targetUrl);
@@ -323,7 +363,10 @@ const getToolIconUrl = async (targetUrl) => {
   }
 };
 
-async function fetchToolLogo(request) {
+async function fetchToolLogo(request, env) {
+  if (!(await hasAdminBasicAuth(request, env)) || !isSameOriginAdminGetRequest(request)) {
+    return json({ error: 'Tool logo lookups are available only from the admin builder.' }, 403, request);
+  }
   const url = new URL(request.url).searchParams.get('url');
   if (!url) return json({ error: 'Tool website URL is required.' }, 400, request);
   if (!safePublicHttpUrl(url)) return json({ error: 'Enter a valid public website URL.' }, 400, request);
@@ -331,7 +374,10 @@ async function fetchToolLogo(request) {
   return logoUrl ? json({ logoUrl }, 200, request) : json({ error: 'Could not resolve the tool logo.' }, 404, request);
 }
 
-async function fetchToolLogoImage(request) {
+async function fetchToolLogoImage(request, env) {
+  if (!(await hasAdminBasicAuth(request, env)) || !isSameOriginAdminGetRequest(request)) {
+    return new Response('Forbidden.', { status: 403, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
+  }
   const url = new URL(request.url).searchParams.get('url');
   if (!url) return new Response('Tool website URL is required.', { status: 400 });
   if (!safePublicHttpUrl(url)) return new Response('Enter a valid public website URL.', { status: 400 });
@@ -354,9 +400,10 @@ async function fetchToolLogoImage(request) {
     const bytes = await readBoundedStream(response.body, 1024 * 1024, 'Logo image is too large.');
     const headers = new Headers({
       'Content-Type': mimeType,
-      'Cache-Control': 'public, max-age=3600',
+      'Cache-Control': 'private, max-age=3600',
       'X-Content-Type-Options': 'nosniff',
-      'Cross-Origin-Resource-Policy': 'same-site'
+      'Content-Security-Policy': "default-src 'none'; sandbox",
+      'Cross-Origin-Resource-Policy': 'same-origin'
     });
     return new Response(bytes, { status: 200, headers });
   } catch {
@@ -395,6 +442,7 @@ async function serveOptimizedImage(request, env) {
     const original = await env.ASSETS.fetch(originalRequest);
     const headers = new Headers(original.headers);
     headers.set('X-Content-Type-Options', 'nosniff');
+    headers.set('Cross-Origin-Resource-Policy', 'cross-origin');
     return new Response(request.method === 'HEAD' ? null : original.body, {
       status: original.status,
       statusText: original.statusText,
@@ -427,7 +475,7 @@ async function serveOptimizedImage(request, env) {
     const headers = new Headers(transformed.headers);
     headers.set('Cache-Control', 'public, max-age=31536000, immutable');
     headers.set('X-Content-Type-Options', 'nosniff');
-    headers.set('Cross-Origin-Resource-Policy', 'same-origin');
+    headers.set('Cross-Origin-Resource-Policy', 'cross-origin');
     return new Response(request.method === 'HEAD' ? null : transformed.body, {
       status: transformed.status,
       statusText: transformed.statusText,
@@ -446,12 +494,15 @@ const injectHeadCss = (response, pathname) => {
     element.append('<link rel="stylesheet" href="/image-display-fixes.css?v=20261111-route-scope-v1">', { html: true });
   } }).transform(response);
 };
-export default { async fetch(request, env) { if ((request.headers.get('via') || '').toLowerCase().includes('image-resizing')) return env.ASSETS.fetch(request); const url = new URL(request.url); if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname.startsWith('/media/images/')) return serveOptimizedImage(request, env); if (request.method === 'OPTIONS' && url.pathname.startsWith('/api/')) return new Response(null, { status: 204, headers: { ...corsHeaders(request), 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type,X-File-Name' } }); if (request.method === 'POST' && url.pathname === '/api/resource-view') { try { return await recordResourceView(request, env); } catch (error) { return json({ error: 'Could not record this resource view.' }, 500, request); } } if (request.method === 'GET' && url.pathname === '/api/resource-views') { try { return await getResourceViews(request, env); } catch (error) { return json({ error: 'Could not load resource popularity.' }, 500, request); } } if (request.method === 'POST' && url.pathname === '/api/upload-image') { try { return await uploadImage(request, env); } catch (error) { return json({ error: error?.message || 'Image upload failed.' }, error?.status || 500, request); } } if (request.method === 'POST' && url.pathname === '/api/publish-resource') { try { return await publishResource(request, env); } catch (error) { return json({ error: error?.message || 'Resource publish failed.' }, error?.status || 500, request); } } if (request.method === 'POST' && url.pathname === '/api/contact') { try { return await sendContactMessage(request, env); } catch (error) { return json({ error: error?.message || 'Contact message failed.' }, 500, request); } } if (request.method === 'GET' && url.pathname === '/api/tool-logo') { const limited = await enforceRateLimit(request, env, 'tool-logo', [{ key: 'hour', limit: 60, windowSeconds: 3600 }]); if (limited) return limited; try { return await fetchToolLogo(request); } catch (error) { return json({ error: error?.message || 'Logo lookup failed.' }, 500, request); } } if (request.method === 'GET' && url.pathname === '/api/tool-logo-image') { const limited = await enforceRateLimit(request, env, 'tool-logo-image', [{ key: 'hour', limit: 60, windowSeconds: 3600 }]); if (limited) return limited; try { return await fetchToolLogoImage(request); } catch (error) { return new Response('', { status: 500 }); } } const isAdminPage = url.pathname === '/admin' || url.pathname.startsWith('/admin/'); if ((request.method === 'GET' || request.method === 'HEAD') && isAdminPage && !hasAdminBasicAuth(request, env)) { const limited = await enforceRateLimit(request, env, 'admin-login', [{ key: 'attempts', limit: 10, windowSeconds: 900 }]); if (limited) return limited; return adminUnauthorized(); } let response = await env.ASSETS.fetch(request); const contentType = response.headers.get('content-type') || ''; if (request.method === 'GET' && contentType.includes('text/html')) response = injectHeadCss(response, url.pathname); if (request.method === 'GET' && isAdminPage && contentType.includes('text/html')) { response = injectBodyScript(response, '/admin/input-output-ratio-fallback.js?v=20261106-popup-theme-v1'); response = injectBodyScript(response, '/admin/image-ratio-ui.js?v=20260909-2'); response = injectBodyScript(response, '/admin/thumbnail-crop-ui.js?v=20260909-5'); response = injectBodyScript(response, '/admin/resource-builder.js?v=20260914-5'); response = injectBodyScript(response, '/admin/resource-publisher.js?v=20260914-8'); response = injectBodyScript(response, '/admin/resource-builder-ratio.js?v=20260909-3'); response = injectBodyScript(response, '/admin/image-ratio-publisher.js?v=20260909-2'); response = injectBodyScript(response, '/admin/admin-shell-fix.js?v=20260913-2'); } 
+export default { async fetch(request, env) { if ((request.headers.get('via') || '').toLowerCase().includes('image-resizing')) return env.ASSETS.fetch(request); const url = new URL(request.url); if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname.startsWith('/media/images/')) return serveOptimizedImage(request, env); if (request.method === 'OPTIONS' && url.pathname.startsWith('/api/')) return new Response(null, { status: 204, headers: { ...corsHeaders(request), 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type,X-File-Name' } }); if (request.method === 'POST' && url.pathname === '/api/resource-view') { try { return await recordResourceView(request, env); } catch (error) { return json({ error: 'Could not record this resource view.' }, 500, request); } } if (request.method === 'GET' && url.pathname === '/api/resource-views') { try { return await getResourceViews(request, env); } catch (error) { return json({ error: 'Could not load resource popularity.' }, 500, request); } } if (request.method === 'POST' && url.pathname === '/api/upload-image') { try { return await uploadImage(request, env); } catch (error) { return json({ error: error?.message || 'Image upload failed.' }, error?.status || 500, request); } } if (request.method === 'POST' && url.pathname === '/api/publish-resource') { try { return await publishResource(request, env); } catch (error) { return json({ error: error?.message || 'Resource publish failed.' }, error?.status || 500, request); } } if (request.method === 'POST' && url.pathname === '/api/contact') { try { return await sendContactMessage(request, env); } catch (error) { return json({ error: 'Contact message failed.' }, 500, request); } } if (request.method === 'GET' && url.pathname === '/api/tool-logo') { const limited = await enforceRateLimit(request, env, 'tool-logo', [{ key: 'hour', limit: 60, windowSeconds: 3600 }]); if (limited) return limited; try { return await fetchToolLogo(request, env); } catch (error) { return json({ error: error?.message || 'Logo lookup failed.' }, 500, request); } } if (request.method === 'GET' && url.pathname === '/api/tool-logo-image') { const limited = await enforceRateLimit(request, env, 'tool-logo-image', [{ key: 'hour', limit: 60, windowSeconds: 3600 }]); if (limited) return limited; try { return await fetchToolLogoImage(request, env); } catch (error) { return new Response('', { status: 500 }); } } const isAdminPage = url.pathname === '/admin' || url.pathname.startsWith('/admin/'); if (isAdminPage && !(await hasAdminBasicAuth(request, env))) { const limited = await enforceRateLimit(request, env, 'admin-login', [{ key: 'attempts', limit: 10, windowSeconds: 900 }]); if (limited) return limited; return adminUnauthorized(); } let response = await env.ASSETS.fetch(request); const contentType = response.headers.get('content-type') || ''; if (request.method === 'GET' && contentType.includes('text/html')) response = injectHeadCss(response, url.pathname); if (request.method === 'GET' && isAdminPage && contentType.includes('text/html')) { response = injectBodyScript(response, '/admin/input-output-ratio-fallback.js?v=20261106-popup-theme-v1'); response = injectBodyScript(response, '/admin/image-ratio-ui.js?v=20260909-2'); response = injectBodyScript(response, '/admin/thumbnail-crop-ui.js?v=20260909-5'); response = injectBodyScript(response, '/admin/resource-builder.js?v=20260914-5'); response = injectBodyScript(response, '/admin/resource-publisher.js?v=20260914-8'); response = injectBodyScript(response, '/admin/resource-builder-ratio.js?v=20260909-3'); response = injectBodyScript(response, '/admin/image-ratio-publisher.js?v=20260909-2'); response = injectBodyScript(response, '/admin/admin-shell-fix.js?v=20260913-2'); }
     const securityHeaders = new Headers(response.headers);
     securityHeaders.set('X-Content-Type-Options', 'nosniff');
     securityHeaders.set('Referrer-Policy', 'strict-origin-when-cross-origin');
     securityHeaders.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
     securityHeaders.set('X-Frame-Options', 'DENY');
+    if (contentType.includes('text/html')) {
+      securityHeaders.set('Content-Security-Policy-Report-Only', CSP_REPORT_ONLY);
+    }
     if (url.protocol === 'https:') securityHeaders.set('Strict-Transport-Security', 'max-age=15552000');
     response = new Response(response.body, { status: response.status, statusText: response.statusText, headers: securityHeaders });
     return response; } };

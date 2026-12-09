@@ -91,12 +91,34 @@ const EXPLORE_CARDS = [
 
 const requestedSubject = Astro.url.searchParams.get('subject') || '';
 const selectedSubject = subjectOptions.includes(requestedSubject) ? requestedSubject : '';
+
+const contactUrl = 'https://hub.skillfoundry-web.workers.dev/contact/';
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ContactPage',
+      name: 'Contact | Skill Foundry',
+      description:
+        'Have a question about a workflow, found an issue, or want to suggest a topic? Send a message directly to Skill Foundry.',
+      url: contactUrl,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hub.skillfoundry-web.workers.dev/' },
+        { '@type': 'ListItem', position: 2, name: 'Contact', item: contactUrl },
+      ],
+    },
+  ],
+};
 ---
 
 <RedesignLayout
   title="Contact | Skill Foundry"
   description="Have a question about a workflow, found an issue, or want to suggest a topic? Send a message directly to Skill Foundry."
-  canonical="https://hub.skillfoundry-web.workers.dev/contact/"
+  canonical={contactUrl}
+  jsonLd={contactSchema}
 >
   <div class="rp-contactpage" data-rp-contact-page>
     <!-- 1. Editorial Opening & Quick-Topic Shortcuts (White #FFFFFF Canvas) -->

@@ -10,7 +10,13 @@
     "lint": "astro build"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.3",
-    "astro": "^5.4.2"
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  },
+  "overrides": {
+    "vite": "^6.4.6"
   }
 }

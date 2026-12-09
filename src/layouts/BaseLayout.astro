@@ -1,6 +1,14 @@
 ---
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
+import SeoMeta, {
+  DEFAULT_OG_HEIGHT,
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_ALT,
+  DEFAULT_OG_WIDTH,
+  SITE_NAME,
+  SITE_URL,
+} from '../components/seo/SeoMeta.astro';
 
 export interface Props {
   title?: string;
@@ -8,11 +16,14 @@ export interface Props {
   canonical?: string;
   image?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   imageSrcSet?: string;
   imageSizes?: string;
   preloadImages?: Array<{ src: string; priority?: 'high' | 'low' | 'auto' }>;
-  type?: 'website' | 'article';
+  type?: 'website' | 'article' | 'profile';
   robots?: string;
+  jsonLd?: string | Record<string, unknown> | Array<Record<string, unknown>>;
   hideHeaderSearch?: boolean;
   hideFooter?: boolean;
   hideHeader?: boolean;
@@ -20,8 +31,6 @@ export interface Props {
   hideCTA?: boolean;
 }
 
-const siteUrl = 'https://hub.skillfoundry-web.workers.dev';
-const siteName = 'Skill Foundry';
 const defaultTitle = 'Skill Foundry | Practical Skills Platform & Resource Library';
 const defaultDescription = 'Skill Foundry is a practical learning platform for building useful skills through clear resources, tutorials, and real-world workflows.';
 
@@ -34,13 +43,16 @@ const {
   title,
   description = defaultDescription,
   canonical,
-  image = '/og-image.svg',
-  imageAlt = 'Skill Foundry — Practical learning resources, tutorials, and workflows',
+  image = DEFAULT_OG_IMAGE,
+  imageAlt = DEFAULT_OG_IMAGE_ALT,
+  imageWidth = image === DEFAULT_OG_IMAGE ? DEFAULT_OG_WIDTH : undefined,
+  imageHeight = image === DEFAULT_OG_IMAGE ? DEFAULT_OG_HEIGHT : undefined,
   imageSrcSet,
   imageSizes,
   preloadImages = [],
   type = 'website',
   robots = 'index, follow',
+  jsonLd,
   hideHeaderSearch = false,
   hideFooter = false,
   hideHeader = false,
@@ -48,11 +60,16 @@ const {
   hideCTA = false
 } = Astro.props;
 
-const fullTitle = title
-  ? (title.includes(siteName) ? title : `${title} | ${siteName}`)
-  : defaultTitle;
-const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteUrl).href;
-const socialImage = image ? new URL(image, siteUrl).href : undefined;
+const resolvedTitle = title ?? defaultTitle;
+const fallbackHomeJsonLd = isHomePage && !jsonLd
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE_NAME,
+      alternateName: 'SkillFoundry',
+      url: SITE_URL + '/',
+    }
+  : jsonLd;
 
 const searchHref = '/resources/?focus=search';
 
@@ -91,25 +108,20 @@ const platformLinks = [
     {isAuthorPage && <ClientRouter />}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.25, maximum-scale=5.0, user-scalable=yes" />
-    <meta name="description" content={description} />
     <meta name="theme-color" content="#090D14" />
-    <meta name="robots" content={robots} />
-    <meta name="google-site-verification" content="GXf2_3wVUXh_mn_etbUJ4XFGqHSLrV3-BP6y-ZhbWRY" />
-    <meta name="msvalidate.01" content="026F898938268FE75DA66ED96740DCFA" />
-    <link rel="canonical" href={canonicalUrl} />
-    {isHomePage && (
-      <script type="application/ld+json" set:html={JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: siteName,
-        alternateName: 'SkillFoundry',
-        url: siteUrl + '/'
-      })} />
-    )}
-    <link rel="sitemap" href="/sitemap.xml" />
-    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    {image && image !== '/og-image.svg' && (
+    <SeoMeta
+      title={resolvedTitle}
+      description={description}
+      canonical={canonical}
+      robots={robots}
+      image={image}
+      imageAlt={imageAlt}
+      imageWidth={imageWidth}
+      imageHeight={imageHeight}
+      type={type}
+      jsonLd={fallbackHomeJsonLd}
+    />
+    {image && image !== DEFAULT_OG_IMAGE && !image.endsWith('.svg') && (
       <link rel="preload" as="image" href={image} imagesrcset={imageSrcSet} imagesizes={imageSizes} fetchpriority="high" />
     )}
     {preloadImages.filter((item) => item?.src && item.src !== image).map((item) => (
@@ -169,20 +181,6 @@ const platformLinks = [
         visibility: hidden !important;
       }
     </style>
-    <title>{fullTitle}</title>
-    <meta property="og:type" content={type} />
-    <meta property="og:site_name" content={siteName} />
-    <meta property="og:locale" content="en_IN" />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    {socialImage && <meta property="og:image" content={socialImage} />}
-    {socialImage && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
-    <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
-    <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
-    {socialImage && <meta name="twitter:image" content={socialImage} />}
-    {socialImage && imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
   </head>
   <body class={hideHeader ? 'no-header' : ''}>
     <!-- GLOBAL UNIFIED NAVIGATION HEADER (ROUNDED RECTANGLE WITH BRAND LEFT, SEARCH & MENU RIGHT) -->

@@ -77,12 +77,41 @@ const SUPPORT_DESTINATIONS = [
     href: '/about/',
   },
 ];
+
+const faqUrl = 'https://hub.skillfoundry-web.workers.dev/faq/';
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'FAQPage',
+      name: pageTitle,
+      description: pageDescription,
+      url: faqUrl,
+      mainEntity: FAQ_DATA.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: Array.isArray(item.answer) ? item.answer.join(' ') : item.answer,
+        },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hub.skillfoundry-web.workers.dev/' },
+        { '@type': 'ListItem', position: 2, name: 'FAQ', item: faqUrl },
+      ],
+    },
+  ],
+};
 ---
 
 <RedesignLayout
   title={pageTitle}
   description={pageDescription}
-  canonical="https://hub.skillfoundry-web.workers.dev/faq/"
+  canonical={faqUrl}
+  jsonLd={faqSchema}
 >
   <div class="rp-faqpage" data-rp-faq-page data-total-count={totalFaqCount}>
     <!-- 1. Editorial Header, Live Search & Topic Filters (White #FFFFFF Canvas) -->

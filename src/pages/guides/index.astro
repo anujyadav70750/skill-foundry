@@ -209,12 +209,45 @@ const LEARNING_STEPS = [
       'Apply the same underlying structure to your own creative goals, assets, and preferred tools.',
   },
 ];
+
+const guidesUrl = 'https://hub.skillfoundry-web.workers.dev/guides/';
+const guidesSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: 'Practical Guides & Skill Areas | Skill Foundry',
+      description:
+        'Learn practical digital skills through beginner-friendly explanations, real workflows, and tested guides you can adapt to your own projects.',
+      url: guidesUrl,
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: skillAreas.length,
+        itemListElement: skillAreas.map((area, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: area.label,
+          description: area.description,
+          url: `https://hub.skillfoundry-web.workers.dev${area.href}`,
+        })),
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hub.skillfoundry-web.workers.dev/' },
+        { '@type': 'ListItem', position: 2, name: 'Guides', item: guidesUrl },
+      ],
+    },
+  ],
+};
 ---
 
 <RedesignLayout
   title="Practical Guides & Skill Areas | Skill Foundry"
   description="Learn practical digital skills through beginner-friendly explanations, real workflows, and tested guides you can adapt to your own projects."
-  canonical="https://hub.skillfoundry-web.workers.dev/guides/"
+  canonical={guidesUrl}
+  jsonLd={guidesSchema}
 >
   <div class="rp-guides">
     <!-- 1. Compact Editorial Opening (White #FFFFFF Canvas) -->

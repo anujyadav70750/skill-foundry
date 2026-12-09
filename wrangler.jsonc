@@ -21,6 +21,7 @@
     "binding": "ASSETS",
     "run_worker_first": [
       "/api/*",
+      "/media/*",
       "/resources/*",
       "/admin",
       "/admin/*"

@@ -81,12 +81,53 @@ const CATEGORY_DESCRIPTIONS: Record<string, string> = {
   Automation: 'Practical no-code and AI automations that remove repetitive busywork.',
   'Video Editing': 'Pacing, transitions, and clean finishing workflows for modern creators.',
 };
+
+const aboutUrl = 'https://hub.skillfoundry-web.workers.dev/about/';
+const aboutTitle = 'About Skill Foundry | Practical Creative & AI Learning Hub';
+const aboutDescription =
+  'Skill Foundry is a free creative and AI learning hub built around hands-on workflows, plain-language breakdowns, and tested techniques you can apply right away.';
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      name: aboutTitle,
+      description: aboutDescription,
+      url: aboutUrl,
+      mainEntity: {
+        '@type': 'Organization',
+        '@id': 'https://hub.skillfoundry-web.workers.dev/#organization',
+        name: 'Skill Foundry',
+        url: 'https://hub.skillfoundry-web.workers.dev/',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://hub.skillfoundry-web.workers.dev/favicon-96x96.png',
+          width: 96,
+          height: 96,
+        },
+        description: aboutDescription,
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hub.skillfoundry-web.workers.dev/' },
+        { '@type': 'ListItem', position: 2, name: 'About', item: aboutUrl },
+      ],
+    },
+  ],
+};
 ---
 
 <RedesignLayout
-  title="About Skill Foundry | Practical Creative & AI Learning Hub"
-  description="Skill Foundry is a free creative and AI learning hub built around hands-on workflows, plain-language breakdowns, and tested techniques you can apply right away."
-  canonical="https://hub.skillfoundry-web.workers.dev/about/"
+  title={aboutTitle}
+  description={aboutDescription}
+  canonical={aboutUrl}
+  image={aboutMissionStudio.src}
+  imageAlt="Minimalist creative studio workspace representing Skill Foundry's hands-on learning approach"
+  imageWidth={aboutMissionStudio.width}
+  imageHeight={aboutMissionStudio.height}
+  jsonLd={aboutSchema}
 >
   <div class="rp-about-page">
     <!-- 1. Visual Mission Showcase (White #FFFFFF Canvas) -->

@@ -1,11 +1,33 @@
 ---
 import RedesignLayout from '../layouts/RedesignLayout.astro';
+
+const privacyUrl = 'https://hub.skillfoundry-web.workers.dev/privacy/';
+const privacySchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: 'Privacy Policy | Skill Foundry',
+      description:
+        'Learn what information Skill Foundry receives, how it is used, and the choices available when you use the website.',
+      url: privacyUrl,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hub.skillfoundry-web.workers.dev/' },
+        { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: privacyUrl },
+      ],
+    },
+  ],
+};
 ---
 
 <RedesignLayout
   title="Privacy Policy | Skill Foundry"
   description="Learn what information Skill Foundry receives, how it is used, and the choices available when you use the website."
-  canonical="https://hub.skillfoundry-web.workers.dev/privacy/"
+  canonical={privacyUrl}
+  jsonLd={privacySchema}
 >
   <div class="rp-inner-page">
     <section class="rp-page-hero">

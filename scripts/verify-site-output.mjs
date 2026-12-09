@@ -48,8 +48,13 @@ if (!fs.existsSync(dist)) {
 
 const sitemapPath = path.join(dist, 'sitemap.xml');
 const robotsPath = path.join(dist, 'robots.txt');
+const llmsPath = path.join(dist, 'llms.txt');
 if (!fs.existsSync(sitemapPath)) fail('sitemap.xml was not generated.');
 if (!fs.existsSync(robotsPath)) fail('robots.txt was not generated.');
+if (!fs.existsSync(llmsPath)) fail('llms.txt was not generated.');
+if (fs.existsSync(path.join(dist, 'assets', 'aistudio'))) {
+  fail('Internal reference directory dist/assets/aistudio should not be published.');
+}
 
 if (fs.existsSync(sitemapPath)) {
   const sitemap = fs.readFileSync(sitemapPath, 'utf8');
@@ -89,6 +94,11 @@ if (fs.existsSync(robotsPath)) {
   }
 }
 
+if (fs.existsSync(llmsPath)) {
+  const llms = fs.readFileSync(llmsPath, 'utf8');
+  if (!llms.includes(siteOrigin)) fail('llms.txt does not reference the canonical site origin.');
+}
+
 const htmlFiles = [];
 function walk(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -96,8 +106,7 @@ function walk(directory) {
     if (entry.isDirectory()) walk(full);
     else if (entry.isFile() && entry.name.endsWith('.html')) {
       const relative = path.relative(dist, full).split(path.sep).join('/');
-      // Saved design-reference HTML is an asset, not a public website route.
-      if (!relative.startsWith('assets/aistudio/')) htmlFiles.push(full);
+      htmlFiles.push(full);
     }
   }
 }
@@ -133,13 +142,34 @@ for (const file of htmlFiles) {
     fail('Admin page must include a noindex robots instruction.');
   }
 
-  for (const key of ['og:title', 'og:description', 'og:url', 'og:image']) {
+  for (const key of ['og:type', 'og:site_name', 'og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt', 'og:image:width', 'og:image:height']) {
     const found = metaTags.some((tag) => attr(tag, 'property') === key && !!attr(tag, 'content').trim());
     if (!found) fail(relative + ': missing Open Graph ' + key + ' metadata.');
   }
+
+  const ogImageTag = metaTags.find((tag) => attr(tag, 'property') === 'og:image');
+  const ogImageVal = attr(ogImageTag || '', 'content').trim();
+  if (ogImageVal) {
+    if (!ogImageVal.startsWith('https://')) fail(relative + ': og:image must be absolute HTTPS (' + ogImageVal + ').');
+    if (/\.svg(?:[?#]|$)/i.test(ogImageVal)) fail(relative + ': og:image must not be an SVG (' + ogImageVal + ').');
+  }
+
   if (!metaTags.some((tag) => attr(tag, 'name').toLowerCase() === 'twitter:card' &&
-      /^(summary|summary_large_image)$/.test(attr(tag, 'content')))) {
-    fail(relative + ': missing Twitter card metadata.');
+      attr(tag, 'content') === 'summary_large_image')) {
+    fail(relative + ': expected twitter:card="summary_large_image".');
+  }
+  for (const key of ['twitter:title', 'twitter:description', 'twitter:image']) {
+    const found = metaTags.some((tag) => attr(tag, 'name').toLowerCase() === key && !!attr(tag, 'content').trim());
+    if (!found) fail(relative + ': missing Twitter ' + key + ' metadata.');
+  }
+
+  const jsonLdScripts = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  for (const match of jsonLdScripts) {
+    try {
+      JSON.parse(match[1]);
+    } catch (err) {
+      fail(relative + ': invalid JSON-LD block (' + err.message + ').');
+    }
   }
 
   const pageRoute = '/' + relative.replace(/index\.html$/, '').replace(/\.html$/, '');
@@ -160,4 +190,4 @@ for (const file of htmlFiles) {
 }
 
 if (process.exitCode) process.exit(process.exitCode);
-console.log('[site-check] Passed: ' + htmlFiles.length + ' HTML pages, sitemap routes, robots rules, metadata and local links.');
+console.log('[site-check] Passed: ' + htmlFiles.length + ' HTML pages, sitemap routes, robots/llms rules, raster OG metadata, JSON-LD and local links.');
