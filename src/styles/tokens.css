@@ -1,0 +1,118 @@
+/* Skill Foundry Homepage Redesign — Isolated Preview Stylesheet (Stage 1)
+   Single fixed theme derived strictly from redesign-reference/new-homepage/src/index.css
+   and HOMEPAGE-DESIGN-SPEC.md. Scoped under html.sf-redesign-root / body.sf-redesign-preview
+   so auto-injected legacy stylesheets cannot alter the fixed light + charcoal palette. */
+
+html.sf-redesign-root {
+  /* Single Fixed Theme Tokens */
+  --rp-orange: #FD5623;
+  --rp-orange-hover: #AC2D00;
+  --rp-orange-dark: #D73B03;
+  --rp-orange-tint: #FFEDE8;
+
+  --rp-charcoal: #171717;
+  --rp-on-charcoal: #FFFFFF;
+  --rp-charcoal-card: #262626;
+  --rp-charcoal-muted: #D0D5DD;
+  --rp-charcoal-border: #343434;
+
+  --rp-surface: #FFFFFF;
+  --rp-surface-subtle: #F2F4F7;
+  --rp-ink: #171717;
+  --rp-ink-deep: #1D2939;
+  --rp-ink-body: #262626;
+  --rp-ink-muted: #3F4756;
+  --rp-on-surface-muted: #475467;
+  --rp-outline: #E4E7EC;
+  --rp-outline-variant: #D0D5DD;
+  --rp-outline-subtle: #EAECF0;
+  --rp-ink-subtle: #667085;
+  --rp-ink-placeholder: #98A2B3;
+  --rp-orange-border: #FFE2D9;
+
+  /* Layout Containers */
+  --rp-container-max: 1152px;
+  --rp-container-mid: 1024px;
+  --rp-container-narrow: 820px;
+
+  /* Shared Radii & Elevations */
+  --rp-radius-pill: 9999px;
+  --rp-radius-card: 16px;
+  --rp-radius-band-sm: 22px;
+  --rp-radius-band-lg: 28px;
+  --rp-radius-band-xl: 32px;
+  --rp-shadow-primary-btn: 0 6px 16px rgba(253, 86, 35, 0.22);
+  --rp-shadow-card-soft: 0 12px 32px rgba(16, 24, 40, 0.05);
+
+  /* Spacing Tokens */
+  --rp-gutter-xs: 4px;
+  --rp-gutter-sm: 8px;
+  --rp-gutter-md: 16px;
+  --rp-gutter-lg: 24px;
+  --rp-gutter-xl: 32px;
+
+  /* Typography */
+  --rp-font-ui: "Urbanist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --rp-font-section: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Motion */
+  --rp-duration-state: 150ms;
+  --rp-ease-state: ease-out;
+
+  /* Neutralize legacy CSS variables if site-page-consistency.css is injected */
+  --sf-page-bg: #FFFFFF;
+  --sf-page-heading: #171717;
+
+  scroll-behavior: smooth;
+  scroll-padding-top: 68px;
+  overscroll-behavior: none;
+  background-color: #FFFFFF;
+  color: #171717;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 768px) {
+  html.sf-redesign-root {
+    scroll-padding-top: 88px;
+  }
+}
+
+html.sf-redesign-root *,
+html.sf-redesign-root *::before,
+html.sf-redesign-root *::after {
+  box-sizing: border-box;
+}
+
+html.sf-redesign-root [hidden] {
+  display: none !important;
+}
+
+html.sf-redesign-root body.sf-redesign-preview {
+  margin: 0 !important;
+  padding: 0 !important;
+  overscroll-behavior: none;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  color: #171717 !important;
+  font-family: var(--rp-font-ui) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.sf-redesign-root body.sf-redesign-preview ::selection {
+  background-color: var(--rp-orange);
+  color: var(--rp-on-charcoal);
+}
+
+html.sf-redesign-root body.sf-redesign-preview a {
+  text-decoration: none;
+  color: inherit;
+}
+
+html.sf-redesign-root body.sf-redesign-preview h1,
+html.sf-redesign-root body.sf-redesign-preview h2,
+html.sf-redesign-root body.sf-redesign-preview h3,
+html.sf-redesign-root body.sf-redesign-preview p {
+  margin: 0;
+}
+

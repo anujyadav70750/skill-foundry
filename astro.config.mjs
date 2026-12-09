@@ -37,38 +37,15 @@ function injectFooterStyles() {
     '<link rel="stylesheet" href="/site-icon-accent.css?v=20261112-neutral-icons-v4">',
     '<link rel="stylesheet" href="/site-page-consistency.css?v=20261111-filter-menu-v3">'
   ];
-  const resourceDetailStylesheets = [
-    '<link rel="stylesheet" href="/resource-step-nav-overrides.css?v=20261102-step-nav-v1">',
-    '<link rel="stylesheet" href="/resource-instagram-overrides.css?v=20261112-selectable-preparation-v2">',
-    '<link rel="stylesheet" href="/resource-step-card-final-overrides.css?v=20261122-neutral-details-panel-v1">',
-    '<link rel="stylesheet" href="/resource-tool-used-refinement.css?v=20261103-tool-used-v3">',
-    '<link rel="stylesheet" href="/resource-aspect-ratio-correction.css?v=20261103-aspect-ratio-v1">'
-  ];
-
   const getStylesheetsForPath = (pathname, includeWorkerCss = false) => {
     const cleanPath = pathname.split('?')[0];
     const pathSegments = cleanPath.split('/').filter(Boolean);
-    const isResourceLibraryPage = pathSegments.length === 1 && pathSegments[0] === 'resources';
-    const isResourceDetailPage = pathSegments.length === 2 && pathSegments[0] === 'resources';
     const isAdminPage = pathSegments[0] === 'admin';
-    const needsImageDisplayFixes = cleanPath === '/' || isResourceLibraryPage || isResourceDetailPage || isAdminPage;
 
-    const list = isResourceDetailPage
-      ? [
-          sharedStylesheets[0],
-          ...resourceDetailStylesheets,
-          ...sharedStylesheets.slice(1),
-          '<link rel="stylesheet" href="/resource-desktop-layout.css?v=20261122-centred-step-nav-v1">'
-        ]
-      : [...sharedStylesheets];
+    const list = [...sharedStylesheets];
 
-    if (includeWorkerCss) {
-      if (needsImageDisplayFixes) {
-        list.push('<link rel="stylesheet" href="/image-display-fixes.css?v=20261111-route-scope-v1">');
-      }
-      if (isResourceDetailPage) {
-        list.push('<link rel="stylesheet" href="/tools-workflow-overrides.css?v=20261111-route-scope-v1">');
-      }
+    if (includeWorkerCss && isAdminPage) {
+      list.push('<link rel="stylesheet" href="/image-display-fixes.css?v=20261111-route-scope-v1">');
     }
     return list;
   };

@@ -1,5 +1,7 @@
 ---
 import RedesignLayout from '../../layouts/RedesignLayout.astro';
+import '../../styles/shared-components.css';
+import '../../styles/pages/resource-detail.css';
 import { getCollection } from 'astro:content';
 import {
   formatResourceDate,
@@ -11,6 +13,7 @@ import {
   resourceSlug,
   resourceThumbnail,
 } from '../../lib/resource';
+import { wrapIndex } from '../../lib/redesign-carousel';
 
 export async function getStaticPaths() {
   const resources = (await getCollection('resources')).filter(
@@ -136,13 +139,10 @@ const tools = rawToolsList
       ) === index
   );
 
-const marqueeTools =
-  tools.length > 0
-    ? Array.from(
-        { length: Math.max(1, Math.ceil(8 / tools.length)) },
-        () => tools
-      ).flat()
-    : [];
+const carouselTools =
+  tools.length === 1 ? [tools[0], tools[0], tools[0]] : tools;
+const toolSlotOffsets = [-3, -2, -1, 0, 1, 2, 3];
+const initialToolSlot = 0;
 
 const toolLogo = (tool: any) => {
   try {
@@ -389,6 +389,137 @@ const formatCompactResultTitle = (rawLabel: string, stepTitle: string) => {
   return s || 'Step Output';
 };
 
+const deriveTimelineStep = (rawPoint: string, stepIndex: number, stepToolName: string) => {
+  const text = String(rawPoint || '').trim();
+  const lower = text.toLowerCase();
+  const appLabel = stepToolName || 'the app';
+
+  if (lower.startsWith('open ') && text.length <= 44) {
+    return {
+      phase: 'Launch Tool',
+      title: text.replace(/\.$/, ''),
+      description: `Open ${appLabel} so your workspace is ready for this step.`,
+    };
+  }
+  if (lower.includes('open ') && lower.includes('start a new')) {
+    return {
+      phase: 'Workspace Setup',
+      title: `Open ${appLabel}`,
+      description: text,
+    };
+  }
+  if (lower.includes('tap the three-dot') || lower.includes('three-dot menu')) {
+    return {
+      phase: 'Video Controls',
+      title: 'Open the Video Menu',
+      description: text,
+    };
+  }
+  if (lower.includes('tap download')) {
+    return {
+      phase: 'Save Asset',
+      title: 'Download the Reference Video',
+      description: text,
+    };
+  }
+  if (lower.includes('wait for the download')) {
+    return {
+      phase: 'Local Gallery',
+      title: 'Confirm File in Gallery',
+      description: text,
+    };
+  }
+  if (lower.includes('upload')) {
+    if (lower.includes('character sheet')) {
+      return {
+        phase: 'Identity Reference',
+        title: 'Upload the Character Sheet',
+        description: text,
+      };
+    }
+    if (lower.includes('helmet') || lower.includes('sword') || lower.includes('prop')) {
+      return {
+        phase: 'Prop Reference',
+        title: 'Upload the Props Reference',
+        description: text,
+      };
+    }
+    if (lower.includes('location')) {
+      return {
+        phase: 'Scene Reference',
+        title: 'Upload the Location Reference',
+        description: text,
+      };
+    }
+    if (lower.includes('reference video') || lower.includes('downloaded')) {
+      return {
+        phase: 'Source Media',
+        title: 'Upload the Reference Video',
+        description: text,
+      };
+    }
+    if (lower.includes('car')) {
+      return {
+        phase: 'Vehicle Reference',
+        title: 'Upload Your Car Photo',
+        description: text,
+      };
+    }
+    return {
+      phase: 'Reference Input',
+      title: 'Upload Your Reference Media',
+      description: text,
+    };
+  }
+  if (lower.includes('copy') && lower.includes('prompt')) {
+    return {
+      phase: 'Prompt Input',
+      title: 'Paste the Master Prompt',
+      description: text,
+    };
+  }
+  if (lower.includes('apply the settings') || lower.includes('details tab')) {
+    return {
+      phase: 'Generation Setup',
+      title: 'Apply Details & Generate',
+      description: text,
+    };
+  }
+  if (lower.includes('playback speed') || lower.includes('0.6')) {
+    return {
+      phase: 'Timing Adjustment',
+      title: 'Adjust Playback Speed',
+      description: text,
+    };
+  }
+  if (lower.includes('add music') || lower.includes('filters')) {
+    return {
+      phase: 'Audio & Polish',
+      title: 'Add Music & Final Touches',
+      description: text,
+    };
+  }
+  if (lower.startsWith('download ')) {
+    return {
+      phase: 'Save Output',
+      title: 'Download the Generated Result',
+      description: text,
+    };
+  }
+  if (lower.includes('save the video') || lower.includes('review the finished') || lower.includes('share it')) {
+    return {
+      phase: 'Export & Share',
+      title: 'Export or Share Your Reel',
+      description: text,
+    };
+  }
+  return {
+    phase: `Action ${String(stepIndex + 1).padStart(2, '0')}`,
+    title: `Complete Step ${String(stepIndex + 1).padStart(2, '0')}`,
+    description: text,
+  };
+};
+
 const hasInstagramEmbed = Boolean(
   (data.videoEmbedUrl && data.videoEmbedUrl.includes('instagram.com')) ||
     workflowSteps.some((step, idx) => {
@@ -491,7 +622,7 @@ const schema = {
           </div>
 
           <div class="rp-detail-meta" aria-label="Resource metadata">
-            <a class="rp-detail-author" href="/about/" aria-label={`About ${authorName}`}>
+            <a class="rp-detail-author" href="/author/" aria-label={`View ${authorName} author profile`}>
               <img
                 class="rp-detail-avatar"
                 src={authorAvatar}
@@ -522,7 +653,9 @@ const schema = {
 
         <!-- 2. What's Included (Unboxed Points — Zero Divider Lines, Quiet Charcoal Markers) -->
         <div class="rp-detail-subblock" id="what-you-get" aria-labelledby="what-you-get-heading">
-          <h2 id="what-you-get-heading" class="rp-detail-h2">What’s Included</h2>
+          <h2 id="what-you-get-heading" class="rp-detail-h2">
+            What’s <span class="rp-accent-text">Included</span>
+          </h2>
 
           <ul class="rp-detail-points">
             {includedItems.map((item) => (
@@ -546,15 +679,74 @@ const schema = {
           </p>
         </div>
 
-        <div class="rp-detail-tools-marquee" aria-label="Tools used in this workflow">
-          <div class="rp-detail-tools-track">
-            <div class="rp-detail-tools-group">
-              {marqueeTools.map((tool) => (
+        <div
+          class="rp-carousel-root rp-detail-tools-carousel"
+          data-rp-tools-carousel
+          data-rp-count={carouselTools.length}
+        >
+          <div class="rp-carousel-stage">
+            <div
+              class="rp-carousel-viewport rp-detail-tools-viewport"
+              data-rp-carousel-viewport
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Tools used in this workflow"
+              tabindex="0"
+            >
+              <div class="rp-carousel-track" data-rp-carousel-track>
+                {toolSlotOffsets.map((slotDelta) => {
+                  const vSlot = initialToolSlot + slotDelta;
+                  const itemIndex = wrapIndex(vSlot, carouselTools.length);
+                  const tool = carouselTools[itemIndex];
+                  const isCenter = vSlot === initialToolSlot;
+
+                  return (
+                    <div
+                      class={`rp-carousel-slot${isCenter ? ' is-center' : ''}`}
+                      data-vslot={vSlot}
+                      data-item-index={itemIndex}
+                      data-is-center={isCenter ? 'true' : 'false'}
+                    >
+                      <a
+                        class="rp-detail-tool-tile"
+                        href={tool.url || '#'}
+                        target={tool.url ? '_blank' : undefined}
+                        rel={tool.url ? 'noopener noreferrer' : undefined}
+                        data-rp-focus-on-click
+                        draggable="false"
+                        aria-label={`Open ${tool.name}`}
+                      >
+                        <span class="rp-detail-tool-icon-well">
+                          <img
+                            class="rp-detail-tool-logo"
+                            src={toolLogo(tool)}
+                            alt=""
+                            width="56"
+                            height="56"
+                            loading={isCenter ? 'eager' : 'lazy'}
+                            decoding="async"
+                            draggable="false"
+                          />
+                        </span>
+                        <span class="rp-detail-tool-label">{tool.name}</span>
+                      </a>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <div class="rp-carousel-blueprints" hidden aria-hidden="true">
+            {carouselTools.map((tool, idx) => (
+              <div data-rp-carousel-item={idx}>
                 <a
                   class="rp-detail-tool-tile"
                   href={tool.url || '#'}
                   target={tool.url ? '_blank' : undefined}
                   rel={tool.url ? 'noopener noreferrer' : undefined}
+                  data-rp-focus-on-click
+                  draggable="false"
                   aria-label={`Open ${tool.name}`}
                 >
                   <span class="rp-detail-tool-icon-well">
@@ -564,38 +756,15 @@ const schema = {
                       alt=""
                       width="56"
                       height="56"
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
+                      draggable="false"
                     />
                   </span>
                   <span class="rp-detail-tool-label">{tool.name}</span>
                 </a>
-              ))}
-            </div>
-            <div class="rp-detail-tools-group" aria-hidden="true">
-              {marqueeTools.map((tool) => (
-                <a
-                  class="rp-detail-tool-tile"
-                  href={tool.url || '#'}
-                  target={tool.url ? '_blank' : undefined}
-                  rel={tool.url ? 'noopener noreferrer' : undefined}
-                  tabindex="-1"
-                >
-                  <span class="rp-detail-tool-icon-well">
-                    <img
-                      class="rp-detail-tool-logo"
-                      src={toolLogo(tool)}
-                      alt=""
-                      width="56"
-                      height="56"
-                      loading="eager"
-                      decoding="async"
-                    />
-                  </span>
-                  <span class="rp-detail-tool-label">{tool.name}</span>
-                </a>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -605,7 +774,9 @@ const schema = {
     {introPoints.length > 0 && (
       <section class="rp-detail-band rp-detail-band-white" id="intro" aria-labelledby="prep-heading">
         <div class="rp-detail-narrow">
-          <h2 id="prep-heading" class="rp-detail-h2">Preparation</h2>
+          <h2 id="prep-heading" class="rp-detail-h2">
+            Before You <span class="rp-accent-text">Start</span>
+          </h2>
 
           <ul class="rp-detail-points">
             {introPoints.map((point) => (
@@ -917,9 +1088,9 @@ const schema = {
                         </div>
                       </div>
 
-                      <div class="rp-detail-subpanels">
+                       <div class="rp-detail-subpanels">
                         <div
-                          class="rp-detail-subpanel"
+                          class="rp-detail-subpanel is-active"
                           role="tabpanel"
                           data-step-panel="guide"
                           id={`step-${index + 1}-guide`}
@@ -932,12 +1103,16 @@ const schema = {
                             {guideSteps.map((point: string, i: number) => {
                               const isLast = i === guideSteps.length - 1;
                               const dotFill = i % 2 === 0 ? '#262626' : '#FD5623';
+                              const parsedStep = deriveTimelineStep(point, i, stepToolName);
                               return (
                                 <li class={`rp-detail-timeline-row${isLast ? ' is-last' : ''}`}>
-                                  <span class="rp-detail-timeline-left">
-                                    Step {String(i + 1).padStart(2, '0')}
-                                  </span>
-                                  <span class="rp-detail-timeline-axis" aria-hidden="true">
+                                  <div class="rp-detail-timeline-left">
+                                    <h4 class="rp-detail-timeline-col-title">
+                                      Step {String(i + 1).padStart(2, '0')}
+                                    </h4>
+                                    <p class="rp-detail-timeline-phase">{parsedStep.phase}</p>
+                                  </div>
+                                  <div class="rp-detail-timeline-axis" aria-hidden="true">
                                     <svg viewBox="0 0 36 36" class="rp-detail-timeline-node-svg">
                                       <circle
                                         cx="18"
@@ -952,8 +1127,11 @@ const schema = {
                                       <circle cx="18" cy="18" r="11.2" fill={dotFill} />
                                     </svg>
                                     {!isLast && <span class="rp-experience-dotted-line" />}
-                                  </span>
-                                  <span class="rp-detail-timeline-right">{point}</span>
+                                  </div>
+                                  <div class="rp-detail-timeline-right">
+                                    <h4 class="rp-detail-timeline-col-title">{parsedStep.title}</h4>
+                                    <p class="rp-detail-timeline-desc">{parsedStep.description}</p>
+                                  </div>
                                 </li>
                               );
                             })}
@@ -991,7 +1169,6 @@ const schema = {
                           data-step-panel="details"
                           id={`step-${index + 1}-details`}
                           aria-hidden="true"
-                          hidden
                         >
                           {detailRows.length > 0 ? (
                             <div class="rp-detail-specs">
@@ -1082,7 +1259,9 @@ const schema = {
     {data.tips.length > 0 && (
       <section class="rp-detail-band rp-detail-band-white" id="tips" aria-labelledby="tips-heading">
         <div class="rp-detail-narrow">
-          <h2 id="tips-heading" class="rp-detail-h2">Tips for Better Results</h2>
+          <h2 id="tips-heading" class="rp-detail-h2">
+            Tips for <span class="rp-accent-text">Better Results</span>
+          </h2>
 
           <ul class="rp-detail-points">
             {data.tips.map((tip) => (
@@ -1093,15 +1272,15 @@ const schema = {
       </section>
     )}
 
-    <!-- Band 6 (Full-Bleed Dark Charcoal Band): Watch the Tutorial (Clean Direct Embed — Zero Extra Box or Buttons) -->
+    <!-- Band 6 (Full-Bleed Soft-Grey Band — Matching Homepage Soft-Grey Rounded Surface): Watch the Tutorial -->
     {data.videoEmbedUrl && (
-      <section class="rp-detail-band rp-detail-band-dark" id="tutorial" aria-labelledby="tutorial-heading">
+      <section class="rp-detail-band rp-detail-band-soft" id="tutorial" aria-labelledby="tutorial-heading">
         <div class="rp-detail-narrow">
-          <h2 id="tutorial-heading" class="rp-detail-h2 is-landmark is-on-dark">
+          <h2 id="tutorial-heading" class="rp-detail-h2 is-landmark">
             Watch the <span class="rp-accent-text">Tutorial</span>
           </h2>
 
-          <p class="rp-detail-section-lead is-on-dark">
+          <p class="rp-detail-section-lead">
             Watch the full walkthrough to see the workflow in action, then follow along with the steps above.
           </p>
 
@@ -1143,7 +1322,9 @@ const schema = {
     {data.tags.length > 0 && (
       <section class="rp-detail-band rp-detail-band-white rp-detail-tags-band" aria-labelledby="tags-heading">
         <div class="rp-detail-narrow">
-          <h2 id="tags-heading" class="rp-detail-h2">Tags</h2>
+          <h2 id="tags-heading" class="rp-detail-h2">
+            Resource <span class="rp-accent-text">Tags</span>
+          </h2>
 
           <div class="rp-detail-tags">
             {data.tags.map((tag) => (
@@ -1281,6 +1462,8 @@ const schema = {
 </RedesignLayout>
 
 <script>
+  import { mountRedesignCarousel } from '../../lib/redesign-carousel';
+
   const detailRoot = document.querySelector<HTMLElement>('[data-rp-resource-detail]');
 
   if (detailRoot && detailRoot.dataset.initialized !== 'true') {
@@ -1325,6 +1508,31 @@ const schema = {
       } catch {
         // Ignore malformed cross-origin messages
       }
+    });
+
+    // 1B. Tools Used Carousel — Exact Homepage RedesignCarousel Engine (Step-by-Step Glide, Touch/Drag Snap, Auto-Resume)
+    detailRoot.querySelectorAll<HTMLElement>('[data-rp-tools-carousel]').forEach((rootEl) => {
+      const count = Number(rootEl.dataset.rpCount || '0');
+      if (count <= 0) return;
+
+      mountRedesignCarousel(rootEl, {
+        count,
+        initialIndex: 0,
+        mobileCardRatio: 0.34,
+        desktopVisibleCount: 1,
+        desktopCardRatio: 0.18,
+        maxCardWidth: 148,
+        mobileGap: 14,
+        desktopGap: 18,
+        centerScale: 1.06,
+        desktopCenterScale: 1.07,
+        sideScale: 0.9,
+        desktopSideScale: 0.91,
+        sideOpacity: 0.76,
+        autoPlay: true,
+        autoPlayIntervalMs: 2600,
+        autoPlayGlideMs: 1100,
+      });
     });
 
     // 2. Direct asset blob download helper
@@ -1662,7 +1870,7 @@ const schema = {
         });
         panels.forEach((panel) => {
           const active = panel.dataset.stepPanel === target;
-          panel.hidden = !active;
+          panel.classList.toggle('is-active', active);
           panel.setAttribute('aria-hidden', active ? 'false' : 'true');
         });
         if (moveFocus) selected.focus();

@@ -1,0 +1,480 @@
+/* ---------------- GUIDES & SKILL AREAS PAGE ---------------- */
+html.sf-redesign-root body.sf-redesign-preview .rp-guides {
+  font-family: var(--rp-font-section);
+  -webkit-font-smoothing: subpixel-antialiased;
+  background-color: var(--rp-surface);
+}
+
+
+/* 1. Compact Editorial Opening */
+.rp-guides-hero {
+  padding: 24px var(--rp-gutter-md) 28px;
+}
+
+@media (min-width: 768px) {
+  .rp-guides-hero {
+    padding: 40px var(--rp-gutter-xl) 38px;
+  }
+}
+
+.rp-guides-hero-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+@media (min-width: 768px) {
+  .rp-guides-hero-row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+  }
+}
+
+.rp-guides-hero-copy {
+  max-width: 680px;
+}
+
+html.sf-redesign-root body.sf-redesign-preview .rp-guides-title {
+  margin: 0;
+  font-family: var(--rp-font-section);
+  font-size: clamp(28px, 7.6vw, 34px);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--rp-ink);
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-guides-title {
+    font-size: 42px;
+    line-height: 48px;
+  }
+}
+
+html.sf-redesign-root body.sf-redesign-preview .rp-guides-lead {
+  margin: 12px 0 0;
+  font-family: var(--rp-font-section);
+  font-size: 13.5px;
+  line-height: 21px;
+  font-weight: 500;
+  color: var(--rp-ink-body);
+  text-wrap: pretty;
+}
+
+@media (min-width: 768px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-guides-lead {
+    font-size: 15px;
+    line-height: 24px;
+  }
+}
+
+html.sf-redesign-root body.sf-redesign-preview .rp-guides-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border: 1px solid var(--rp-outline-variant);
+  border-radius: var(--rp-radius-pill);
+  background-color: var(--rp-surface);
+  color: var(--rp-ink);
+  font-family: var(--rp-font-section);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: border-color var(--rp-duration-state) var(--rp-ease-state),
+    background-color var(--rp-duration-state) var(--rp-ease-state),
+    color var(--rp-duration-state) var(--rp-ease-state);
+}
+
+html.sf-redesign-root body.sf-redesign-preview .rp-guides-all-link:hover {
+  border-color: var(--rp-charcoal);
+  background-color: var(--rp-charcoal);
+  color: var(--rp-on-charcoal);
+}
+
+.rp-guides-all-link .rp-icon {
+  font-size: 16px;
+}
+
+/* 2. Active Skill Areas Soft-Grey Rounded Band */
+.rp-guides-band {
+  background-color: var(--rp-surface-subtle);
+  border-radius: var(--rp-radius-band-sm);
+  padding: 26px var(--rp-gutter-md) 32px;
+}
+
+@media (min-width: 768px) {
+  .rp-guides-band {
+    border-radius: var(--rp-radius-band-xl);
+    padding: 40px var(--rp-gutter-xl) 48px;
+  }
+}
+
+.rp-guides-band-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+@media (min-width: 768px) {
+  .rp-guides-band-head {
+    margin-bottom: 26px;
+  }
+}
+
+html.sf-redesign-root body.sf-redesign-preview .rp-guides-h2 {
+  margin: 0;
+  font-family: var(--rp-font-section);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--rp-ink);
+}
+
+@media (min-width: 768px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-guides-h2 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}
+
+.rp-guides-band-meta {
+  font-family: var(--rp-font-section);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--rp-ink-subtle);
+}
+
+.rp-guides-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .rp-guides-grid:not(.is-single) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rp-guides-grid.is-multi {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.rp-guides-area {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--rp-surface);
+  border: 1px solid var(--rp-outline);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+@media (min-width: 960px) {
+  .rp-guides-area.is-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    border-radius: 24px;
+  }
+}
+
+.rp-guides-area-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--rp-charcoal);
+  text-decoration: none;
+}
+
+@media (min-width: 960px) {
+  .rp-guides-area.is-featured .rp-guides-area-media {
+    aspect-ratio: auto;
+    min-height: 320px;
+    height: 100%;
+  }
+}
+
+.rp-guides-area-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rp-guides-area-media:hover img {
+  transform: scale(1.03);
+}
+
+.rp-guides-area-badge {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--rp-radius-pill);
+  background-color: rgba(23, 23, 23, 0.84);
+  backdrop-filter: blur(8px);
+  color: var(--rp-on-charcoal);
+  font-family: var(--rp-font-section);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.rp-guides-area-badge .rp-icon {
+  font-size: 15px;
+  color: var(--rp-orange);
+}
+
+.rp-guides-area-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 20px;
+}
+
+@media (min-width: 768px) {
+  .rp-guides-area-body {
+    padding: 26px 28px;
+  }
+}
+
+html.sf-redesign-root body.sf-redesign-preview .rp-guides-area-title {
+  margin: 0;
+  font-family: var(--rp-font-section);
+  font-size: 21px;
+  line-height: 27px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--rp-ink);
+}
+
+@media (min-width: 768px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-guides-area-title {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}
+
+html.sf-redesign-root body.sf-redesign-preview .rp-guides-area-desc {
+  margin: 8px 0 0;
+  font-family: var(--rp-font-section);
+  font-size: 13.5px;
+  line-height: 20.5px;
+  font-weight: 500;
+  color: var(--rp-ink-muted);
+}
+
+.rp-guides-examples-wrap {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rp-outline-subtle);
+}
+
+.rp-guides-examples-label {
+  display: block;
+  font-family: var(--rp-font-section);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rp-ink-subtle);
+  margin-bottom: 10px;
+}
+
+.rp-guides-examples {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+html.sf-redesign-root body.sf-redesign-preview .rp-guides-example-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--rp-outline-subtle);
+  border-radius: 12px;
+  background-color: var(--rp-surface-subtle);
+  color: var(--rp-ink);
+  text-decoration: none;
+  font-family: var(--rp-font-section);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  transition: border-color var(--rp-duration-state) var(--rp-ease-state),
+    background-color var(--rp-duration-state) var(--rp-ease-state),
+    color var(--rp-duration-state) var(--rp-ease-state);
+}
+
+html.sf-redesign-root body.sf-redesign-preview .rp-guides-example-link:hover {
+  border-color: var(--rp-orange);
+  background-color: var(--rp-orange-tint);
+  color: var(--rp-ink);
+}
+
+.rp-guides-example-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+.rp-guides-example-arrow {
+  font-size: 16px;
+  color: var(--rp-ink-muted);
+  flex-shrink: 0;
+  transition: color var(--rp-duration-state) var(--rp-ease-state),
+    transform var(--rp-duration-state) var(--rp-ease-state);
+}
+
+.rp-guides-example-link:hover .rp-guides-example-arrow {
+  color: var(--rp-orange);
+  transform: translate(1px, -1px);
+}
+
+.rp-guides-area-foot {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+html.sf-redesign-root body.sf-redesign-preview .rp-guides-area-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 20px;
+  border-radius: var(--rp-radius-pill);
+  background-color: var(--rp-charcoal);
+  color: var(--rp-on-charcoal);
+  font-family: var(--rp-font-section);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--rp-duration-state) var(--rp-ease-state);
+}
+
+html.sf-redesign-root body.sf-redesign-preview .rp-guides-area-cta:hover {
+  background-color: var(--rp-orange);
+}
+
+.rp-guides-area-cta .rp-icon {
+  font-size: 16px;
+}
+
+.rp-guides-empty {
+  padding: 32px 24px;
+  border-radius: 20px;
+  background-color: var(--rp-surface);
+  border: 1px solid var(--rp-outline);
+  text-align: center;
+}
+
+.rp-guides-empty-copy {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--rp-ink-muted);
+}
+
+/* 3. How Every Guide Works (White Canvas Before Dark Footer) */
+.rp-guides-method {
+  padding: 40px var(--rp-gutter-md) 56px;
+}
+
+@media (min-width: 768px) {
+  .rp-guides-method {
+    padding: 56px var(--rp-gutter-xl) 76px;
+  }
+}
+
+.rp-guides-method-head {
+  margin-bottom: 24px;
+}
+
+.rp-guides-method-sub {
+  margin: 6px 0 0;
+  font-family: var(--rp-font-section);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+  color: var(--rp-ink-muted);
+}
+
+.rp-guides-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .rp-guides-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.rp-guides-step {
+  padding: 22px;
+  border: 1px solid var(--rp-outline-subtle);
+  border-radius: 18px;
+  background-color: var(--rp-surface);
+}
+
+.rp-guides-step-num {
+  display: inline-block;
+  font-family: var(--rp-font-section);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--rp-orange);
+  margin-bottom: 10px;
+}
+
+html.sf-redesign-root body.sf-redesign-preview .rp-guides-step-title {
+  margin: 0;
+  font-family: var(--rp-font-section);
+  font-size: 16.5px;
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--rp-ink);
+}
+
+html.sf-redesign-root body.sf-redesign-preview .rp-guides-step-desc {
+  margin: 8px 0 0;
+  font-family: var(--rp-font-section);
+  font-size: 13.5px;
+  line-height: 20.5px;
+  font-weight: 500;
+  color: var(--rp-ink-muted);
+}
+

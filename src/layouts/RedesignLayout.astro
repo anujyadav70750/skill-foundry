@@ -1,5 +1,7 @@
 ---
-import '../styles/redesign-preview.css';
+import '../styles/tokens.css';
+import '../styles/shell.css';
+import '../styles/inner-shared.css';
 import RedesignHeader from '../components/redesign/RedesignHeader.astro';
 import RedesignFooter from '../components/redesign/RedesignFooter.astro';
 import SeoMeta, {
@@ -76,19 +78,6 @@ const {
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
       rel="stylesheet"
     />
-    <style is:inline>
-      html.sf-redesign-root,
-      html.sf-redesign-root body.sf-redesign-preview {
-        margin: 0;
-        padding: 0;
-        background-color: #FFFFFF;
-        color: #171717;
-        overscroll-behavior: none;
-      }
-      html.sf-redesign-root [hidden] {
-        display: none !important;
-      }
-    </style>
   </head>
   <body class="sf-redesign-preview">
     <div class="rp-shell">
