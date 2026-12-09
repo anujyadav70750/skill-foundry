@@ -8,7 +8,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-lib {
 
 @media (min-width: 768px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-lib {
-    padding: 32px var(--rp-gutter-xl) 76px;
+    padding: 36px 0 76px;
+  }
+
+  .rp-lib-inner {
+    padding: 0 var(--rp-gutter-xl);
   }
 }
 
@@ -51,8 +55,9 @@ html.sf-redesign-root body.sf-redesign-preview .rp-lib-title {
 
 @media (min-width: 768px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-lib-title {
-    font-size: 32px;
-    line-height: 38px;
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -537,8 +542,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-lib-shelf-title {
 
 @media (min-width: 768px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-lib-shelf-title {
-    font-size: 22px;
-    line-height: 28px;
+    font-size: 24px;
+    line-height: 30px;
   }
 }
 
@@ -678,9 +683,15 @@ html.sf-redesign-root body.sf-redesign-preview .rp-lib-see-all:focus-visible {
   }
 }
 
+@media (min-width: 768px) {
+  .rp-lib-rail-card {
+    flex: 0 0 calc((100% - 24px) / 2);
+  }
+}
+
 @media (min-width: 1024px) {
   .rp-lib-rail-card {
-    flex: 0 0 368px;
+    flex: 0 0 calc((100% - 48px) / 3);
   }
 }
 

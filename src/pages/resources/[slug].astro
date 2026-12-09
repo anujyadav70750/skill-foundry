@@ -1522,10 +1522,11 @@ const schema = {
         initialIndex: 0,
         mobileCardRatio: 0.34,
         desktopVisibleCount: 1,
-        desktopCardRatio: 0.18,
+        desktopCardRatio: 0.21,
         maxCardWidth: 148,
+        desktopMaxCardWidth: 216,
         mobileGap: 14,
-        desktopGap: 18,
+        desktopGap: 22,
         centerScale: 1.06,
         desktopCenterScale: 1.07,
         sideScale: 0.9,
@@ -1535,6 +1536,23 @@ const schema = {
         autoPlayIntervalMs: 2600,
         autoPlayGlideMs: 1100,
       });
+
+      const clearPressedTiles = () => {
+        rootEl.querySelectorAll<HTMLElement>('.rp-detail-tool-tile.is-pressed').forEach((tile) => {
+          tile.classList.remove('is-pressed');
+        });
+      };
+
+      rootEl.addEventListener('pointerdown', (event) => {
+        const tile = (event.target as HTMLElement | null)?.closest<HTMLElement>('.rp-detail-tool-tile');
+        if (!tile) return;
+        clearPressedTiles();
+        tile.classList.add('is-pressed');
+      });
+
+      window.addEventListener('pointerup', clearPressedTiles);
+      window.addEventListener('pointercancel', clearPressedTiles);
+      rootEl.addEventListener('touchmove', clearPressedTiles, { passive: true });
     });
 
     // 2. Direct asset blob download helper

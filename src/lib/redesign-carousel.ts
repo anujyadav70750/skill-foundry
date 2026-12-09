@@ -5,6 +5,7 @@ export interface RedesignCarouselOptions {
   desktopVisibleCount?: 3 | 1;
   desktopCardRatio?: number;
   maxCardWidth?: number;
+  desktopMaxCardWidth?: number;
   mobileGap?: number;
   desktopGap?: number;
   centerScale?: number;
@@ -106,6 +107,7 @@ export function mountRedesignCarousel(
   const desktopVisibleCount = options.desktopVisibleCount ?? 3;
   const desktopCardRatio = options.desktopCardRatio;
   const maxCardWidth = options.maxCardWidth;
+  const desktopMaxCardWidth = options.desktopMaxCardWidth;
   const mobileGap = options.mobileGap ?? 16;
   const desktopGap = options.desktopGap ?? 28;
   const centerScale = options.centerScale ?? 1.04;
@@ -163,7 +165,8 @@ export function mountRedesignCarousel(
           ? Math.round(width * desktopCardRatio)
           : width
       : Math.round(width * mobileCardRatio);
-    const cardWidth = maxCardWidth ? Math.min(rawCardWidth, maxCardWidth) : rawCardWidth;
+    const activeMaxWidth = isDesktop ? (desktopMaxCardWidth ?? maxCardWidth) : maxCardWidth;
+    const cardWidth = activeMaxWidth ? Math.min(rawCardWidth, activeMaxWidth) : rawCardWidth;
 
     layout.effectiveWidth = width;
     layout.isDesktop = isDesktop;
