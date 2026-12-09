@@ -602,8 +602,8 @@ const schema = {
   jsonLd={schema}
 >
   <article class="rp-detail" data-rp-resource-detail data-resource-slug={slug}>
-    <!-- Band 1A (Soft Surface from Behind Navbar to Hero Description Ending, Bottom-Only Curve) -->
-    <section class="rp-detail-band rp-detail-band-hero">
+    <!-- Band 1 (White Canvas): Resource Header + What's Included -->
+    <section class="rp-detail-band rp-detail-band-white rp-detail-band-hero">
       <div class="rp-detail-narrow">
         <header class="rp-detail-header">
           <h1 class="rp-detail-title">{data.title}</h1>
@@ -650,21 +650,19 @@ const schema = {
             <p>{data.description}</p>
           </div>
         </header>
-      </div>
-    </section>
 
-    <!-- Band 1B (White Canvas): What's Included (Unboxed Points — Zero Divider Lines, Quiet Charcoal Markers) -->
-    <section class="rp-detail-band rp-detail-band-white" id="what-you-get" aria-labelledby="what-you-get-heading">
-      <div class="rp-detail-narrow">
-        <h2 id="what-you-get-heading" class="rp-detail-h2">
-          What’s <span class="rp-accent-text">Included</span>
-        </h2>
+        <!-- 2. What's Included (Unboxed Points — Zero Divider Lines, Quiet Charcoal Markers) -->
+        <div class="rp-detail-subblock" id="what-you-get" aria-labelledby="what-you-get-heading">
+          <h2 id="what-you-get-heading" class="rp-detail-h2">
+            What’s <span class="rp-accent-text">Included</span>
+          </h2>
 
-        <ul class="rp-detail-points">
-          {includedItems.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
+          <ul class="rp-detail-points">
+            {includedItems.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
 

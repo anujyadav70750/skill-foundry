@@ -47,12 +47,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail {
 }
 
 .rp-detail-band-hero {
-  width: 100%;
-  margin-top: -60px;
-  padding-top: calc(60px + 22px);
-  padding-bottom: 32px;
-  background-color: var(--rp-surface-subtle);
-  border-radius: 0 0 var(--rp-radius-band-sm) var(--rp-radius-band-sm);
+  padding-top: 22px;
+  padding-bottom: 36px;
 }
 
 .rp-detail-tags-band {
@@ -66,10 +62,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail {
   }
 
   .rp-detail-band-hero {
-    margin-top: -72px;
-    padding-top: calc(72px + 40px);
-    padding-bottom: 56px;
-    border-radius: 0 0 var(--rp-radius-band-xl) var(--rp-radius-band-xl);
+    padding-top: 40px;
+    padding-bottom: 64px;
   }
 
   .rp-detail-tags-band {
