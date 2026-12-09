@@ -100,12 +100,7 @@ const formatStatCount = (value: number) => String(value).padStart(2, '0');
       return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
     });
 
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+    if (typeof IntersectionObserver === 'undefined') {
       valueNodes.forEach((node, idx) => {
         node.textContent = formatCount(targets[idx]);
       });

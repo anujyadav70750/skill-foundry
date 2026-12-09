@@ -119,11 +119,6 @@ export function mountRedesignCarousel(
   const autoPlayIntervalMs = options.autoPlayIntervalMs ?? 2800;
   const autoPlayGlideMs = options.autoPlayGlideMs ?? 1100;
 
-  const reducedMotionQuery =
-    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-      ? window.matchMedia('(prefers-reduced-motion: reduce)')
-      : null;
-
   const initialSlot = wrapIndex(initialIndex, count);
 
   // Motion & state variables (zero layout thrash during 60/120fps motion)
@@ -136,8 +131,6 @@ export function mountRedesignCarousel(
   let autoPlayTimer: number | null = null;
   let didDrag = false;
   let isInteracting = false;
-  let isHovering = false;
-  let isFocusWithin = false;
   let isInView = true;
   let isPageVisible = typeof document !== 'undefined' ? !document.hidden : true;
 
@@ -345,7 +338,7 @@ export function mountRedesignCarousel(
 
     const startPos = position;
     const delta = nextTarget - startPos;
-    const effectiveDuration = reducedMotionQuery?.matches ? 0 : durationMs;
+    const effectiveDuration = durationMs;
 
     if (Math.abs(delta) < 0.0005 || effectiveDuration <= 0) {
       setPositionDirect(nextTarget);
@@ -380,10 +373,7 @@ export function mountRedesignCarousel(
       !autoPlay ||
       count <= 1 ||
       autoPlayIntervalMs <= 0 ||
-      reducedMotionQuery?.matches ||
       isInteracting ||
-      isHovering ||
-      isFocusWithin ||
       !isInView ||
       !isPageVisible
     ) {
@@ -395,10 +385,7 @@ export function mountRedesignCarousel(
       if (
         !autoPlay ||
         count <= 1 ||
-        reducedMotionQuery?.matches ||
         isInteracting ||
-        isHovering ||
-        isFocusWithin ||
         !isInView ||
         !isPageVisible
       ) {
@@ -519,12 +506,6 @@ export function mountRedesignCarousel(
     scheduleAutoPlay();
   }
 
-  const handleReducedMotionChange = () => {
-    if (reducedMotionQuery?.matches) clearAutoPlayTimer();
-    else scheduleAutoPlay();
-  };
-  reducedMotionQuery?.addEventListener?.('change', handleReducedMotionChange);
-
   // Native touch gesture handling (exact pinch-safe, vertical-scroll-safe axis lock)
   let touchId: number | null = null;
   let touchStartX = 0;
@@ -569,7 +550,6 @@ export function mountRedesignCarousel(
       return;
     }
     if (event.touches.length !== 1) return;
-    if ((window.visualViewport?.scale ?? 1) > 1.05) return;
 
     const target = event.target as HTMLElement | null;
     if (target?.closest('button')) return;
@@ -764,21 +744,6 @@ export function mountRedesignCarousel(
     window.addEventListener('mouseup', onMouseUp);
   };
 
-  // Pause autoplay on desktop mouse hover; never trap touch taps
-  const onPointerEnter = (event: PointerEvent) => {
-    if (event.pointerType === 'mouse') {
-      isHovering = true;
-      clearAutoPlayTimer();
-    }
-  };
-
-  const onPointerLeave = (event: PointerEvent) => {
-    if (event.pointerType === 'mouse') {
-      isHovering = false;
-      scheduleAutoPlay();
-    }
-  };
-
   const onDragStart = (event: DragEvent) => {
     event.preventDefault();
   };
@@ -800,32 +765,15 @@ export function mountRedesignCarousel(
     }
   };
 
-  const onFocusIn = () => {
-    isFocusWithin = true;
-    clearAutoPlayTimer();
-  };
-
-  const onFocusOut = (event: FocusEvent) => {
-    const nextFocused = event.relatedTarget as Node | null;
-    if (!nextFocused || !viewportEl.contains(nextFocused)) {
-      isFocusWithin = false;
-      scheduleAutoPlay();
-    }
-  };
-
   viewportEl.addEventListener('touchstart', onTouchStart, { passive: true });
   viewportEl.addEventListener('touchmove', onTouchMove, { passive: false });
   viewportEl.addEventListener('touchend', onTouchEnd, { passive: true });
   viewportEl.addEventListener('touchcancel', onTouchEnd, { passive: true });
   viewportEl.addEventListener('wheel', onWheel, { passive: false });
   viewportEl.addEventListener('mousedown', onMouseDown);
-  viewportEl.addEventListener('pointerenter', onPointerEnter);
-  viewportEl.addEventListener('pointerleave', onPointerLeave);
   viewportEl.addEventListener('dragstart', onDragStart);
   viewportEl.addEventListener('click', onClickCapture, true);
   viewportEl.addEventListener('keydown', onKeyDown);
-  viewportEl.addEventListener('focusin', onFocusIn);
-  viewportEl.addEventListener('focusout', onFocusOut);
 
   return {
     prev: () => stepBy(-1),
@@ -840,20 +788,15 @@ export function mountRedesignCarousel(
       intersectionObserver?.disconnect();
       window.removeEventListener('resize', handleResize);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
-      reducedMotionQuery?.removeEventListener?.('change', handleReducedMotionChange);
       viewportEl.removeEventListener('touchstart', onTouchStart);
       viewportEl.removeEventListener('touchmove', onTouchMove);
       viewportEl.removeEventListener('touchend', onTouchEnd);
       viewportEl.removeEventListener('touchcancel', onTouchEnd);
       viewportEl.removeEventListener('wheel', onWheel);
       viewportEl.removeEventListener('mousedown', onMouseDown);
-      viewportEl.removeEventListener('pointerenter', onPointerEnter);
-      viewportEl.removeEventListener('pointerleave', onPointerLeave);
       viewportEl.removeEventListener('dragstart', onDragStart);
       viewportEl.removeEventListener('click', onClickCapture, true);
       viewportEl.removeEventListener('keydown', onKeyDown);
-      viewportEl.removeEventListener('focusin', onFocusIn);
-      viewportEl.removeEventListener('focusout', onFocusOut);
     },
   };
 }

@@ -90,18 +90,3 @@ html.sf-redesign-root body.sf-redesign-preview .rp-legal-h2 {
   gap: 12px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html.sf-redesign-root {
-    scroll-behavior: auto;
-  }
-
-  html.sf-redesign-root * {
-    transition-duration: 0.01ms !important;
-  }
-
-  .rp-marquee-track,
-  .rp-detail-tools-track {
-    animation: none;
-  }
-}
-

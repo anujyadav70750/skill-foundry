@@ -2511,13 +2511,6 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss-input::placeholder {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .rp-discuss-typing-dots span {
-    opacity: 1;
-    animation: none;
-  }
-}
-
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-discuss-input,
   .rp-discuss-placeholder {
@@ -2708,12 +2701,6 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss-submit:focus-visible 
   width: max-content;
   will-change: transform;
   animation: rp-marquee-scroll-left 28s linear infinite;
-}
-
-@media (hover: hover) {
-  .rp-marquee-banner:hover .rp-marquee-track {
-    animation-play-state: paused;
-  }
 }
 
 .rp-marquee-group {
