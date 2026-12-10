@@ -1259,66 +1259,73 @@ html.light-theme .sf-io-close:hover {
   color: #FFFFFF !important;
 }
 
-/* Professional text-selection behaviour:
-   Keep navigation, controls and visual/media assets out of accidental text selection.
-   Reading content remains selectable; prompt text is copy-button-only where a copy control exists. */
+/* Text selection boundaries
+   Ordinary reading text stays selectable by default. Explicitly block selection
+   on interface controls, navigation, media, app/tool tiles and prompt text.
+   Do not blanket-enable selection on every descendant of main. */
+body {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
 .site-header,
 .site-header *,
 .site-footer,
 .site-footer *,
+header,
+header *,
+footer,
+footer *,
+nav,
+nav *,
 button,
+button *,
 [role="button"],
+[role="button"] *,
+[role="tab"],
+[role="tab"] *,
+[role="tablist"],
+[role="tablist"] *,
+a.button,
+a[class*="-btn"],
+a[class*="-button"],
+.button,
+[class*="button-primary"],
+[class*="button-secondary"],
 svg,
 img,
 video,
 iframe,
-.app-icon,
-.tool-icon,
+canvas,
+object,
+embed,
+.rp-icon,
+.menu-item-icon,
+.brand-mark,
+.header-search-submit,
 [class*="app-icon"],
 [class*="tool-icon"],
+[class*="tool-logo"],
+.tool-logo-box,
+.tool-logo-box *,
+.step-tool-logo-box,
+.step-tool-logo-box *,
+.step-tool-logo-link,
+.step-tool-logo-link *,
+.rp-detail-tool-tile,
+.rp-detail-tool-tile *,
+.rp-detail-tool-icon-well,
+.rp-detail-tool-logo,
 .prompt-shell pre,
 .workflow-prompt pre,
-.rp-detail [data-prompt-content] {
-  -webkit-user-select: none;
-  user-select: none;
+.rp-detail-prompt-pre,
+[data-prompt-content] {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none;
 }
 
 img,
 video {
-  -webkit-user-drag: none;
-}
-
-/* Site-wide selection policy: page reading text is selectable; interface/media is not. */
-body,
-body :not(main):not(main *) {
-  -webkit-user-select: none !important;
-  user-select: none !important;
-}
-
-main,
-main * {
-  -webkit-user-select: text !important;
-  user-select: text !important;
-}
-
-main button,
-main [role="button"],
-main svg,
-main img,
-main video,
-main iframe,
-main canvas,
-main object,
-main embed,
-main [data-prompt-content],
-main .prompt-shell pre,
-main .workflow-prompt pre,
-main pre {
-  -webkit-user-select: none !important;
-  user-select: none !important;
-}
-
-main img,
-main video {
   -webkit-user-drag: none !important;
 }
