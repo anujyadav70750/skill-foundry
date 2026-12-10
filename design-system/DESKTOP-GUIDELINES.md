@@ -1,0 +1,65 @@
+# Desktop Design Guidelines
+
+**Scope:** Larger laptop and desktop viewports, including wide screens.
+
+## 1. Desktop objective
+
+Use the available width to create a balanced, readable and professionally structured layout. More screen space is not a reason to stretch every element or make every section larger.
+
+The desktop page must remain the same Skill Foundry page as mobile: same content, identity, action meanings and functionality.
+
+## 2. Content width and alignment
+
+- Use a consistent content container so paragraphs and page sections do not become excessively wide.
+- Align section headings, dividers, cards and content to a predictable page grid.
+- Use wider layouts only when they improve comparison, scanning or use of the content.
+- Keep comfortable whitespace around content; do not confuse whitespace with oversized empty section padding.
+- Reuse the same container and alignment rules across pages with equivalent structure.
+
+**PENDING APPROVAL:** desktop max-widths, side gutters, column grid, section padding and spacing values.
+
+## 3. Grids and page structure
+
+- Choose card column counts according to the available content width and the minimum readable card size.
+- Keep repeated cards equal in their component structure and visual alignment.
+- Use multi-column layouts for content that benefits from comparison or parallel scanning.
+- Avoid very long text lines; constrain reading width where needed.
+- Keep page sections visually balanced and consistent in vertical rhythm.
+- Use intentional alignment and whitespace rather than adding decorative borders or boxes to every element.
+
+## 4. Desktop navigation and actions
+
+- Keep navigation labels and destinations consistent with mobile.
+- Use desktop space to improve clarity, not to introduce extra destinations or unrelated controls.
+- Preserve the same primary/secondary action hierarchy used on mobile and tablet.
+- Keep action buttons distinct from tabs, filter selectors and identity labels.
+- Ensure hover, focus, active and disabled states are visible and consistent.
+
+## 5. Typography and media
+
+- Use the same approved font families and semantic type scale as other screen sizes, with responsive size adjustments where approved.
+- Maintain readable body line length and clear contrast between page titles, section headings, card titles, body copy and metadata.
+- Maintain consistent aspect ratios within each image/card family.
+- Do not stretch images or change the subject/crop in a way that removes important information.
+
+**PENDING APPROVAL:** desktop typography matrix, content widths, image ratios and card dimensions.
+
+## 6. Wide-screen behaviour
+
+- Do not allow content to expand indefinitely on ultrawide screens.
+- Keep the main content within the approved container and use outer space deliberately.
+- Do not enlarge buttons, headings or section heights solely because the viewport is wide.
+- Check that columns and cards remain balanced and do not create excessively long scan paths.
+
+## 7. Desktop verification
+
+Review at representative laptop, standard desktop and wide desktop widths. Confirm:
+
+- Content alignment and container widths are consistent.
+- No stretched paragraphs or oversized empty areas.
+- Grids and card proportions remain balanced.
+- Navigation and action hierarchy remain clear.
+- Hover and keyboard focus states work.
+- Mobile/tablet behaviour has not regressed due to a desktop change.
+
+**PENDING APPROVAL:** exact desktop test widths and breakpoint matrix.

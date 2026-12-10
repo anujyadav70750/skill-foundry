@@ -1,0 +1,32 @@
+# Design System Changelog
+
+This file records approved changes to the Skill Foundry design rules. Keep entries chronological, newest first. Do not use this log for undocumented assumptions or proposed changes.
+
+## 2026-12-10 — Initial design-system rulebook created
+
+**Type:** Documentation and governance only. No page styling, content, functionality, shared CSS or deployment configuration was changed.
+
+**Files created:**
+- `design-system/README.md`
+- `design-system/DESIGN-SYSTEM.md`
+- `design-system/MOBILE-GUIDELINES.md`
+- `design-system/TABLET-GUIDELINES.md`
+- `design-system/DESKTOP-GUIDELINES.md`
+- `design-system/COMPONENT-STANDARDS.md`
+- `design-system/CHANGELOG.md`
+
+**Repository instruction updated:** `AGENTS.md` now requires future website UI work to read and follow this rulebook, preserve existing content/functionality unless approved, and update affected documentation and this changelog with approved changes.
+
+**Rules established:**
+- One consistent Skill Foundry identity across screen sizes; content meaning, functionality and component roles remain consistent.
+- Layout, dimensions, spacing, typography size and arrangement may adapt responsively.
+- Clear contextual distinction between primary and secondary actions, selection controls, navigation, step indicators and static identity/status labels.
+- When two actions appear together in one decision area and one is clearly more important, use one primary and one secondary button; do not make both dominant primary buttons.
+- Use component patterns according to their purpose and explain when/why each pattern applies.
+- Mobile-first review, with the Resource page intended as the first detailed page reference, followed by other pages one by one; tablet and desktop are separate review stages.
+- All unapproved exact design values are marked pending.
+- Documentation must match the approved implementation; no undocumented or unapproved visual change is authorised.
+
+**Important audit finding:** the existing main stylesheet and isolated homepage redesign preview currently use different colour/font systems. The rulebook records this conflict rather than declaring either one the final global standard. A canonical palette, theme treatment and typography system remain pending approval.
+
+**Next design-system work:** audit the existing live pages and shared components, agree the canonical site-wide palette and font system, then approve the mobile typography/spacing/component measurements using the Resource page as the first reference. Update the relevant guides as each decision is made.

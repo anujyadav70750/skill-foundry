@@ -1,0 +1,88 @@
+# Mobile Design Guidelines
+
+**Scope:** Phone-sized viewports and touch-first use. This guide is the first responsive stage in the planned page-by-page improvement process.
+
+## 1. Mobile objective
+
+Make every page easy to read, scan and operate on a phone without changing its content, identity or functionality. Mobile is not a reduced desktop page; it is a deliberately arranged version of the same website.
+
+**APPROVED WORKFLOW:** establish and review the mobile rules first, use the Resource page as the first detailed reference page, then apply the approved patterns to the remaining pages one by one. Desktop and tablet passes follow as separate review stages. This workflow does not approve any unreviewed visual changes.
+
+## 2. Layout and section structure
+
+- Design for a narrow viewport first, then expand the layout at wider sizes.
+- Use a single-column layout when side-by-side content would become cramped or unreadable.
+- Keep the page's natural reading order. If visual order changes, the reading and keyboard order must still make sense.
+- Keep section headings, descriptions, content and actions grouped together.
+- Use consistent left/right page gutters and repeatable section spacing.
+- Do not let sections become excessively tall because of unnecessary padding, or too compressed because all spacing was removed.
+- Keep important content visible without making the user hunt for it.
+- Reflow grids and card lists instead of shrinking desktop columns until their text becomes cramped.
+- Do not hide useful content, actions or functionality solely to save vertical space.
+
+**PENDING APPROVAL:** exact mobile page gutters, section padding, section gaps, card widths/heights and image ratios.
+
+## 3. Mobile typography
+
+- Preserve the approved font family and the same semantic type roles used on larger screens.
+- Scale font sizes and line heights for comfortable phone reading while maintaining the hierarchy: page title, section title, card title, body, helper text and metadata.
+- Keep body text readable; do not make it tiny to fit more content on one screen.
+- Avoid long lines, cramped line spacing, clipping and text hidden behind images or controls.
+- Let headings wrap naturally. Do not alter approved wording to force a single line.
+- Keep metadata visually subordinate to the title and body.
+
+**PENDING APPROVAL:** exact mobile font sizes, weights, line heights and letter spacing for each text role.
+
+## 4. Buttons and touch controls
+
+- Make controls comfortable to tap and keep sufficient space between adjacent controls.
+- If two actions appear together in the same section, use one primary and one secondary treatment when one action is clearly the main next step. The secondary action must remain visible but must not compete with the primary action.
+- If there is only one main action in the section, it may use the primary treatment.
+- Do not make every button primary, and do not use two visually equal primary buttons for a normal action pair.
+- If actions cannot fit side by side without becoming cramped, stack or wrap them while preserving their priority and sensible reading order.
+- Keep selection controls visually distinct from action buttons.
+- Do not use tiny icon-only controls when a clear text label is practical.
+
+See `COMPONENT-STANDARDS.md` for contextual examples and decision rules.
+
+**PENDING APPROVAL:** minimum tap-target size, mobile button height, horizontal padding, gap, radius and label typography.
+
+## 5. Navigation, tabs and filters
+
+- Keep the main navigation easy to discover and operate without crowding the viewport.
+- If the desktop navigation cannot fit, use an approved compact mobile navigation pattern rather than squeezing labels or shrinking text excessively.
+- The menu must retain the same destinations and functionality.
+- Use tabs for switching between clearly related content views; use filters for narrowing a collection; use action buttons for actions.
+- Where a tab row or filter list is wider than the available space, choose a documented responsive treatment that keeps every option discoverable. Do not silently remove options.
+- Popovers and filter panels must fit within the viewport and must not hide the entire page unnecessarily.
+
+**PENDING APPROVAL:** navigation height, menu geometry, sticky behaviour, tab overflow treatment and filter-panel dimensions.
+
+## 6. Cards, images and media
+
+- Use a consistent card structure for items that serve the same purpose.
+- Keep titles, categories, dates and actions in predictable positions.
+- Images must use an intentional crop and consistent aspect ratio within each card family.
+- Do not distort images to fill a card.
+- Keep text readable over images; add a suitable overlay only when required for contrast.
+- If a card contains multiple actions, distinguish the card's main navigation from secondary controls and prevent nested click targets from conflicting.
+
+**PENDING APPROVAL:** card dimensions, image ratios, thumbnail treatment, radius, border and shadow.
+
+## 7. Mobile verification
+
+Review the actual rendered page at narrow, typical and wider phone widths. Include the smallest supported viewport identified during the audit.
+
+Check:
+
+- No horizontal page scrolling caused by layout overflow.
+- No overlapping text, images, icons, badges or buttons.
+- No clipped labels, truncated important information or inaccessible menu options.
+- Buttons and controls are comfortably tappable and have visible states.
+- Text is readable without browser zoom.
+- Sticky navigation does not cover headings or focused elements.
+- Dialogs, popovers, dropdowns and filters fit on screen and can be dismissed.
+- The page retains all content and functionality.
+- Light/dark theme variants are legible wherever both are supported.
+
+**PENDING APPROVAL:** the exact smallest supported viewport and the final mobile test-width matrix.

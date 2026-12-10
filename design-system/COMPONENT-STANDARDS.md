@@ -1,0 +1,156 @@
+# Component Standards — When to Use Each Pattern
+
+This file explains **when a component should be used, why it should be used, and how it should look/behave in context**. Do not choose a component only because it looks attractive. Choose it because its purpose matches the user's task.
+
+Exact sizes, colours, radii, borders and shadows remain **PENDING APPROVAL** unless a value is explicitly approved in the shared design system.
+
+## 1. Action buttons: primary and secondary
+
+### Primary button
+
+**Use it when:** a section or decision area has one clearly most important next action. Examples include the main action that advances a task, opens the main destination or completes the intended step.
+
+**How it should behave:**
+- It receives the strongest visual emphasis in that action group.
+- Its label states the action clearly.
+- It must lead to the expected destination or perform the stated action.
+- Use one primary button for a normal action group.
+
+### Secondary button
+
+**Use it when:** another useful action appears beside or near the primary action, but it is an alternative, supporting action or less important next step.
+
+**How it should behave:**
+- It remains easy to see and use, but has less visual weight than the primary button.
+- Use a neutral or outlined treatment from the approved palette so it does not compete with the primary action.
+- Its label and function must remain clear.
+
+### Rule for two buttons close together in the same section
+
+When two action buttons appear together in the same section or decision area **and one action is clearly more important**, style the main action as **Primary** and the other as **Secondary**. Do not make both buttons look like primary CTAs.
+
+Example: `Explore Resources` (primary) beside `Learn More` (secondary), if Explore Resources is the main intended next step in that section.
+
+If the two actions are genuinely equal in importance, do not arbitrarily promote one. Use a balanced, approved treatment or separate the actions into different groups, then get approval for the pattern. Do not solve the problem by styling both as dominant primary buttons.
+
+If there is only one action, use the appropriate primary or low-emphasis link treatment according to its importance. Not every link needs to be a button.
+
+**Mobile behaviour:** if two buttons do not fit comfortably side by side, stack or wrap them. Keep the primary/secondary hierarchy and logical reading order. Never reduce label size excessively to force them into one row.
+
+**PENDING APPROVAL:** exact primary/secondary colours, fill/outline treatment, height, padding, spacing, radius, typography and responsive stacking breakpoint.
+
+## 2. Text links versus buttons
+
+**Use a text link when:** the user is navigating to another page, article, resource or external destination and the action is part of normal content.
+
+**Use a button when:** the user is triggering an action, such as submitting, copying, opening a dialog, applying a change or confirming a choice.
+
+Do not style every ordinary text link as a CTA. A link may receive emphasis when it is the main action, but its destination and accessible behaviour must remain clear.
+
+## 3. Tabs and segmented controls
+
+**Use tabs when:** users switch between related content panels or sections within one page/context, such as `Home / Resources / About`, and the options represent different views of the same content area.
+
+**Use a segmented control when:** users choose one option from a small, closely related set that changes the same data/view, such as `Latest / Popular / Oldest`.
+
+**How they should behave:**
+- Clearly show which option is selected.
+- Keep unselected options visible and readable.
+- Maintain the same selected/unselected meaning across screen sizes and themes.
+- Do not make a tab or selector look like the page's main CTA.
+- Use the control's real interaction state; do not make a static label appear selectable.
+
+**When there are many options:** use a filter menu, category list or another suitable selection pattern rather than forcing a long row of tiny tabs. Do not remove options to make the row fit.
+
+**PENDING APPROVAL:** selected/unselected colours, shape, border, spacing, active indicator and mobile overflow treatment.
+
+## 4. Navigation items
+
+**Use navigation styling when:** an item takes the user to another page or a major section of the site.
+
+Navigation must be visually separate from action buttons and in-page selectors. The current page/active destination must be identifiable. Keep destinations and labels consistent on every device; only the arrangement may change.
+
+## 5. Step indicators and progress controls
+
+**Use a step indicator when:** a task has a sequence of ordered stages, such as Step 1, Step 2 and Step 3.
+
+Use a numbered progress/step pattern rather than ordinary CTA buttons. Clearly distinguish completed, current and upcoming steps. If steps are clickable, their interaction and state must be explicit; do not make a decorative step label look interactive.
+
+Do not repeat the same step number in multiple nearby places unless the repetition has a clear instructional purpose.
+
+## 6. Identity, category and status labels
+
+**Use a badge or label when:** information identifies a role, author, category, status or attribute rather than asking the user to perform an action.
+
+Examples: `Admin`, `Author`, `AI Video`, `New`, `Published`.
+
+Rules:
+- Static labels must not look like buttons.
+- Do not add a pointer/hover affordance unless the label is genuinely interactive.
+- Labels for different roles may have distinct treatments only when the distinction is meaningful and approved.
+- Do not use several bright colours just to make badges look varied.
+- Keep category/status labels visually subordinate to the content title.
+- If a label is clickable, its purpose and selected/active state must be clear.
+
+An `Admin` label can identify a privileged role; an `Author` label can identify a contributor. Their visual treatment must distinguish them from action buttons and selection controls, but exact colours are **PENDING APPROVAL**.
+
+## 7. Cards
+
+**Use a card when:** a set of related information belongs together and benefits from a defined visual boundary or surface, such as a resource preview, author summary or category item.
+
+Rules:
+- Repeated cards serving the same purpose must share structure, hierarchy, image treatment and spacing.
+- Make the whole card clickable only when the whole card leads to the same destination.
+- When a card contains a separate action (for example, a save or overflow control), prevent nested click behaviour and make each target independently usable.
+- Keep the title primary, supporting details secondary and metadata tertiary.
+- Do not add borders, shadows or boxed containers by default. Use them only when they improve grouping or contrast.
+- Use consistent image ratios within the same card family.
+
+## 8. Filters, search and sort controls
+
+**Use search when:** the user needs to find content by entering a query.
+
+**Use filters when:** the user narrows a collection by category, property or condition.
+
+**Use sorting when:** the user changes the order of the same result set, such as Latest, Popular or Oldest.
+
+Keep these purposes visually distinct. A selected category filter should not look like a CTA. A sort control should clearly show the active sorting option. Search, filters and sorting must preserve existing result functionality.
+
+Use a compact popover or panel for a small set of filter options when this avoids permanently consuming page space. Use a dialog only when the task genuinely needs focused interaction. A filter panel should not cover the entire page unnecessarily; it must remain usable on a phone and dismissible.
+
+## 9. Forms and inputs
+
+Use labels that explain what each input is for. Keep helper text near its input. Show validation errors beside the relevant field and make them understandable without relying only on colour. Clearly distinguish enabled, focused, invalid, disabled and submitted states.
+
+Do not change form behaviour or remove fields as part of a visual-only improvement.
+
+## 10. Icons and icon buttons
+
+Use an icon when it helps users recognise a familiar action or understand content. Keep icon style, stroke/fill treatment, optical size and alignment consistent within a component family.
+
+An icon-only control is appropriate only when the symbol is widely understood and its accessible name is provided. Otherwise use an icon with a text label. Do not use decorative icons to imply that a static label is interactive.
+
+## 11. Dividers, borders, radius and shadows
+
+Use a divider when it clarifies a transition between content groups. Use a border when it defines a control or a necessary boundary. Use a shadow when elevation helps distinguish a floating layer or card from its background.
+
+Do not apply borders, rounded containers and shadows to every element. Related components should use the same approved treatment. Exact values are **PENDING APPROVAL**.
+
+## 12. Dialogs, popovers and menus
+
+Use a dialog for a focused task that needs the user's attention. Use a popover for a small contextual choice or compact filter. Use a menu for a list of actions or navigation choices.
+
+Keep the dismissal control easy to find, preserve keyboard/touch usability and prevent content from being cut off by the viewport. Match the current theme. Do not use a full-screen overlay for a small choice unless the mobile context genuinely requires it.
+
+## 13. Reusable component decision checklist
+
+Before adding or styling a component, answer:
+
+1. What is the user's task here: navigate, act, select, identify, read or filter?
+2. Is this the main action, a supporting action or not an action at all?
+3. Is another similar control nearby, and what hierarchy should they have?
+4. Does the pattern already exist elsewhere in Skill Foundry?
+5. How should it adapt on mobile, tablet and desktop?
+6. Which states must be visible: default, hover, focus, selected, disabled, loading, success or error?
+7. Does it work in every supported theme?
+8. Have any exact values that are not approved been clearly marked as pending?
