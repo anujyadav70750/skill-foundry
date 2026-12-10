@@ -2002,7 +2002,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-meta {
-    margin-top: 10px;
+    margin-top: 6px;
     width: 100%;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -2049,7 +2049,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-description {
-    margin-top: 10px;
+    margin-top: 6px;
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-description p {
