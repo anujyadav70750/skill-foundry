@@ -1223,11 +1223,17 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-copy-btn {
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-pre {
-    flex: 1 1 auto;
+    flex: 1 1 0%;
+    min-width: 0;
     min-height: 0;
     height: auto;
-    max-height: 150px;
+    max-height: none;
+    box-sizing: border-box;
+    overflow-x: hidden;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: auto;
+    touch-action: pan-y;
     padding: 12px;
     font-size: 12.5px;
     line-height: 1.6;
