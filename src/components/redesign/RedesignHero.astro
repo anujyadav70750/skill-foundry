@@ -3,10 +3,9 @@ import heroPortrait from '../../../redesign-reference/new-homepage/src/assets/im
 ---
 
 <section id="home" class="rp-hero">
-  <!-- 1. Greeting Pill & Layered Display Headline (z-10 behind Portrait Crown at z-20) -->
   <div class="rp-hero-top">
     <div class="rp-hero-greeting">
-      <span class="rp-hero-greeting-pill">Welcome!</span>
+      <span class="rp-hero-greeting-pill">Practical skills for everyday use</span>
       <svg
         class="rp-hero-spark"
         viewBox="0 0 24 24"
@@ -21,32 +20,21 @@ import heroPortrait from '../../../redesign-reference/new-homepage/src/assets/im
     </div>
 
     <h1 class="rp-hero-title">
-      Build <span class="rp-accent-text">Practical</span>
+      Learn Skills.
       <br />
-      <span class="rp-nowrap">Digital Skills</span>
+      <span class="rp-accent-text">Create Something Useful.</span>
     </h1>
+    <p class="rp-hero-intro">
+      Beginner-friendly guides and practical resources to help you learn new skills and put them into practice.
+    </p>
   </div>
 
-  <!-- 2. Responsive Hero Stage:
-       - Mobile & Small Tablet (< 768px): Center Portrait sits first (order: 1) overlapping Line 2,
-         followed by 2-Column Proof Row below (order: 2 & order: 3)
-       - Tablet & Desktop (>= 768px): 3-Column Stage (Left order: 1 | Center order: 2 | Right order: 3) -->
   <div class="rp-hero-stage">
-    <!-- Left Qualitative Highlight Block -->
     <div class="rp-hero-left">
-      <div class="rp-hero-quote-wrap">
-        <span class="rp-hero-quote-mark" aria-hidden="true">&ldquo;</span>
-        <p class="rp-hero-quote">
-          Practical guides to help you learn new skills, create useful things, and put your knowledge into practice.
-        </p>
-      </div>
-      <div>
-        <p class="rp-hero-left-highlight">Step-by-Step</p>
-        <p class="rp-hero-left-sublabel">Beginner Guides</p>
-      </div>
+      <p class="rp-hero-left-highlight">Beginner-friendly</p>
+      <p class="rp-hero-left-sublabel">Clear, step-by-step guidance</p>
     </div>
 
-    <!-- Center Preserved Portrait & Floating Action Pill (z-20 so Crown Overlaps Line 2) -->
     <div class="rp-hero-center">
       <div class="rp-hero-visual-box">
         <div class="rp-hero-portrait-frame">
@@ -55,7 +43,7 @@ import heroPortrait from '../../../redesign-reference/new-homepage/src/assets/im
               src={heroPortrait.src}
               width={heroPortrait.width}
               height={heroPortrait.height}
-              alt="Skill Foundry homepage hero portrait"
+              alt="Temporary Skill Foundry hero portrait"
               loading="eager"
               decoding="sync"
               fetchpriority="high"
@@ -64,7 +52,6 @@ import heroPortrait from '../../../redesign-reference/new-homepage/src/assets/im
             />
           </div>
 
-          <!-- Decorative Hand-Drawn Star Outline on Right Shoulder Arc -->
           <svg
             class="rp-hero-shoulder-star"
             viewBox="0 0 24 24"
@@ -79,7 +66,6 @@ import heroPortrait from '../../../redesign-reference/new-homepage/src/assets/im
           </svg>
         </div>
 
-        <!-- Overlapping White Pill CTA Capsule & Hand-Drawn Curved Pointer Arrow -->
         <div class="rp-hero-cta-anchor">
           <svg
             class="rp-hero-pointer-arrow"
@@ -96,27 +82,20 @@ import heroPortrait from '../../../redesign-reference/new-homepage/src/assets/im
           </svg>
           <div class="rp-hero-cta-capsule">
             <a href="/resources/" class="rp-btn-hero-primary">
-              <span>Explore</span>
+              <span>Explore Resources</span>
               <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span>
             </a>
             <a href="/guides/" class="rp-btn-hero-secondary">
-              <span>Guides</span>
+              <span>Browse Guides</span>
             </a>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Right Qualitative Highlight Block with Extended Dark Underline -->
     <div class="rp-hero-right">
-      <div class="rp-hero-accent-row" aria-hidden="true">
-        <span>&#10022;</span>
-        <span>&#10022;</span>
-        <span>&#10022;</span>
-      </div>
-      <p class="rp-hero-right-highlight">Tested</p>
-      <p class="rp-hero-right-sublabel">Workflows</p>
-      <span class="rp-hero-right-rule" aria-hidden="true"></span>
+      <p class="rp-hero-right-highlight">Practical learning</p>
+      <p class="rp-hero-right-sublabel">Skills you can actually use</p>
     </div>
   </div>
 </section>
