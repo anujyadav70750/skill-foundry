@@ -77,8 +77,62 @@ function injectFooterStyles() {
           });
         }
 
+        const viteClientStub = `const sheetsMap = new Map();
+if (typeof document !== 'undefined') {
+  document.querySelectorAll('style[data-vite-dev-id]').forEach((el) => {
+    sheetsMap.set(el.getAttribute('data-vite-dev-id'), el);
+  });
+}
+export function updateStyle(id, content) {
+  if (typeof document === 'undefined') return;
+  let style = sheetsMap.get(id);
+  if (!style) {
+    style = document.createElement('style');
+    style.setAttribute('type', 'text/css');
+    style.setAttribute('data-vite-dev-id', id);
+    style.textContent = content;
+    document.head.appendChild(style);
+  } else if (style.textContent !== content) {
+    style.textContent = content;
+  }
+  sheetsMap.set(id, style);
+}
+export function removeStyle(id) {
+  const style = sheetsMap.get(id);
+  if (style) {
+    style.remove();
+    sheetsMap.delete(id);
+  }
+}
+export function createHotContext() {
+  return {
+    data: {},
+    accept() {},
+    dispose() {},
+    prune() {},
+    invalidate() {},
+    on() {},
+    off() {},
+    send() {}
+  };
+}
+export function injectQuery(url, queryToInject) {
+  if (!url || (url[0] !== '.' && url[0] !== '/')) return url;
+  const pathname = url.replace(/[?#].*$/, '');
+  const { search, hash } = new URL(url, 'http://vite.dev');
+  return \`\${pathname}?\${queryToInject}\${search ? '&' + search.slice(1) : ''}\${hash || ''}\`;
+}
+export class ErrorOverlay extends HTMLElement {}
+`;
+
         server.middlewares.use((req, res, next) => {
           const url = req.url || '/';
+          if (url === '/@vite/client' || url.startsWith('/@vite/client?')) {
+            res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+            res.setHeader('Cache-Control', 'no-store');
+            res.end(viteClientStub);
+            return;
+          }
           if (url.startsWith('/media/images/')) {
             req.url = url.replace(/^\/media\/images\//, '/images/').split('?')[0];
             return next();
@@ -211,34 +265,6 @@ function injectFooterStyles() {
   };
 }
 
-const envPreviewHosts = [
-  process.env.APP_URL,
-  process.env.SHARED_APP_URL,
-  ...(process.env.NG_ALLOWED_HOSTS ? process.env.NG_ALLOWED_HOSTS.split(',') : [])
-]
-  .map((value) => {
-    const trimmed = String(value || '').trim();
-    if (!trimmed) return null;
-    try {
-      return trimmed.includes('://') ? new URL(trimmed).hostname : trimmed;
-    } catch {
-      return null;
-    }
-  })
-  .filter(Boolean);
-
-const allowedPreviewHosts = [
-  ...new Set([
-    'localhost',
-    '127.0.0.1',
-    '.run.app',
-    '.workers.dev',
-    '.googleusercontent.com',
-    '.google.com',
-    ...envPreviewHosts
-  ])
-];
-
 export default defineConfig({
   site: 'https://hub.skillfoundry-web.workers.dev',
   integrations: [
@@ -261,12 +287,12 @@ export default defineConfig({
   vite: {
     server: {
       host: true,
-      allowedHosts: allowedPreviewHosts,
+      allowedHosts: true,
       hmr: false
     },
     preview: {
       host: true,
-      allowedHosts: allowedPreviewHosts
+      allowedHosts: true
     }
   }
 });

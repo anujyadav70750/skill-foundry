@@ -206,7 +206,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-author {
 .rp-detail-verified {
   display: inline-flex;
   align-items: center;
-  color: var(--rp-ink);
+  color: #1D9BF0;
 }
 
 .rp-detail-verified .rp-icon {
