@@ -1980,3 +1980,83 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
     min-height: 44px;
   }
 }
+
+
+/* Mobile-only refinement for the resource header shown in the review screenshot.
+   Keep the site navigation and all desktop layouts unchanged. */
+@media (max-width: 639px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-band-hero {
+    padding-top: 18px;
+    padding-bottom: 26px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-title {
+    font-size: 22px;
+    line-height: 29px;
+    letter-spacing: -0.022em;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-hero-media {
+    margin-top: 17px;
+    border-radius: 18px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-meta {
+    margin-top: 15px;
+    gap: 8px 10px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-avatar {
+    width: 28px;
+    height: 28px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-author {
+    gap: 7px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-date {
+    gap: 5px;
+    font-size: 11.5px;
+    line-height: 17px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-description {
+    margin-top: 17px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-description p {
+    font-size: 14px;
+    line-height: 22.5px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview #what-you-get {
+    margin-top: 24px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview #what-you-get .rp-detail-h2 {
+    font-size: 22px;
+    line-height: 29px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview #what-you-get .rp-accent-text {
+    color: inherit;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview #what-you-get .rp-detail-points {
+    margin-top: 13px;
+    gap: 10px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview #what-you-get .rp-detail-points li {
+    padding-left: 17px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview #what-you-get .rp-detail-points li::before {
+    top: 8px;
+    width: 5px;
+    height: 5px;
+  }
+}
