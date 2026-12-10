@@ -1924,3 +1924,29 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-author { font-size: 14.5px; line-height: 20px; }
   .rp-detail-date { font-size: 14px; line-height: 20px; }
 }
+
+
+/* DESKTOP RESOURCE PAGE PASS — enlarge supporting copy only; keep already-readable
+   titles and other interface elements at their existing desktop sizes. */
+@media (min-width: 1024px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-description p,
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead {
+    font-size: 17px;
+    line-height: 28px;
+  }
+
+  .rp-detail-points li {
+    font-size: 16px;
+    line-height: 27px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-timeline-desc {
+    font-size: 16px;
+    line-height: 25px;
+  }
+}
