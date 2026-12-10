@@ -65,7 +65,8 @@ html.sf-redesign-root {
 
   scroll-behavior: smooth;
   scroll-padding-top: 68px;
-  overscroll-behavior: none;
+  overscroll-behavior-x: none;
+  overscroll-behavior-y: auto;
   background-color: #FFFFFF;
   color: #171717;
   -webkit-tap-highlight-color: transparent;
@@ -90,7 +91,8 @@ html.sf-redesign-root [hidden] {
 html.sf-redesign-root body.sf-redesign-preview {
   margin: 0 !important;
   padding: 0 !important;
-  overscroll-behavior: none;
+  overscroll-behavior-x: none;
+  overscroll-behavior-y: auto;
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
   color: #171717 !important;
