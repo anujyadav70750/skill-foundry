@@ -632,3 +632,26 @@ html.sf-redesign-root body.sf-redesign-preview .rp-about-area-copy {
   html.sf-redesign-root body.sf-redesign-preview .rp-page-lead { font-size: 17px; line-height: 27px; }
   html.sf-redesign-root body.sf-redesign-preview .rp-page-copy { font-size: 16px; line-height: 26px; }
 }
+
+/* MOBILE REFINEMENT — inner-page reading scale and comfortable button targets. */
+@media (max-width: 639px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-page-title {
+    font-size: 28px;
+    line-height: 35px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-page-lead {
+    font-size: 14.5px;
+    line-height: 23px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-page-copy {
+    font-size: 14px;
+    line-height: 23px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-btn-primary,
+  html.sf-redesign-root body.sf-redesign-preview .rp-btn-secondary {
+    min-height: 44px;
+  }
+}
