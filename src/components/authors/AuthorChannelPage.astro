@@ -553,19 +553,6 @@ const authorSchema = {
     .author-expertise-list { grid-template-columns: minmax(0,1fr); }
   }
 
-/* Mobile usability refinement: author navigation and filters use consistent tap targets. */
-  @media (max-width: 700px) {
-    .author-channel-tabs { min-height: 48px; gap: 22px; }
-    .author-channel-tab { min-height: 44px; }
-    .author-resource-filter-tab,
-    .author-resource-category-tab { min-height: 44px; padding-right: 16px; padding-left: 16px; }
-    .author-channel-description,
-    .author-about-block p { font-size: 14px; line-height: 1.65; }
-    .author-latest-card h3,
-    .author-resource-copy h3 { font-size: 14px; line-height: 1.4; }
-    .author-resource-row { gap: 12px; }
-  }
-
   /* Brighter metadata: category and date match the calendar icon. */
   .author-channel-page .author-latest-category,
   .author-channel-page .author-resource-category,
