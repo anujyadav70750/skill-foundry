@@ -71,13 +71,13 @@ html.sf-redesign-root body.sf-redesign-preview .rp-legal-h2 {
 .rp-notfound-wrap {
   max-width: 680px;
   margin: 0 auto;
-  padding: 48px 16px 56px;
+  padding: 24px 16px 28px;
   text-align: center;
 }
 
 @media (min-width: 768px) {
   .rp-notfound-wrap {
-    padding: 76px 24px 84px;
+    padding: 44px 24px;
   }
 }
 

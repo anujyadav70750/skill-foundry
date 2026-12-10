@@ -2,18 +2,18 @@
 
 /* 1. Visual Mission Showcase (White #FFFFFF Canvas) */
 .rp-about-hero {
-  padding: 24px var(--rp-gutter-md) 36px;
+  padding: 24px var(--rp-gutter-md) 28px;
 }
 
 @media (min-width: 640px) {
   .rp-about-hero {
-    padding: 32px var(--rp-gutter-md) 48px;
+    padding: 28px var(--rp-gutter-md) 36px;
   }
 }
 
 @media (min-width: 768px) {
   .rp-about-hero {
-    padding: 44px var(--rp-gutter-xl) 68px;
+    padding: 36px var(--rp-gutter-xl) 44px;
   }
 }
 
@@ -109,19 +109,19 @@ html.sf-redesign-root body.sf-redesign-preview .rp-about-lead {
   background-color: var(--rp-charcoal);
   color: var(--rp-on-charcoal);
   border-radius: var(--rp-radius-band-sm);
-  padding: 28px var(--rp-gutter-md);
+  padding: 24px var(--rp-gutter-md);
 }
 
 @media (min-width: 640px) {
   .rp-about-dark-band {
-    padding: 36px var(--rp-gutter-md);
+    padding: 32px var(--rp-gutter-md);
   }
 }
 
 @media (min-width: 768px) {
   .rp-about-dark-band {
     border-radius: var(--rp-radius-band-xl);
-    padding: 52px var(--rp-gutter-xl);
+    padding: 44px var(--rp-gutter-xl);
   }
 }
 
@@ -382,12 +382,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-about-pillar-copy {
 
 /* 3. How Learning Works Here (White #FFFFFF Canvas) */
 .rp-about-white-section {
-  padding: 40px var(--rp-gutter-md);
+  padding: 24px var(--rp-gutter-md);
 }
 
 @media (min-width: 768px) {
   .rp-about-white-section {
-    padding: 76px var(--rp-gutter-xl);
+    padding: 44px var(--rp-gutter-xl);
   }
 }
 
@@ -496,19 +496,19 @@ html.sf-redesign-root body.sf-redesign-preview .rp-about-step-copy {
 .rp-about-grey-band {
   background-color: var(--rp-surface-subtle);
   border-radius: var(--rp-radius-band-sm);
-  padding: 28px var(--rp-gutter-md);
+  padding: 24px var(--rp-gutter-md);
 }
 
 @media (min-width: 640px) {
   .rp-about-grey-band {
-    padding: 36px var(--rp-gutter-md);
+    padding: 32px var(--rp-gutter-md);
   }
 }
 
 @media (min-width: 768px) {
   .rp-about-grey-band {
     border-radius: var(--rp-radius-band-xl);
-    padding: 56px var(--rp-gutter-xl);
+    padding: 44px var(--rp-gutter-xl);
   }
 }
 
