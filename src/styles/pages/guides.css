@@ -491,3 +491,17 @@ html.sf-redesign-root body.sf-redesign-preview .rp-guides-step-desc {
     line-height: 17px;
   }
 }
+/* Desktop-site typography alignment: keep guide explanations readable at tablet widths. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-guides-lead {
+    font-size: 16px;
+    line-height: 25px;
+  }
+  html.sf-redesign-root body.sf-redesign-preview .rp-guides-area-desc,
+  html.sf-redesign-root body.sf-redesign-preview .rp-guides-step-desc,
+  html.sf-redesign-root body.sf-redesign-preview .rp-guides-examples,
+  html.sf-redesign-root body.sf-redesign-preview .rp-guides-area-body p {
+    font-size: 15.5px;
+    line-height: 24px;
+  }
+}

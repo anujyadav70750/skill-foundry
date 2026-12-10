@@ -651,3 +651,16 @@ html.sf-redesign-root body.sf-redesign-preview .rp-contact-status.error {
     line-height: 24px;
   }
 }
+/* Desktop-site typography alignment: supporting copy and form notes at tablet widths. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-contactpage-aside-lead,
+  html.sf-redesign-root body.sf-redesign-preview .rp-contactpage-aside-item-copy,
+  html.sf-redesign-root body.sf-redesign-preview .rp-contactpage-aside-note {
+    font-size: 15px;
+    line-height: 23px;
+  }
+  html.sf-redesign-root body.sf-redesign-preview .rp-contact-card-note {
+    font-size: 13.5px;
+    line-height: 20px;
+  }
+}

@@ -610,4 +610,15 @@ const authorSchema = {
   :global(html.light-theme) .author-channel-page .author-calendar-icon {
     color: #64748B !important;
   }
+
+  /* Desktop-site typography alignment for author pages at tablet widths. */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .author-channel-description { font-size: 15px; line-height: 1.6; }
+    .author-latest-card h3,
+    .author-resource-copy h3 { font-size: 15px; line-height: 1.4; }
+    .author-latest-category,
+    .author-resource-category,
+    .author-latest-date,
+    .author-resource-date { font-size: 11px; line-height: 1.4; }
+  }
 </style>
