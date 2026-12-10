@@ -154,3 +154,11 @@ Before adding or styling a component, answer:
 6. Which states must be visible: default, hover, focus, selected, disabled, loading, success or error?
 7. Does it work in every supported theme?
 8. Have any exact values that are not approved been clearly marked as pending?
+
+## 13. Text selection: content versus interface
+
+**Reading content:** normal paragraphs, headings, resource descriptions and instructional text remain selectable and copyable.
+
+**Interface and media:** navigation, footer controls/links, buttons, button-like controls, icons, images, videos and embeds are not manually selectable. This prevents drag-selection from highlighting unrelated UI while a visitor interacts with the page.
+
+**Prompt blocks:** prompt text is not manually selectable; visitors use the visible Copy control. The existing copy handler must remain functional. Do not disable selection on the entire page or on ordinary explanatory text.
