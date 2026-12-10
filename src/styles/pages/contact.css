@@ -642,3 +642,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-contact-status.error {
   }
 }
 
+/* DESKTOP TYPOGRAPHY PASS — Contact page supporting information. */
+@media (min-width: 1024px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-contactpage-aside-lead,
+  html.sf-redesign-root body.sf-redesign-preview .rp-contactpage-aside-item-copy,
+  html.sf-redesign-root body.sf-redesign-preview .rp-contactpage-aside-note {
+    font-size: 15.5px;
+    line-height: 24px;
+  }
+}
