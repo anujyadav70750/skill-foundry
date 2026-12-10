@@ -2899,3 +2899,181 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     line-height: 29px;
   }
 }
+
+/* ==========================================================================
+   HERO VISUAL REFINEMENT — CSS ONLY
+   Preserve all hero copy, assets, links, and layout order.
+   ========================================================================== */
+.rp-hero {
+  padding: 14px 16px 12px;
+}
+
+.rp-hero-greeting {
+  margin-bottom: 8px;
+}
+
+.rp-hero-title {
+  font-size: clamp(31px, 8.8vw, 36px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.rp-hero-stage {
+  row-gap: 12px;
+}
+
+.rp-hero-left {
+  gap: 12px;
+}
+
+.rp-hero-quote {
+  max-width: 235px;
+  font-size: 12.5px;
+  line-height: 18px;
+}
+
+.rp-hero-left-highlight,
+.rp-hero-right-highlight {
+  font-size: 21px;
+  line-height: 26px;
+}
+
+.rp-hero-left-sublabel,
+.rp-hero-right-sublabel {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.rp-hero-center {
+  margin-top: -24px;
+}
+
+.rp-hero-visual-box {
+  width: min(332px, 90vw);
+}
+
+.rp-hero-cta-anchor {
+  bottom: 12px;
+}
+
+.rp-hero-right {
+  padding-top: 4px;
+}
+
+@media (min-width: 640px) {
+  .rp-hero {
+    padding: 22px 20px 14px;
+  }
+
+  .rp-hero-greeting {
+    margin-bottom: 10px;
+  }
+
+  .rp-hero-title {
+    font-size: 48px;
+    line-height: 1.08;
+  }
+
+  .rp-hero-quote {
+    font-size: 14px;
+    line-height: 21px;
+    max-width: 320px;
+  }
+
+  .rp-hero-left-highlight,
+  .rp-hero-right-highlight {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .rp-hero-left-sublabel,
+  .rp-hero-right-sublabel {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .rp-hero-center {
+    margin-top: -32px;
+  }
+}
+
+@media (min-width: 768px) {
+  .rp-hero {
+    padding: 36px 32px 4px;
+  }
+
+  .rp-hero-greeting {
+    margin-bottom: 14px;
+  }
+
+  .rp-hero-title {
+    font-size: 60px;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .rp-hero-stage {
+    row-gap: 20px;
+  }
+
+  .rp-hero-left {
+    padding-bottom: 24px;
+    gap: var(--rp-gutter-lg);
+  }
+
+  .rp-hero-quote {
+    max-width: 250px;
+    font-size: 15px;
+    line-height: 23px;
+  }
+
+  .rp-hero-left-highlight {
+    font-size: 29px;
+    line-height: 35px;
+  }
+
+  .rp-hero-left-sublabel {
+    font-size: 14px;
+    line-height: 19px;
+  }
+
+  .rp-hero-center {
+    margin-top: -36px;
+  }
+
+  .rp-hero-right {
+    padding-top: 0;
+    padding-bottom: 24px;
+    gap: 4px;
+  }
+
+  .rp-hero-right-highlight {
+    font-size: 31px;
+    line-height: 38px;
+  }
+
+  .rp-hero-right-sublabel {
+    font-size: 15px;
+    line-height: 21px;
+  }
+
+  .rp-hero-right-rule {
+    margin-top: 8px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rp-hero-title {
+    font-size: 68px;
+    line-height: 1.08;
+  }
+
+  .rp-hero-quote {
+    font-size: 15.5px;
+    line-height: 24px;
+  }
+
+  .rp-hero-center {
+    margin-top: -42px;
+  }
+}
