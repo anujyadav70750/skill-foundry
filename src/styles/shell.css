@@ -842,3 +842,40 @@ html.sf-redesign-root body.sf-redesign-preview .rp-footer-legal-link:focus-visib
   outline-offset: 2px;
 }
 
+/* MOBILE USABILITY REFINEMENT — shared header, menu and footer only. */
+@media (max-width: 767px) {
+  .rp-mobile-menu-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-mobile-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 16px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-footer-social-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .rp-footer-bottom {
+    gap: 12px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .rp-footer-legal {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-footer-legal-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+  }
+}
