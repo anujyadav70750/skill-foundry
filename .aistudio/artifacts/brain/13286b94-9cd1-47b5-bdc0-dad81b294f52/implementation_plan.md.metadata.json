@@ -1,0 +1,6 @@
+{
+  "summary":  "Revised Resource Detail Page redesign plan fixing the scroll/reload bug, stopping legacy stylesheet injection, removing divider-line clutter, introducing Homepage alternating rounded background bands (white, soft-grey, dark charcoal), separating switches from CTA buttons, enforcing strict 10% orange restraint, differentiating descriptions/points/sequential dotted-line steps, matching Homepage cutout cards for Related Resources, and restoring all missing Instagram Reel links and video downloads.",
+  "updatedAt":  "2026-12-08T14:54:36.348758728Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

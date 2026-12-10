@@ -2,6 +2,7 @@ export type AuthorProfile = {
   id: string;
   name: string;
   role: string;
+  roles?: Array<'Admin' | 'Author'>;
   handle?: string;
   instagramUrl?: string;
   image: string;
@@ -14,7 +15,8 @@ export const AUTHOR_PROFILES: Record<string, AuthorProfile> = {
   'skill-foundry': {
     id: 'skill-foundry',
     name: 'Skill Foundry',
-    role: 'Creator & Author',
+    role: 'Admin & Author',
+    roles: ['Admin', 'Author'],
     handle: '@skillfoundary',
     instagramUrl: 'https://www.instagram.com/skillfoundary/',
     image: '/images/skill-foundry-author.jpg',

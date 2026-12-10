@@ -125,7 +125,9 @@ export function injectQuery(url, queryToInject) {
 export class ErrorOverlay extends HTMLElement {}
 `;
 
-        server.middlewares.use((req, res, next) => {
+        const devResourceViews = new Map();
+
+        server.middlewares.use(async (req, res, next) => {
           const url = req.url || '/';
           if (url === '/@vite/client' || url.startsWith('/@vite/client?')) {
             res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
@@ -138,15 +140,72 @@ export class ErrorOverlay extends HTMLElement {}
             return next();
           }
 
+          if (url.startsWith('/api/resource-views') && req.method === 'GET') {
+            const parsedUrl = new URL(url, 'http://localhost:3000');
+            const rawSlugs = parsedUrl.searchParams.get('slugs') || '';
+            const slugs = [...new Set(rawSlugs.split(',').map((s) => s.trim()).filter(Boolean))];
+            let remoteViews = {};
+            try {
+              const upstream = await fetch(
+                `https://hub.skillfoundry-web.workers.dev/api/resource-views?slugs=${encodeURIComponent(slugs.join(','))}`,
+                { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(4000) }
+              );
+              if (upstream.ok) {
+                const data = await upstream.json();
+                if (data && data.views && typeof data.views === 'object') {
+                  remoteViews = data.views;
+                }
+              }
+            } catch {
+              // Fallback to local dev view counts if offline
+            }
+            const views = {};
+            for (const slug of slugs) {
+              views[slug] = (Number(remoteViews[slug]) || 0) + (Number(devResourceViews.get(slug)) || 0);
+            }
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.setHeader('Cache-Control', 'no-store');
+            res.end(JSON.stringify({ views }));
+            return;
+          }
+
+          if (url === '/api/resource-view' && req.method === 'POST') {
+            const bodyChunks = [];
+            for await (const chunk of req) {
+              bodyChunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+            }
+            let slug = '';
+            try {
+              const payload = JSON.parse(Buffer.concat(bodyChunks).toString('utf8'));
+              slug = String(payload?.slug || '').trim();
+            } catch {
+              slug = '';
+            }
+            if (slug) {
+              devResourceViews.set(slug, (devResourceViews.get(slug) || 0) + 1);
+              fetch('https://hub.skillfoundry-web.workers.dev/api/resource-view', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Origin: 'https://hub.skillfoundry-web.workers.dev',
+                  Referer: `https://hub.skillfoundry-web.workers.dev/resources/${slug}/`,
+                },
+                body: JSON.stringify({ slug }),
+              }).catch(() => {});
+            }
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.setHeader('Cache-Control', 'no-store');
+            res.end(JSON.stringify({ ok: true }));
+            return;
+          }
+
           if (req.method !== 'GET') return next();
           const pathname = url.split('?')[0];
           // Only legacy non-redesigned routes need dev-time stylesheet injection;
           // let all redesigned public pages stream straight from Astro untouched.
           const isLegacyInjectRoute =
-            pathname === '/author' ||
-            pathname.startsWith('/author/') ||
-            pathname === '/authors' ||
-            pathname.startsWith('/authors/') ||
             pathname === '/admin' ||
             pathname.startsWith('/admin/');
           if (!isLegacyInjectRoute) {

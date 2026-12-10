@@ -287,7 +287,16 @@ const resourcesSchema = {
                       class="rp-lib-sort-pill is-selected"
                       data-lib-sort="newest"
                     >
-                      Newest
+                      Latest
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="false"
+                      class="rp-lib-sort-pill"
+                      data-lib-sort="popular"
+                    >
+                      Popular
                     </button>
                     <button
                       type="button"
@@ -297,15 +306,6 @@ const resourcesSchema = {
                       data-lib-sort="oldest"
                     >
                       Oldest
-                    </button>
-                    <button
-                      type="button"
-                      role="radio"
-                      aria-checked="false"
-                      class="rp-lib-sort-pill"
-                      data-lib-sort="title"
-                    >
-                      A–Z
                     </button>
                   </div>
                 </div>
@@ -662,11 +662,37 @@ const resourcesSchema = {
     let state = {
       category: 'all',
       categoryLabel: 'All Resources',
-      sort: 'newest' as 'newest' | 'oldest' | 'title',
+      sort: 'newest' as 'newest' | 'popular' | 'oldest' | 'title',
       query: '',
       viewAll: false,
       visibleLimit: PAGE_SIZE,
     };
+
+    let viewCounts: Record<string, number> = {};
+    let popularityLoaded = false;
+
+    const loadPopularity = async () => {
+      if (popularityLoaded) return;
+      const slugs = payload.items.map((item) => item.slug).filter(Boolean);
+      if (!slugs.length) {
+        popularityLoaded = true;
+        return;
+      }
+      try {
+        const response = await fetch(
+          '/api/resource-views?slugs=' + encodeURIComponent(slugs.join(',')),
+          { headers: { Accept: 'application/json' } }
+        );
+        if (!response.ok) throw new Error('Failed to load popularity');
+        const data = await response.json();
+        viewCounts = data && data.views && typeof data.views === 'object' ? data.views : {};
+        popularityLoaded = true;
+      } catch {
+        viewCounts = {};
+      }
+    };
+
+    loadPopularity();
 
     const resolveCategoryParam = (raw: string): { key: string; label: string } => {
       const cleaned = raw.trim();
@@ -883,7 +909,12 @@ const resourcesSchema = {
         }
 
         if (state.sort !== 'newest') {
-          const sortLabel = state.sort === 'oldest' ? 'Sort: Oldest' : 'Sort: A–Z';
+          const sortLabel =
+            state.sort === 'popular'
+              ? 'Sort: Popular'
+              : state.sort === 'oldest'
+                ? 'Sort: Oldest'
+                : 'Sort: A–Z';
           chips.push({
             label: sortLabel,
             onClear: () => {
@@ -953,6 +984,12 @@ const resourcesSchema = {
           return catMatch && queryMatch;
         })
         .sort((a, b) => {
+          if (state.sort === 'popular') {
+            const leftViews = Number(viewCounts[a.slug] || 0);
+            const rightViews = Number(viewCounts[b.slug] || 0);
+            if (rightViews !== leftViews) return rightViews - leftViews;
+            return b.timestamp - a.timestamp;
+          }
           if (state.sort === 'oldest') return a.timestamp - b.timestamp;
           if (state.sort === 'title') return a.title.localeCompare(b.title);
           return b.timestamp - a.timestamp;
@@ -1028,7 +1065,8 @@ const resourcesSchema = {
       state.category = resolvedCat.key;
       state.categoryLabel = resolvedCat.label;
       state.query = rawQ;
-      state.sort = rawSort === 'oldest' || rawSort === 'title' ? rawSort : 'newest';
+      state.sort =
+        rawSort === 'popular' || rawSort === 'oldest' || rawSort === 'title' ? rawSort : 'newest';
       state.viewAll = rawView === 'all';
       state.visibleLimit = PAGE_SIZE;
 
@@ -1126,10 +1164,16 @@ const resourcesSchema = {
 
     // Sort selection inside popover
     sortOptionBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         const nextSort = btn.dataset.libSort;
-        state.sort = nextSort === 'oldest' || nextSort === 'title' ? nextSort : 'newest';
+        state.sort =
+          nextSort === 'popular' || nextSort === 'oldest' || nextSort === 'title'
+            ? nextSort
+            : 'newest';
         state.visibleLimit = PAGE_SIZE;
+        if (state.sort === 'popular') {
+          await loadPopularity();
+        }
         render(true, false);
       });
     });

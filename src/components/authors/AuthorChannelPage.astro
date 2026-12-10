@@ -1,18 +1,66 @@
 ---
 import RedesignLayout from '../../layouts/RedesignLayout.astro';
+import '../../styles/shared-components.css';
 import '../../styles/pages/author.css';
-import { formatResourceDate, resourceDisplayDate, resourceImageAlt, resourceDisplaySrcSet, resourceSlug, resourceThumbnail } from '../../lib/resource';
+import {
+  formatResourceDate,
+  resourceDisplayDate,
+  resourceImageAlt,
+  resourceDisplaySrcSet,
+  resourceSlug,
+  resourceThumbnail,
+} from '../../lib/resource';
 import { authorCategorySlug } from '../../lib/author';
+import { wrapIndex } from '../../lib/redesign-carousel';
+
 const { profile, resources, basePath, view = 'home', categoryName = '' } = Astro.props;
-const latestResources = resources.slice(0, 4);
-const categories = [...new Set(resources.map((resource) => resource.data.category?.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+const latestResources = resources.slice(0, 8);
+const categories = [...new Set(resources.map((resource) => resource.data.category?.trim()).filter(Boolean))].sort((a, b) =>
+  a.localeCompare(b)
+);
 const activeTab = view === 'about' ? 'about' : view === 'home' ? 'home' : 'resources';
-const pagePath = view === 'home' ? basePath : view === 'category' ? basePath + 'category/' + authorCategorySlug(categoryName) + '/' : basePath + view + '/';
-const pageTitle = view === 'home' ? profile.name + ' | Skill Foundry' : view === 'about' ? 'About ' + profile.name + ' | Skill Foundry' : view === 'category' ? categoryName + ' Resources by ' + profile.name + ' | Skill Foundry' : 'Resources by ' + profile.name + ' | Skill Foundry';
-const categoryResources = view === 'category' ? resources.filter((resource) => resource.data.category?.trim() === categoryName) : [];
+const pagePath =
+  view === 'home'
+    ? basePath
+    : view === 'category'
+      ? basePath + 'category/' + authorCategorySlug(categoryName) + '/'
+      : basePath + view + '/';
+const pageTitle =
+  view === 'home'
+    ? profile.name + ' | Skill Foundry'
+    : view === 'about'
+      ? 'About ' + profile.name + ' | Skill Foundry'
+      : view === 'category'
+        ? categoryName + ' Resources by ' + profile.name + ' | Skill Foundry'
+        : 'Resources by ' + profile.name + ' | Skill Foundry';
+const categoryResources =
+  view === 'category' ? resources.filter((resource) => resource.data.category?.trim() === categoryName) : [];
 const pageUrl = 'https://hub.skillfoundry-web.workers.dev' + pagePath;
 const siteOrigin = 'https://hub.skillfoundry-web.workers.dev';
 const authorProfileUrl = siteOrigin + basePath;
+
+const roleBadges: Array<'Admin' | 'Author'> =
+  Array.isArray(profile.roles) && profile.roles.length > 0 ? profile.roles : ['Admin', 'Author'];
+
+const getRoleNoticeMessage = (roleLabel: 'Admin' | 'Author'): string =>
+  roleLabel === 'Admin'
+    ? 'This person is an admin of the website.'
+    : 'This person is an author on the website.';
+
+const initialSlot = 0;
+const slotOffsets = [-3, -2, -1, 0, 1, 2, 3];
+
+const splitTwoLineHeading = (label: string): { line1: string; line2: string } => {
+  const words = label.trim().split(/\s+/).filter(Boolean);
+  if (words.length <= 1) {
+    return { line1: label.trim(), line2: '' };
+  }
+  return {
+    line1: words.slice(0, -1).join(' '),
+    line2: words[words.length - 1],
+  };
+};
+
 const authorSchema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -50,6 +98,7 @@ const authorSchema = {
   ],
 };
 ---
+
 <RedesignLayout
   title={pageTitle}
   description={profile.description}
@@ -61,224 +110,918 @@ const authorSchema = {
   type={view === 'home' || view === 'about' ? 'profile' : 'website'}
   jsonLd={authorSchema}
 >
-  <div class="author-channel-page">
+  <div
+    class="author-channel-page"
+    data-author-channel
+    data-author-base-path={basePath}
+    data-author-name={profile.name}
+  >
+    <!-- 1. Clean White-Canvas Author Profile Header (No Separate Background Box) -->
     <header class="author-channel-header">
       <div class="author-channel-shell">
         <div class="author-channel-profile">
-          <img class="author-channel-photo" src={profile.image} alt={profile.name + ' profile photograph'} width="720" height="720" loading="eager" fetchpriority="high" decoding="async" />
+          <div class="author-photo-wrap">
+            <img
+              class="author-channel-photo"
+              src={profile.image}
+              alt={profile.name + ' profile photograph'}
+              width="720"
+              height="720"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+
           <div class="author-channel-identity">
-            <p class="author-channel-role">{profile.role}</p>
-            <h1>{profile.name}</h1>
-            {profile.instagramUrl && profile.handle && (
-              <a class="author-channel-handle" href={profile.instagramUrl} target="_blank" rel="noopener noreferrer">
-                {profile.handle}
-                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5 4.5h6.5V11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              </a>
-            )}
+            <div class="author-role-capsules" aria-label="Access level and achievements" data-author-role-group>
+              {roleBadges.map((roleLabel) => {
+                const noticeText = getRoleNoticeMessage(roleLabel);
+                const roleKey = roleLabel.toLowerCase();
+                return (
+                  <div class="author-role-badge-wrap" data-role-badge-wrap>
+                    <button
+                      type="button"
+                      class:list={[
+                        'author-role-capsule',
+                        roleLabel === 'Admin' ? 'is-admin' : 'is-author',
+                      ]}
+                      data-role-badge-trigger={roleKey}
+                      aria-expanded="false"
+                      aria-controls={`author-role-notice-${roleKey}`}
+                    >
+                      <span class="author-role-dot" aria-hidden="true"></span>
+                      <span>{roleLabel}</span>
+                    </button>
+
+                    <div
+                      id={`author-role-notice-${roleKey}`}
+                      class="author-role-notice"
+                      role="status"
+                      aria-live="polite"
+                      data-role-notice
+                      hidden
+                    >
+                      <span class="author-role-notice-icon" aria-hidden="true">!</span>
+                      <p class="author-role-notice-text">{noticeText}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div class="author-channel-name-row">
+              <h1>{profile.name}</h1>
+              <span class="author-channel-verified" aria-label="Verified publisher" title="Verified publisher">
+                <span class="rp-icon material-symbols-outlined" aria-hidden="true">verified</span>
+              </span>
+            </div>
           </div>
         </div>
+
         <p class="author-channel-description">{profile.description}</p>
-        <nav class="author-channel-tabs" aria-label={profile.name + ' sections'}>
-          <a class:list={['author-channel-tab', activeTab === 'home' && 'is-active']} href={basePath} aria-current={activeTab === 'home' ? 'page' : undefined}>Home</a>
-          <a class:list={['author-channel-tab', activeTab === 'resources' && 'is-active']} href={basePath + 'resources/'} aria-current={activeTab === 'resources' ? 'page' : undefined}>Resources</a>
-          <a class:list={['author-channel-tab', activeTab === 'about' && 'is-active']} href={basePath + 'about/'} aria-current={activeTab === 'about' ? 'page' : undefined}>About</a>
+
+        <nav class="author-channel-tabs" aria-label={profile.name + ' sections'} data-author-tabs>
+          <a
+            class:list={['author-channel-tab', activeTab === 'home' && 'is-active']}
+            href={basePath}
+            data-author-tab="home"
+            aria-current={activeTab === 'home' ? 'page' : undefined}
+          >
+            <span>Home</span>
+          </a>
+          <a
+            class:list={['author-channel-tab', activeTab === 'resources' && 'is-active']}
+            href={basePath + 'resources/'}
+            data-author-tab="resources"
+            aria-current={activeTab === 'resources' ? 'page' : undefined}
+          >
+            <span>Resources</span>
+          </a>
+          <a
+            class:list={['author-channel-tab', activeTab === 'about' && 'is-active']}
+            href={basePath + 'about/'}
+            data-author-tab="about"
+            aria-current={activeTab === 'about' ? 'page' : undefined}
+          >
+            <span>About</span>
+          </a>
         </nav>
       </div>
     </header>
 
-    {view === 'home' && (
-      <>
-        <section class="author-home-latest">
+    <!-- Unified Body Container: Keeps Structure & Footer Position Stable Across Tabs -->
+    <div class="author-channel-body">
+      {view === 'category' ? (
+        <!-- CATEGORY VIEW: Single Category Grid of Cut-Out Cards -->
+        <section class="author-channel-panel" data-author-panel="category">
           <div class="author-channel-content">
-            <div class="author-section-heading"><h2>Latest Resources</h2><a class="author-section-action" href={basePath + 'resources/'}>See All <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span></a></div>
-            {latestResources.length > 0 ? (
-              <div class="author-latest-track" role="region" aria-label="Latest resources by this author">
-                {latestResources.map((resource, index) => {
-                  const thumbnail = resourceThumbnail(resource);
-                  const alt = resourceImageAlt(resource);
-                  const dateLabel = formatResourceDate(resourceDisplayDate(resource));
-                  const srcSet = resourceDisplaySrcSet(resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage);
+            <a class="author-back-link" href={basePath + 'resources/'}>
+              <span class="rp-icon material-symbols-outlined" aria-hidden="true">arrow_back</span>
+              <span>All Resources</span>
+            </a>
+
+            <div class="author-page-heading">
+              <h2 class="rp-blog-heading">{categoryName}</h2>
+              <p>
+                {categoryResources.length} {categoryResources.length === 1 ? 'resource' : 'resources'} published in this
+                category.
+              </p>
+            </div>
+
+            {categoryResources.length > 0 ? (
+              <div class="author-resource-list author-resource-grid">
+                {categoryResources.map((resource) => {
+                  const displayDate = resourceDisplayDate(resource);
+                  const dateLabel = formatResourceDate(displayDate);
                   return (
-                    <a class="author-latest-card" href={'/resources/' + resourceSlug(resource) + '/'} aria-label={'Open ' + resource.data.title}>
-                      <div class="author-latest-thumb"><img src={thumbnail} srcset={srcSet} sizes="(max-width: 700px) 72vw, 380px" alt={alt} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" /><span class="author-resource-arrow-btn" aria-hidden="true"><span class="rp-icon material-symbols-outlined">north_east</span></span></div>
-                      <div class="author-latest-meta">
-                        <span class="author-latest-category">{resource.data.category}</span>
-                        <time class="author-latest-date" datetime={resourceDisplayDate(resource).toISOString()}>
-                          <svg class="author-calendar-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                            <line x1="16" y1="2" x2="16" y2="6"></line>
-                            <line x1="8" y1="2" x2="8" y2="6"></line>
-                            <line x1="3" y1="10" x2="21" y2="10"></line>
-                          </svg>
-                          <span>{dateLabel}</span>
-                        </time>
+                    <a class="rp-blog-card" href={'/resources/' + resourceSlug(resource) + '/'}>
+                      <div class="rp-blog-card-top">
+                        <div class="rp-blog-media-wrap">
+                          <div class="rp-blog-card-cutout rp-blog-media-frame">
+                            <div class="rp-img-wrap" data-rp-img-wrap>
+                              <img
+                                src={resourceThumbnail(resource)}
+                                srcset={resourceDisplaySrcSet(
+                                  resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage
+                                )}
+                                sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 368px"
+                                alt={resourceImageAlt(resource)}
+                                loading="lazy"
+                                decoding="async"
+                                referrerpolicy="no-referrer"
+                                data-rp-img
+                                class="rp-img"
+                              />
+                              <span class="rp-img-fallback rp-img-fallback-light" aria-hidden="true">
+                                <span class="rp-icon material-symbols-outlined">image</span>
+                              </span>
+                            </div>
+                          </div>
+
+                          <span class="rp-blog-arrow-btn" aria-hidden="true">
+                            <span class="rp-icon material-symbols-outlined">north_east</span>
+                          </span>
+                        </div>
+
+                        <span class="rp-blog-category-pill">{categoryName}</span>
+                        <h3 class="rp-blog-card-title">{resource.data.title}</h3>
                       </div>
-                      <h3>{resource.data.title}</h3>
+
+                      <p class="rp-blog-meta">
+                        <span class="rp-blog-dot" aria-hidden="true"></span>
+                        <span>{profile.name}</span>
+                        <span class="rp-blog-dot rp-blog-dot-second" aria-hidden="true"></span>
+                        <time class="rp-blog-date" datetime={displayDate.toISOString()}>{dateLabel}</time>
+                      </p>
                     </a>
                   );
                 })}
               </div>
-            ) : <p class="author-channel-empty">New resources will appear here when this author publishes them.</p>}
+            ) : (
+              <p class="author-channel-empty">No resources are currently published in this category.</p>
+            )}
           </div>
         </section>
-        {categories.map((category) => {
-          const items = resources.filter((resource) => resource.data.category?.trim() === category).slice(0, 4);
-          const categoryUrl = basePath + 'category/' + authorCategorySlug(category) + '/';
-          return (
-            <section class="author-home-category">
-              <div class="author-channel-content">
-                <div class="author-section-heading"><h2>{category}</h2><a class="author-section-action" href={categoryUrl}>View All <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span></a></div>
-                <div class="author-resource-list author-resource-shelf">
-                  {items.map((resource) => (
-                    <a class="author-resource-row" href={'/resources/' + resourceSlug(resource) + '/'} aria-label={'Open ' + resource.data.title}>
-                      <div class="author-resource-thumb"><img src={resourceThumbnail(resource)} srcset={resourceDisplaySrcSet(resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage)} sizes="(max-width: 600px) 42vw, 260px" alt={resourceImageAlt(resource)} loading="lazy" decoding="async" /><span class="author-resource-arrow-btn" aria-hidden="true"><span class="rp-icon material-symbols-outlined">north_east</span></span></div>
-                      <div class="author-resource-copy">
-                        <div class="author-resource-meta">
-                          <span class="author-resource-category">{resource.data.category}</span>
-                          <time class="author-resource-date" datetime={resourceDisplayDate(resource).toISOString()}>
-                            <svg class="author-calendar-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                              <line x1="16" y1="2" x2="16" y2="6"></line>
-                              <line x1="8" y1="2" x2="8" y2="6"></line>
-                              <line x1="3" y1="10" x2="21" y2="10"></line>
-                            </svg>
-                            <span>{formatResourceDate(resourceDisplayDate(resource))}</span>
-                          </time>
-                        </div>
-                        <h3>{resource.data.title}</h3>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </section>
-          );
-        })}
-        {resources.length === 0 && <section class="author-home-category"><div class="author-channel-content"><p class="author-channel-empty">Published resources will appear here as this author adds to the library.</p></div></section>}
-      </>
-    )}
+      ) : (
+        <>
+          <!-- 2. HOME PANEL: Exact Homepage Two-Line Titles, Auto-Sliding Carousels & Cut-Out Cards -->
+          <div
+            class="author-channel-panel"
+            data-author-panel="home"
+            hidden={activeTab !== 'home'}
+          >
+            <div class="author-channel-content author-home-shelves">
+              <section class="author-home-latest">
+                {latestResources.length > 0 ? (
+                  <div
+                    class="rp-carousel-root"
+                    data-rp-author-carousel
+                    data-rp-count={latestResources.length}
+                  >
+                    <div class="rp-section-head">
+                      <h2 class="rp-blog-heading">
+                        Latest
+                        <br />
+                        Resources
+                      </h2>
+                      <a
+                        href={basePath + 'resources/'}
+                        class="rp-section-cta-pill"
+                        data-author-switch-tab="resources"
+                        data-author-switch-category=""
+                      >
+                        <span>View All</span>
+                        <span class="rp-icon material-symbols-outlined" aria-hidden="true">
+                          north_east
+                        </span>
+                      </a>
+                    </div>
 
-    {view === 'resources' && (
-      <section class="author-secondary-page"><div class="author-channel-content">
-        {resources.length > 0 ? (
-          <>
-            <div class="author-resource-toolbar" aria-label="Filter author resources">
-              <div class="author-resource-sort-tabs" role="group" aria-label="Resource order">
-                <button class="author-resource-filter-tab is-active" type="button" data-author-sort="newest" aria-pressed="true">Latest</button>
-                <button class="author-resource-filter-tab" type="button" data-author-sort="popular" aria-pressed="false">Popular</button>
-                <button class="author-resource-filter-tab" type="button" data-author-sort="oldest" aria-pressed="false">Oldest</button>
-              </div>
-              {categories.length > 1 && (
-                <div class="author-resource-category-tabs" role="group" aria-label="Filter by category">
-                  <button class="author-resource-category-tab is-active" type="button" data-author-category="" aria-pressed="true">All</button>
-                  {categories.map((category) => <button class="author-resource-category-tab" type="button" data-author-category={category} aria-pressed="false">{category}</button>)}
-                </div>
+                    <div class="rp-carousel-stage">
+                      <div
+                        class="rp-carousel-viewport rp-blog-viewport"
+                        data-rp-carousel-viewport
+                        role="region"
+                        aria-roledescription="carousel"
+                        aria-label="Latest Resources Carousel"
+                        tabindex="0"
+                      >
+                        <div class="rp-carousel-track" data-rp-carousel-track>
+                          {slotOffsets.map((slotDelta) => {
+                            const vSlot = initialSlot + slotDelta;
+                            const itemIndex = wrapIndex(vSlot, latestResources.length);
+                            const resource = latestResources[itemIndex];
+                            const isCenter = vSlot === initialSlot;
+                            const href = '/resources/' + resourceSlug(resource) + '/';
+                            const thumbnail = resourceThumbnail(resource);
+                            const alt = resourceImageAlt(resource);
+                            const displayDate = resourceDisplayDate(resource);
+                            const dateLabel = formatResourceDate(displayDate);
+                            const srcSet = resourceDisplaySrcSet(
+                              resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage
+                            );
+
+                            return (
+                              <div
+                                class={`rp-carousel-slot${isCenter ? ' is-center' : ''}`}
+                                data-vslot={vSlot}
+                                data-item-index={itemIndex}
+                                data-is-center={isCenter ? 'true' : 'false'}
+                              >
+                                <a
+                                  href={href}
+                                  data-rp-focus-on-click
+                                  draggable="false"
+                                  class="rp-blog-card"
+                                >
+                                  <div class="rp-blog-card-top">
+                                    <div class="rp-blog-media-wrap">
+                                      <div class="rp-blog-card-cutout rp-blog-media-frame">
+                                        <div class="rp-img-wrap" data-rp-img-wrap>
+                                          <img
+                                            src={thumbnail}
+                                            srcset={srcSet}
+                                            sizes="(max-width: 639px) 84vw, (max-width: 1023px) 46vw, 368px"
+                                            alt={alt}
+                                            loading={isCenter ? 'eager' : 'lazy'}
+                                            decoding="async"
+                                            draggable="false"
+                                            referrerpolicy="no-referrer"
+                                            data-rp-img
+                                            class="rp-img"
+                                          />
+                                          <span class="rp-img-fallback rp-img-fallback-light" aria-hidden="true">
+                                            <span class="rp-icon material-symbols-outlined">image</span>
+                                          </span>
+                                        </div>
+                                      </div>
+
+                                      <span class="rp-blog-arrow-btn" aria-hidden="true">
+                                        <span class="rp-icon material-symbols-outlined">north_east</span>
+                                      </span>
+                                    </div>
+
+                                    <span class="rp-blog-category-pill">{resource.data.category}</span>
+                                    <h3 class="rp-blog-card-title">{resource.data.title}</h3>
+                                  </div>
+
+                                  <p class="rp-blog-meta">
+                                    <span class="rp-blog-dot" aria-hidden="true"></span>
+                                    <span>{profile.name}</span>
+                                    <span class="rp-blog-dot rp-blog-dot-second" aria-hidden="true"></span>
+                                    <time class="rp-blog-date" datetime={displayDate.toISOString()}>{dateLabel}</time>
+                                  </p>
+                                </a>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="rp-carousel-blueprints" hidden aria-hidden="true">
+                      {latestResources.map((resource, idx) => {
+                        const href = '/resources/' + resourceSlug(resource) + '/';
+                        const thumbnail = resourceThumbnail(resource);
+                        const alt = resourceImageAlt(resource);
+                        const displayDate = resourceDisplayDate(resource);
+                        const dateLabel = formatResourceDate(displayDate);
+                        const srcSet = resourceDisplaySrcSet(
+                          resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage
+                        );
+                        return (
+                          <div data-rp-carousel-item={idx}>
+                            <a
+                              href={href}
+                              data-rp-focus-on-click
+                              draggable="false"
+                              class="rp-blog-card"
+                            >
+                              <div class="rp-blog-card-top">
+                                <div class="rp-blog-media-wrap">
+                                  <div class="rp-blog-card-cutout rp-blog-media-frame">
+                                    <div class="rp-img-wrap" data-rp-img-wrap>
+                                      <img
+                                        src={thumbnail}
+                                        srcset={srcSet}
+                                        sizes="(max-width: 639px) 84vw, (max-width: 1023px) 46vw, 368px"
+                                        alt={alt}
+                                        loading="lazy"
+                                        decoding="async"
+                                        draggable="false"
+                                        referrerpolicy="no-referrer"
+                                        data-rp-img
+                                        class="rp-img"
+                                      />
+                                      <span class="rp-img-fallback rp-img-fallback-light" aria-hidden="true">
+                                        <span class="rp-icon material-symbols-outlined">image</span>
+                                      </span>
+                                    </div>
+                                  </div>
+
+                                  <span class="rp-blog-arrow-btn" aria-hidden="true">
+                                    <span class="rp-icon material-symbols-outlined">north_east</span>
+                                  </span>
+                                </div>
+
+                                <span class="rp-blog-category-pill">{resource.data.category}</span>
+                                <h3 class="rp-blog-card-title">{resource.data.title}</h3>
+                              </div>
+
+                              <p class="rp-blog-meta">
+                                <span class="rp-blog-dot" aria-hidden="true"></span>
+                                <span>{profile.name}</span>
+                                <span class="rp-blog-dot rp-blog-dot-second" aria-hidden="true"></span>
+                                <time class="rp-blog-date" datetime={displayDate.toISOString()}>{dateLabel}</time>
+                              </p>
+                            </a>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : (
+                  <p class="author-channel-empty">New resources will appear here when this author publishes them.</p>
+                )}
+              </section>
+
+              {categories.map((category) => {
+                const items = resources.filter((resource) => resource.data.category?.trim() === category).slice(0, 8);
+                if (items.length === 0) return null;
+                const categoryUrl = basePath + 'category/' + authorCategorySlug(category) + '/';
+                const twoLines = splitTwoLineHeading(category);
+
+                return (
+                  <section class="author-home-category">
+                    <div
+                      class="rp-carousel-root"
+                      data-rp-author-carousel
+                      data-rp-count={items.length}
+                    >
+                      <div class="rp-section-head">
+                        <h2 class="rp-blog-heading">
+                          {twoLines.line2 ? (
+                            <>
+                              {twoLines.line1}
+                              <br />
+                              {twoLines.line2}
+                            </>
+                          ) : (
+                            twoLines.line1
+                          )}
+                        </h2>
+                        <a
+                          href={categoryUrl}
+                          class="rp-section-cta-pill"
+                          data-author-switch-tab="resources"
+                          data-author-switch-category={category}
+                        >
+                          <span>View All</span>
+                          <span class="rp-icon material-symbols-outlined" aria-hidden="true">
+                            north_east
+                          </span>
+                        </a>
+                      </div>
+
+                      <div class="rp-carousel-stage">
+                        <div
+                          class="rp-carousel-viewport rp-blog-viewport"
+                          data-rp-carousel-viewport
+                          role="region"
+                          aria-roledescription="carousel"
+                          aria-label={`${category} Carousel`}
+                          tabindex="0"
+                        >
+                          <div class="rp-carousel-track" data-rp-carousel-track>
+                            {slotOffsets.map((slotDelta) => {
+                              const vSlot = initialSlot + slotDelta;
+                              const itemIndex = wrapIndex(vSlot, items.length);
+                              const resource = items[itemIndex];
+                              const isCenter = vSlot === initialSlot;
+                              const href = '/resources/' + resourceSlug(resource) + '/';
+                              const thumbnail = resourceThumbnail(resource);
+                              const alt = resourceImageAlt(resource);
+                              const displayDate = resourceDisplayDate(resource);
+                              const dateLabel = formatResourceDate(displayDate);
+                              const srcSet = resourceDisplaySrcSet(
+                                resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage
+                              );
+
+                              return (
+                                <div
+                                  class={`rp-carousel-slot${isCenter ? ' is-center' : ''}`}
+                                  data-vslot={vSlot}
+                                  data-item-index={itemIndex}
+                                  data-is-center={isCenter ? 'true' : 'false'}
+                                >
+                                  <a
+                                    href={href}
+                                    data-rp-focus-on-click
+                                    draggable="false"
+                                    class="rp-blog-card"
+                                  >
+                                    <div class="rp-blog-card-top">
+                                      <div class="rp-blog-media-wrap">
+                                        <div class="rp-blog-card-cutout rp-blog-media-frame">
+                                          <div class="rp-img-wrap" data-rp-img-wrap>
+                                            <img
+                                              src={thumbnail}
+                                              srcset={srcSet}
+                                              sizes="(max-width: 639px) 84vw, (max-width: 1023px) 46vw, 368px"
+                                              alt={alt}
+                                              loading="lazy"
+                                              decoding="async"
+                                              draggable="false"
+                                              referrerpolicy="no-referrer"
+                                              data-rp-img
+                                              class="rp-img"
+                                            />
+                                            <span class="rp-img-fallback rp-img-fallback-light" aria-hidden="true">
+                                              <span class="rp-icon material-symbols-outlined">image</span>
+                                            </span>
+                                          </div>
+                                        </div>
+
+                                        <span class="rp-blog-arrow-btn" aria-hidden="true">
+                                          <span class="rp-icon material-symbols-outlined">north_east</span>
+                                        </span>
+                                      </div>
+
+                                      <span class="rp-blog-category-pill">{resource.data.category}</span>
+                                      <h3 class="rp-blog-card-title">{resource.data.title}</h3>
+                                    </div>
+
+                                    <p class="rp-blog-meta">
+                                      <span class="rp-blog-dot" aria-hidden="true"></span>
+                                      <span>{profile.name}</span>
+                                      <span class="rp-blog-dot rp-blog-dot-second" aria-hidden="true"></span>
+                                      <time class="rp-blog-date" datetime={displayDate.toISOString()}>{dateLabel}</time>
+                                    </p>
+                                  </a>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="rp-carousel-blueprints" hidden aria-hidden="true">
+                        {items.map((resource, idx) => {
+                          const href = '/resources/' + resourceSlug(resource) + '/';
+                          const thumbnail = resourceThumbnail(resource);
+                          const alt = resourceImageAlt(resource);
+                          const displayDate = resourceDisplayDate(resource);
+                          const dateLabel = formatResourceDate(displayDate);
+                          const srcSet = resourceDisplaySrcSet(
+                            resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage
+                          );
+                          return (
+                            <div data-rp-carousel-item={idx}>
+                              <a
+                                href={href}
+                                data-rp-focus-on-click
+                                draggable="false"
+                                class="rp-blog-card"
+                              >
+                                <div class="rp-blog-card-top">
+                                  <div class="rp-blog-media-wrap">
+                                    <div class="rp-blog-card-cutout rp-blog-media-frame">
+                                      <div class="rp-img-wrap" data-rp-img-wrap>
+                                        <img
+                                          src={thumbnail}
+                                          srcset={srcSet}
+                                          sizes="(max-width: 639px) 84vw, (max-width: 1023px) 46vw, 368px"
+                                          alt={alt}
+                                          loading="lazy"
+                                          decoding="async"
+                                          draggable="false"
+                                          referrerpolicy="no-referrer"
+                                          data-rp-img
+                                          class="rp-img"
+                                        />
+                                        <span class="rp-img-fallback rp-img-fallback-light" aria-hidden="true">
+                                          <span class="rp-icon material-symbols-outlined">image</span>
+                                        </span>
+                                      </div>
+                                    </div>
+
+                                    <span class="rp-blog-arrow-btn" aria-hidden="true">
+                                      <span class="rp-icon material-symbols-outlined">north_east</span>
+                                    </span>
+                                  </div>
+
+                                  <span class="rp-blog-category-pill">{resource.data.category}</span>
+                                  <h3 class="rp-blog-card-title">{resource.data.title}</h3>
+                                </div>
+
+                                <p class="rp-blog-meta">
+                                  <span class="rp-blog-dot" aria-hidden="true"></span>
+                                  <span>{profile.name}</span>
+                                  <span class="rp-blog-dot rp-blog-dot-second" aria-hidden="true"></span>
+                                  <time class="rp-blog-date" datetime={displayDate.toISOString()}>{dateLabel}</time>
+                                </p>
+                              </a>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </section>
+                );
+              })}
+
+              {resources.length === 0 && (
+                <section class="author-home-category">
+                  <p class="author-channel-empty">
+                    Published resources will appear here as this author adds to the library.
+                  </p>
+                </section>
               )}
             </div>
-            <div class="author-resource-list author-resource-grid" data-author-resource-list>
-              {resources.map((resource) => (
-                <a class="author-resource-row" href={'/resources/' + resourceSlug(resource) + '/'} data-author-resource-card data-category={resource.data.category} data-date={resourceDisplayDate(resource).toISOString()} data-slug={resourceSlug(resource)}>
-                  <div class="author-resource-thumb"><img src={resourceThumbnail(resource)} srcset={resourceDisplaySrcSet(resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage)} sizes="(max-width: 600px) 42vw, 260px" alt={resourceImageAlt(resource)} loading="lazy" decoding="async" /><span class="author-resource-arrow-btn" aria-hidden="true"><span class="rp-icon material-symbols-outlined">north_east</span></span></div>
-                  <div class="author-resource-copy">
-                        <div class="author-resource-meta">
-                          <span class="author-resource-category">{resource.data.category}</span>
-                          <time class="author-resource-date" datetime={resourceDisplayDate(resource).toISOString()}>
-                            <svg class="author-calendar-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                              <line x1="16" y1="2" x2="16" y2="6"></line>
-                              <line x1="8" y1="2" x2="8" y2="6"></line>
-                              <line x1="3" y1="10" x2="21" y2="10"></line>
-                            </svg>
-                            <span>{formatResourceDate(resourceDisplayDate(resource))}</span>
-                          </time>
-                        </div>
-                        <h3>{resource.data.title}</h3>
-                      </div>
-                </a>
-              ))}
-            </div>
-            <p class="author-channel-empty" data-author-no-results hidden>No resources match your search. Try another word or category.</p>
-          </>
-        ) : <p class="author-channel-empty">This author has not published any resources yet.</p>}
-      </div></section>
-    )}
-
-    {view === 'category' && (
-      <section class="author-secondary-page"><div class="author-channel-content">
-        <a class="author-back-link" href={basePath + 'resources/'}>All Resources <span aria-hidden="true">←</span></a>
-        <div class="author-page-heading"><h2>{categoryName}</h2><p>{categoryResources.length} {categoryResources.length === 1 ? 'resource' : 'resources'} published in this category.</p></div>
-        {categoryResources.length > 0 ? (
-          <div class="author-resource-list author-resource-grid">
-            {categoryResources.map((resource) => (
-              <a class="author-resource-row" href={'/resources/' + resourceSlug(resource) + '/'}>
-                <div class="author-resource-thumb"><img src={resourceThumbnail(resource)} srcset={resourceDisplaySrcSet(resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage)} sizes="(max-width: 600px) 42vw, 260px" alt={resourceImageAlt(resource)} loading="lazy" decoding="async" /><span class="author-resource-arrow-btn" aria-hidden="true"><span class="rp-icon material-symbols-outlined">north_east</span></span></div>
-                <div class="author-resource-copy">
-                        <div class="author-resource-meta">
-                          <span class="author-resource-category">{categoryName}</span>
-                          <time class="author-resource-date" datetime={resourceDisplayDate(resource).toISOString()}>
-                            <svg class="author-calendar-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                              <line x1="16" y1="2" x2="16" y2="6"></line>
-                              <line x1="8" y1="2" x2="8" y2="6"></line>
-                              <line x1="3" y1="10" x2="21" y2="10"></line>
-                            </svg>
-                            <span>{formatResourceDate(resourceDisplayDate(resource))}</span>
-                          </time>
-                        </div>
-                        <h3>{resource.data.title}</h3>
-                      </div>
-              </a>
-            ))}
           </div>
-        ) : <p class="author-channel-empty">No resources are currently published in this category.</p>}
-      </div></section>
-    )}
 
-    {view === 'about' && (
-      <section class="author-secondary-page"><div class="author-about-content">
-        <section class="author-about-block"><h2>About the Author</h2>{profile.about.map((paragraph) => <p>{paragraph}</p>)}</section>
-        {profile.expertise.length > 0 && <section class="author-about-block"><h2>Areas of Expertise</h2><div class="author-expertise-list">{profile.expertise.map((item) => <article><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></section>}
-        <section class="author-about-block"><h2>Connect</h2><p>Follow {profile.name}'s work or get in touch through the website.</p><div class="author-about-links">{profile.instagramUrl && profile.handle && <a href={profile.instagramUrl} target="_blank" rel="noopener noreferrer">{profile.handle}<span aria-hidden="true">↗</span></a>}<a href="/contact/">Website Contact Form <span aria-hidden="true">→</span></a></div></section>
-      </div></section>
-    )}
+          <!-- 3. RESOURCES PANEL: Pill Search Bar + Individual Filter Capsules + 3-Column Cut-Out Card Grid -->
+          <section
+            class="author-channel-panel"
+            data-author-panel="resources"
+            hidden={activeTab !== 'resources'}
+          >
+            <div class="author-channel-content">
+              {resources.length > 0 ? (
+                <>
+                  <div class="author-resource-toolbar" aria-label="Search and filter author resources">
+                    <div class="author-search-bar" role="search" aria-label="Search workflows, tools, or topics">
+                      <span class="author-search-icon" aria-hidden="true">
+                        <span class="rp-icon material-symbols-outlined">search</span>
+                      </span>
+                      <input
+                        type="text"
+                        inputmode="search"
+                        class="author-search-input"
+                        data-author-search
+                        placeholder="Search workflows, tools, or topics..."
+                        autocomplete="off"
+                        spellcheck="false"
+                        aria-label="Search workflows, tools, or topics"
+                      />
+                      <button
+                        type="button"
+                        class="author-search-clear"
+                        data-author-search-clear
+                        aria-label="Clear search"
+                        hidden
+                      >
+                        <span class="rp-icon material-symbols-outlined" aria-hidden="true">close</span>
+                      </button>
+                    </div>
+
+                    <div class="author-filter-groups">
+                      <div class="author-resource-sort-tabs" role="group" aria-label="Resource order">
+                        <button
+                          class="author-resource-filter-tab is-active"
+                          type="button"
+                          data-author-sort="newest"
+                          aria-pressed="true"
+                        >
+                          Latest
+                        </button>
+                        <button
+                          class="author-resource-filter-tab"
+                          type="button"
+                          data-author-sort="popular"
+                          aria-pressed="false"
+                        >
+                          Popular
+                        </button>
+                        <button
+                          class="author-resource-filter-tab"
+                          type="button"
+                          data-author-sort="oldest"
+                          aria-pressed="false"
+                        >
+                          Oldest
+                        </button>
+                      </div>
+
+                      {categories.length > 0 && (
+                        <div class="author-resource-category-tabs" role="group" aria-label="Filter by category">
+                          <button
+                            class="author-resource-category-tab is-active"
+                            type="button"
+                            data-author-category=""
+                            aria-pressed="true"
+                          >
+                            All
+                          </button>
+                          {categories.map((category) => (
+                            <button
+                              class="author-resource-category-tab"
+                              type="button"
+                              data-author-category={category}
+                              aria-pressed="false"
+                            >
+                              {category}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div class="author-resource-list author-resource-grid" data-author-resource-list>
+                    {resources.map((resource) => {
+                      const displayDate = resourceDisplayDate(resource);
+                      const dateLabel = formatResourceDate(displayDate);
+                      const searchBlob = [
+                        resource.data.title,
+                        resource.data.description,
+                        resource.data.category,
+                        resource.data.tool,
+                        ...(resource.data.tags ?? []),
+                      ]
+                        .filter(Boolean)
+                        .join(' ')
+                        .toLowerCase();
+
+                      return (
+                        <a
+                          class="rp-blog-card"
+                          href={'/resources/' + resourceSlug(resource) + '/'}
+                          data-author-resource-card
+                          data-category={resource.data.category}
+                          data-date={displayDate.toISOString()}
+                          data-slug={resourceSlug(resource)}
+                          data-search={searchBlob}
+                        >
+                          <div class="rp-blog-card-top">
+                            <div class="rp-blog-media-wrap">
+                              <div class="rp-blog-card-cutout rp-blog-media-frame">
+                                <div class="rp-img-wrap" data-rp-img-wrap>
+                                  <img
+                                    src={resourceThumbnail(resource)}
+                                    srcset={resourceDisplaySrcSet(
+                                      resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage
+                                    )}
+                                    sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 368px"
+                                    alt={resourceImageAlt(resource)}
+                                    loading="lazy"
+                                    decoding="async"
+                                    referrerpolicy="no-referrer"
+                                    data-rp-img
+                                    class="rp-img"
+                                  />
+                                  <span class="rp-img-fallback rp-img-fallback-light" aria-hidden="true">
+                                    <span class="rp-icon material-symbols-outlined">image</span>
+                                  </span>
+                                </div>
+                              </div>
+
+                              <span class="rp-blog-arrow-btn" aria-hidden="true">
+                                <span class="rp-icon material-symbols-outlined">north_east</span>
+                              </span>
+                            </div>
+
+                            <span class="rp-blog-category-pill">{resource.data.category}</span>
+                            <h3 class="rp-blog-card-title">{resource.data.title}</h3>
+                          </div>
+
+                          <p class="rp-blog-meta">
+                            <span class="rp-blog-dot" aria-hidden="true"></span>
+                            <span>{profile.name}</span>
+                            <span class="rp-blog-dot rp-blog-dot-second" aria-hidden="true"></span>
+                            <time class="rp-blog-date" datetime={displayDate.toISOString()}>{dateLabel}</time>
+                          </p>
+                        </a>
+                      );
+                    })}
+                  </div>
+
+                  <p class="author-channel-empty" data-author-no-results hidden>
+                    No resources match your search. Try another word or category.
+                  </p>
+                </>
+              ) : (
+                <p class="author-channel-empty">This author has not published any resources yet.</p>
+              )}
+            </div>
+          </section>
+
+          <!-- 4. ABOUT PANEL: Clean Author Story + Soft-Grey Connect Band (No Useless Expertise Section) -->
+          <section
+            class="author-channel-panel"
+            data-author-panel="about"
+            hidden={activeTab !== 'about'}
+          >
+            <div class="author-channel-content author-about-sections">
+              <section class="author-about-story" aria-labelledby="author-story-heading">
+                <h2 id="author-story-heading" class="rp-blog-heading author-about-heading">
+                  About the{' '}<span class="rp-accent-text">Author</span>
+                </h2>
+                <div class="author-about-copy">
+                  {profile.about.map((paragraph) => (
+                    <p>{paragraph}</p>
+                  ))}
+                </div>
+              </section>
+
+              <section class="author-connect-band" aria-labelledby="author-connect-heading">
+                <div class="author-connect-copy">
+                  <h2 id="author-connect-heading">
+                    Connect &amp;{' '}<span class="rp-accent-text">Follow</span>
+                  </h2>
+                  <p>Follow {profile.name}&rsquo;s work or get in touch through the website.</p>
+                </div>
+                <div class="author-about-links">
+                  {profile.instagramUrl && (
+                    <a
+                      class="rp-btn-primary"
+                      href={profile.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>Instagram</span>
+                      <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span>
+                    </a>
+                  )}
+                  <a class="rp-btn-secondary" href="/contact/">
+                    <span>Contact</span>
+                    <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span>
+                  </a>
+                </div>
+              </section>
+            </div>
+          </section>
+        </>
+      )}
+    </div>
   </div>
 
-</RedesignLayout>
-
-{view === 'resources' && (
   <script>
+    import { mountRedesignCarousel } from '../../lib/redesign-carousel';
+
+    const initAuthorRoleNotifications = () => {
+      const group = document.querySelector<HTMLElement>('[data-author-role-group]');
+      if (!group || group.dataset.roleNoticesBound === 'true') return;
+      group.dataset.roleNoticesBound = 'true';
+
+      const wraps = Array.from(group.querySelectorAll<HTMLElement>('[data-role-badge-wrap]'));
+      let dismissTimer: number | null = null;
+
+      const closeAllNotices = () => {
+        if (dismissTimer !== null) {
+          window.clearTimeout(dismissTimer);
+          dismissTimer = null;
+        }
+        wraps.forEach((wrap) => {
+          const btn = wrap.querySelector<HTMLButtonElement>('[data-role-badge-trigger]');
+          const notice = wrap.querySelector<HTMLElement>('[data-role-notice]');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+          if (notice) notice.hidden = true;
+        });
+      };
+
+      wraps.forEach((wrap) => {
+        const btn = wrap.querySelector<HTMLButtonElement>('[data-role-badge-trigger]');
+        const notice = wrap.querySelector<HTMLElement>('[data-role-notice]');
+        if (!btn || !notice) return;
+
+        btn.addEventListener('click', (event) => {
+          event.stopPropagation();
+          const wasOpen = !notice.hidden;
+          closeAllNotices();
+          if (!wasOpen) {
+            notice.hidden = false;
+            btn.setAttribute('aria-expanded', 'true');
+            dismissTimer = window.setTimeout(() => {
+              closeAllNotices();
+            }, 3600);
+          }
+        });
+      });
+
+      document.addEventListener('click', (event) => {
+        const target = event.target as Node | null;
+        if (target && group.contains(target)) return;
+        closeAllNotices();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeAllNotices();
+        }
+      });
+    };
+
+    const initAuthorCarousels = () => {
+      const roots = document.querySelectorAll<HTMLElement>('[data-rp-author-carousel]');
+      roots.forEach((rootEl) => {
+        if (rootEl.dataset.carouselMounted === 'true') return;
+        const count = Number(rootEl.dataset.rpCount || '0');
+        if (count <= 0) return;
+        rootEl.dataset.carouselMounted = 'true';
+
+        mountRedesignCarousel(rootEl, {
+          count,
+          initialIndex: 0,
+          mobileCardRatio: 0.56,
+          mobileGap: 12,
+          desktopVisibleCount: 3,
+          desktopGap: 28,
+          centerScale: 1.04,
+          desktopCenterScale: 1.04,
+          sideScale: 0.9,
+          desktopSideScale: 0.93,
+          sideOpacity: 0.78,
+          autoPlay: true,
+          autoPlayIntervalMs: 2800,
+          autoPlayGlideMs: 1100,
+        });
+      });
+    };
+
+    let setAuthorCategoryFilter: ((category: string) => void) | null = null;
+
     const initializeAuthorResourceFilters = () => {
-      const list = document.querySelector('[data-author-resource-list]');
+      const list = document.querySelector<HTMLElement>('[data-author-resource-list]');
       if (!list || list.dataset.filtersInitialized === 'true') return;
       list.dataset.filtersInitialized = 'true';
 
-      const cards = Array.from(list.querySelectorAll('[data-author-resource-card]'));
-      const sortTabs = Array.from(document.querySelectorAll('[data-author-sort]'));
-      const categoryTabs = Array.from(document.querySelectorAll('[data-author-category]'));
-      const empty = document.querySelector('[data-author-no-results]');
+      const cards = Array.from(list.querySelectorAll<HTMLElement>('[data-author-resource-card]'));
+      const sortTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-author-sort]'));
+      const categoryTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-author-category]'));
+      const searchInput = document.querySelector<HTMLInputElement>('[data-author-search]');
+      const searchClearBtn = document.querySelector<HTMLButtonElement>('[data-author-search-clear]');
+      const empty = document.querySelector<HTMLElement>('[data-author-no-results]');
+
       let activeSort = 'newest';
       let activeCategory = '';
-      let viewCounts = {};
+      let activeQuery = '';
+      let viewCounts: Record<string, number> = {};
       let popularityLoaded = false;
-      let popularityFailed = false;
 
       const loadPopularity = async () => {
         if (popularityLoaded) return;
         const slugs = cards.map((card) => card.dataset.slug || '').filter(Boolean);
+        if (!slugs.length) {
+          popularityLoaded = true;
+          return;
+        }
         try {
-          const response = await fetch('/api/resource-views?slugs=' + encodeURIComponent(slugs.join(',')), { headers: { Accept: 'application/json' } });
+          const response = await fetch('/api/resource-views?slugs=' + encodeURIComponent(slugs.join(',')), {
+            headers: { Accept: 'application/json' },
+          });
           if (!response.ok) throw new Error('Popularity request failed.');
           const payload = await response.json();
           viewCounts = payload && payload.views && typeof payload.views === 'object' ? payload.views : {};
           popularityLoaded = true;
-          popularityFailed = false;
         } catch {
-          popularityFailed = true;
+          viewCounts = {};
         }
       };
 
+      // Preload popularity counts in the background so switching to Popular is instant
+      loadPopularity();
+
       const update = () => {
-        const matches = cards.filter((card) => !activeCategory || card.dataset.category === activeCategory);
+        const terms = activeQuery
+          .trim()
+          .toLowerCase()
+          .split(/\s+/)
+          .filter(Boolean);
+
+        if (searchClearBtn) {
+          searchClearBtn.hidden = activeQuery.length === 0;
+        }
+
+        const matches = cards.filter((card) => {
+          const catOk = !activeCategory || card.dataset.category === activeCategory;
+          const searchBlob = (card.dataset.search || '').toLowerCase();
+          const queryOk = !terms.length || terms.every((term) => searchBlob.includes(term));
+          return catOk && queryOk;
+        });
+
         matches.sort((a, b) => {
           if (activeSort === 'popular') {
             const leftViews = Number(viewCounts[a.dataset.slug || ''] || 0);
@@ -289,42 +1032,177 @@ const authorSchema = {
           const right = new Date(b.dataset.date || '').getTime();
           return activeSort === 'oldest' ? left - right : right - left;
         });
-        cards.forEach((card) => { card.hidden = true; });
-        matches.forEach((card) => { card.hidden = false; list.appendChild(card); });
+
+        cards.forEach((card) => {
+          card.hidden = true;
+        });
+        matches.forEach((card) => {
+          card.hidden = false;
+          list.appendChild(card);
+        });
+
         if (empty) {
-          empty.textContent = activeSort === 'popular' && popularityFailed
-            ? 'Popularity data is temporarily unavailable. Please try again.'
-            : 'No resources are available in this category.';
-          if (activeSort === 'popular' && popularityFailed) matches.forEach((card) => { card.hidden = true; });
-          empty.hidden = activeSort === 'popular' && popularityFailed ? false : matches.length > 0;
+          empty.textContent =
+            terms.length > 0
+              ? 'No workflows match your search. Try another word or category.'
+              : 'No resources are currently published in this category.';
+          empty.hidden = matches.length > 0;
         }
       };
 
-      sortTabs.forEach((tab) => tab.addEventListener('click', async () => {
-        activeSort = tab.dataset.authorSort || 'newest';
-        sortTabs.forEach((item) => {
-          const selected = item === tab;
-          item.classList.toggle('is-active', selected);
-          item.setAttribute('aria-pressed', String(selected));
-        });
-        if (activeSort === 'popular') await loadPopularity();
-        update();
-      }));
-
-      categoryTabs.forEach((tab) => tab.addEventListener('click', () => {
-        activeCategory = tab.dataset.authorCategory || '';
-        categoryTabs.forEach((item) => {
-          const selected = item === tab;
-          item.classList.toggle('is-active', selected);
-          item.setAttribute('aria-pressed', String(selected));
+      setAuthorCategoryFilter = (category: string) => {
+        activeCategory = category;
+        categoryTabs.forEach((btn) => {
+          const isCurrent = (btn.dataset.authorCategory || '') === category;
+          btn.classList.toggle('is-active', isCurrent);
+          btn.setAttribute('aria-pressed', String(isCurrent));
         });
         update();
-      }));
+      };
 
-      update();
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          activeQuery = searchInput.value;
+          update();
+        });
+      }
+
+      if (searchClearBtn && searchInput) {
+        searchClearBtn.addEventListener('click', () => {
+          activeQuery = '';
+          searchInput.value = '';
+          update();
+          searchInput.focus();
+        });
+      }
+
+      sortTabs.forEach((tab) => {
+        tab.addEventListener('click', async () => {
+          activeSort = tab.dataset.authorSort || 'newest';
+          sortTabs.forEach((btn) => {
+            const isCurrent = btn === tab;
+            btn.classList.toggle('is-active', isCurrent);
+            btn.setAttribute('aria-pressed', String(isCurrent));
+          });
+          if (activeSort === 'popular') await loadPopularity();
+          update();
+        });
+      });
+
+      categoryTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeCategory = tab.dataset.authorCategory || '';
+          categoryTabs.forEach((btn) => {
+            const isCurrent = btn === tab;
+            btn.classList.toggle('is-active', isCurrent);
+            btn.setAttribute('aria-pressed', String(isCurrent));
+          });
+          update();
+        });
+      });
     };
 
-    document.addEventListener('astro:page-load', initializeAuthorResourceFilters);
-    initializeAuthorResourceFilters();
+    const initAuthorTabs = () => {
+      const root = document.querySelector<HTMLElement>('[data-author-channel]');
+      if (!root || root.dataset.tabsBound === 'true') return;
+
+      const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-author-panel]'));
+      const tabLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-author-tab]'));
+      if (panels.length < 3 || tabLinks.length === 0) return;
+
+      root.dataset.tabsBound = 'true';
+      const basePath = root.dataset.authorBasePath || '/author/';
+      const authorName = root.dataset.authorName || 'Skill Foundry';
+
+      const activateTab = (tabName: string, pushHistory = true) => {
+        tabLinks.forEach((link) => {
+          const isMatch = link.dataset.authorTab === tabName;
+          link.classList.toggle('is-active', isMatch);
+          if (isMatch) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        panels.forEach((panel) => {
+          const isMatch = panel.dataset.authorPanel === tabName;
+          panel.hidden = !isMatch;
+        });
+
+        if (tabName === 'home') {
+          window.requestAnimationFrame(() => {
+            window.dispatchEvent(new Event('resize'));
+          });
+        }
+
+        const nextPath =
+          tabName === 'home'
+            ? basePath
+            : tabName === 'about'
+              ? basePath + 'about/'
+              : basePath + 'resources/';
+        const nextTitle =
+          tabName === 'home'
+            ? `${authorName} | Skill Foundry`
+            : tabName === 'about'
+              ? `About ${authorName} | Skill Foundry`
+              : `Resources by ${authorName} | Skill Foundry`;
+
+        document.title = nextTitle;
+        if (pushHistory && window.location.pathname !== nextPath) {
+          window.history.pushState({ authorTab: tabName }, nextTitle, nextPath);
+        }
+      };
+
+      tabLinks.forEach((link) => {
+        link.addEventListener('click', (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          const targetTab = link.dataset.authorTab;
+          if (!targetTab) return;
+          event.preventDefault();
+          if (targetTab === 'resources' && setAuthorCategoryFilter) {
+            setAuthorCategoryFilter('');
+          }
+          activateTab(targetTab, true);
+        });
+      });
+
+      const switchTriggers = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-author-switch-tab]'));
+      switchTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          const targetTab = trigger.dataset.authorSwitchTab;
+          if (!targetTab) return;
+          event.preventDefault();
+          const targetCategory = trigger.dataset.authorSwitchCategory ?? '';
+          if (setAuthorCategoryFilter) {
+            setAuthorCategoryFilter(targetCategory);
+          }
+          activateTab(targetTab, true);
+        });
+      });
+
+      window.addEventListener('popstate', () => {
+        const path = window.location.pathname;
+        if (path.endsWith('/about/') || path.endsWith('/about')) {
+          activateTab('about', false);
+        } else if (path.endsWith('/resources/') || path.endsWith('/resources')) {
+          activateTab('resources', false);
+        } else if (path === basePath || path + '/' === basePath) {
+          activateTab('home', false);
+        }
+      });
+    };
+
+    const bootAuthorPage = () => {
+      initAuthorRoleNotifications();
+      initAuthorCarousels();
+      initializeAuthorResourceFilters();
+      initAuthorTabs();
+    };
+
+    bootAuthorPage();
+    document.addEventListener('astro:page-load', bootAuthorPage);
   </script>
-)}
+</RedesignLayout>

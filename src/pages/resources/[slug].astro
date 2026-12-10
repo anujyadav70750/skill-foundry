@@ -1465,6 +1465,31 @@ const schema = {
   if (detailRoot && detailRoot.dataset.initialized !== 'true') {
     detailRoot.dataset.initialized = 'true';
 
+    // 0. Record resource traffic view to Cloudflare D1 (/api/resource-view)
+    const resourceSlug = (detailRoot.dataset.resourceSlug || '').trim();
+    if (resourceSlug) {
+      const storageKey = `sf:viewed:${resourceSlug}`;
+      let alreadyRecorded = false;
+      try {
+        alreadyRecorded = window.sessionStorage.getItem(storageKey) === '1';
+      } catch {
+        alreadyRecorded = false;
+      }
+      if (!alreadyRecorded) {
+        try {
+          window.sessionStorage.setItem(storageKey, '1');
+        } catch {
+          // Ignore sessionStorage restrictions
+        }
+        fetch('/api/resource-view', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slug: resourceSlug }),
+          keepalive: true,
+        }).catch(() => {});
+      }
+    }
+
     // 1. Instagram embed processing & exact historical height sync
     const processInstagram = () => {
       try {
