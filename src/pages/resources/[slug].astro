@@ -1887,7 +1887,7 @@ const schema = {
     };
 
     stepButtons.forEach((btn, index) => {
-      btn.addEventListener('click', () => activateStep(index));
+      btn.addEventListener('click', (event) => { event.preventDefault(); activateStep(index); });
       btn.addEventListener('keydown', (event) => {
         let next = index;
         if (event.key === 'ArrowRight') next = (index + 1) % stepButtons.length;
