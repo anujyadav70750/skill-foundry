@@ -7,18 +7,18 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faqpage {
 
 /* 1. Editorial Header, Live Search & Topic Filters (White #FFFFFF Canvas) */
 .rp-faqpage-hero {
-  padding: 26px var(--rp-gutter-md) 32px;
+  padding: 24px var(--rp-gutter-md) 28px;
 }
 
 @media (min-width: 640px) {
   .rp-faqpage-hero {
-    padding: 36px var(--rp-gutter-md) 42px;
+    padding: 28px var(--rp-gutter-md) 36px;
   }
 }
 
 @media (min-width: 768px) {
   .rp-faqpage-hero {
-    padding: 48px var(--rp-gutter-xl) 54px;
+    padding: 36px var(--rp-gutter-xl) 44px;
   }
 }
 
@@ -238,19 +238,19 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faqpage-tab:focus-visible {
 .rp-faqpage-band {
   background-color: var(--rp-surface-subtle);
   border-radius: var(--rp-radius-band-sm);
-  padding: 24px var(--rp-gutter-md) 32px;
+  padding: 24px var(--rp-gutter-md) 28px;
 }
 
 @media (min-width: 640px) {
   .rp-faqpage-band {
-    padding: 32px var(--rp-gutter-md) 42px;
+    padding: 32px var(--rp-gutter-md) 36px;
   }
 }
 
 @media (min-width: 768px) {
   .rp-faqpage-band {
     border-radius: var(--rp-radius-band-xl);
-    padding: 44px var(--rp-gutter-xl) 60px;
+    padding: 44px var(--rp-gutter-xl);
   }
 }
 
@@ -528,12 +528,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faqpage-reset-btn:hover {
 
 /* 3. Direct Support & Next Steps (White #FFFFFF Canvas Before Dark Footer) */
 .rp-faqpage-support {
-  padding: 40px var(--rp-gutter-md) 48px;
+  padding: 24px var(--rp-gutter-md) 28px;
 }
 
 @media (min-width: 768px) {
   .rp-faqpage-support {
-    padding: 72px var(--rp-gutter-xl) 76px;
+    padding: 44px var(--rp-gutter-xl);
   }
 }
 
