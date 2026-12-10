@@ -1912,3 +1912,15 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
   user-select: none !important;
   -webkit-touch-callout: none;
 }
+
+/* DESKTOP TYPOGRAPHY PASS — resource explanations and instructional points. */
+@media (min-width: 1024px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-description p,
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead,
+  .rp-detail-points li {
+    font-size: 16px;
+    line-height: 26px;
+  }
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-author { font-size: 14.5px; line-height: 20px; }
+  .rp-detail-date { font-size: 14px; line-height: 20px; }
+}
