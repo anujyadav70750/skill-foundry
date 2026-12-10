@@ -1958,3 +1958,25 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
     line-height: 25px;
   }
 }
+
+/* MOBILE REFINEMENT — improve reading comfort and step navigation touch targets. */
+@media (max-width: 639px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-description p,
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .rp-detail-points li {
+    font-size: 14px;
+    line-height: 23px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-tab {
+    min-height: 44px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-author {
+    min-height: 44px;
+  }
+}
