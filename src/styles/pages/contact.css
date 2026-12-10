@@ -664,3 +664,22 @@ html.sf-redesign-root body.sf-redesign-preview .rp-contact-status.error {
     line-height: 20px;
   }
 }
+
+/* MOBILE REFINEMENT — contact shortcuts, form action and supporting text. */
+@media (max-width: 639px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-contactpage-shortcut {
+    min-height: 44px;
+    padding: 10px 15px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-contactpage-aside-lead,
+  html.sf-redesign-root body.sf-redesign-preview .rp-contactpage-aside-item-copy,
+  html.sf-redesign-root body.sf-redesign-preview .rp-contactpage-aside-note {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-contact-submit {
+    min-height: 44px;
+  }
+}
