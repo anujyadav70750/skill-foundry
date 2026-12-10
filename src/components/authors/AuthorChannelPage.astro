@@ -89,7 +89,7 @@ const authorSchema = {
       <>
         <section class="author-home-latest">
           <div class="author-channel-content">
-            <div class="author-section-heading"><h2><a class="category-heading-link" href={basePath + 'resources/'} aria-label="View all resources by this author"><span>Latest Resources</span><svg class="category-heading-chevron" aria-hidden="true" viewBox="0 0 16 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 5L10 12L3 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></a></h2></div>
+            <div class="author-section-heading"><h2>Latest Resources</h2><a class="author-section-action" href={basePath + 'resources/'}>See All <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span></a></div>
             {latestResources.length > 0 ? (
               <div class="author-latest-track" role="region" aria-label="Latest resources by this author">
                 {latestResources.map((resource, index) => {
@@ -99,7 +99,7 @@ const authorSchema = {
                   const srcSet = resourceDisplaySrcSet(resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage);
                   return (
                     <a class="author-latest-card" href={'/resources/' + resourceSlug(resource) + '/'} aria-label={'Open ' + resource.data.title}>
-                      <div class="author-latest-thumb"><img src={thumbnail} srcset={srcSet} sizes="(max-width: 700px) 72vw, 380px" alt={alt} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" /></div>
+                      <div class="author-latest-thumb"><img src={thumbnail} srcset={srcSet} sizes="(max-width: 700px) 72vw, 380px" alt={alt} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" /><span class="author-resource-arrow-btn" aria-hidden="true"><span class="rp-icon material-symbols-outlined">north_east</span></span></div>
                       <div class="author-latest-meta">
                         <span class="author-latest-category">{resource.data.category}</span>
                         <time class="author-latest-date" datetime={resourceDisplayDate(resource).toISOString()}>
@@ -126,11 +126,11 @@ const authorSchema = {
           return (
             <section class="author-home-category">
               <div class="author-channel-content">
-                <div class="author-section-heading"><h2><a class="category-heading-link" href={categoryUrl} aria-label={'View all ' + category + ' resources'}><span>{category}</span><svg class="category-heading-chevron" aria-hidden="true" viewBox="0 0 16 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 5L10 12L3 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></a></h2></div>
+                <div class="author-section-heading"><h2>{category}</h2><a class="author-section-action" href={categoryUrl}>View All <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span></a></div>
                 <div class="author-resource-list">
                   {items.map((resource) => (
                     <a class="author-resource-row" href={'/resources/' + resourceSlug(resource) + '/'} aria-label={'Open ' + resource.data.title}>
-                      <div class="author-resource-thumb"><img src={resourceThumbnail(resource)} srcset={resourceDisplaySrcSet(resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage)} sizes="(max-width: 600px) 42vw, 260px" alt={resourceImageAlt(resource)} loading="lazy" decoding="async" /></div>
+                      <div class="author-resource-thumb"><img src={resourceThumbnail(resource)} srcset={resourceDisplaySrcSet(resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage)} sizes="(max-width: 600px) 42vw, 260px" alt={resourceImageAlt(resource)} loading="lazy" decoding="async" /><span class="author-resource-arrow-btn" aria-hidden="true"><span class="rp-icon material-symbols-outlined">north_east</span></span></div>
                       <div class="author-resource-copy">
                         <div class="author-resource-meta">
                           <time class="author-resource-date" datetime={resourceDisplayDate(resource).toISOString()}>
@@ -176,7 +176,7 @@ const authorSchema = {
             <div class="author-resource-list" data-author-resource-list>
               {resources.map((resource) => (
                 <a class="author-resource-row" href={'/resources/' + resourceSlug(resource) + '/'} data-author-resource-card data-category={resource.data.category} data-date={resourceDisplayDate(resource).toISOString()} data-slug={resourceSlug(resource)}>
-                  <div class="author-resource-thumb"><img src={resourceThumbnail(resource)} srcset={resourceDisplaySrcSet(resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage)} sizes="(max-width: 600px) 42vw, 260px" alt={resourceImageAlt(resource)} loading="lazy" decoding="async" /></div>
+                  <div class="author-resource-thumb"><img src={resourceThumbnail(resource)} srcset={resourceDisplaySrcSet(resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage)} sizes="(max-width: 600px) 42vw, 260px" alt={resourceImageAlt(resource)} loading="lazy" decoding="async" /><span class="author-resource-arrow-btn" aria-hidden="true"><span class="rp-icon material-symbols-outlined">north_east</span></span></div>
                   <div class="author-resource-copy">
                         <div class="author-resource-meta">
                           <span class="author-resource-category">{resource.data.category}</span>
@@ -209,7 +209,7 @@ const authorSchema = {
           <div class="author-resource-list">
             {categoryResources.map((resource) => (
               <a class="author-resource-row" href={'/resources/' + resourceSlug(resource) + '/'}>
-                <div class="author-resource-thumb"><img src={resourceThumbnail(resource)} srcset={resourceDisplaySrcSet(resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage)} sizes="(max-width: 600px) 42vw, 260px" alt={resourceImageAlt(resource)} loading="lazy" decoding="async" /></div>
+                <div class="author-resource-thumb"><img src={resourceThumbnail(resource)} srcset={resourceDisplaySrcSet(resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage)} sizes="(max-width: 600px) 42vw, 260px" alt={resourceImageAlt(resource)} loading="lazy" decoding="async" /><span class="author-resource-arrow-btn" aria-hidden="true"><span class="rp-icon material-symbols-outlined">north_east</span></span></div>
                 <div class="author-resource-copy">
                         <div class="author-resource-meta">
                           
@@ -402,6 +402,135 @@ const authorSchema = {
     .author-channel-tabs { gap: 24px; min-height: 48px; }
     .author-section-heading h2 { font-size: 19px; }
     .author-secondary-page { padding-top: 24px; }
+  }
+</style>
+
+
+<style>
+  /* Author content presentation: homepage-aligned resource cards and section actions. */
+  .author-channel-page .author-section-heading {
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    margin-bottom:18px;
+  }
+  .author-channel-page .author-section-heading h2 {
+    margin:0; color:var(--rp-ink); font:700 clamp(20px,2.5vw,28px)/1.2 var(--rp-font-section);
+    letter-spacing:-.025em;
+  }
+  .author-channel-page .author-section-action {
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    flex:0 0 auto; min-height:36px; padding:7px 13px;
+    border:1px solid var(--rp-outline-variant); border-radius:9999px;
+    background:var(--rp-surface); color:var(--rp-ink);
+    font:700 12px/1 var(--rp-font-section); white-space:nowrap;
+    transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out;
+  }
+  .author-channel-page .author-section-action:hover {
+    border-color:var(--rp-orange); background:var(--rp-orange-tint); color:var(--rp-ink);
+  }
+  .author-channel-page .author-section-action .rp-icon { font-size:15px; }
+  .author-channel-page .author-latest-card { position:relative; flex-basis:31%; min-width:220px; max-width:none; }
+  .author-channel-page .author-latest-thumb,
+  .author-channel-page .author-resource-thumb {
+    position:relative; width:100%; max-width:none; aspect-ratio:16/9;
+    overflow:hidden; border:1px solid var(--rp-outline); border-radius:18px;
+    background:var(--rp-surface-subtle);
+  }
+  .author-channel-page .author-latest-thumb img,
+  .author-channel-page .author-resource-thumb img {
+    display:block; width:100%; height:100%; object-fit:cover;
+    transition:transform 220ms ease-out;
+  }
+  .author-channel-page .author-latest-card:hover img,
+  .author-channel-page .author-resource-row:hover img { transform:scale(1.035); }
+  .author-channel-page .author-resource-arrow-btn {
+    position:absolute; right:0; bottom:0; z-index:2;
+    display:inline-flex; align-items:center; justify-content:center;
+    width:46px; height:46px; padding:6px 0 0 6px;
+    border-radius:18px 0 0 0; background:var(--rp-surface); color:var(--rp-on-charcoal);
+  }
+  .author-channel-page .author-resource-arrow-btn::before {
+    content:""; position:absolute; inset:6px 0 0 6px; z-index:-1;
+    border-radius:9999px; background:var(--rp-charcoal);
+    transition:background-color 150ms ease-out;
+  }
+  .author-channel-page .author-latest-card:hover .author-resource-arrow-btn::before,
+  .author-channel-page .author-resource-row:hover .author-resource-arrow-btn::before { background:var(--rp-orange); }
+  .author-channel-page .author-resource-arrow-btn .rp-icon { font-size:17px; }
+  .author-channel-page .author-latest-meta { margin:11px 0 7px; }
+  .author-channel-page .author-latest-card h3 {
+    color:var(--rp-ink); font:650 15px/1.4 var(--rp-font-ui);
+    display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+  }
+  .author-channel-page .author-resource-list {
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px 18px;
+  }
+  .author-channel-page .author-resource-row {
+    display:flex; flex-direction:column; align-items:stretch; gap:0;
+    min-width:0; color:var(--rp-ink); text-decoration:none;
+  }
+  .author-channel-page .author-resource-copy { padding:10px 1px 0; }
+  .author-channel-page .author-resource-meta {
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    margin:0 0 7px;
+  }
+  .author-channel-page .author-resource-category,
+  .author-channel-page .author-resource-date {
+    color:var(--rp-ink-subtle) !important; font:600 10px/1.35 var(--rp-font-ui);
+    letter-spacing:.035em;
+  }
+  .author-channel-page .author-resource-copy h3 {
+    margin:0; color:var(--rp-ink); font:650 14px/1.4 var(--rp-font-ui);
+    letter-spacing:-.01em; display:-webkit-box; -webkit-box-orient:vertical;
+    -webkit-line-clamp:2; overflow:hidden;
+  }
+  .author-channel-page .author-home-category { padding:26px 0; }
+  .author-channel-page .author-home-latest { padding:28px 0 30px; }
+  .author-channel-page .author-resource-toolbar { margin-bottom:22px; }
+  .author-channel-page .author-about-content { max-width:var(--rp-container-narrow); }
+  .author-channel-page .author-about-block {
+    padding:24px; margin-bottom:18px; border:1px solid var(--rp-outline);
+    border-radius:18px; background:var(--rp-surface);
+  }
+  .author-channel-page .author-about-block h2 {
+    color:var(--rp-ink); font:700 21px/1.25 var(--rp-font-section);
+  }
+  .author-channel-page .author-expertise-list { gap:10px; }
+  .author-channel-page .author-expertise-list article {
+    padding:16px; border:1px solid var(--rp-outline); border-radius:14px;
+    background:var(--rp-surface-subtle);
+  }
+  .author-channel-page .author-expertise-list h3 { color:var(--rp-ink); font:700 14px/1.4 var(--rp-font-section); }
+  .author-channel-page .author-expertise-list p { color:var(--rp-ink-muted); }
+  .author-channel-page .author-resource-row:focus-visible,
+  .author-channel-page .author-latest-card:focus-visible,
+  .author-channel-page .author-section-action:focus-visible {
+    outline:2px solid var(--rp-orange); outline-offset:4px; border-radius:12px;
+  }
+  @media (min-width:768px) and (max-width:1023px) {
+    .author-channel-page .author-resource-list { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px 14px; }
+  }
+  @media (max-width:767px) {
+    .author-channel-page .author-section-heading { margin-bottom:14px; }
+    .author-channel-page .author-section-heading h2 { font-size:20px; }
+    .author-channel-page .author-section-action { min-height:34px; padding:6px 11px; font-size:11px; }
+    .author-channel-page .author-latest-card { flex-basis:76%; min-width:0; }
+    .author-channel-page .author-latest-track { gap:14px; }
+    .author-channel-page .author-resource-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 12px; }
+    .author-channel-page .author-resource-thumb { border-radius:13px; }
+    .author-channel-page .author-resource-arrow-btn { width:40px; height:40px; border-radius:14px 0 0 0; }
+    .author-channel-page .author-resource-arrow-btn::before { inset:5px 0 0 5px; }
+    .author-channel-page .author-resource-copy { padding-top:8px; }
+    .author-channel-page .author-resource-meta { flex-wrap:wrap; align-items:flex-start; gap:4px 6px; }
+    .author-channel-page .author-resource-category,
+    .author-channel-page .author-resource-date { font-size:9.5px; }
+    .author-channel-page .author-resource-copy h3 { font-size:12.5px; line-height:1.35; }
+    .author-channel-page .author-home-category { padding:22px 0; }
+    .author-channel-page .author-home-latest { padding:22px 0 24px; }
+    .author-channel-page .author-about-block { padding:18px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .author-channel-page .author-latest-thumb img,
+    .author-channel-page .author-resource-thumb img { transition:none; }
   }
 </style>
 
