@@ -1287,3 +1287,38 @@ img,
 video {
   -webkit-user-drag: none;
 }
+
+/* Site-wide selection policy: page reading text is selectable; interface/media is not. */
+body,
+body :not(main):not(main *) {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+main,
+main * {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
+
+main button,
+main [role="button"],
+main svg,
+main img,
+main video,
+main iframe,
+main canvas,
+main object,
+main embed,
+main [data-prompt-content],
+main .prompt-shell pre,
+main .workflow-prompt pre,
+main pre {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+main img,
+main video {
+  -webkit-user-drag: none !important;
+}
