@@ -430,8 +430,9 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-h2.is-on-dark {
   cursor: grab;
   outline: none;
   padding: 12px 0;
-  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  /* Keep side cards fully visible; the viewport still clips only off-screen content. */
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
 @media (min-width: 768px) {
