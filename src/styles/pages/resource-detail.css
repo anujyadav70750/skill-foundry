@@ -612,16 +612,23 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-tab {
 }
 
 .rp-detail-step-nav.is-sliding .rp-detail-step-tab {
-  flex: 0 0 calc((100% - 24px) / 4.25);
-  min-width: 96px;
+  flex: 0 0 calc((100% - 24px) / 4);
+  width: calc((100% - 24px) / 4);
+  min-width: 0;
   max-width: none;
+  scroll-snap-align: start;
 }
 
 @media (min-width: 768px) {
+  .rp-detail-step-nav.is-sliding {
+    gap: 10px;
+  }
+
   .rp-detail-step-nav.is-sliding .rp-detail-step-tab {
-    flex: 0 1 auto;
-    min-width: 120px;
-    padding: 0 20px;
+    flex: 0 0 calc((100% - 30px) / 4);
+    width: calc((100% - 30px) / 4);
+    min-width: 0;
+    padding: 0 10px;
   }
 }
 
@@ -1057,9 +1064,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-pdf-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 0;
+  width: 40px;
+  min-width: 40px;
   height: 34px;
-  padding: 0 14px;
+  padding: 0;
   border-radius: var(--rp-radius-pill);
   border: 1px solid rgba(255, 255, 255, 0.22);
   background-color: transparent;
@@ -1086,10 +1095,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-copy-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  width: 96px;
+  gap: 0;
+  width: 76px;
+  min-width: 76px;
   height: 34px;
-  padding: 0 14px;
+  padding: 0 10px;
   border-radius: var(--rp-radius-pill);
   border: 1px solid var(--rp-orange);
   background-color: var(--rp-orange);
@@ -1129,6 +1139,9 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-copy-btn {
   font-size: 13.5px;
   line-height: 22px;
   color: #F3F4F6;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 @media (min-width: 768px) {
@@ -1791,3 +1804,34 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
   background-color: var(--rp-surface);
 }
 
+
+
+/* Resource content selection: keep prose selectable, prevent media and controls
+   from becoming accidental drag selections. */
+.rp-detail img,
+.rp-detail picture,
+.rp-detail svg,
+.rp-detail video,
+.rp-detail audio,
+.rp-detail iframe,
+.rp-detail canvas,
+.rp-detail object,
+.rp-detail embed,
+.rp-detail [data-copy-ignore],
+.rp-detail [role="tab"],
+.rp-detail button {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.rp-detail img,
+.rp-detail picture,
+.rp-detail svg {
+  -webkit-user-drag: none;
+}
+
+.rp-detail [data-prompt-content] {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none;
+}
