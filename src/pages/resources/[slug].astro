@@ -801,7 +801,7 @@ const schema = {
 
           <!-- Quiet Rounded-Rectangle Step Switches (NOT Pill CTA Buttons) -->
           <nav
-            class={`rp-detail-step-nav${workflowSteps.length > 4 ? ' is-sliding' : ''}`}
+            class={`rp-detail-step-nav${workflowSteps.length >= 4 ? ' is-sliding' : ''}`}
             aria-label="Choose a workflow step"
             role="tablist"
             data-workflow-step-nav
