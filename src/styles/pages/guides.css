@@ -505,3 +505,15 @@ html.sf-redesign-root body.sf-redesign-preview .rp-guides-step-desc {
     line-height: 24px;
   }
 }
+
+/* MOBILE REFINEMENT — guide introductions and primary navigation target. */
+@media (max-width: 639px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-guides-lead {
+    font-size: 14.5px;
+    line-height: 23px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-guides-all-link {
+    min-height: 44px;
+  }
+}
