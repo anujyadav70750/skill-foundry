@@ -2041,15 +2041,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-date {
     gap: 5px;
-    font-family: var(--rp-font-section);
-    font-size: 12.5px;
-    line-height: 18px;
-    font-weight: 700;
-    color: var(--rp-ink);
-  }
-
-  html.sf-redesign-root body.sf-redesign-preview .rp-detail-date .rp-icon {
-    color: var(--rp-ink);
+    font-size: 11.5px;
+    line-height: 17px;
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-description {
