@@ -1928,7 +1928,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
 
 /* DESKTOP RESOURCE PAGE PASS — enlarge supporting copy only; keep already-readable
    titles and other interface elements at their existing desktop sizes. */
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-description p,
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead {
     font-size: 17px;
