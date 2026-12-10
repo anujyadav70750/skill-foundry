@@ -606,3 +606,16 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faqpage-support-desc {
   }
 }
 
+/* DESKTOP TYPOGRAPHY PASS — FAQ group explanations and answer copy. */
+@media (min-width: 1024px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-faqpage-group-desc {
+    font-size: 15.5px;
+    line-height: 24px;
+  }
+  html.sf-redesign-root body.sf-redesign-preview .rp-faq-item,
+  html.sf-redesign-root body.sf-redesign-preview .rp-faq-answer,
+  html.sf-redesign-root body.sf-redesign-preview .rp-faqpage-answer {
+    font-size: 16px;
+    line-height: 25px;
+  }
+}
