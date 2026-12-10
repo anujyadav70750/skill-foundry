@@ -1258,3 +1258,32 @@ html.light-theme .sf-io-close:hover {
   border-color: #64748B !important;
   color: #FFFFFF !important;
 }
+
+/* Professional text-selection behaviour:
+   Keep navigation, controls and visual/media assets out of accidental text selection.
+   Reading content remains selectable; prompt text is copy-button-only where a copy control exists. */
+.site-header,
+.site-header *,
+.site-footer,
+.site-footer *,
+button,
+[role="button"],
+svg,
+img,
+video,
+iframe,
+.app-icon,
+.tool-icon,
+[class*="app-icon"],
+[class*="tool-icon"],
+.prompt-shell pre,
+.workflow-prompt pre,
+.rp-detail [data-prompt-content] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+img,
+video {
+  -webkit-user-drag: none;
+}
