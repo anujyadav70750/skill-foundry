@@ -2004,14 +2004,23 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-meta {
     margin-top: 10px;
     width: 100%;
-    justify-content: space-between;
-    flex-wrap: nowrap;
-    gap: 8px 10px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 0;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-author {
+    min-width: 0;
+    justify-self: start;
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-date {
-    margin-left: auto;
-    flex-shrink: 0;
+    margin-left: 0;
+    min-width: 0;
+    justify-self: end;
+    white-space: nowrap;
     gap: 5px;
   }
 
