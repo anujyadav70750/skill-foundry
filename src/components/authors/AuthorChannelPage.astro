@@ -449,13 +449,13 @@ const authorSchema = {
     border-radius:18px 0 0 0; background:var(--rp-surface); color:var(--rp-on-charcoal);
   }
   .author-channel-page .author-resource-arrow-btn::before {
-    content:""; position:absolute; inset:6px 0 0 6px; z-index:-1;
+    content:""; position:absolute; inset:6px 0 0 6px; z-index:0;
     border-radius:9999px; background:var(--rp-charcoal);
     transition:background-color 150ms ease-out;
   }
   .author-channel-page .author-latest-card:hover .author-resource-arrow-btn::before,
   .author-channel-page .author-resource-row:hover .author-resource-arrow-btn::before { background:var(--rp-orange); }
-  .author-channel-page .author-resource-arrow-btn .rp-icon { font-size:17px; }
+  .author-channel-page .author-resource-arrow-btn .rp-icon { position:relative; z-index:1; font-size:17px; }
   .author-channel-page .author-latest-meta { margin:11px 0 7px; }
   .author-channel-page .author-latest-card h3 {
     color:var(--rp-ink); font:650 15px/1.4 var(--rp-font-ui);
