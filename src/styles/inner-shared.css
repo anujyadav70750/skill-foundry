@@ -12,19 +12,19 @@ html.sf-redesign-root body.sf-redesign-preview .rp-inner-page {
 .rp-page-hero {
   max-width: 960px;
   margin: 0 auto;
-  padding: 28px 16px 28px;
+  padding: 24px 16px 28px;
   text-align: center;
 }
 
 @media (min-width: 640px) {
   .rp-page-hero {
-    padding: 36px 24px 36px;
+    padding: 32px 24px 36px;
   }
 }
 
 @media (min-width: 768px) {
   .rp-page-hero {
-    padding: 52px var(--rp-gutter-xl) 44px;
+    padding: 44px var(--rp-gutter-xl);
   }
 }
 
@@ -119,19 +119,19 @@ html.sf-redesign-root body.sf-redesign-preview .rp-page-lead {
 .rp-page-band {
   background-color: var(--rp-surface-subtle);
   border-radius: var(--rp-radius-band-sm);
-  padding: 28px 16px;
+  padding: 24px 16px;
 }
 
 @media (min-width: 640px) {
   .rp-page-band {
-    padding: 36px 20px;
+    padding: 32px 20px;
   }
 }
 
 @media (min-width: 768px) {
   .rp-page-band {
     border-radius: var(--rp-radius-band-xl);
-    padding: 52px var(--rp-gutter-xl);
+    padding: 44px var(--rp-gutter-xl);
   }
 }
 
