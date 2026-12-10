@@ -86,3 +86,21 @@ Check:
 - Light/dark theme variants are legible wherever both are supported.
 
 **PENDING APPROVAL:** the exact smallest supported viewport and the final mobile test-width matrix.
+
+## 8. Approved Resource page spacing reference (mobile)
+
+The following values were approved for the Resource detail page at phone widths (up to 639px). Apply these only to the matching Resource page components; do not treat them as global values for other pages until separately reviewed.
+
+- White, soft-grey and dark section bands: 18px top and bottom padding.
+- Tutorial soft-grey band: 18px top and bottom padding.
+- Tags band: 18px top, 12px bottom.
+- Tools carousel top gap: 16px.
+- Standard points-list top gap: 13px.
+- Step selector: 16px top gap and 10px bottom gap before the step card.
+- Step media block top gap: 16px.
+- Tags list top gap: 12px.
+- Related Resources section: 24px top and bottom padding.
+
+The already-approved resource header spacing remains separate: hero-to-author row 6px and author row-to-description 6px.
+
+These values are mobile-only. Desktop, navigation, typography, card dimensions, touch targets, content and interactions are unchanged by this spacing pass.
