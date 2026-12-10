@@ -2879,3 +2879,23 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   }
 }
 
+/* DESKTOP TYPOGRAPHY PASS — preserve the mobile scale; strengthen reading text on desktop. */
+@media (min-width: 1024px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-services-desc,
+  html.sf-redesign-root body.sf-redesign-preview .rp-experience-desc,
+  html.sf-redesign-root body.sf-redesign-preview .rp-why-desc,
+  html.sf-redesign-root body.sf-redesign-preview .rp-testimonials-subtitle,
+  html.sf-redesign-root body.sf-redesign-preview .rp-testimonial-quote {
+    font-size: 16px;
+    line-height: 25px;
+  }
+  html.sf-redesign-root body.sf-redesign-preview .rp-experience-phase,
+  html.sf-redesign-root body.sf-redesign-preview .rp-why-highlight-label {
+    font-size: 14px;
+    line-height: 21px;
+  }
+  html.sf-redesign-root body.sf-redesign-preview .rp-service-card-title {
+    font-size: 21px;
+    line-height: 29px;
+  }
+}

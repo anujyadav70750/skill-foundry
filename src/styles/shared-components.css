@@ -593,3 +593,16 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-answer {
   }
 }
 
+/* DESKTOP TYPOGRAPHY PASS — shared editorial cards and supporting copy. */
+@media (min-width: 1024px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-blog-card p,
+  html.sf-redesign-root body.sf-redesign-preview .rp-blog-card-copy,
+  html.sf-redesign-root body.sf-redesign-preview .rp-blog-card-desc {
+    font-size: 15.5px;
+    line-height: 24px;
+  }
+  html.sf-redesign-root body.sf-redesign-preview .rp-blog-card-title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}

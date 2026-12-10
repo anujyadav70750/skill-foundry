@@ -803,3 +803,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-about-closing-prompt {
   }
 }
 
+/* DESKTOP TYPOGRAPHY PASS — About page explanatory copy. */
+@media (min-width: 1024px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-about-lead,
+  html.sf-redesign-root body.sf-redesign-preview .rp-about-pillar-copy,
+  html.sf-redesign-root body.sf-redesign-preview .rp-about-bento-caption-copy {
+    font-size: 15.5px;
+    line-height: 24px;
+  }
+}
