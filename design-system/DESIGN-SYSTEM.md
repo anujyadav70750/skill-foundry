@@ -129,17 +129,9 @@ If the source code and this rulebook disagree, do not silently assume one is cor
 
 ## 9. Text selection and copy behaviour
 
-- Keep ordinary reading content selectable so visitors can select and copy useful page text.
-- Prevent accidental selection of shared navigation and footer UI, buttons and button-like controls, SVG/icon artwork, images, video and embedded media.
-- Prompt text inside designated prompt blocks is copy-button-only: disable manual text selection while preserving the existing Copy action and its clipboard behaviour.
-- Do not apply `user-select: none` to the entire page or general content containers.
-- Ensure decorative/app/tool icons remain non-selectable whether rendered as SVG or image assets.
-
-
-## 6. Text selection boundaries
-
-- Disable manual selection outside the main reading area, including shared navigation, back controls and footer UI.
-- Inside `main`, keep ordinary reading text selectable so visitors can select and copy it.
-- Explicitly exclude buttons, button-like controls, SVGs, images, videos, embedded media, canvases and prompt blocks from manual selection.
-- Prompt blocks remain copy-button-only; preserve their existing Copy action.
-- Do not disable selection on the whole page or on normal reading content.
+- Ordinary reading content remains selectable and copyable by default.
+- Shared navigation, the page header and footer, buttons and their labels, button-like links, tabs, icon artwork, images, videos, embedded media and app/tool tiles are not manually selectable.
+- Treat an app/tool tile as one interface element, including its visible tool name; do not leave the label selectable when its icon is excluded.
+- Designated prompt text is copy-button-only. Preserve the existing Copy control and clipboard handler.
+- Use targeted selectors and, where needed, a selection-start guard for interface elements. Do not blanket-enable selection on every descendant of `main` or disable selection on the whole page.
+- Keep this behaviour consistent on mobile, tablet and desktop without changing page content, styling or navigation destinations.
