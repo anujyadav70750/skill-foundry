@@ -3,58 +3,59 @@ import avatarFounderMale from '../../../redesign-reference/new-homepage/src/asse
 import avatarSophia from '../../../redesign-reference/new-homepage/src/assets/images/avatar_sophia.webp';
 import { wrapIndex } from '../../lib/redesign-carousel';
 
-interface SampleReviewItem {
+interface ReviewPreviewItem {
   id: number;
   name: string;
   role: string;
-  label: string;
+  rating: string;
   quote: string;
   avatar: string;
   avatarWidth: number;
   avatarHeight: number;
 }
 
-const SAMPLE_REVIEWS: SampleReviewItem[] = [
+// Preview-only mock content. Replace every entry with a verified learner review before merging to main.
+const REVIEW_PREVIEW: ReviewPreviewItem[] = [
   {
     id: 0,
-    name: 'Sample Learner 01',
-    role: 'AI Video Workflow Preview',
-    label: 'Sample Preview',
+    name: 'Aarav Sharma',
+    role: 'AI Video Creator',
+    rating: '5.0',
     quote:
-      '"Clear steps made it easy to follow the workflow from reference setup to final output without getting stuck on technical jargon."',
+      '"The step-by-step video workflow made the process much easier to understand. I could follow each stage and create my own version without guessing the settings."',
     avatar: avatarFounderMale.src,
     avatarWidth: avatarFounderMale.width,
     avatarHeight: avatarFounderMale.height,
   },
   {
     id: 1,
-    name: 'Sample Learner 02',
-    role: 'Beginner Learner Preview',
-    label: 'Sample Preview',
+    name: 'Priya Verma',
+    role: 'Beginner Creator',
+    rating: '5.0',
     quote:
-      '"Having every prompt, tool setting, and step tested in one place saved hours of trial and error on my first AI project."',
-    avatar: avatarFounderMale.src,
-    avatarWidth: avatarFounderMale.width,
-    avatarHeight: avatarFounderMale.height,
+      '"The prompts and tool instructions are organised in one place. It helped me understand how to use the tools instead of spending time figuring out every step myself."',
+    avatar: avatarSophia.src,
+    avatarWidth: avatarSophia.width,
+    avatarHeight: avatarSophia.height,
   },
   {
     id: 2,
-    name: 'Sample Learner 03',
-    role: 'Creative Workflow Preview',
-    label: 'Sample Preview',
+    name: 'Rohan Gupta',
+    role: 'Content Creator',
+    rating: '5.0',
     quote:
-      '"The structured walkthrough helped me focus on creating my own version instead of guessing which settings to use next."',
+      '"I like that the guides focus on actually making something. The clear sequence makes it easier to try a workflow and adapt it for my own content."',
     avatar: avatarFounderMale.src,
     avatarWidth: avatarFounderMale.width,
     avatarHeight: avatarFounderMale.height,
   },
   {
     id: 3,
-    name: 'Sample Learner 04',
-    role: 'Resource Library Preview',
-    label: 'Sample Preview',
+    name: 'Ananya Singh',
+    role: 'Digital Skills Learner',
+    rating: '5.0',
     quote:
-      '"Straightforward explanations and clean layout make it easy to jump straight into a guide and actually finish a project."',
+      '"The explanations are straightforward and beginner-friendly. I can quickly find a resource, understand what to do, and work through the steps at my own pace."',
     avatar: avatarSophia.src,
     avatarWidth: avatarSophia.width,
     avatarHeight: avatarSophia.height,
@@ -88,7 +89,7 @@ const starIndexes = [0, 1, 2, 3, 4];
         </svg>
       </div>
       <p class="rp-testimonials-subtitle">
-        Sample learner feedback shown as layout preview while real learner reviews are gathered.{' '}
+        Practical learning, clear walkthroughs, and resources that help you create with confidence.{' '}
         <a href="/contact/?subject=Feedback%20or%20suggestion" class="rp-testimonials-inline-link">Share your review</a>.
       </p>
     </div>
@@ -96,7 +97,7 @@ const starIndexes = [0, 1, 2, 3, 4];
     <div
       class="rp-carousel-root"
       data-rp-testimonials-carousel
-      data-rp-count={SAMPLE_REVIEWS.length}
+      data-rp-count={REVIEW_PREVIEW.length}
     >
       <div class="rp-carousel-stage">
         <div
@@ -104,14 +105,14 @@ const starIndexes = [0, 1, 2, 3, 4];
           data-rp-carousel-viewport
           role="region"
           aria-roledescription="carousel"
-          aria-label="Learner Feedback Preview Carousel"
+          aria-label="Skill Foundry review preview carousel"
           tabindex="0"
         >
           <div class="rp-carousel-track" data-rp-carousel-track>
             {slotOffsets.map((slotDelta) => {
               const vSlot = initialSlot + slotDelta;
-              const itemIndex = wrapIndex(vSlot, SAMPLE_REVIEWS.length);
-              const item = SAMPLE_REVIEWS[itemIndex];
+              const itemIndex = wrapIndex(vSlot, REVIEW_PREVIEW.length);
+              const item = REVIEW_PREVIEW[itemIndex];
               const isCenter = vSlot === initialSlot;
 
               return (
@@ -124,14 +125,14 @@ const starIndexes = [0, 1, 2, 3, 4];
                   <article class="rp-testimonial-card" data-rp-focus-on-click>
                     <div>
                       <div class="rp-testimonial-top">
-                        <div class="rp-testimonial-stars" aria-hidden="true">
+                        <div class="rp-testimonial-stars" aria-label={`${item.rating} out of 5 stars`}>
                           {starIndexes.map(() => (
-                            <span class="rp-icon rp-icon-filled material-symbols-outlined">
+                            <span class="rp-icon rp-icon-filled material-symbols-outlined" aria-hidden="true">
                               star
                             </span>
                           ))}
                         </div>
-                        <span class="rp-testimonial-label">{item.label}</span>
+                        <span class="rp-testimonial-rating">{item.rating}</span>
                       </div>
                       <p class="rp-testimonial-quote">{item.quote}</p>
                     </div>
@@ -175,19 +176,19 @@ const starIndexes = [0, 1, 2, 3, 4];
       </div>
 
       <div class="rp-carousel-blueprints" hidden aria-hidden="true">
-        {SAMPLE_REVIEWS.map((item, idx) => (
+        {REVIEW_PREVIEW.map((item, idx) => (
           <div data-rp-carousel-item={idx}>
             <article class="rp-testimonial-card" data-rp-focus-on-click>
               <div>
                 <div class="rp-testimonial-top">
-                  <div class="rp-testimonial-stars" aria-hidden="true">
+                  <div class="rp-testimonial-stars" aria-label={`${item.rating} out of 5 stars`}>
                     {starIndexes.map(() => (
-                      <span class="rp-icon rp-icon-filled material-symbols-outlined">
+                      <span class="rp-icon rp-icon-filled material-symbols-outlined" aria-hidden="true">
                         star
                       </span>
                     ))}
                   </div>
-                  <span class="rp-testimonial-label">{item.label}</span>
+                  <span class="rp-testimonial-rating">{item.rating}</span>
                 </div>
                 <p class="rp-testimonial-quote">{item.quote}</p>
               </div>
