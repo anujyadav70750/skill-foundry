@@ -7,18 +7,18 @@ html.sf-redesign-root body.sf-redesign-preview .rp-contactpage {
 
 /* 1. Editorial Opening & Quick-Topic Shortcuts (White #FFFFFF Canvas) */
 .rp-contactpage-hero {
-  padding: 26px var(--rp-gutter-md) 32px;
+  padding: 24px var(--rp-gutter-md) 28px;
 }
 
 @media (min-width: 640px) {
   .rp-contactpage-hero {
-    padding: 36px var(--rp-gutter-md) 42px;
+    padding: 28px var(--rp-gutter-md) 36px;
   }
 }
 
 @media (min-width: 768px) {
   .rp-contactpage-hero {
-    padding: 48px var(--rp-gutter-xl) 54px;
+    padding: 36px var(--rp-gutter-xl) 44px;
   }
 }
 
@@ -124,19 +124,19 @@ html.sf-redesign-root body.sf-redesign-preview .rp-contactpage-shortcut:focus-vi
 .rp-contactpage-band {
   background-color: var(--rp-surface-subtle);
   border-radius: var(--rp-radius-band-sm);
-  padding: 24px var(--rp-gutter-md) 30px;
+  padding: 24px var(--rp-gutter-md) 28px;
 }
 
 @media (min-width: 640px) {
   .rp-contactpage-band {
-    padding: 32px var(--rp-gutter-md) 40px;
+    padding: 32px var(--rp-gutter-md) 36px;
   }
 }
 
 @media (min-width: 768px) {
   .rp-contactpage-band {
     border-radius: var(--rp-radius-band-xl);
-    padding: 48px var(--rp-gutter-xl) 56px;
+    padding: 44px var(--rp-gutter-xl);
   }
 }
 
@@ -620,12 +620,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-contact-status.error {
 
 /* 3. Quick Answers & Explore Strip (White #FFFFFF Canvas Before Dark Footer) */
 .rp-contactpage-explore {
-  padding: 40px var(--rp-gutter-md) 48px;
+  padding: 24px var(--rp-gutter-md) 28px;
 }
 
 @media (min-width: 768px) {
   .rp-contactpage-explore {
-    padding: 72px var(--rp-gutter-xl) 76px;
+    padding: 44px var(--rp-gutter-xl);
   }
 }
 
