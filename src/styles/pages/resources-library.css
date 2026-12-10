@@ -3,12 +3,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-lib {
   font-family: var(--rp-font-section);
   -webkit-font-smoothing: subpixel-antialiased;
   background-color: var(--rp-surface);
-  padding: 20px var(--rp-gutter-md) 56px;
+  padding: 24px var(--rp-gutter-md) 28px;
 }
 
 @media (min-width: 768px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-lib {
-    padding: 36px 0 76px;
+    padding: 44px 0;
   }
 
   .rp-lib-inner {
@@ -500,8 +500,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-lib-reset-link {
 .rp-lib-shelves {
   display: flex;
   flex-direction: column;
-  gap: 36px;
-  margin-top: 28px;
+  gap: 28px;
+  margin-top: 24px;
 }
 
 .rp-lib-shelves[hidden] {
@@ -510,8 +510,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-lib-reset-link {
 
 @media (min-width: 768px) {
   .rp-lib-shelves {
-    gap: 48px;
-    margin-top: 34px;
+    gap: 40px;
+    margin-top: 32px;
   }
 }
 
