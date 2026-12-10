@@ -1133,3 +1133,38 @@ html.sf-redesign-root body.sf-redesign-preview .rp-lib-empty-btn {
     line-height: 18px;
   }
 }
+
+/* MOBILE REFINEMENT — filter, sorting and pagination controls. */
+@media (max-width: 767px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-lib-filter-btn {
+    min-height: 44px;
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-lib-sort-pill {
+    min-height: 44px;
+    padding: 10px 10px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-lib-cat-option {
+    min-height: 44px;
+    padding-top: 11px;
+    padding-bottom: 11px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-lib-search-clear {
+    width: 36px;
+    height: 36px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-lib-loadmore-btn,
+  html.sf-redesign-root body.sf-redesign-preview .rp-lib-empty-btn {
+    min-height: 44px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-lib-empty-desc {
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
