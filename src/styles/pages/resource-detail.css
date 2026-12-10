@@ -2014,6 +2014,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-author {
     min-width: 0;
     justify-self: start;
+    transform: translateX(-2px);
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-date {
@@ -2022,12 +2023,13 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
     justify-self: end;
     white-space: nowrap;
     gap: 5px;
+    transform: translateX(2px);
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-date .rp-icon {
     font-size: 17px;
     line-height: 18px;
-    color: var(--rp-ink);
+    color: #1D9BF0;
     font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20;
   }
 
