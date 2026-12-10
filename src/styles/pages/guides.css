@@ -13,7 +13,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-guides {
 
 @media (min-width: 768px) {
   .rp-guides-hero {
-    padding: 40px var(--rp-gutter-xl) 38px;
+    padding: 32px var(--rp-gutter-xl) 36px;
   }
 }
 
@@ -106,13 +106,13 @@ html.sf-redesign-root body.sf-redesign-preview .rp-guides-all-link:hover {
 .rp-guides-band {
   background-color: var(--rp-surface-subtle);
   border-radius: var(--rp-radius-band-sm);
-  padding: 26px var(--rp-gutter-md) 32px;
+  padding: 24px var(--rp-gutter-md) 28px;
 }
 
 @media (min-width: 768px) {
   .rp-guides-band {
     border-radius: var(--rp-radius-band-xl);
-    padding: 40px var(--rp-gutter-xl) 48px;
+    padding: 44px var(--rp-gutter-xl);
   }
 }
 
@@ -404,12 +404,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-guides-area-cta:hover {
 
 /* 3. How Every Guide Works (White Canvas Before Dark Footer) */
 .rp-guides-method {
-  padding: 40px var(--rp-gutter-md) 56px;
+  padding: 24px var(--rp-gutter-md) 28px;
 }
 
 @media (min-width: 768px) {
   .rp-guides-method {
-    padding: 56px var(--rp-gutter-xl) 76px;
+    padding: 44px var(--rp-gutter-xl);
   }
 }
 
