@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import RedesignLayout from '../../layouts/RedesignLayout.astro';
 import { formatResourceDate, resourceDisplayDate, resourceImageAlt, resourceDisplaySrcSet, resourceSlug, resourceThumbnail } from '../../lib/resource';
 import { authorCategorySlug } from '../../lib/author';
 const { profile, resources, basePath, view = 'home', categoryName = '' } = Astro.props;
@@ -49,7 +49,7 @@ const authorSchema = {
   ],
 };
 ---
-<BaseLayout
+<RedesignLayout
   title={pageTitle}
   description={profile.description}
   canonical={pageUrl}
@@ -60,7 +60,7 @@ const authorSchema = {
   type={view === 'home' || view === 'about' ? 'profile' : 'website'}
   jsonLd={authorSchema}
 >
-  <main class="author-channel-page">
+  <div class="author-channel-page">
     <header class="author-channel-header">
       <div class="author-channel-shell">
         <div class="author-channel-profile">
@@ -239,7 +239,7 @@ const authorSchema = {
         <section class="author-about-block"><h2>Connect</h2><p>Follow {profile.name}'s work or get in touch through the website.</p><div class="author-about-links">{profile.instagramUrl && profile.handle && <a href={profile.instagramUrl} target="_blank" rel="noopener noreferrer">{profile.handle}<span aria-hidden="true">↗</span></a>}<a href="/contact/">Website Contact Form <span aria-hidden="true">→</span></a></div></section>
       </div></section>
     )}
-  </main>
+  </div>
 
 <style is:global>
   /* Author resource rows: date and calendar lead, title follows. */
@@ -352,7 +352,60 @@ const authorSchema = {
     .author-channel-page .author-resource-meta { gap: 6px; margin-bottom: 5px; }
   }
 </style>
-</BaseLayout>
+
+<style>
+  /* Shared light redesign alignment for every author route. */
+  .author-channel-page { padding: 0 0 48px; color: var(--rp-ink); font-family: var(--rp-font-ui); }
+  .author-channel-shell, .author-channel-content { width: min(var(--rp-container-max), calc(100% - 48px)); }
+  .author-channel-header { padding: 36px 0 0; background: var(--rp-surface); }
+  .author-channel-profile { gap: 28px; }
+  .author-channel-photo { border-color: var(--rp-outline); background: var(--rp-surface-subtle); }
+  .author-channel-identity { border-left-color: var(--rp-outline); }
+  .author-channel-role { color: var(--rp-ink-muted); font: 600 12px/1.5 var(--rp-font-ui); letter-spacing: .04em; }
+  .author-channel-identity h1 { color: var(--rp-ink); font: 700 clamp(30px, 4vw, 44px)/1.12 var(--rp-font-section); letter-spacing: -.035em; }
+  .author-channel-handle { color: var(--rp-ink-muted); font: 600 13px/1.5 var(--rp-font-ui); }
+  .author-channel-handle:hover { color: var(--rp-orange); }
+  .author-channel-description { max-width: 760px; color: var(--rp-ink-muted); font: 400 15px/1.7 var(--rp-font-ui); }
+  .author-channel-tabs { gap: 28px; min-height: 52px; margin-top: 24px; border-bottom-color: var(--rp-outline); }
+  .author-channel-tab { color: var(--rp-ink-muted); font: 600 14px/1.4 var(--rp-font-ui); }
+  .author-channel-tab:hover, .author-channel-tab.is-active { color: var(--rp-ink); }
+  .author-channel-tab.is-active::after { height: 2px; background: var(--rp-orange); }
+  .author-home-latest, .author-home-category { border-bottom-color: var(--rp-outline); }
+  .author-section-heading h2, .author-page-heading h2, .author-about-block h2 { color: var(--rp-ink); font-family: var(--rp-font-section); letter-spacing: -.025em; }
+  .author-section-heading h2 { font-size: 22px; line-height: 1.3; }
+  .category-heading-link:hover { color: var(--rp-orange); }
+  .author-latest-thumb, .author-resource-thumb { background: var(--rp-surface-subtle); border-radius: 10px; }
+  .author-latest-meta, .author-latest-category, .author-resource-category, .author-latest-date, .author-resource-date, .author-calendar-icon { color: var(--rp-ink-subtle) !important; }
+  .author-latest-card h3, .author-resource-copy h3 { color: var(--rp-ink); font-family: var(--rp-font-ui); }
+  .author-resource-row { color: var(--rp-ink); }
+  .author-resource-row:hover { opacity: .78; }
+  .author-secondary-page { padding: 32px 0 56px; }
+  .author-page-heading p, .author-channel-empty, .author-about-block p { color: var(--rp-ink-muted); }
+  .author-resource-filter-tab, .author-resource-category-tab { min-height: 38px; border: 1px solid var(--rp-outline-variant); border-radius: var(--rp-radius-pill); background: var(--rp-surface); color: var(--rp-ink); font: 600 13px/1 var(--rp-font-ui); }
+  .author-resource-filter-tab.is-active, .author-resource-category-tab.is-active { border-color: var(--rp-charcoal); background: var(--rp-charcoal); color: var(--rp-on-charcoal); box-shadow: none; }
+  .author-resource-filter-tab:not(.is-active):hover, .author-resource-category-tab:not(.is-active):hover { border-color: var(--rp-orange); background: var(--rp-orange-tint); color: var(--rp-ink); }
+  .author-resource-filter-tab:focus-visible, .author-resource-category-tab:focus-visible, .author-channel-tab:focus-visible, .author-latest-card:focus-visible, .author-resource-row:focus-visible { outline: 2px solid var(--rp-orange); outline-offset: 3px; }
+  .author-back-link, .author-about-links a { color: var(--rp-ink); }
+  .author-back-link:hover, .author-about-links a:hover { color: var(--rp-orange); }
+  .author-about-block, .author-expertise-list article { border-bottom-color: var(--rp-outline); }
+  .author-expertise-list h3 { color: var(--rp-ink); font-family: var(--rp-font-ui); }
+  .author-expertise-list p { color: var(--rp-ink-muted); }
+  .author-about-links a { border-color: var(--rp-outline-variant); border-radius: var(--rp-radius-pill); font-family: var(--rp-font-ui); }
+  @media (max-width: 700px) {
+    .author-channel-header { padding-top: 24px; }
+    .author-channel-shell, .author-channel-content { width: calc(100% - 32px); }
+    .author-channel-profile { gap: 16px; }
+    .author-channel-identity { border-left: 0; padding-left: 0; }
+    .author-channel-photo { flex-basis: 104px; width: 104px; height: 104px; }
+    .author-channel-identity h1 { font-size: 27px; }
+    .author-channel-description { font-size: 14px; }
+    .author-channel-tabs { gap: 24px; min-height: 48px; }
+    .author-section-heading h2 { font-size: 19px; }
+    .author-secondary-page { padding-top: 24px; }
+  }
+</style>
+
+</RedesignLayout>
 
 {view === 'resources' && (
   <script>
