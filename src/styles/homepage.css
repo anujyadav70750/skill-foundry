@@ -97,6 +97,35 @@
   max-width: 896px;
 }
 
+.rp-hero-intro {
+  position: relative;
+  z-index: 25;
+  max-width: 590px;
+  margin: 12px auto 0;
+  color: var(--rp-ink-deep);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+@media (min-width: 640px) {
+  .rp-hero-intro {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 23px;
+  }
+}
+
+@media (min-width: 768px) {
+  .rp-hero-intro {
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 25px;
+  }
+}
+
 @media (min-width: 640px) {
   .rp-hero-title {
     font-size: 46px;
@@ -137,7 +166,7 @@
 
 /* Left Qualitative Proof Block */
 .rp-hero-left {
-  grid-column: span 7 / span 7;
+  grid-column: span 6 / span 6;
   order: 2;
   display: flex;
   flex-direction: column;
@@ -257,7 +286,7 @@
   order: 1;
   position: relative;
   z-index: 20;
-  margin-top: -28px;
+  margin-top: -8px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -265,7 +294,7 @@
 
 @media (min-width: 640px) {
   .rp-hero-center {
-    margin-top: -36px;
+    margin-top: -12px;
   }
 }
 
@@ -273,13 +302,13 @@
   .rp-hero-center {
     grid-column: span 6 / span 6;
     order: 2;
-    margin-top: -40px;
+    margin-top: -28px;
   }
 }
 
 @media (min-width: 1024px) {
   .rp-hero-center {
-    margin-top: -48px;
+    margin-top: -34px;
   }
 }
 
@@ -524,7 +553,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-btn-hero-secondary:focus-visi
 
 /* Right Qualitative Proof Block */
 .rp-hero-right {
-  grid-column: span 5 / span 5;
+  grid-column: span 6 / span 6;
   order: 3;
   padding-top: 2px;
   display: flex;
@@ -532,6 +561,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-btn-hero-secondary:focus-visi
   align-items: flex-end;
   gap: 2px;
   text-align: right;
+  padding-top: 0;
 }
 
 @media (min-width: 768px) {
@@ -569,7 +599,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-btn-hero-secondary:focus-visi
 
 .rp-hero-right-highlight {
   margin-top: 2px;
-  font-size: 20px;
+  font-size: 18px;
   line-height: 24px;
   font-weight: 700;
   color: var(--rp-ink);
@@ -578,7 +608,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-btn-hero-secondary:focus-visi
 }
 
 .rp-hero-right-sublabel {
-  font-size: 11.5px;
+  font-size: 11px;
   line-height: 16px;
   font-weight: 600;
   color: var(--rp-ink-muted);
