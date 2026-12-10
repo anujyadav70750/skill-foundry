@@ -80,6 +80,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail {
   padding: 24px 0;
 }
 
+.rp-detail-band-soft#tutorial {
+  padding: 20px 0;
+}
+
 .rp-detail-band-dark {
   width: 100%;
   background-color: var(--rp-charcoal);
@@ -92,6 +96,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail {
   .rp-detail-band-soft {
     border-radius: var(--rp-radius-band-xl);
     padding: 44px 0;
+  }
+
+  .rp-detail-band-soft#tutorial {
+    padding: 32px 0;
   }
 
   .rp-detail-band-dark {
@@ -354,8 +362,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-h2.is-on-dark {
   position: relative;
   padding-left: 18px;
   font-family: var(--rp-font-section);
-  font-size: 13px;
-  line-height: 20px;
+  font-size: 14px;
+  line-height: 22px;
   font-weight: 500;
   color: var(--rp-ink-deep);
   text-wrap: pretty;
@@ -392,8 +400,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-h2.is-on-dark {
   }
 
   .rp-detail-points li {
-    font-size: 15px;
-    line-height: 24px;
+    font-size: 16px;
+    line-height: 26px;
   }
 
   .rp-detail-points li::before {
@@ -1681,16 +1689,16 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-timeline-desc {
 html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
   display: inline-flex;
   align-items: center;
-  min-height: 34px;
-  padding: 6px 14px;
+  min-height: 36px;
+  padding: 7px 15px;
   border-radius: 10px;
   background-color: var(--rp-surface-subtle);
   border: 1px solid transparent;
   color: var(--rp-ink-deep);
   text-decoration: none;
   font-family: var(--rp-font-section);
-  font-size: 12.5px;
-  line-height: 16px;
+  font-size: 13.5px;
+  line-height: 18px;
   font-weight: 600;
   transition: border-color var(--rp-duration-state) var(--rp-ease-state),
     color var(--rp-duration-state) var(--rp-ease-state),
@@ -1704,10 +1712,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
-    min-height: 38px;
-    padding: 8px 16px;
+    min-height: 40px;
+    padding: 8px 17px;
     border-radius: 12px;
-    font-size: 13.5px;
+    font-size: 14px;
   }
 }
 
@@ -1740,13 +1748,13 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
 
 .rp-detail-related-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 250px));
+  grid-template-columns: repeat(auto-fill, minmax(210px, 270px));
   gap: 20px 16px;
 }
 
 @media (min-width: 640px) {
   .rp-detail-related-grid {
-    grid-template-columns: repeat(auto-fill, minmax(240px, 310px));
+    grid-template-columns: repeat(auto-fill, minmax(240px, 340px));
     gap: 24px 20px;
   }
 }
