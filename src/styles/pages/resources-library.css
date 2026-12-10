@@ -1103,3 +1103,20 @@ html.sf-redesign-root body.sf-redesign-preview .rp-lib-empty-btn {
   background-color: var(--rp-orange);
 }
 
+/* DESKTOP TYPOGRAPHY PASS — resource card titles and supporting metadata. */
+@media (min-width: 1024px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-lib-card-title {
+    font-size: 18px;
+    line-height: 26px;
+  }
+  .rp-lib-card-cat,
+  .rp-lib-card-date,
+  .rp-lib-shelf-count {
+    font-size: 13px;
+    line-height: 19px;
+  }
+  html.sf-redesign-root body.sf-redesign-preview .rp-lib-see-all {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
