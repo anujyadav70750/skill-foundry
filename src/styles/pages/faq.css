@@ -632,3 +632,26 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faqpage-support-desc {
     line-height: 25px;
   }
 }
+
+/* MOBILE REFINEMENT — category and answer controls. */
+@media (max-width: 767px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-faqpage-tab {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-faqpage-expand-btn {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-faqpage-count {
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-faqpage-support-desc {
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
