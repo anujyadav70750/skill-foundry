@@ -1,3 +1,21 @@
+## 2026-12-10 — Resource detail mobile spacing pass
+
+**Type:** Approved mobile-only visual spacing refinement.
+
+**Implementation:** `src/styles/pages/resource-detail.css`.
+
+**Approved values:**
+- White, soft-grey and dark section bands: 18px top/bottom padding; tutorial band also 18px.
+- Tags band: 18px top, 12px bottom.
+- Tools carousel: 16px top gap.
+- Points lists: 13px top gap.
+- Step selector: 16px top and 10px bottom gap.
+- Step media block: 16px top gap.
+- Tags list: 12px top gap.
+- Related Resources: 24px top/bottom padding.
+
+**Scope preserved:** phone widths up to 639px only. Desktop/tablet styling, navigation, content, typography, card dimensions, touch targets and interactions were not changed. Existing approved resource-header spacing remains 6px between hero and metadata, and 6px between metadata and description.
+
 # Design System Changelog
 
 This file records approved changes to the Skill Foundry design rules. Keep entries chronological, newest first. Do not use this log for undocumented assumptions or proposed changes.
