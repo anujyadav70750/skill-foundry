@@ -2279,5 +2279,36 @@ const platformLinks = [
         }, { once: true });
       })();
     </script>
+    <script is:inline>
+      (function () {
+        var blockedSelection = [
+          'header', 'footer', 'nav',
+          'button', '[role="button"]', '[role="tab"]', '[role="tablist"]',
+          'svg', 'img', 'video', 'iframe', 'canvas', 'object', 'embed',
+          'a.button', 'a[class*="-btn"]', 'a[class*="-button"]',
+          '.rp-detail-tool-tile', '.step-tool-logo-link',
+          '.tool-logo-box', '.step-tool-logo-box',
+          '.rp-detail-tool-icon-well',
+          '.prompt-shell pre', '.workflow-prompt pre',
+          '.rp-detail-prompt-pre', '[data-prompt-content]'
+        ].join(',');
+
+        document.addEventListener('selectstart', function (event) {
+          var target = event.target;
+          var element = target && target.nodeType === 1 ? target : target && target.parentElement;
+          if (element && element.closest && element.closest(blockedSelection)) {
+            event.preventDefault();
+          }
+        }, true);
+
+        document.addEventListener('dragstart', function (event) {
+          var target = event.target;
+          var element = target && target.nodeType === 1 ? target : target && target.parentElement;
+          if (element && element.closest && element.closest('img, video')) {
+            event.preventDefault();
+          }
+        }, true);
+      })();
+    </script>
   </body>
 </html>
