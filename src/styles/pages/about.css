@@ -496,12 +496,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-about-step-copy {
 .rp-about-grey-band {
   background-color: var(--rp-surface-subtle);
   border-radius: var(--rp-radius-band-sm);
-  padding: 28px var(--rp-gutter-md);
+  padding: 24px var(--rp-gutter-md);
 }
 
 @media (min-width: 640px) {
   .rp-about-grey-band {
-    padding: 36px var(--rp-gutter-md);
+    padding: 32px var(--rp-gutter-md);
   }
 }
 
