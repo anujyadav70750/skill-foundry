@@ -126,3 +126,11 @@ When a rule is approved or changed:
 5. Verify the affected pages and themes at relevant viewport sizes.
 
 If the source code and this rulebook disagree, do not silently assume one is correct. Identify the difference, check the latest approved decision, and reconcile the implementation and documentation.
+
+## 9. Text selection and copy behaviour
+
+- Keep ordinary reading content selectable so visitors can select and copy useful page text.
+- Prevent accidental selection of shared navigation and footer UI, buttons and button-like controls, SVG/icon artwork, images, video and embedded media.
+- Prompt text inside designated prompt blocks is copy-button-only: disable manual text selection while preserving the existing Copy action and its clipboard behaviour.
+- Do not apply `user-select: none` to the entire page or general content containers.
+- Ensure decorative/app/tool icons remain non-selectable whether rendered as SVG or image assets.
