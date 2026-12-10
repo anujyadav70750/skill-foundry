@@ -812,3 +812,17 @@ html.sf-redesign-root body.sf-redesign-preview .rp-about-closing-prompt {
     line-height: 24px;
   }
 }
+
+/* MOBILE REFINEMENT — improve readability of explanatory copy without changing layout. */
+@media (max-width: 639px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-about-dark-desc,
+  html.sf-redesign-root body.sf-redesign-preview .rp-about-bento-caption-copy,
+  html.sf-redesign-root body.sf-redesign-preview .rp-about-pillar-copy,
+  html.sf-redesign-root body.sf-redesign-preview .rp-about-step-copy,
+  html.sf-redesign-root body.sf-redesign-preview .rp-about-testing-lead,
+  html.sf-redesign-root body.sf-redesign-preview .rp-about-process-copy,
+  html.sf-redesign-root body.sf-redesign-preview .rp-about-closing-prompt {
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
