@@ -1808,29 +1808,29 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
 
 /* Resource content selection: keep prose selectable, prevent media and controls
    from becoming accidental drag selections. */
-.rp-detail-root img,
-.rp-detail-root picture,
-.rp-detail-root svg,
-.rp-detail-root video,
-.rp-detail-root audio,
-.rp-detail-root iframe,
-.rp-detail-root canvas,
-.rp-detail-root object,
-.rp-detail-root embed,
-.rp-detail-root [data-copy-ignore],
-.rp-detail-root [role="tab"],
-.rp-detail-root button {
+.rp-detail img,
+.rp-detail picture,
+.rp-detail svg,
+.rp-detail video,
+.rp-detail audio,
+.rp-detail iframe,
+.rp-detail canvas,
+.rp-detail object,
+.rp-detail embed,
+.rp-detail [data-copy-ignore],
+.rp-detail [role="tab"],
+.rp-detail button {
   -webkit-user-select: none;
   user-select: none;
 }
 
-.rp-detail-root img,
-.rp-detail-root picture,
-.rp-detail-root svg {
+.rp-detail img,
+.rp-detail picture,
+.rp-detail svg {
   -webkit-user-drag: none;
 }
 
-.rp-detail-root [data-prompt-content] {
+.rp-detail [data-prompt-content] {
   -webkit-user-select: none !important;
   user-select: none !important;
   -webkit-touch-callout: none;
