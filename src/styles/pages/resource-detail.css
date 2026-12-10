@@ -2083,3 +2083,50 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
     height: 5px;
   }
 }
+
+/* APPROVED MOBILE RESOURCE SPACING PASS — tighten repeated section rhythm only.
+   Keep desktop, navigation, content, component sizes and interactions unchanged. */
+@media (max-width: 639px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-band-white,
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-band-soft,
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-band-dark {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-band-soft#tutorial {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-tags-band {
+    padding-top: 18px;
+    padding-bottom: 12px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-tools-carousel {
+    margin-top: 16px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-points {
+    margin-top: 13px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-nav {
+    margin-top: 16px;
+    margin-bottom: 10px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-media-block {
+    margin-top: 16px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-tags {
+    margin-top: 12px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-related {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+}
