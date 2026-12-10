@@ -1,3 +1,13 @@
+## 2026-12-10 — Correct selection behaviour for interface elements
+
+**Type:** Follow-up correction after the previous blanket rule still allowed selection of page UI.
+
+**Implementation:** `src/styles/global.css` and `src/layouts/BaseLayout.astro`.
+
+**Behaviour:** ordinary reading text remains selectable by default. Header/navigation/footer, controls and their labels, tabs, icon artwork, images, videos, embeds, app/tool tiles (including tile labels) and prompt text are excluded from manual selection. A capture-phase `selectstart` guard provides an additional browser fallback. Existing Copy Prompt and download handlers are unchanged.
+
+**Scope:** shared interaction behaviour across mobile, tablet and desktop. No page content, visual styling, component layout or navigation destinations changed.
+
 ## 2026-12-10 — Strengthen text selection boundaries
 
 **Type:** Follow-up interaction correction after the first deployed rule did not fully prevent accidental selection.
