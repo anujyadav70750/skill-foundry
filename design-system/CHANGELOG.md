@@ -1,3 +1,13 @@
+## 2026-12-10 — Strengthen text selection boundaries
+
+**Type:** Follow-up interaction correction after the first deployed rule did not fully prevent accidental selection.
+
+**Implementation:** `src/styles/global.css`.
+
+**Behaviour:** content inside `main` remains selectable; the page shell outside main, shared navigation/back controls/footer, buttons, icons, image/video assets, embeds and prompt blocks are explicitly non-selectable. Prompt copying continues through its existing Copy control.
+
+**Scope:** shared site-wide CSS, all viewport sizes. Page content, visual design, destinations and copy functionality remain unchanged.
+
 ## 2026-12-10 — Site-wide text selection behaviour
 
 **Type:** Shared interaction refinement.
