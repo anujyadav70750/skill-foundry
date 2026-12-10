@@ -1980,3 +1980,298 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
     min-height: 44px;
   }
 }
+
+
+/* APPROVED MOBILE REFINEMENT — Resource Detail page only.
+   Keep the existing desktop/tablet layout and the current brand palette unchanged. */
+@media (max-width: 639px) {
+  /* Resource heading and top metadata */
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-title {
+    font-size: 22px;
+    line-height: 29px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .rp-detail-band-hero {
+    padding-top: 18px;
+    padding-bottom: 22px;
+  }
+
+  .rp-detail-hero-media {
+    margin-top: 16px;
+    border-radius: 16px;
+  }
+
+  .rp-detail-meta {
+    margin-top: 12px;
+    gap: 8px 12px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .rp-detail-meta-sep {
+    display: none;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-author {
+    min-height: 44px;
+    gap: 7px;
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 600;
+  }
+
+  .rp-detail-date {
+    margin-left: auto;
+    font-size: 12px;
+    line-height: 17px;
+    font-weight: 500;
+    color: var(--rp-on-surface-muted);
+    white-space: nowrap;
+  }
+
+  .rp-detail-date .rp-icon {
+    font-size: 15px;
+    color: var(--rp-ink-subtle);
+  }
+
+  .rp-detail-description {
+    margin-top: 14px;
+  }
+
+  /* Short section introductions are supporting text, not the main content. */
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--rp-ink-muted);
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead.is-on-dark {
+    color: #E4E7EC;
+  }
+
+  /* Keep points more prominent and readable than their section introductions. */
+  .rp-detail-subblock {
+    margin-top: 24px;
+  }
+
+  #intro,
+  #tips {
+    padding: 20px 0;
+  }
+
+  .rp-detail-points {
+    margin-top: 14px;
+    gap: 10px;
+  }
+
+  .rp-detail-points li {
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 600;
+  }
+
+  .rp-detail-tools-carousel {
+    margin-top: 18px;
+  }
+
+  .rp-detail-tags-band {
+    padding-top: 24px;
+    padding-bottom: 12px;
+  }
+
+  /* Step selector stays easy to tap without looking like a row of large CTAs. */
+  .rp-detail-band-soft#workflow {
+    padding: 20px 0;
+  }
+
+  .rp-detail-step-nav {
+    margin-top: 18px;
+    margin-bottom: 12px;
+    gap: 6px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-tab {
+    min-height: 44px;
+    border-radius: 9px;
+    font-size: 11.5px;
+    letter-spacing: 0.035em;
+  }
+
+  /* Flatten the nested workspace card: retain grouping, remove unnecessary elevation. */
+  .rp-detail-step-card {
+    padding: 16px 14px;
+    border: 1px solid var(--rp-outline);
+    border-radius: 16px;
+    box-shadow: none;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-title {
+    font-size: 17px;
+    line-height: 23px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--rp-ink-muted);
+  }
+
+  .rp-detail-media-block {
+    margin-top: 16px;
+  }
+
+  .rp-detail-media-stage {
+    border-radius: 12px;
+  }
+
+  .rp-detail-prompt-wrap {
+    margin-top: 18px;
+  }
+
+  /* Prompt controls need a comfortable tap area within the compact prompt bar. */
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-bar {
+    flex-basis: 50px;
+    min-height: 50px;
+    max-height: 50px;
+    padding: 5px 10px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-pdf-btn {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-copy-btn {
+    height: 40px;
+    min-height: 40px;
+  }
+
+  .rp-detail-disclosure {
+    margin-top: 20px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-subtab {
+    height: auto;
+    min-height: 44px;
+    padding: 0 16px;
+  }
+
+  /* Give the instructional copy more room while preserving the two-sided timeline. */
+  .rp-detail-timeline-row {
+    grid-template-columns: minmax(0, 0.72fr) 22px minmax(0, 1.28fr);
+  }
+
+  .rp-detail-timeline-left {
+    padding-right: 8px;
+    padding-bottom: 14px;
+  }
+
+  .rp-detail-timeline-right {
+    padding-left: 12px;
+    padding-bottom: 14px;
+  }
+
+  .rp-detail-timeline-row.is-last .rp-detail-timeline-left,
+  .rp-detail-timeline-row.is-last .rp-detail-timeline-right {
+    padding-bottom: 0;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-timeline-col-title {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-timeline-phase {
+    font-size: 11px;
+    line-height: 15.5px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-timeline-desc {
+    font-size: 12.5px;
+    line-height: 19px;
+    font-weight: 500;
+    color: var(--rp-ink-deep);
+  }
+
+  .rp-detail-timeline-node-svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .rp-detail-handoff {
+    margin-top: 14px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    line-height: 19px;
+  }
+
+  /* Details read as a clean list instead of nested tiles inside the step card. */
+  .rp-detail-specs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .rp-detail-spec {
+    padding: 10px 2px;
+    gap: 4px;
+    border: 0;
+    border-bottom: 1px solid var(--rp-outline-subtle);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .rp-detail-spec:last-child {
+    border-bottom: 0;
+  }
+
+  .rp-detail-spec-val {
+    font-size: 13.5px;
+    line-height: 20px;
+  }
+
+  /* Improve small orange CTA label contrast without changing the brand palette. */
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-primary-pill,
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-copy-btn,
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-related .rp-section-cta-pill {
+    background-color: var(--rp-orange-dark);
+    border-color: var(--rp-orange-dark);
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-primary-pill:hover,
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-copy-btn:hover,
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-related .rp-section-cta-pill:hover {
+    background-color: var(--rp-orange-hover);
+    border-color: var(--rp-orange-hover);
+  }
+
+  .rp-detail-primary-pill,
+  .rp-detail-secondary-pill {
+    min-height: 44px;
+  }
+
+  .rp-detail-tag {
+    min-height: 40px;
+    padding: 8px 13px;
+  }
+
+  .rp-detail-related {
+    padding: 28px 0 24px;
+  }
+
+  .rp-detail-related .rp-section-head {
+    margin-bottom: 16px;
+  }
+
+  .rp-detail-related-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
