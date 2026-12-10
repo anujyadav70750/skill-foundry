@@ -63,7 +63,8 @@ html.sf-redesign-root {
   --sf-page-bg: #FFFFFF;
   --sf-page-heading: #171717;
 
-  scroll-behavior: smooth;
+  /* Keep browser refresh/scroll restoration instant; smooth scrolling is opt-in per interaction. */
+  scroll-behavior: auto;
   scroll-padding-top: 68px;
   overscroll-behavior-x: none;
   overscroll-behavior-y: auto;
