@@ -805,6 +805,7 @@ const schema = {
             aria-label="Choose a workflow step"
             role="tablist"
             data-workflow-step-nav
+            data-step-count={workflowSteps.length}
           >
               {workflowSteps.map((step, index) => (
                 <button
@@ -1025,7 +1026,6 @@ const schema = {
                                 <span class="rp-icon material-symbols-outlined" aria-hidden="true">
                                   download
                                 </span>
-                                <span>PDF</span>
                               </button>
                               <button
                                 type="button"
@@ -1033,9 +1033,6 @@ const schema = {
                                 data-copy-prompt
                                 aria-label="Copy prompt to clipboard"
                               >
-                                <span class="rp-icon material-symbols-outlined" aria-hidden="true">
-                                  content_copy
-                                </span>
                                 <span data-copy-label>Copy</span>
                               </button>
                             </div>
@@ -1848,13 +1845,18 @@ const schema = {
         processInstagram();
       }
 
-      if (stepNav && stepNav.scrollWidth > stepNav.clientWidth) {
-        const btn = stepButtons[index];
-        const targetLeft = btn.offsetLeft - (stepNav.clientWidth - btn.offsetWidth) / 2;
-        stepNav.scrollTo({
-          left: Math.max(0, targetLeft),
-          behavior: 'smooth',
-        });
+      // Keep a four-step moving window and stop at the final four capsules.
+      if (stepNav && stepButtons.length > 4) {
+        const visibleStepCount = Math.min(4, stepButtons.length);
+        const lastWindowStart = Math.max(0, stepButtons.length - visibleStepCount);
+        const firstVisibleIndex = Math.min(index, lastWindowStart);
+        const firstVisibleButton = stepButtons[firstVisibleIndex];
+        if (firstVisibleButton) {
+          const navRect = stepNav.getBoundingClientRect();
+          const buttonRect = firstVisibleButton.getBoundingClientRect();
+          const targetLeft = stepNav.scrollLeft + buttonRect.left - navRect.left;
+          stepNav.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
       }
       if (moveFocus) stepButtons[index].focus();
     };
@@ -2031,7 +2033,7 @@ const schema = {
       scratch.appendChild(fragment);
       scratch
         .querySelectorAll(
-          '[hidden], [aria-hidden="true"], [data-copy-ignore], script, style, .rp-icon, .material-symbols-outlined'
+          '[hidden], [aria-hidden="true"], [data-copy-ignore], [data-prompt-content], script, style, img, picture, svg, video, audio, iframe, canvas, object, embed, button, input, select, textarea, nav, .rp-icon, .material-symbols-outlined'
         )
         .forEach((el) => el.remove());
 
