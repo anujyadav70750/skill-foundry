@@ -626,3 +626,9 @@ html.sf-redesign-root body.sf-redesign-preview .rp-about-area-copy {
     font-size: 17px;
   }
 }
+
+/* DESKTOP TYPOGRAPHY PASS — supporting copy remains readable without zoom. */
+@media (min-width: 1024px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-page-lead { font-size: 17px; line-height: 27px; }
+  html.sf-redesign-root body.sf-redesign-preview .rp-page-copy { font-size: 16px; line-height: 26px; }
+}
