@@ -2133,9 +2133,25 @@ html.sf-redesign-root body.sf-redesign-preview .rp-testimonials-subtitle {
   white-space: nowrap;
 }
 
+.rp-testimonial-rating {
+  font-family: var(--rp-font-section);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--rp-on-charcoal);
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 @media (min-width: 768px) {
   .rp-testimonial-label {
     font-size: 12.5px;
+    line-height: 18px;
+  }
+
+  .rp-testimonial-rating {
+    font-size: 13px;
     line-height: 18px;
   }
 }
