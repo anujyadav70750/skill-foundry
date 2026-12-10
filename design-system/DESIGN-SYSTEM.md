@@ -134,3 +134,12 @@ If the source code and this rulebook disagree, do not silently assume one is cor
 - Prompt text inside designated prompt blocks is copy-button-only: disable manual text selection while preserving the existing Copy action and its clipboard behaviour.
 - Do not apply `user-select: none` to the entire page or general content containers.
 - Ensure decorative/app/tool icons remain non-selectable whether rendered as SVG or image assets.
+
+
+## 6. Text selection boundaries
+
+- Disable manual selection outside the main reading area, including shared navigation, back controls and footer UI.
+- Inside `main`, keep ordinary reading text selectable so visitors can select and copy it.
+- Explicitly exclude buttons, button-like controls, SVGs, images, videos, embedded media, canvases and prompt blocks from manual selection.
+- Prompt blocks remain copy-button-only; preserve their existing Copy action.
+- Do not disable selection on the whole page or on normal reading content.
