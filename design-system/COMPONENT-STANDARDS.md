@@ -155,15 +155,10 @@ Before adding or styling a component, answer:
 7. Does it work in every supported theme?
 8. Have any exact values that are not approved been clearly marked as pending?
 
-## 13. Text selection: content versus interface
+## 14. Text selection: reading content versus interface
 
 **Reading content:** normal paragraphs, headings, resource descriptions and instructional text remain selectable and copyable.
 
-**Interface and media:** navigation, footer controls/links, buttons, button-like controls, icons, images, videos and embeds are not manually selectable. This prevents drag-selection from highlighting unrelated UI while a visitor interacts with the page.
+**Interface and media:** the header, navigation, footer, buttons and their labels, button-like links, tabs, icons, images, videos and embeds are not manually selectable. App/tool tiles are treated as a single interface element, including their visible tool names.
 
-**Prompt blocks:** prompt text is not manually selectable; visitors use the visible Copy control. The existing copy handler must remain functional. Do not disable selection on the entire page or on ordinary explanatory text.
-
-
-## 14. Site-wide selection boundaries
-
-The page shell and shared navigation/footer are not manually selectable. Ordinary content inside `main` remains selectable. Controls, icons, image/video assets, embeds and prompt blocks are explicitly non-selectable. Prompt text must continue to be copied with its existing Copy control. This rule prevents drag-selection from including unrelated UI without disabling useful text copying.
+**Prompt blocks:** prompt text is copy-button-only. The existing Copy and download controls must continue to work. Do not make the entire page or every descendant of `main` selectable; exclude interface elements with targeted rules while preserving ordinary reading text.
