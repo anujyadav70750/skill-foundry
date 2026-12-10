@@ -1,3 +1,13 @@
+## 2026-12-10 — Site-wide text selection behaviour
+
+**Type:** Shared interaction refinement.
+
+**Implementation:** `src/styles/global.css`.
+
+**Behaviour:** navigation and footer UI, buttons and button-like controls, SVG/icons, images, videos, embeds and designated prompt text are excluded from manual text selection. Ordinary page text remains selectable and copyable. Prompt copying continues through its existing Copy control; no copy handlers or page content were changed.
+
+**Scope:** shared site-wide CSS, all viewport sizes. No layout, colours, typography, navigation dimensions, content or destinations changed.
+
 ## 2026-12-10 — Resource detail mobile spacing pass
 
 **Type:** Approved mobile-only visual spacing refinement.
