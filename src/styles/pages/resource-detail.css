@@ -1173,6 +1173,62 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-copy-btn {
   }
 }
 
+/* Compact mobile step media + prompt sizing, based on the archived workflow layout.
+   Keep the current visual system; restore the older square, contained media/prompt structure. */
+@media (max-width: 767px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-media-stage:not(.is-instagram) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-media-stage:not(.is-instagram) > .rp-detail-step-img,
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-media-stage:not(.is-instagram) > .rp-detail-step-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: contain;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-media-stage:not(.is-instagram) > .rp-detail-embed-box {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    margin: 0;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-box {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-height: 0;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-bar {
+    flex: 0 0 auto;
+    min-height: 46px;
+    padding: 6px 10px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-pre {
+    flex: 1 1 0;
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    overflow-y: auto;
+    padding: 14px 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+}
+
 /* Guide | Details Centered Quiet Segmented Switch (Rounded-Rect Switch Track — Distinct from CTA Buttons) */
 .rp-detail-disclosure {
   margin-top: 24px;
