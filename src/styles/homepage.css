@@ -286,7 +286,7 @@
   order: 1;
   position: relative;
   z-index: 20;
-  margin-top: -8px;
+  margin-top: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -294,7 +294,7 @@
 
 @media (min-width: 640px) {
   .rp-hero-center {
-    margin-top: -12px;
+    margin-top: 0;
   }
 }
 
@@ -302,13 +302,13 @@
   .rp-hero-center {
     grid-column: span 6 / span 6;
     order: 2;
-    margin-top: -28px;
+    margin-top: 0;
   }
 }
 
 @media (min-width: 1024px) {
   .rp-hero-center {
-    margin-top: -34px;
+    margin-top: 0;
   }
 }
 
