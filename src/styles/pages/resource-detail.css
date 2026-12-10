@@ -1924,3 +1924,49 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-author { font-size: 14.5px; line-height: 20px; }
   .rp-detail-date { font-size: 14px; line-height: 20px; }
 }
+
+
+/* DESKTOP RESOURCE PAGE PASS — retain the mobile design identity while improving
+   reading comfort on wide screens. Deliberately scoped to 1024px+ only. */
+@media (min-width: 1024px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-title {
+    font-size: 44px;
+    line-height: 54px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-description p,
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead {
+    font-size: 17px;
+    line-height: 28px;
+  }
+
+  .rp-detail-points li {
+    font-size: 16px;
+    line-height: 27px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-title {
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .rp-detail-tool-label {
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .rp-detail-prompt-pre {
+    font-size: 15px;
+    line-height: 25px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-timeline-desc {
+    font-size: 16px;
+    line-height: 25px;
+  }
+}
