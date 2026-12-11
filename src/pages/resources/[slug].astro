@@ -1466,7 +1466,8 @@ const schema = {
     // 0. Record resource traffic view to Cloudflare D1 (/api/resource-view)
     const resourceSlug = (detailRoot.dataset.resourceSlug || '').trim();
     if (resourceSlug) {
-      const storageKey = `sf:viewed:${resourceSlug}`;
+      // Version the key so failed events from the earlier implementation can retry.
+      const storageKey = `sf:viewed:v2:${resourceSlug}`;
       let alreadyRecorded = false;
       try {
         alreadyRecorded = window.sessionStorage.getItem(storageKey) === '1';
@@ -1474,17 +1475,29 @@ const schema = {
         alreadyRecorded = false;
       }
       if (!alreadyRecorded) {
-        try {
-          window.sessionStorage.setItem(storageKey, '1');
-        } catch {
-          // Ignore sessionStorage restrictions
-        }
+        // Mark the visit only after the Worker confirms the D1 write. A failed
+        // request must remain eligible for a retry on the next page visit.
         fetch('/api/resource-view', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ slug: resourceSlug }),
           keepalive: true,
-        }).catch(() => {});
+        })
+          .then((response) => {
+            if (!response.ok) throw new Error(`Resource view returned ${response.status}`);
+            try {
+              window.sessionStorage.setItem(storageKey, '1');
+            } catch {
+              // Ignore sessionStorage restrictions
+            }
+          })
+          .catch(() => {
+            try {
+              window.sessionStorage.removeItem(storageKey);
+            } catch {
+              // Ignore sessionStorage restrictions
+            }
+          });
       }
     }
 
