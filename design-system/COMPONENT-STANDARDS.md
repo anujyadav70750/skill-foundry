@@ -224,3 +224,8 @@ When specifically requested, the desktop hero quote mark may be scaled independe
 ## Hero description line breaks
 
 When the user supplies exact line breaks for the hero description, preserve those exact lines. Render each as a separate non-wrapping line at the desktop breakpoint; do not let automatic wrapping create extra lines or silently rearrange the copy.
+
+
+## Hero quote mark across responsive versions
+
+The hero quote symbol belongs directly above the description, not beside it. Align the visible glyph edge with the first word at phone, tablet and desktop breakpoints. Account for the SVG's internal side padding with a small negative left offset. Keep icon size responsive and do not alter the description's approved copy or typography.
