@@ -282,3 +282,12 @@ Use one shared responsive typography scale for these five homepage section headi
 - Keep the shared section-heading font family, 700 weight and -0.02em letter spacing.
 - Keep each section's existing foreground and orange-accent colour treatment for contrast; this rule standardises size and line height, not colour.
 - When a new homepage section heading is added, use this scale unless a different hierarchy is explicitly approved.
+
+
+## 17. Homepage FAQ accordion touch and hover states
+
+- Apply hover-only feedback to FAQ accordion cards and their plus/minus icon only when the primary pointer supports hover and is fine (mouse/trackpad): `@media (hover: hover) and (pointer: fine)`.
+- Do not use hover colour changes as a touch interaction state. Touch browsers may preserve a synthetic `:hover` after tapping, including after the user closes an answer.
+- The orange border and orange filled toggle icon indicate the actual open state only (`.rp-faq-item.is-open`). When the answer closes, both return to their normal closed appearance.
+- Preserve the orange `:focus-visible` outline for keyboard navigation. Do not remove visible keyboard focus to solve touch hover behaviour.
+- Keep accordion click/toggle logic, accessible state attributes, text, spacing, and animation unchanged.

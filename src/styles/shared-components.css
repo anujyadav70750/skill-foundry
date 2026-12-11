@@ -419,8 +419,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-blog-meta {
   }
 }
 
-.rp-faq-item:hover {
+/* Hover feedback belongs to mouse/trackpad pointers only.
+   Touch browsers can retain :hover after a tap and make closed questions look selected. */
+@media (hover: hover) and (pointer: fine) {
+  .rp-faq-item:hover {
   border-color: #D0D5DD;
+}
 }
 
 .rp-faq-item.is-open {
@@ -506,9 +510,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-trigger:focus-visible {
   }
 }
 
-.rp-faq-trigger:hover .rp-faq-toggle-icon {
+@media (hover: hover) and (pointer: fine) {
+  .rp-faq-trigger:hover .rp-faq-toggle-icon {
   background-color: #FFE2D9;
   color: var(--rp-orange);
+}
 }
 
 .rp-faq-item.is-open .rp-faq-toggle-icon {

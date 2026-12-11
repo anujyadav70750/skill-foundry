@@ -1,3 +1,16 @@
+## 2026-12-11 — Prevent sticky touch hover on FAQ questions
+
+**Type:** Touch interaction state correction for FAQ accordions.
+
+- Restricted FAQ card border and toggle-icon hover feedback to devices with a hover-capable fine pointer (mouse/trackpad).
+- Prevented touch-generated sticky hover from leaving a question or plus/minus icon visually highlighted after tapping or closing the answer.
+- Kept the orange open-state treatment tied to the actual `.is-open` state and preserved the keyboard `:focus-visible` outline.
+- Left accordion logic, accessibility attributes, content, spacing and animation unchanged. The shared FAQ accordion styling is used by the homepage and full FAQ page, so both now behave consistently on touchscreens.
+
+**Files:** `src/styles/shared-components.css`, `design-system/COMPONENT-STANDARDS.md`, and this changelog.
+
+**Verification:** Build and deployment pending.
+
 ## 2026-12-11 — Standardise homepage section heading sizes
 
 **Type:** Responsive typography consistency.
