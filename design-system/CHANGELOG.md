@@ -1,3 +1,18 @@
+## 2026-12-11 — Compact desktop homepage hero description
+
+**Type:** User-requested desktop hero alignment and proportion refinement.
+
+**Implementation:** `src/styles/homepage.css`, `design-system/DESKTOP-GUIDELINES.md`, and `design-system/COMPONENT-STANDARDS.md`.
+
+**Changes:**
+- Kept the left quote/description lowered beside the portrait (82px desktop vertical offset), away from the main heading.
+- Reduced the desktop quote mark from 28px to 20px so it is visually smaller than the description.
+- Narrowed the description width from 250px to 190px to create shorter, compact line wrapping like the reference.
+- Preserved the description wording, font family, size, line height, weight, color, portrait, CTA buttons and navigation.
+- Kept phone and tablet layouts unchanged.
+
+**Verification:** Source and design documentation committed to `main`; production deployment and final browser rendering still require confirmation.
+
 ## 2026-12-11 — Add three value points below the homepage email CTA
 
 **Type:** Approved responsive contact-section refinement.
