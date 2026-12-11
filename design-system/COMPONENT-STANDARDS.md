@@ -239,3 +239,8 @@ The decorative black curved pointer arrow aimed at the hero CTA buttons is remov
 ## Hero CTA capsule alignment
 
 The Explore/Guides CTA capsule must be horizontally centered relative to the hero portrait stage at every breakpoint. Apply only vertical transforms independently; avoid breakpoint-specific horizontal offsets unless explicitly requested.
+
+
+## Mobile hero description
+
+At phone widths (under 640px), the hero description uses exactly three centered lines rather than the desktop staircase alignment. Center the quote mark above the centered text block. Keep desktop/tablet line alignment unchanged.
