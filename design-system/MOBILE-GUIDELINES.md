@@ -172,3 +172,6 @@ Keep the hero limited to its existing content. Trust points belong below the ema
 - The mobile hero description must remain on the same page background; do not place it in a separate tinted card or rounded panel.
 - Use a thin neutral divider, inset from both page edges, between the portrait's semicircle baseline and the description.
 - The divider is a structural separator, not a brand-orange accent. Keep the description copy and quotation mark unchanged.
+
+
+- The mobile hero divider should extend slightly beyond the orange semicircle's width and remain clearly visible: use a crisp neutral grey 1.5px line, not a soft blur or orange accent. Keep it inset from the page edges.
