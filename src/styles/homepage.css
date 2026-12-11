@@ -175,6 +175,10 @@
   display: none;
 }
 
+.rp-hero-quote-mark-mobile {
+  display: none;
+}
+
 .rp-hero-quote-mark {
   display: block;
   width: 24px;
@@ -3224,6 +3228,15 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
 
   .rp-hero-quote-mark {
     display: none;
+  }
+
+  .rp-hero-quote-mark-mobile {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin: 0 3px 0 0;
+    vertical-align: -2px;
+    color: var(--rp-ink);
   }
 
   .rp-hero-quote {
