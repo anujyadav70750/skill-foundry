@@ -86,7 +86,7 @@ Do not repeat the same step number in multiple nearby places unless the repetiti
 
 ## Resource detail author/date byline
 
-At phone widths only, place the byline between the title and hero image as one compact horizontal row: 36px portrait, 15px semibold author name, existing blue verified badge, subtle vertical divider, then 12px muted calendar date. Keep it on one line without stretching the date to the far edge or splitting it into a second row. Desktop and tablet retain the existing single-row metadata layout. Do not add a card or extra section.
+At phone widths only, place the byline immediately below the hero image as one compact horizontal row. Align the 28px author portrait, 15px semibold author name and existing blue verified badge on the left; align the 12px muted date and calendar icon on the right. Do not add a separator, card or extra section. Desktop and tablet retain their existing metadata treatment.
 
 ## Resource Guide instruction points
 
