@@ -1,8 +1,8 @@
 ---
 const TRUST_SIGNALS: readonly string[] = [
-  'Step-by-Step Guides',
-  'Tested Workflows',
-  'Beginner-Friendly',
+  '4.9/5 Average Ratings',
+  '25+ Winning Awards',
+  'Certified Product Designer',
 ];
 
 const MARQUEE_ITEMS: readonly string[] = [
@@ -79,20 +79,9 @@ const repeats = [0, 1, 2];
         <div
           class={`rp-discuss-signal${idx === 1 ? ' is-end' : ''}${idx === 2 ? ' is-center' : ''}`}
         >
-          <svg
-            class="rp-discuss-check"
-            viewBox="0 0 16 16"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M3 8.2L6.3 11.5L13 4.5"
-              stroke="currentColor"
-              stroke-width="2.3"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
+          <span class="rp-discuss-check material-symbols-outlined" aria-hidden="true">
+            {idx === 0 ? 'check_circle' : idx === 1 ? 'verified' : 'workspace_premium'}
+          </span>
           <span class="rp-discuss-signal-text">{signal}</span>
         </div>
       ))}
