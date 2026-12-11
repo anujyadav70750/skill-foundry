@@ -84,6 +84,10 @@ Use a numbered progress/step pattern rather than ordinary CTA buttons. Clearly d
 
 Do not repeat the same step number in multiple nearby places unless the repetition has a clear instructional purpose.
 
+## Resource Guide instruction points
+
+Inside each resource workflow card's **Guide** tab, show the **HOW TO USE** instructions as a plain unordered list using the shared `.rp-detail-points` styling. Match the small charcoal dot markers, text styling and spacing used by **Before You Start**, **What’s Included** and **Tips for Better Results**. Do not add internal step numbers, phase labels, orange nodes or connector rails to these individual points. Preserve the resource's own wording and point order; the outer workflow tabs already communicate the sequence.
+
 ## 6. Identity, category and status labels
 
 **Use a badge or label when:** information identifies a role, author, category, status or attribute rather than asking the user to perform an action.
@@ -173,7 +177,7 @@ Before adding or styling a component, answer:
 
 ## 14. Text selection: reading content versus interface
 
-**Reading content:** normal paragraphs, headings and subheadings, the homepage `Welcome!` greeting text, step sub-points under timeline steps, resource descriptions and explanations, step-by-step instructional text, learner review quotes only (excluding writer name, DP/avatar, writer category/role, stars and rating), the three points under the email CTA, the moving category names, every FAQ question and open FAQ answer, and legal copy remain selectable and copyable. Do not wrap genuine reading headings or descriptions inside selectors that carry `user-select: none`.
+**Reading content:** normal paragraphs, headings and subheadings, the homepage `Welcome!` greeting text, resource Guide instructions (`.rp-detail-points li`), resource descriptions and explanations, step-by-step instructional text, learner review quotes only (excluding writer name, DP/avatar, writer category/role, stars and rating), the three points under the email CTA, the moving category names, every FAQ question and open FAQ answer, and legal copy remain selectable and copyable. Do not wrap genuine reading headings or descriptions inside selectors that carry `user-select: none`.
 
 **Interface and media:** everything above `Welcome!` on the homepage (the header and navigation bar, including mobile menu items), the footer and its contents, action buttons and their labels (with `.rp-faq-question` text inside `.rp-faq-trigger` explicitly allowed while `.rp-faq-toggle-icon` remains excluded), button-like links and action controls, tabs, filters, review author/rating metadata, icons, logos, decorative symbols, images, videos, thumbnails, embedded media and non-reading interface labels/metadata are not manually selectable. App/tool tiles are treated as complete interface components — neither their icons/logos nor their visible tool names may be selectable. Form inputs (`input`, `textarea`) remain selectable for user text entry.
 
