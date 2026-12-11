@@ -1,3 +1,11 @@
+## 2026-12-12 — Revert mobile author/date capsule styling
+
+**Type:** Reversal of the separate capsule treatment on resource detail pages.
+
+**Changes:** Restored the previous single-row mobile byline: author portrait, name and verified badge on the left; date and calendar icon on the right. Removed the capsule backgrounds, padding and rounded containers. Preserved the approved title → hero image → author/date row → description order. Desktop/tablet, page content, navigation and all other resource sections remain unchanged.
+
+---
+
 ## 2026-12-12 — Use separate tag-style author and date capsules on mobile
 
 **Type:** Approved mobile-only resource byline refinement.
