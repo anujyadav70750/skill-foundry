@@ -3301,7 +3301,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     position: relative;
     z-index: 20;
     /* Increase the portrait overlap slightly while keeping the headline readable. */
-    margin-top: -40px;
+    margin-top: -44px;
   }
 
   .rp-hero-top {
@@ -3379,9 +3379,20 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   }
 }
 
-/* Keep the established three-column desktop composition while allowing
-   the two proof items to share one wrapper in the markup. */
+/* Restore the original desktop/tablet three-column hero arrangement.
+   Only phone widths use the grouped proof-panel treatment above. */
 @media (min-width: 640px) {
+  .rp-hero-left {
+    display: contents;
+  }
+
+  .rp-hero-quote-wrap {
+    grid-column: 1 / span 3;
+    grid-row: 1;
+    align-self: center;
+    padding-bottom: 32px;
+  }
+
   .rp-hero-proof-panel {
     display: contents;
   }
@@ -3389,16 +3400,14 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   .rp-hero-proof-step {
     grid-column: 1 / span 3;
     grid-row: 2;
-    order: 2;
+    align-self: start;
     padding-bottom: 32px;
   }
 
-  .rp-hero-left {
-    grid-row: 1 / span 2;
-  }
-
   .rp-hero-center {
+    grid-column: 4 / span 6;
     grid-row: 1 / span 2;
+    order: 2;
   }
 
   .rp-hero-right {
