@@ -1,3 +1,15 @@
+## 2026-12-11 — Keep Explore Skills placeholder layers colour-stable
+
+**Type:** Carousel selected-state refinement for the three placeholder thumbnail layers.
+
+- Kept the back, middle and front placeholder layers on the same charcoal base at every carousel position.
+- Kept their white tint levels fixed at 20%, 45% and 70%; removed the orange centre-state background and centre-only tint overrides.
+- Preserved the outer category card's orange centre/selected treatment, title, divider, arrow, populated resource images, carousel animation, timing and navigation.
+
+**Files:** `src/styles/homepage.css`, `design-system/COMPONENT-STANDARDS.md`, and this changelog.
+
+**Verification:** Build and production deployment pending.
+
 ## 2026-12-11 — Increase desktop hero head-to-headline clearance
 
 **Type:** Desktop-only portrait position refinement.

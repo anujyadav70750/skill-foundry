@@ -955,7 +955,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-service-card-title {
 
 
 
-/* Reference-matched colour treatment for generated placeholder layers only. */
+/* Placeholder layers keep one fixed colour treatment in every carousel position. */
 .rp-service-layer-back[data-placeholder="true"],
 .rp-service-layer-mid[data-placeholder="true"],
 .rp-service-layer-front[data-placeholder="true"] {
@@ -987,24 +987,6 @@ html.sf-redesign-root body.sf-redesign-preview .rp-service-card-title {
 }
 
 .rp-service-layer-front[data-placeholder="true"]::after {
-  background-color: rgba(255, 255, 255, 0.70);
-}
-
-.rp-carousel-slot.is-center .rp-service-layer-back[data-placeholder="true"],
-.rp-carousel-slot.is-center .rp-service-layer-mid[data-placeholder="true"],
-.rp-carousel-slot.is-center .rp-service-layer-front[data-placeholder="true"] {
-  background-color: var(--rp-orange);
-}
-
-.rp-carousel-slot.is-center .rp-service-layer-back[data-placeholder="true"]::after {
-  background-color: rgba(255, 255, 255, 0.25);
-}
-
-.rp-carousel-slot.is-center .rp-service-layer-mid[data-placeholder="true"]::after {
-  background-color: rgba(255, 255, 255, 0.50);
-}
-
-.rp-carousel-slot.is-center .rp-service-layer-front[data-placeholder="true"]::after {
   background-color: rgba(255, 255, 255, 0.70);
 }
 
