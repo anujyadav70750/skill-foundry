@@ -1,3 +1,18 @@
+## 2026-12-11 — Move trust points from hero to email section
+
+**Type:** Content-placement correction and mobile layout refinement.
+
+**Implementation:** `src/components/redesign/RedesignHero.astro`, `src/components/redesign/RedesignDiscuss.astro`, `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- Removed the three mistakenly added benefit points from the homepage hero; the hero retains its existing description and information panel.
+- Updated the three points beneath the email form to the reference labels: 4.9/5 Average Ratings, 25+ Winning Awards, and Certified Product Designer.
+- Added the matching orange check_circle, verified, and workspace_premium icons.
+- On mobile, the first two points share a row and the third is centered beneath. Wider layouts retain a single row.
+- No navigation, email form action, hero copy, portrait or CTA destination changed.
+
+**Verification:** Changes committed to main. Rendered appearance and production deployment still require confirmation.
+
 ## 2026-12-11 — Add three compact benefit points to the mobile hero
 
 **Type:** Mobile-only content presentation refinement based on the approved portfolio reference.
