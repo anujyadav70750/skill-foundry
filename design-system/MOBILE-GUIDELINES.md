@@ -108,38 +108,21 @@ These values are mobile-only. Desktop, navigation, typography, card dimensions, 
 
 ## 9. Mobile homepage hero structure (phone widths up to 639px)
 
-The mobile homepage hero follows this reading sequence, based on the approved mobile reference structure while reusing Skill Foundry's existing content and elements:
-
+The mobile homepage hero follows this reading sequence:
 1. Existing greeting pill.
-2. Existing centered headline, with its wording unchanged.
+2. Existing centered headline.
 3. Existing centered hero visual.
 4. Existing primary and secondary CTA capsule overlapping the lower part of the visual.
-5. Existing practical-guides description in a shared, soft-surface information panel directly below the hero visual.
-6. Three compact benefit points beneath the description: Practical Skills, Hands-on Projects, and Reusable Workflows.
+5. Existing practical-guides description in its shared information panel.
 
-Implementation rules:
-- Apply this stacked order only at phone widths up to 639px.
-- Keep the existing tablet and desktop three-column hero composition unchanged.
-- Reuse existing Skill Foundry text, image, CTA labels, links, and proof highlights. Do not copy the reference portfolio's identity or content.
-- Keep the headline above the image; do not overlap the image with the headline on phone widths.
-- Keep the CTA capsule attached to the lower part of the visual and preserve both existing destinations.
-- Keep the description and all three benefit points inside one continuous rounded surface panel; do not create separate cards or divider lines.
-- Display each benefit as a small orange icon followed by a concise dark label. Use a two-column grid for the first two points and center the third point beneath them.
-- Keep the benefit row compact and readable on narrow phones; allow labels to wrap naturally rather than overflow.
-- Preserve the current theme tokens, type roles, and existing headline, description, portrait and CTA content/functionality.
-- Do not change the navigation bar or any other homepage section as part of this hero treatment.
+Keep the hero limited to its existing content. Trust points belong below the email form in the Project Discussion section, not in the hero. Preserve headline, description, portrait, CTA labels/destinations and navigation.
 
 
+## 10. Mobile hero portrait refinement
 
-## 10. Mobile homepage hero — approved visual refinements
-
-After reviewing the first mobile implementation, apply these refinements within the same phone-width scope (up to 639px):
-
-- Restore a small, intentional overlap between the portrait crown and the lower headline line. The headline remains behind the portrait, as in the existing desktop composition; only a small part of the text should be covered.
-- Keep the existing hero description wording, but use the darker primary ink token for stronger contrast.
-- Keep the practical-guides description and three benefit points in one shared rounded information panel. The benefits use small orange icons with dark labels; no separate cards or divider lines.
-- Do not change the headline wording, hero image, CTA labels/destinations, proof wording, navigation, or other homepage sections.
-- Preserve the desktop composition and verify it after the mobile-only refinement.
+- Keep the approved small portrait overlap at phone widths only, with the portrait layered above a small part of the second headline line.
+- Keep the description legible using the darker primary ink token.
+- Preserve the existing desktop/tablet composition and all unrelated homepage sections.
 
 
 ## 11. Mobile headline/portrait overlay correction
@@ -175,11 +158,11 @@ After reviewing the first mobile implementation, apply these refinements within 
 - Mobile proof-panel grouping and mobile portrait positioning must not change tablet or desktop placement.
 
 
-## 17. Mobile hero benefit points
+## 17. Email-section trust points
 
-- Beneath the practical-guides description, show three concise benefits: Practical Skills, Hands-on Projects, and Reusable Workflows.
-- Pair each label with a relevant orange Material Symbol icon: lightbulb, handyman, and account_tree respectively.
-- Keep the description and benefits together in the same continuous rounded information panel directly below the hero visual.
-- Use a compact two-column arrangement for the first two points and center the third point on the next row. Allow natural wrapping on narrow phones.
-- Do not add individual benefit cards, separators or extra decorative backgrounds.
-- Keep this benefit row hidden at tablet and desktop widths so the established three-column hero composition remains unchanged.
+- Place three trust points directly below the email form in the Project Discussion section, never in the homepage hero.
+- Use the exact labels: “4.9/5 Average Ratings”, “25+ Winning Awards”, and “Certified Product Designer”.
+- Pair them with orange Material Symbols: check_circle, verified, and workspace_premium respectively.
+- On phones, arrange the first two points on one row (left and right aligned) and center the third point on a second row.
+- At wider widths, retain a single horizontal row.
+- Keep the points compact and readable without separate cards or divider lines.
