@@ -1,3 +1,16 @@
+## 2026-12-11 — Restore mobile headline and correct overlap using portrait position
+
+**Correction:** The previous attempt moved the “Digital Skills” line horizontally. That was not the right approach and is removed.
+
+- Restored the entire mobile headline to its original centered position. No headline text, wording, line breaks, font size or line height has been changed.
+- Reduced the mobile portrait stage's negative top margin from -44px to -32px, moving the portrait down by 12px so its hair no longer covers the headline.
+- Kept the portrait and headline close, with only a small clearance. The portrait asset, image size, CTA capsule and other content remain unchanged.
+- Tablet and desktop are untouched.
+
+**Files:** `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and this changelog.
+
+**Verification:** Committed to main; deployment must complete before calling this live.
+
 ## 2026-12-11 — Shift only the mobile lower headline line
 
 - Replaced the ineffective whole-headline 8px offset with a 22px rightward shift on only the second line, “Digital Skills”.

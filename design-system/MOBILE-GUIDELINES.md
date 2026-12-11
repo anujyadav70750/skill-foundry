@@ -245,6 +245,7 @@ The homepage hero supporting statement is platform description copy, not a testi
 
 
 ## Mobile headline and portrait overlap
-- On phone widths only, keep the first headline line centered and shift only the second line (the `.rp-nowrap` span containing “Digital Skills”) 22px to the right to reduce overlap with the portrait's hair.
-- Keep the overall headline centered, portrait position and image size unchanged. Do not add vertical distance between the headline and portrait. Preserve headline wording, font size, line height and vertical overlap.
-- Do not apply this offset to tablet or desktop.
+- Preserve the complete headline exactly: same wording, line breaks, centering, font size and line height. Do not shift either headline line horizontally.
+- When the portrait hair obscures the lower headline line, correct the overlap by adjusting the portrait stage vertically, not by moving or rewriting the text.
+- Keep the image and headline visually close, with a small clear gap rather than hair covering any letters.
+- This rule applies only to phone widths; tablet and desktop remain unchanged.
