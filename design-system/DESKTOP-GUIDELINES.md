@@ -96,3 +96,9 @@ Review at representative laptop, standard desktop and wide desktop widths. Confi
 - Use the exact approved paired curly-quote SVG silhouette used by the mobile design; do not substitute font glyphs or Material Symbols.
 - The hero description uses a 28px dark symbol above the supporting copy.
 - Testimonial cards use the same symbol rotated 180 degrees at the footer's far edge, 48px square and white at 15% opacity.
+
+
+## Email CTA supporting points
+
+- Show the three supporting points in one evenly spaced horizontal row below the email form, centered within the form width.
+- Use compact orange icons and muted labels; avoid decorative cards, borders or unsupported trust claims.
