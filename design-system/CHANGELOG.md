@@ -1,3 +1,11 @@
+## 2026-12-11 — Center hero CTA capsule on desktop
+
+**Finding:** Mobile/tablet base positioning already used `left: 50%` and `translateX(-50%)`. Desktop added an extra 30px left shift, which made the CTA capsule visibly off-center after the decorative arrow was removed.
+
+**Fix:** Removed the extra horizontal 30px offset at 900px and wider. Kept the existing -28px vertical lift. The CTA capsule is now centered on the hero stage in desktop, while mobile and tablet retain their already-centered positioning.
+
+**Preserved:** Button labels, sizes, spacing, capsule styling, portrait and all other hero elements.
+
 ## 2026-12-11 — Remove black pointer arrow from hero CTA
 
 **Change:** Removed the decorative curved black arrow pointing toward the Explore/Guides button capsule from the hero component and deleted its responsive CSS rules.
