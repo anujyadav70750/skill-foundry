@@ -188,7 +188,7 @@ Before adding or styling a component, answer:
 
 ## Email CTA supporting points
 
-The contact section may show three selectable value statements immediately below its email form: “Beginner-friendly guides”, “Step-by-step workflows” and “Prompts, tools and resources”. Use semantically matched icons, orange icon colour and muted label colour. Phone layout is two items above and the third centered below; tablet/desktop layout is a single horizontal row. These are descriptive service statements, not quantified testimonials or credentials. Do not alter form validation, query parameters or navigation.
+The contact section uses these three selectable value statements immediately below its email form: “Made for beginners”, “Tested workflows” and “Practical digital skills”. Pair each label with the exact orange checkmark SVG from the approved Jenny portfolio reference (16×16px, `viewBox="0 0 16 16"`, `fill="currentColor"`, path `M1.2 8.2L5.8 10.4L14.6 2.4L6.0 13.6L1.2 8.2Z`). Use muted semibold labels. The signal group shares the form's 640px maximum width. Phone layout aligns the first point left, the second right, and centers the third below; tablet/desktop layout is one evenly distributed horizontal row. These are descriptive service statements, not quantified testimonials or credentials. Do not alter form validation, query parameters or navigation.
 
 
 ## Homepage hero supporting quote

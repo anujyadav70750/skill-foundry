@@ -2420,8 +2420,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss-heading {
 .rp-discuss-signals {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 10px;
-  max-width: 520px;
+  column-gap: 8px;
+  row-gap: 10px;
+  width: 100%;
+  max-width: 640px;
   margin: 18px auto 0;
   padding: 0;
   list-style: none;
@@ -2430,15 +2432,24 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss-heading {
 .rp-discuss-signal {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 6px;
   min-width: 0;
   color: var(--rp-ink-muted);
   font-family: var(--rp-font-section);
-  font-size: 11px;
+  font-size: 11.5px;
   line-height: 16px;
   font-weight: 600;
   text-align: left;
+  white-space: nowrap;
+}
+
+.rp-discuss-signal:first-child {
+  justify-self: start;
+}
+
+.rp-discuss-signal:nth-child(2) {
+  justify-self: end;
 }
 
 .rp-discuss-signal:last-child {
@@ -2447,35 +2458,32 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss-heading {
 }
 
 .rp-discuss-signal-icon {
-  width: 17px;
-  height: 17px;
-  flex: 0 0 17px;
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
   color: var(--rp-orange);
 }
 
 @media (min-width: 640px) {
   .rp-discuss-signals {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: 640px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 12px;
     margin-top: 20px;
   }
 
   .rp-discuss-signal {
     font-size: 12px;
-    line-height: 18px;
-    gap: 7px;
+    line-height: 16px;
   }
 
+  .rp-discuss-signal:first-child,
+  .rp-discuss-signal:nth-child(2),
   .rp-discuss-signal:last-child {
     grid-column: auto;
     justify-self: auto;
-  }
-
-  .rp-discuss-signal-icon {
-    width: 18px;
-    height: 18px;
-    flex-basis: 18px;
   }
 }
 
@@ -2487,13 +2495,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss-heading {
 
   .rp-discuss-signal {
     font-size: 13px;
-    line-height: 20px;
-  }
-
-  .rp-discuss-signal-icon {
-    width: 20px;
-    height: 20px;
-    flex-basis: 20px;
+    line-height: 18px;
   }
 }
 

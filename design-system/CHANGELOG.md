@@ -1,3 +1,18 @@
+## 2026-12-11 — Refine homepage email CTA supporting points across screen sizes
+
+**Type:** Approved copy and responsive visual refinement of the three points beneath the homepage email form.
+
+**Changes:**
+- Replaced the previous labels with the approved concise wording: “Made for beginners”, “Tested workflows” and “Practical digital skills”.
+- Replaced the three unrelated line icons with the exact orange 16×16px checkmark SVG from the approved Jenny portfolio reference.
+- Phone layout keeps the first point left-aligned, the second right-aligned, and the third centered on a second row. Tablet and desktop use one evenly distributed horizontal row.
+- Matched the points container to the email form's 640px maximum width. Labels remain selectable and use the theme's muted text and orange accent tokens, so both light and dark themes retain the same semantic colours.
+- Preserved the email form, validation, destination, heading, navigation, and following marquee.
+
+**Files:** `src/components/redesign/RedesignDiscuss.astro`, `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, `design-system/COMPONENT-STANDARDS.md`, and this changelog.
+
+**Verification:** Source committed to `main`; rendered viewport checks and Cloudflare deployment must succeed before calling the change live.
+
 ## 2026-12-11 — Match tablet and desktop hero text-to-portrait gap
 
 **Type:** Gap-only responsive correction, matching the 12px portrait clearance already applied on mobile.

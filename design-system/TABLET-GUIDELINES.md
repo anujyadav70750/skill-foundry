@@ -58,8 +58,10 @@ Test portrait and landscape at representative widths around every approved break
 
 ## Email CTA supporting points
 
-- Show the three supporting points in one evenly spaced horizontal row below the email form, with a small orange semantic icon beside each label.
-- Keep labels legible and aligned; preserve the existing form and all contact-section behaviour.
+- Show “Made for beginners”, “Tested workflows” and “Practical digital skills” in one evenly spaced horizontal row below the email form.
+- Use the exact orange 16×16px checkmark SVG from the approved reference, with muted semibold labels (12px/16px from 640px to 767px; 13px/18px from 768px upward).
+- Keep the group within the same 640px maximum width as the email form and distribute the three points evenly without wrapping.
+- Preserve the email form, its validation and destination, heading, navigation and following marquee.
 
 
 ## Hero quote mark alignment

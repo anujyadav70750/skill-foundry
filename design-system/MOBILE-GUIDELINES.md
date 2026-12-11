@@ -187,9 +187,10 @@ Keep the hero limited to its existing content. Trust points belong below the ema
 
 ## Email CTA supporting points
 
-- Place three concise Skill Foundry value points directly below the email form, inside the same contact section.
-- On phone widths, use a balanced two-column first row and center the third point beneath it. Keep icons compact and orange; labels use the muted text token.
-- Keep each point readable and selectable. Do not add ratings, awards, certifications or other unsupported claims.
+- Use these exact three short labels below the email form: “Made for beginners”, “Tested workflows” and “Practical digital skills”.
+- Use the exact orange checkmark SVG from the approved Jenny portfolio reference: `viewBox="0 0 16 16"`, `fill="currentColor"`, path `M1.2 8.2L5.8 10.4L14.6 2.4L6.0 13.6L1.2 8.2Z`. Keep it 16×16px at every breakpoint.
+- On phone widths, align the first point to the left edge, the second to the right edge, and center the third point on a second row. Keep the group within the same 640px maximum width as the email form.
+- Keep labels at 11.5px/16px, semibold, using the muted text token. Keep all three points selectable. Do not add ratings, awards, certifications or other unsupported claims.
 - Preserve the email form, its validation and destination, heading, navigation and following marquee.
 
 
