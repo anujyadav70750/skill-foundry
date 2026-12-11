@@ -167,7 +167,6 @@ export const EXCLUDED_SELECTION_SELECTOR = [
   '.rp-hero-accent-row',
   '.rp-hero-right-rule',
   '.rp-experience-axis',
-  '.rp-detail-timeline-axis',
   '.rp-service-arrow-btn',
   '.rp-portfolio-arrow-btn',
   '.rp-blog-arrow-btn',
