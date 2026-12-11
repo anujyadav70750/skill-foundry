@@ -879,6 +879,16 @@ html.sf-redesign-root body.sf-redesign-preview .rp-service-card-title {
   }
 }
 
+/* Subtle divider above Explore Skills cards that contain placeholder layers. */
+.rp-service-stack-wrap:has([data-placeholder="true"])::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin: 0 0 12px;
+  background-color: rgba(0, 0, 0, 0.18);
+}
+
 .rp-service-stack-wrap {
   flex: 1;
   display: flex;
