@@ -86,7 +86,7 @@ Do not repeat the same step number in multiple nearby places unless the repetiti
 
 ## Resource detail author/date byline
 
-At phone widths only, the resource detail byline sits between the title and hero image. Keep the existing author portrait and verified badge. Use a compact stacked author/date treatment: portrait on the left; author name and blue verified badge on the first line; muted calendar date below the name. Desktop and tablet keep their current byline position and layout. Do not add a card or extra section.
+At phone widths only, place the byline between the title and hero image. Use one grid block: 44px portrait in the left column spanning two rows; 16px author name and existing blue verified badge in the top-right row; 13px muted calendar date below the name in the same right column. Avoid negative margins and separate competing grid columns for the date. Desktop and tablet retain the existing single-row metadata layout. Do not add a card or extra section.
 
 ## Resource Guide instruction points
 
