@@ -138,3 +138,11 @@ After reviewing the first mobile implementation, apply these refinements within 
 - Place the existing Step-by-Step / Beginner Guides and Tested / Workflows content inside one shared rounded proof panel, with the two content groups side by side and a subtle divider between them.
 - Do not change the headline wording, hero image, CTA labels/destinations, proof wording, navigation, or other homepage sections.
 - Preserve the desktop composition and verify it after the mobile-only refinement.
+
+
+## 11. Mobile headline/portrait overlay correction
+
+- On phone widths, raise the existing portrait further into the headline area so the visible hair/head overlaps and covers part of the second headline line.
+- Keep the headline behind the portrait through explicit stacking order.
+- Preserve the headline copy, portrait asset, CTAs, proof panel, navigation and all non-mobile layouts.
+- Review the actual rendered result to ensure only a small, intentional portion of the second line is covered and the text remains understandable.
