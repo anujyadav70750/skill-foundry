@@ -2331,15 +2331,19 @@ html.sf-redesign-root body.sf-redesign-preview .rp-testimonial-role {
 }
 
 .rp-testimonial-quote-icon {
-  font-size: 24px;
-  color: rgba(208, 213, 221, 0.4);
+  display: block;
+  width: 44px;
+  height: 44px;
+  color: rgba(255, 255, 255, 0.15);
+  transform: rotate(180deg);
   user-select: none;
-  flex-shrink: 0;
+  flex: 0 0 auto;
 }
 
 @media (min-width: 768px) {
   .rp-testimonial-quote-icon {
-    font-size: 36px;
+    width: 48px;
+    height: 48px;
   }
 }
 
@@ -3156,11 +3160,15 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     width: 100%;
     padding: 0;
     border: 0;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 8px;
   }
 
   .rp-hero-quote-mark {
-    font-size: 22px;
-    margin-bottom: 0;
+    width: 24px;
+    height: 24px;
+    margin: 0;
   }
 
   .rp-hero-quote {
