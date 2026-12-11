@@ -3404,17 +3404,6 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     padding-bottom: 32px;
   }
 
-  .rp-hero-proof-panel {
-    display: contents;
-  }
-
-  .rp-hero-proof-step {
-    grid-column: 1 / span 3;
-    grid-row: 2;
-    align-self: start;
-    padding-bottom: 32px;
-  }
-
   .rp-hero-center {
     grid-column: 4 / span 6;
     grid-row: 1 / span 2;
