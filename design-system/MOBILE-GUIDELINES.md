@@ -105,3 +105,25 @@ The following values were approved for the Resource detail page at phone widths 
 The already-approved resource header spacing remains separate: hero-to-author row 6px and author row-to-description 6px.
 
 These values are mobile-only. Desktop, navigation, typography, card dimensions, touch targets, content and interactions are unchanged by this spacing pass.
+
+## 9. Mobile homepage hero structure (phone widths up to 639px)
+
+The mobile homepage hero follows this reading sequence, based on the approved mobile reference structure while reusing Skill Foundry's existing content and elements:
+
+1. Existing greeting pill.
+2. Existing centered headline, with its wording unchanged.
+3. Existing centered hero visual.
+4. Existing primary and secondary CTA capsule overlapping the lower part of the visual.
+5. Existing quote/proof text below the visual.
+6. Existing two proof highlights presented side by side in compact, equal-weight surface panels.
+
+Implementation rules:
+- Apply this stacked order only at phone widths up to 639px.
+- Keep the existing tablet and desktop three-column hero composition unchanged.
+- Reuse existing Skill Foundry text, image, CTA labels, links, and proof highlights. Do not copy the reference portfolio's identity or content.
+- Keep the headline above the image; do not overlap the image with the headline on phone widths.
+- Keep the CTA capsule attached to the lower part of the visual and preserve both existing destinations.
+- Place the quote across the full proof-strip width, then show the two existing proof highlights side by side.
+- Preserve the current theme tokens, type roles, and all existing content/functionality.
+- Do not change the navigation bar or any other homepage section as part of this hero treatment.
+
