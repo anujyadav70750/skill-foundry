@@ -1,3 +1,9 @@
+## 2026-12-11 — Match mobile hero description to desktop
+
+**Change:** Mobile now uses the same description text and the same three line breaks as desktop. Removed the separate mobile copy so the wording cannot drift between versions.
+
+**Preserved:** Mobile quotation mark remains hidden; the centered 72px neutral divider remains in normal layout flow. Navigation, hero headline, portrait, buttons, desktop/tablet layout, and other sections are unchanged.
+
 ## 2026-12-11 — Correct mobile homepage hero supporting copy and divider
 
 **Correction:** Restored the original approved mobile description wording across two centered lines. Kept the quotation mark hidden on mobile. Moved the short neutral divider into normal flex layout flow so it sits in its own space above the copy rather than overlapping adjacent content. Adjusted the mobile text width and type size responsively to keep the original two-line copy intact without horizontal page overflow.
