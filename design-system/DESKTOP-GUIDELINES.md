@@ -120,3 +120,12 @@ Review at representative laptop, standard desktop and wide desktop widths. Confi
 - Keep the quote mark visually prominent and larger than the body text (28px desktop).
 - Preserve the approved body font, size, line height, weight and color. Do not shrink the quote icon or body copy to force the line shape.
 - Keep this treatment scoped to desktop widths (900px and wider); phone layout remains unchanged.
+
+
+## Desktop hero quote spacing and four-line copy
+
+- The left hero description uses four manually controlled lines, preserving the descending stair-step right edge.
+- Keep a small, clear vertical gap between the quote mark and the description (8px).
+- The quote mark remains 28px. The desktop description is 15px with 22px line height.
+- Keep the description beside the portrait at its approved 82px lower offset.
+- Keep these refinements scoped to desktop widths (900px and wider); do not change phone/tablet styles.
