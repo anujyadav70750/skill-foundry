@@ -64,3 +64,9 @@ Review at representative laptop, standard desktop and wide desktop widths. Confi
 - Global text-selection and copy boundaries hold across desktop viewports (`Ctrl+A` / `Cmd+A` and pointer drag): ordinary reading text is selectable and copyable, while header/navigation/footer, buttons, action links, tabs, filters, icons, media, metadata, complete app/tool tiles and copy-button-only prompt blocks remain excluded.
 
 **PENDING APPROVAL:** exact desktop test widths and breakpoint matrix.
+
+## 8. Homepage hero portrait and section connection
+
+- At desktop-width viewports (900px and wider), the hero portrait may grow beyond its normal center-column width by a controlled amount, while staying centered and preserving the source image's aspect ratio.
+- The hero's bottom padding must be zero when the portrait is intended to meet the next section. The image frame's bottom edge should align directly with the top edge of the following section; do not leave a white spacer or overlap the next section.
+- Keep this desktop treatment out of phone layouts and verify it at both desktop-mode mobile browser widths and standard desktop widths.
