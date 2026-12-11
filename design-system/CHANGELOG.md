@@ -1,3 +1,17 @@
+## 2026-12-11 — Refine mobile hero overlap, description contrast and proof panel
+
+**Type:** Follow-up mobile-only visual refinement based on screenshot review.
+
+**Implementation:** `src/components/redesign/RedesignHero.astro`, `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- Restored a small portrait-over-headline overlap on phone widths, matching the established desktop layering without changing the headline text.
+- Darkened the existing practical-guides description using the primary ink theme token.
+- Combined the existing Step-by-Step and Tested Workflows groups into one shared mobile panel with a subtle internal divider.
+- Preserved existing image, copy, CTA destinations, navigation and unrelated sections. Desktop/tablet presentation is explicitly retained through responsive grid placement.
+
+**Verification status:** Source changes committed. Rendered mobile and desktop visual verification and production deployment remain to be confirmed.
+
 ## 2026-12-11 — Reorder mobile homepage hero to match approved reference structure
 
 **Type:** Mobile-only hero layout refinement using existing Skill Foundry elements.
