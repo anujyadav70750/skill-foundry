@@ -82,3 +82,5 @@ Review at representative laptop, standard desktop and wide desktop widths. Confi
 - When the desktop hero CTA capsule appears too high on the portrait backdrop, move the entire `.rp-hero-cta-anchor` group together. Preserve the capsule-to-pointer-arrow relationship; do not reposition the white capsule and arrow independently.
 
 - If the desktop hero CTA capsule and pointer arrow sit too low, move the complete `.rp-hero-cta-anchor` group upward together. Preserve the capsule-to-pointer-arrow relationship; do not reposition the white capsule and arrow independently.
+
+- The latest desktop hero CTA placement uses a 20px upward offset for the complete capsule-and-arrow group. Keep the arrow attached to the capsule as one visual unit.
