@@ -2,6 +2,14 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
 import path from 'node:path';
+import {
+  TRENDING_SLUG_RE,
+  TRENDING_WINDOW_DAYS,
+  clampTrendingLimit,
+  formatUtcDate,
+  getTrendingDateWindows,
+  rankTrendingEntries,
+} from './src/lib/trending-ranking.js';
 
 function fixDynamicRouteFilenames() {
   return {
@@ -126,6 +134,7 @@ export class ErrorOverlay extends HTMLElement {}
 `;
 
         const devResourceViews = new Map();
+        const devDailyViews = new Map();
 
         server.middlewares.use(async (req, res, next) => {
           const url = req.url || '/';
@@ -170,6 +179,71 @@ export class ErrorOverlay extends HTMLElement {}
             return;
           }
 
+          if (url.startsWith('/api/trending-resources') && req.method === 'GET') {
+            const parsedUrl = new URL(url, 'http://localhost:3000');
+            const limit = clampTrendingLimit(parsedUrl.searchParams.get('limit'));
+            const now = new Date();
+            const period = getTrendingDateWindows(now, TRENDING_WINDOW_DAYS);
+            const merged = new Map();
+
+            try {
+              const upstream = await fetch(
+                `https://hub.skillfoundry-web.workers.dev/api/trending-resources?limit=${limit}`,
+                { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(4000) }
+              );
+              if (upstream.ok) {
+                const data = await upstream.json();
+                if (Array.isArray(data?.items)) {
+                  for (const item of data.items) {
+                    const slug = String(item?.slug || '').trim();
+                    if (!TRENDING_SLUG_RE.test(slug)) continue;
+                    merged.set(slug, {
+                      slug,
+                      recentViews: Math.max(0, Math.floor(Number(item?.recentViews) || 0)),
+                      previousViews: Math.max(0, Math.floor(Number(item?.previousViews) || 0)),
+                    });
+                  }
+                }
+              }
+            } catch {
+              // Use local dev daily counts if upstream is not yet deployed or offline
+            }
+
+            for (const [slug, dateMap] of devDailyViews.entries()) {
+              let entry = merged.get(slug);
+              if (!entry) {
+                entry = { slug, recentViews: 0, previousViews: 0 };
+                merged.set(slug, entry);
+              }
+              for (const [viewDate, count] of dateMap.entries()) {
+                if (viewDate >= period.recentStart && viewDate <= period.recentEnd) {
+                  entry.recentViews += count;
+                } else if (viewDate >= period.previousStart && viewDate <= period.previousEnd) {
+                  entry.previousViews += count;
+                }
+              }
+            }
+
+            const items = rankTrendingEntries(Array.from(merged.values()), limit);
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.setHeader('Cache-Control', 'no-store');
+            res.end(
+              JSON.stringify({
+                items,
+                windowDays: period.windowDays,
+                period: {
+                  recentStart: period.recentStart,
+                  recentEnd: period.recentEnd,
+                  previousStart: period.previousStart,
+                  previousEnd: period.previousEnd,
+                },
+                generatedAt: now.toISOString(),
+              })
+            );
+            return;
+          }
+
           if (url === '/api/resource-view' && req.method === 'POST') {
             const bodyChunks = [];
             for await (const chunk of req) {
@@ -182,8 +256,15 @@ export class ErrorOverlay extends HTMLElement {}
             } catch {
               slug = '';
             }
-            if (slug) {
+            if (slug && TRENDING_SLUG_RE.test(slug) && slug.length <= 180) {
               devResourceViews.set(slug, (devResourceViews.get(slug) || 0) + 1);
+              const today = formatUtcDate(new Date());
+              let slugDates = devDailyViews.get(slug);
+              if (!slugDates) {
+                slugDates = new Map();
+                devDailyViews.set(slug, slugDates);
+              }
+              slugDates.set(today, (slugDates.get(today) || 0) + 1);
               fetch('https://hub.skillfoundry-web.workers.dev/api/resource-view', {
                 method: 'POST',
                 headers: {

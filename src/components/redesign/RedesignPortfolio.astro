@@ -1,194 +1,112 @@
 ---
-import { getRedesignFeaturedResources } from '../../lib/redesign-data';
-import { wrapIndex } from '../../lib/redesign-carousel';
+import { getRedesignTrendingCatalog } from '../../lib/redesign-data';
 
-const featuredResources = await getRedesignFeaturedResources();
-const initialSlot = 0;
-const slotOffsets = [-3, -2, -1, 0, 1, 2, 3];
-const activeResource = featuredResources[0];
-const captionPayload = featuredResources.map((item) => ({
-  href: item.href,
-  title: item.title,
-  description: item.description,
-  tags: item.tags,
-}));
+const publishedCatalog = await getRedesignTrendingCatalog();
+const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003c');
 ---
 
-{featuredResources.length > 0 && activeResource && (
-  <section id="portfolio" class="rp-portfolio">
-    <div
-      class="rp-carousel-root"
-      data-rp-portfolio-carousel
-      data-rp-count={featuredResources.length}
-      data-rp-portfolio-items={JSON.stringify(captionPayload)}
-    >
-      <div class="rp-section-head">
-        <h2 class="rp-portfolio-heading">
-          Featured
-          <br />
-          <span class="rp-accent-text">Resources</span>
-        </h2>
-        <a href="/resources/" class="rp-section-cta-pill">
-          <span>See All</span>
-          <span class="rp-icon material-symbols-outlined" aria-hidden="true">
-            north_east
-          </span>
-        </a>
-      </div>
+<section id="trending" class="rp-portfolio" data-rp-trending-section>
+  <div class="rp-carousel-root" data-rp-portfolio-carousel>
+    <div class="rp-section-head">
+      <h2 class="rp-portfolio-heading">
+        Trending
+        <br />
+        <span class="rp-accent-text">Resources</span>
+      </h2>
+      <a href="/resources/" class="rp-section-cta-pill">
+        <span>See All</span>
+        <span class="rp-icon material-symbols-outlined" aria-hidden="true">
+          north_east
+        </span>
+      </a>
+    </div>
 
-      <div class="rp-carousel-stage">
-        <div
-          class="rp-carousel-viewport rp-portfolio-viewport"
-          data-rp-carousel-viewport
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Featured Resources Carousel"
-          tabindex="0"
-        >
-          <div class="rp-carousel-track" data-rp-carousel-track>
-            {slotOffsets.map((slotDelta) => {
-              const vSlot = initialSlot + slotDelta;
-              const itemIndex = wrapIndex(vSlot, featuredResources.length);
-              const item = featuredResources[itemIndex];
-              const isCenter = vSlot === initialSlot;
+    <div class="rp-portfolio-status" data-rp-trending-status role="status" aria-live="polite">
+      <p class="rp-portfolio-status-title" data-rp-trending-status-title>
+        Checking Recent Activity
+      </p>
+      <p class="rp-portfolio-status-desc" data-rp-trending-status-desc>
+        Loading resources with the strongest activity over the last 7 days.
+      </p>
+    </div>
 
-              return (
-                <div
-                  class={`rp-carousel-slot${isCenter ? ' is-center' : ''}`}
-                  data-vslot={vSlot}
-                  data-item-index={itemIndex}
-                  data-is-center={isCenter ? 'true' : 'false'}
-                >
-                  <a
-                    href={item.href}
-                    data-rp-focus-on-click
-                    draggable="false"
-                    aria-label={`Open resource: ${item.title}`}
-                    class="rp-portfolio-card"
-                  >
-                    <div class="rp-service-card-cutout rp-portfolio-card-frame">
-                      <div class="rp-img-wrap" data-rp-img-wrap>
-                        <img
-                          src={item.thumbnail}
-                          alt={item.alt}
-                          loading={isCenter ? 'eager' : 'lazy'}
-                          decoding="async"
-                          draggable="false"
-                          referrerpolicy="no-referrer"
-                          data-rp-img
-                          class="rp-img rp-portfolio-img"
-                        />
-                        <span class="rp-img-fallback rp-img-fallback-light" aria-hidden="true">
-                          <span class="rp-icon material-symbols-outlined">image</span>
-                        </span>
-                      </div>
-                    </div>
-
-                    <span class="rp-portfolio-arrow-btn" aria-hidden="true">
-                      <span class="rp-icon material-symbols-outlined">north_east</span>
-                    </span>
-                  </a>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      <div class="rp-carousel-blueprints" hidden aria-hidden="true">
-        {featuredResources.map((item, idx) => (
-          <div data-rp-carousel-item={idx}>
-            <a
-              href={item.href}
-              data-rp-focus-on-click
-              draggable="false"
-              aria-label={`Open resource: ${item.title}`}
-              class="rp-portfolio-card"
-            >
-              <div class="rp-service-card-cutout rp-portfolio-card-frame">
-                <div class="rp-img-wrap" data-rp-img-wrap>
-                  <img
-                    src={item.thumbnail}
-                    alt={item.alt}
-                    loading="lazy"
-                    decoding="async"
-                    draggable="false"
-                    referrerpolicy="no-referrer"
-                    data-rp-img
-                    class="rp-img rp-portfolio-img"
-                  />
-                  <span class="rp-img-fallback rp-img-fallback-light" aria-hidden="true">
-                    <span class="rp-icon material-symbols-outlined">image</span>
-                  </span>
-                </div>
-              </div>
-
-              <span class="rp-portfolio-arrow-btn" aria-hidden="true">
-                <span class="rp-icon material-symbols-outlined">north_east</span>
-              </span>
-            </a>
-          </div>
-        ))}
-      </div>
-
-      <div class="rp-portfolio-caption-viewport" aria-live="polite" data-rp-portfolio-caption-viewport>
-        <div class="rp-portfolio-caption rp-portfolio-caption-slide" data-rp-caption-slide="a">
-          <div id="portfolio-tags" class="rp-portfolio-tags" data-rp-slide-tags>
-            {activeResource.tags.map((tag) => (
-              <span class="rp-portfolio-tag">{tag}</span>
-            ))}
-          </div>
-
-          <div class="rp-portfolio-title-row">
-            <h3 id="portfolio-title" title={activeResource.title} class="rp-portfolio-title" data-rp-slide-heading>
-              <a
-                href={activeResource.href}
-                class="rp-portfolio-title-link"
-                data-rp-slide-link
-              >
-                {activeResource.title}
-              </a>
-            </h3>
-          </div>
-
-          <p
-            id="portfolio-desc"
-            title={activeResource.description}
-            class="rp-portfolio-desc"
-            data-rp-slide-desc
-          >
-            {activeResource.description}
-          </p>
-        </div>
-
-        <div
-          class="rp-portfolio-caption rp-portfolio-caption-slide is-overlay"
-          data-rp-caption-slide="b"
-          aria-hidden="true"
-        >
-          <div class="rp-portfolio-tags" data-rp-slide-tags></div>
-          <div class="rp-portfolio-title-row">
-            <h3 class="rp-portfolio-title" data-rp-slide-heading>
-              <a href={activeResource.href} class="rp-portfolio-title-link" data-rp-slide-link tabindex="-1">
-                {activeResource.title}
-              </a>
-            </h3>
-          </div>
-          <p class="rp-portfolio-desc" data-rp-slide-desc></p>
-        </div>
+    <div class="rp-carousel-stage" data-rp-trending-stage hidden>
+      <div
+        class="rp-carousel-viewport rp-portfolio-viewport"
+        data-rp-carousel-viewport
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Trending Resources Carousel"
+        tabindex="0"
+      >
+        <div class="rp-carousel-track" data-rp-carousel-track></div>
       </div>
     </div>
-  </section>
-)}
+
+    <div class="rp-carousel-blueprints" data-rp-trending-blueprints hidden aria-hidden="true"></div>
+
+    <div
+      class="rp-portfolio-caption-viewport"
+      aria-live="polite"
+      data-rp-portfolio-caption-viewport
+      hidden
+    >
+      <div class="rp-portfolio-caption rp-portfolio-caption-slide" data-rp-caption-slide="a">
+        <div id="portfolio-tags" class="rp-portfolio-tags" data-rp-slide-tags></div>
+
+        <div class="rp-portfolio-title-row">
+          <h3 id="portfolio-title" class="rp-portfolio-title" data-rp-slide-heading>
+            <a href="/resources/" class="rp-portfolio-title-link" data-rp-slide-link></a>
+          </h3>
+        </div>
+
+        <p id="portfolio-desc" class="rp-portfolio-desc" data-rp-slide-desc></p>
+      </div>
+
+      <div
+        class="rp-portfolio-caption rp-portfolio-caption-slide is-overlay"
+        data-rp-caption-slide="b"
+        aria-hidden="true"
+      >
+        <div class="rp-portfolio-tags" data-rp-slide-tags></div>
+        <div class="rp-portfolio-title-row">
+          <h3 class="rp-portfolio-title" data-rp-slide-heading>
+            <a href="/resources/" class="rp-portfolio-title-link" data-rp-slide-link tabindex="-1"></a>
+          </h3>
+        </div>
+        <p class="rp-portfolio-desc" data-rp-slide-desc></p>
+      </div>
+    </div>
+
+    <script type="application/json" data-rp-trending-catalog set:html={serializedCatalog} />
+  </div>
+</section>
 
 <script>
-  import { mountRedesignCarousel, wrapIndex } from '../../lib/redesign-carousel';
+  import {
+    mountRedesignCarousel,
+    wrapIndex,
+    type RedesignCarouselController,
+  } from '../../lib/redesign-carousel';
+  import {
+    DEFAULT_HOMEPAGE_TRENDING_MAX,
+    mapTrendingItemsToPublishedCatalog,
+  } from '../../lib/trending-ranking.js';
 
-  interface PortfolioCaptionItem {
+  interface TrendingCatalogItem {
+    slug: string;
     href: string;
     title: string;
     description: string;
+    thumbnail: string;
+    alt: string;
     tags: string[];
+  }
+
+  interface RankedTrendingItem extends TrendingCatalogItem {
+    recentViews: number;
+    previousViews: number;
+    change: number;
   }
 
   interface CaptionSlideRefs {
@@ -200,19 +118,126 @@ const captionPayload = featuredResources.map((item) => ({
     renderedIndex: number;
   }
 
-  const portfolioRoots = document.querySelectorAll<HTMLElement>('[data-rp-portfolio-carousel]');
-  portfolioRoots.forEach((rootEl) => {
-    const count = Number(rootEl.dataset.rpCount || '0');
-    if (count <= 0) return;
+  const SLOT_OFFSETS = [-3, -2, -1, 0, 1, 2, 3] as const;
+  const TRENDING_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
+  const TRENDING_API_URL = '/api/trending-resources?limit=12';
 
-    let items: PortfolioCaptionItem[] = [];
+  function isSafeRelativeOrHttpUrl(value: string): boolean {
+    if (!value) return false;
+    if (value.startsWith('/')) return !value.startsWith('//');
     try {
-      const parsed = JSON.parse(rootEl.dataset.rpPortfolioItems || '[]');
-      if (Array.isArray(parsed)) items = parsed;
+      const parsed = new URL(value);
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:';
     } catch {
-      items = [];
+      return false;
     }
-    if (items.length === 0) return;
+  }
+
+  function wireProgressiveImage(img: HTMLImageElement, wrap: HTMLElement): void {
+    const markLoaded = () => {
+      img.classList.add('is-loaded');
+      wrap.classList.add('is-loaded');
+    };
+    const markError = () => {
+      img.classList.add('is-error');
+      wrap.classList.add('is-error');
+    };
+    if (img.complete) {
+      if (img.naturalWidth > 0) markLoaded();
+      else markError();
+    } else {
+      img.addEventListener('load', markLoaded, { once: true });
+      img.addEventListener('error', markError, { once: true });
+    }
+  }
+
+  function buildTrendingCardElement(item: TrendingCatalogItem, eager: boolean): HTMLAnchorElement {
+    const anchor = document.createElement('a');
+    anchor.href = isSafeRelativeOrHttpUrl(item.href) ? item.href : '/resources/';
+    anchor.setAttribute('data-rp-focus-on-click', '');
+    anchor.draggable = false;
+    anchor.setAttribute('aria-label', `Open resource: ${item.title}`);
+    anchor.className = 'rp-portfolio-card';
+
+    const frame = document.createElement('div');
+    frame.className = 'rp-service-card-cutout rp-portfolio-card-frame';
+
+    const imgWrap = document.createElement('div');
+    imgWrap.className = 'rp-img-wrap';
+    imgWrap.setAttribute('data-rp-img-wrap', '');
+
+    const img = document.createElement('img');
+    img.src = isSafeRelativeOrHttpUrl(item.thumbnail) ? item.thumbnail : '/images/placeholder.webp';
+    img.alt = item.alt || item.title;
+    img.loading = eager ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    img.draggable = false;
+    img.referrerPolicy = 'no-referrer';
+    img.setAttribute('data-rp-img', '');
+    img.className = 'rp-img rp-portfolio-img';
+
+    const fallback = document.createElement('span');
+    fallback.className = 'rp-img-fallback rp-img-fallback-light';
+    fallback.setAttribute('aria-hidden', 'true');
+
+    const fallbackIcon = document.createElement('span');
+    fallbackIcon.className = 'rp-icon material-symbols-outlined';
+    fallbackIcon.textContent = 'image';
+    fallback.appendChild(fallbackIcon);
+
+    imgWrap.appendChild(img);
+    imgWrap.appendChild(fallback);
+    frame.appendChild(imgWrap);
+
+    const arrowBtn = document.createElement('span');
+    arrowBtn.className = 'rp-portfolio-arrow-btn';
+    arrowBtn.setAttribute('aria-hidden', 'true');
+
+    const arrowIcon = document.createElement('span');
+    arrowIcon.className = 'rp-icon material-symbols-outlined';
+    arrowIcon.textContent = 'north_east';
+    arrowBtn.appendChild(arrowIcon);
+
+    anchor.appendChild(frame);
+    anchor.appendChild(arrowBtn);
+
+    wireProgressiveImage(img, imgWrap);
+    return anchor;
+  }
+
+  const portfolioRoots = document.querySelectorAll<HTMLElement>('[data-rp-portfolio-carousel]');
+
+  portfolioRoots.forEach((rootEl) => {
+    if (rootEl.dataset.trendingInitialized === 'true') return;
+    rootEl.dataset.trendingInitialized = 'true';
+
+    const catalogEl = rootEl.querySelector<HTMLScriptElement>('[data-rp-trending-catalog]');
+    const statusEl = rootEl.querySelector<HTMLElement>('[data-rp-trending-status]');
+    const statusTitleEl = rootEl.querySelector<HTMLElement>('[data-rp-trending-status-title]');
+    const statusDescEl = rootEl.querySelector<HTMLElement>('[data-rp-trending-status-desc]');
+    const stageEl = rootEl.querySelector<HTMLElement>('[data-rp-trending-stage]');
+    const viewportEl = rootEl.querySelector<HTMLElement>('[data-rp-carousel-viewport]');
+    const trackEl = rootEl.querySelector<HTMLElement>('[data-rp-carousel-track]');
+    const blueprintsEl = rootEl.querySelector<HTMLElement>('[data-rp-trending-blueprints]');
+    const captionViewportEl = rootEl.querySelector<HTMLElement>(
+      '[data-rp-portfolio-caption-viewport]'
+    );
+
+    if (!stageEl || !viewportEl || !trackEl || !blueprintsEl || !captionViewportEl) return;
+
+    const publishedBySlug = new Map<string, TrendingCatalogItem>();
+    try {
+      const parsed = JSON.parse(catalogEl?.textContent || '[]');
+      if (Array.isArray(parsed)) {
+        for (const entry of parsed) {
+          if (entry && typeof entry.slug === 'string' && entry.slug.trim()) {
+            publishedBySlug.set(entry.slug.trim(), entry as TrendingCatalogItem);
+          }
+        }
+      }
+    } catch {
+      // Keep empty map; handled safely below
+    }
 
     const createSlideRefs = (selector: string): CaptionSlideRefs | null => {
       const el = rootEl.querySelector<HTMLElement>(selector);
@@ -230,9 +255,32 @@ const captionPayload = featuredResources.map((item) => ({
     const slideA = createSlideRefs('[data-rp-caption-slide="a"]');
     const slideB = createSlideRefs('[data-rp-caption-slide="b"]');
 
+    let activeItems: RankedTrendingItem[] = [];
+    let renderedSignature = '';
+    let carouselController: RedesignCarouselController | null = null;
+    let hasLoadedSuccessfully = false;
+    let inFlight = false;
+
+    const showStatus = (title: string, description: string) => {
+      if (carouselController) {
+        carouselController.destroy();
+        carouselController = null;
+      }
+      renderedSignature = '';
+      activeItems = [];
+      trackEl.textContent = '';
+      blueprintsEl.textContent = '';
+      viewportEl.classList.remove('is-single-item');
+      stageEl.hidden = true;
+      captionViewportEl.hidden = true;
+      if (statusTitleEl) statusTitleEl.textContent = title;
+      if (statusDescEl) statusDescEl.textContent = description;
+      if (statusEl) statusEl.hidden = false;
+    };
+
     const populateSlide = (slide: CaptionSlideRefs, itemIndex: number) => {
       if (slide.renderedIndex === itemIndex) return;
-      const item = items[itemIndex] ?? items[0];
+      const item = activeItems[itemIndex] ?? activeItems[0];
       if (!item) return;
       slide.renderedIndex = itemIndex;
 
@@ -247,7 +295,7 @@ const captionPayload = featuredResources.map((item) => ({
       }
 
       if (slide.linkEl) {
-        slide.linkEl.href = item.href;
+        slide.linkEl.href = isSafeRelativeOrHttpUrl(item.href) ? item.href : '/resources/';
         slide.linkEl.textContent = item.title;
       }
       if (slide.headingEl) {
@@ -259,7 +307,11 @@ const captionPayload = featuredResources.map((item) => ({
       }
     };
 
-    const applySlideState = (slide: CaptionSlideRefs, offsetFromCenter: number, isPrimary: boolean) => {
+    const applySlideState = (
+      slide: CaptionSlideRefs,
+      offsetFromCenter: number,
+      isPrimary: boolean
+    ) => {
       const dist = Math.abs(offsetFromCenter);
       const rawFocus = Math.max(0, 1 - dist * 1.25);
       const opacity = rawFocus * rawFocus * (3 - 2 * rawFocus);
@@ -275,12 +327,19 @@ const captionPayload = featuredResources.map((item) => ({
     };
 
     const syncCaptionPosition = (pos: number) => {
-      if (!slideA || !slideB) return;
+      if (!slideA || !slideB || activeItems.length === 0) return;
+
+      if (activeItems.length === 1) {
+        populateSlide(slideA, 0);
+        applySlideState(slideA, 0, true);
+        applySlideState(slideB, 1, false);
+        return;
+      }
 
       const slotA = Math.floor(pos);
       const frac = pos - slotA;
-      const indexA = wrapIndex(slotA, items.length);
-      const indexB = wrapIndex(slotA + 1, items.length);
+      const indexA = wrapIndex(slotA, activeItems.length);
+      const indexB = wrapIndex(slotA + 1, activeItems.length);
 
       populateSlide(slideA, indexA);
       populateSlide(slideB, indexB);
@@ -290,25 +349,146 @@ const captionPayload = featuredResources.map((item) => ({
       applySlideState(slideB, 1 - frac, !aIsPrimary);
     };
 
-    if (slideA) slideA.renderedIndex = 0;
+    const renderTrendingCarousel = (items: RankedTrendingItem[]) => {
+      const signature = items.map((item) => item.slug).join('|');
+      if (signature === renderedSignature && (carouselController || items.length === 1)) {
+        activeItems = items;
+        return;
+      }
 
-    mountRedesignCarousel(rootEl, {
-      count,
-      initialIndex: 0,
-      mobileCardRatio: 0.62,
-      desktopVisibleCount: 1,
-      desktopCardRatio: 0.56,
-      mobileGap: 12,
-      desktopGap: 28,
-      centerScale: 1.03,
-      desktopCenterScale: 1.03,
-      sideScale: 0.9,
-      desktopSideScale: 0.91,
-      sideOpacity: 0.72,
-      autoPlay: true,
-      autoPlayIntervalMs: 2900,
-      autoPlayGlideMs: 1150,
-      onPositionChange: (pos) => syncCaptionPosition(pos),
-    });
+      if (carouselController) {
+        carouselController.destroy();
+        carouselController = null;
+      }
+
+      activeItems = items;
+      renderedSignature = signature;
+      if (slideA) slideA.renderedIndex = -1;
+      if (slideB) slideB.renderedIndex = -1;
+
+      if (statusEl) statusEl.hidden = true;
+      stageEl.hidden = false;
+      captionViewportEl.hidden = false;
+
+      trackEl.textContent = '';
+      trackEl.style.transform = '';
+      trackEl.style.gap = '';
+      blueprintsEl.textContent = '';
+
+      items.forEach((item, idx) => {
+        const bp = document.createElement('div');
+        bp.setAttribute('data-rp-carousel-item', String(idx));
+        bp.appendChild(buildTrendingCardElement(item, idx === 0));
+        blueprintsEl.appendChild(bp);
+      });
+
+      if (items.length === 1) {
+        viewportEl.classList.add('is-single-item');
+        const slotEl = document.createElement('div');
+        slotEl.className = 'rp-carousel-slot is-center';
+        slotEl.dataset.vslot = '0';
+        slotEl.dataset.itemIndex = '0';
+        slotEl.dataset.isCenter = 'true';
+        slotEl.appendChild(buildTrendingCardElement(items[0], true));
+        trackEl.appendChild(slotEl);
+        syncCaptionPosition(0);
+        return;
+      }
+
+      viewportEl.classList.remove('is-single-item');
+      SLOT_OFFSETS.forEach((slotDelta) => {
+        const itemIndex = wrapIndex(slotDelta, items.length);
+        const item = items[itemIndex];
+        const isCenter = slotDelta === 0;
+
+        const slotEl = document.createElement('div');
+        slotEl.className = `rp-carousel-slot${isCenter ? ' is-center' : ''}`;
+        slotEl.dataset.vslot = String(slotDelta);
+        slotEl.dataset.itemIndex = String(itemIndex);
+        slotEl.dataset.isCenter = isCenter ? 'true' : 'false';
+        slotEl.appendChild(buildTrendingCardElement(item, isCenter));
+        trackEl.appendChild(slotEl);
+      });
+
+      syncCaptionPosition(0);
+
+      carouselController = mountRedesignCarousel(rootEl, {
+        count: items.length,
+        initialIndex: 0,
+        mobileCardRatio: 0.62,
+        desktopVisibleCount: 1,
+        desktopCardRatio: 0.56,
+        mobileGap: 12,
+        desktopGap: 28,
+        centerScale: 1.03,
+        desktopCenterScale: 1.03,
+        sideScale: 0.9,
+        desktopSideScale: 0.91,
+        sideOpacity: 0.72,
+        autoPlay: true,
+        autoPlayIntervalMs: 2900,
+        autoPlayGlideMs: 1150,
+        onPositionChange: (pos) => syncCaptionPosition(pos),
+      });
+    };
+
+    const loadTrendingResources = async () => {
+      if (inFlight) return;
+      inFlight = true;
+      try {
+        const response = await fetch(TRENDING_API_URL, {
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error(`Trending API returned ${response.status}`);
+        const data = await response.json();
+        const rawItems = Array.isArray(data?.items) ? data.items : [];
+        const ranked = mapTrendingItemsToPublishedCatalog(
+          rawItems,
+          publishedBySlug,
+          DEFAULT_HOMEPAGE_TRENDING_MAX
+        ) as RankedTrendingItem[];
+
+        hasLoadedSuccessfully = true;
+
+        if (ranked.length === 0) {
+          showStatus(
+            'Gathering Recent Activity',
+            'Trending resources update automatically from visitor activity over the last 7 days. Recent activity is still accumulating — explore all published guides with See All.'
+          );
+          return;
+        }
+
+        renderTrendingCarousel(ranked);
+      } catch {
+        if (!hasLoadedSuccessfully) {
+          showStatus(
+            'Trending Temporarily Unavailable',
+            'Recent 7-day activity could not be loaded right now. You can browse all published guides using See All.'
+          );
+        }
+      } finally {
+        inFlight = false;
+      }
+    };
+
+    loadTrendingResources();
+
+    const refreshTimer = window.setInterval(() => {
+      if (!document.hidden) {
+        loadTrendingResources();
+      }
+    }, TRENDING_REFRESH_INTERVAL_MS);
+
+    window.addEventListener(
+      'pagehide',
+      () => {
+        window.clearInterval(refreshTimer);
+        if (carouselController) {
+          carouselController.destroy();
+          carouselController = null;
+        }
+      },
+      { once: true }
+    );
   });
 </script>

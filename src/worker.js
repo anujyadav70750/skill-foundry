@@ -1,3 +1,11 @@
+import {
+  TRENDING_WINDOW_DAYS,
+  clampTrendingLimit,
+  formatUtcDate,
+  getTrendingDateWindows,
+  rankTrendingEntries,
+} from './lib/trending-ranking.js';
+
 const REPO_OWNER = 'anujyadav70750';
 const REPO_NAME = 'skill-foundry';
 const DEFAULT_BRANCH = 'main';
@@ -7,9 +15,11 @@ const MAX_CONTACT_NAME = 100;
 const MAX_CONTACT_EMAIL = 254;
 const MAX_CONTACT_SUBJECT = 160;
 const MAX_CONTACT_MESSAGE = 5000;
+const TRENDING_CACHE_SECONDS = 300;
+const TRENDING_STALE_SECONDS = 600;
 
 const corsHeaders = (request) => { const origin = request.headers.get('Origin'); const allowed = origin && new URL(request.url).origin === origin ? origin : null; return allowed ? { 'Access-Control-Allow-Origin': allowed, 'Vary': 'Origin' } : {}; };
-const json = (body, status = 200, request = null) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', ...(request ? corsHeaders(request) : {}) } });
+const json = (body, status = 200, request = null, extraHeaders = null) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', ...(request ? corsHeaders(request) : {}), ...(extraHeaders || {}) } });
 const safeFilename = (name) => String(name || 'image').normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase() || 'image';
 const toBase64 = (bytes) => { let binary = ''; const chunk = 0x8000; for (let i = 0; i < bytes.length; i += chunk) binary += String.fromCharCode(...bytes.subarray(i, i + chunk)); return btoa(binary); };
 const githubHeaders = (token) => ({ 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'Skill Foundry Resource Builder', 'Content-Type': 'application/json' });
@@ -236,7 +246,31 @@ const adminUnauthorized = () => new Response('Admin authentication required.', {
 const isAdminApiRequest = async (request, env) => (await hasAdminBasicAuth(request, env)) && isSameOriginAdminRequest(request) && request.headers.get('Sec-Fetch-Site') === 'same-origin' && request.headers.get('Sec-Fetch-Mode') === 'cors';
 const isSameOriginRequest = (request) => { const origin = request.headers.get('Origin'); const requestOrigin = new URL(request.url).origin; if (origin) return origin === requestOrigin; const referer = request.headers.get('Referer'); if (!referer) return false; try { return new URL(referer).origin === requestOrigin; } catch { return false; } };
 
-async function recordResourceView(request, env) {
+let resourceViewDailyReady = false;
+
+export function resetDailyTableReadyForTests() {
+  resourceViewDailyReady = false;
+}
+
+async function ensureResourceViewDailyTable(db) {
+  if (resourceViewDailyReady) return;
+  try {
+    await db.batch([
+      db.prepare(
+        'CREATE TABLE IF NOT EXISTS resource_view_daily (slug TEXT NOT NULL, view_date TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (slug, view_date))'
+      ),
+      db.prepare(
+        'CREATE INDEX IF NOT EXISTS idx_resource_view_daily_date ON resource_view_daily (view_date, slug)'
+      ),
+    ]);
+    resourceViewDailyReady = true;
+  } catch (error) {
+    resourceViewDailyReady = false;
+    throw error;
+  }
+}
+
+export async function recordResourceView(request, env, now = new Date()) {
   if (!isSameOriginRequest(request)) return json({ error: 'Resource views must come from the Skill Foundry website.' }, 403, request);
   if (!env.DB) return json({ error: 'Resource analytics are not connected yet.' }, 503, request);
   let body;
@@ -245,11 +279,16 @@ async function recordResourceView(request, env) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 180) return json({ error: 'Invalid resource slug.' }, 400, request);
   const limited = await enforceRateLimit(request, env, 'resource-view', [{ key: 'hour', limit: 240, windowSeconds: 3600 }, { key: 'day', limit: 2000, windowSeconds: 86400 }]);
   if (limited) return limited;
-  await env.DB.prepare('INSERT INTO resource_views (slug, views, updated_at) VALUES (?1, 1, unixepoch()) ON CONFLICT(slug) DO UPDATE SET views = views + 1, updated_at = unixepoch()').bind(slug).run();
+  await ensureResourceViewDailyTable(env.DB);
+  const viewDate = formatUtcDate(now);
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO resource_views (slug, views, updated_at) VALUES (?1, 1, unixepoch()) ON CONFLICT(slug) DO UPDATE SET views = views + 1, updated_at = unixepoch()').bind(slug),
+    env.DB.prepare('INSERT INTO resource_view_daily (slug, view_date, views) VALUES (?1, ?2, 1) ON CONFLICT(slug, view_date) DO UPDATE SET views = views + 1').bind(slug, viewDate)
+  ]);
   return json({ ok: true }, 200, request);
 }
 
-async function getResourceViews(request, env) {
+export async function getResourceViews(request, env) {
   const limited = await enforceRateLimit(request, env, 'resource-views-read', [{ key: 'hour', limit: 300, windowSeconds: 3600 }]);
   if (limited) return limited;
   if (!env.DB) return json({ error: 'Resource analytics are not connected yet.' }, 503, request);
@@ -261,6 +300,87 @@ async function getResourceViews(request, env) {
   const views = {};
   for (const row of result.results || []) views[row.slug] = Number(row.views) || 0;
   return json({ views }, 200, request);
+}
+
+export async function getTrendingResources(request, env, ctx = null, now = new Date()) {
+  const url = new URL(request.url);
+  const limit = clampTrendingLimit(url.searchParams.get('limit'));
+  const cacheControl = `public, max-age=${TRENDING_CACHE_SECONDS}, s-maxage=${TRENDING_CACHE_SECONDS}, stale-while-revalidate=${TRENDING_STALE_SECONDS}`;
+  const edgeCache = typeof caches !== 'undefined' && caches?.default ? caches.default : null;
+  const cacheKey = new Request(`https://trending.internal/api/trending-resources?limit=${limit}`, { method: 'GET' });
+
+  if (edgeCache) {
+    try {
+      const cached = await edgeCache.match(cacheKey);
+      if (cached) {
+        const headers = new Headers(cached.headers);
+        headers.set('Cache-Control', cacheControl);
+        headers.set('X-Content-Type-Options', 'nosniff');
+        headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+        const cors = corsHeaders(request);
+        for (const [k, v] of Object.entries(cors)) headers.set(k, v);
+        return new Response(cached.body, { status: cached.status, headers });
+      }
+    } catch {
+      // Proceed to D1 if edge cache read fails
+    }
+  }
+
+  const limited = await enforceRateLimit(request, env, 'trending-resources-read', [{ key: 'hour', limit: 300, windowSeconds: 3600 }]);
+  if (limited) return limited;
+  if (!env.DB) return json({ error: 'Resource analytics are not connected yet.' }, 503, request);
+
+  await ensureResourceViewDailyTable(env.DB);
+  const period = getTrendingDateWindows(now, TRENDING_WINDOW_DAYS);
+  const result = await env.DB.prepare(
+    'SELECT slug, ' +
+      'SUM(CASE WHEN view_date >= ?1 AND view_date <= ?2 THEN views ELSE 0 END) AS recent_views, ' +
+      'SUM(CASE WHEN view_date >= ?3 AND view_date <= ?4 THEN views ELSE 0 END) AS previous_views ' +
+      'FROM resource_view_daily ' +
+      'WHERE view_date >= ?3 AND view_date <= ?2 ' +
+      'GROUP BY slug ' +
+      'HAVING recent_views > 0 ' +
+      'ORDER BY recent_views DESC, ' +
+      'CASE WHEN (recent_views - previous_views) > 0 THEN 1 ELSE 0 END DESC, ' +
+      '(recent_views - previous_views) DESC, ' +
+      'slug ASC ' +
+      'LIMIT ?5'
+  )
+    .bind(period.recentStart, period.recentEnd, period.previousStart, period.previousEnd, limit)
+    .all();
+
+  const items = rankTrendingEntries(result.results || [], limit);
+  const payload = {
+    items,
+    windowDays: period.windowDays,
+    period: {
+      recentStart: period.recentStart,
+      recentEnd: period.recentEnd,
+      previousStart: period.previousStart,
+      previousEnd: period.previousEnd,
+    },
+    generatedAt: (now instanceof Date ? now : new Date(now)).toISOString(),
+  };
+
+  if (edgeCache) {
+    const cacheableResponse = new Response(JSON.stringify(payload), {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': cacheControl,
+        'X-Content-Type-Options': 'nosniff',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+      },
+    });
+    const putPromise = edgeCache.put(cacheKey, cacheableResponse).catch(() => {});
+    if (ctx && typeof ctx.waitUntil === 'function') {
+      ctx.waitUntil(putPromise);
+    } else {
+      await putPromise;
+    }
+  }
+
+  return json(payload, 200, request, { 'Cache-Control': cacheControl });
 }
 
 const validEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -494,7 +614,7 @@ const injectHeadCss = (response, pathname) => {
     element.append('<link rel="stylesheet" href="/image-display-fixes.css?v=20261111-route-scope-v1">', { html: true });
   } }).transform(response);
 };
-export default { async fetch(request, env) { if ((request.headers.get('via') || '').toLowerCase().includes('image-resizing')) return env.ASSETS.fetch(request); const url = new URL(request.url); if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname.startsWith('/media/images/')) return serveOptimizedImage(request, env); if (request.method === 'OPTIONS' && url.pathname.startsWith('/api/')) return new Response(null, { status: 204, headers: { ...corsHeaders(request), 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type,X-File-Name' } }); if (request.method === 'POST' && url.pathname === '/api/resource-view') { try { return await recordResourceView(request, env); } catch (error) { return json({ error: 'Could not record this resource view.' }, 500, request); } } if (request.method === 'GET' && url.pathname === '/api/resource-views') { try { return await getResourceViews(request, env); } catch (error) { return json({ error: 'Could not load resource popularity.' }, 500, request); } } if (request.method === 'POST' && url.pathname === '/api/upload-image') { try { return await uploadImage(request, env); } catch (error) { return json({ error: error?.message || 'Image upload failed.' }, error?.status || 500, request); } } if (request.method === 'POST' && url.pathname === '/api/publish-resource') { try { return await publishResource(request, env); } catch (error) { return json({ error: error?.message || 'Resource publish failed.' }, error?.status || 500, request); } } if (request.method === 'POST' && url.pathname === '/api/contact') { try { return await sendContactMessage(request, env); } catch (error) { return json({ error: 'Contact message failed.' }, 500, request); } } if (request.method === 'GET' && url.pathname === '/api/tool-logo') { const limited = await enforceRateLimit(request, env, 'tool-logo', [{ key: 'hour', limit: 60, windowSeconds: 3600 }]); if (limited) return limited; try { return await fetchToolLogo(request, env); } catch (error) { return json({ error: error?.message || 'Logo lookup failed.' }, 500, request); } } if (request.method === 'GET' && url.pathname === '/api/tool-logo-image') { const limited = await enforceRateLimit(request, env, 'tool-logo-image', [{ key: 'hour', limit: 60, windowSeconds: 3600 }]); if (limited) return limited; try { return await fetchToolLogoImage(request, env); } catch (error) { return new Response('', { status: 500 }); } } const isAdminPage = url.pathname === '/admin' || url.pathname.startsWith('/admin/'); if (isAdminPage && !(await hasAdminBasicAuth(request, env))) { const limited = await enforceRateLimit(request, env, 'admin-login', [{ key: 'attempts', limit: 10, windowSeconds: 900 }]); if (limited) return limited; return adminUnauthorized(); } let response = await env.ASSETS.fetch(request); const contentType = response.headers.get('content-type') || ''; if (request.method === 'GET' && contentType.includes('text/html')) response = injectHeadCss(response, url.pathname); if (request.method === 'GET' && isAdminPage && contentType.includes('text/html')) { response = injectBodyScript(response, '/admin/input-output-ratio-fallback.js?v=20261106-popup-theme-v1'); response = injectBodyScript(response, '/admin/image-ratio-ui.js?v=20260909-2'); response = injectBodyScript(response, '/admin/thumbnail-crop-ui.js?v=20260909-5'); response = injectBodyScript(response, '/admin/resource-builder.js?v=20260914-5'); response = injectBodyScript(response, '/admin/resource-publisher.js?v=20260914-8'); response = injectBodyScript(response, '/admin/resource-builder-ratio.js?v=20260909-3'); response = injectBodyScript(response, '/admin/image-ratio-publisher.js?v=20260909-2'); response = injectBodyScript(response, '/admin/admin-shell-fix.js?v=20260913-2'); }
+export default { async fetch(request, env, ctx) { if ((request.headers.get('via') || '').toLowerCase().includes('image-resizing')) return env.ASSETS.fetch(request); const url = new URL(request.url); if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname.startsWith('/media/images/')) return serveOptimizedImage(request, env); if (request.method === 'OPTIONS' && url.pathname.startsWith('/api/')) return new Response(null, { status: 204, headers: { ...corsHeaders(request), 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type,X-File-Name' } }); if (request.method === 'POST' && url.pathname === '/api/resource-view') { try { return await recordResourceView(request, env); } catch (error) { return json({ error: 'Could not record this resource view.' }, 500, request); } } if (request.method === 'GET' && url.pathname === '/api/resource-views') { try { return await getResourceViews(request, env); } catch (error) { return json({ error: 'Could not load resource popularity.' }, 500, request); } } if (request.method === 'GET' && url.pathname === '/api/trending-resources') { try { return await getTrendingResources(request, env, ctx); } catch (error) { return json({ error: 'Could not load trending resources.' }, 500, request); } } if (request.method === 'POST' && url.pathname === '/api/upload-image') { try { return await uploadImage(request, env); } catch (error) { return json({ error: error?.message || 'Image upload failed.' }, error?.status || 500, request); } } if (request.method === 'POST' && url.pathname === '/api/publish-resource') { try { return await publishResource(request, env); } catch (error) { return json({ error: error?.message || 'Resource publish failed.' }, error?.status || 500, request); } } if (request.method === 'POST' && url.pathname === '/api/contact') { try { return await sendContactMessage(request, env); } catch (error) { return json({ error: 'Contact message failed.' }, 500, request); } } if (request.method === 'GET' && url.pathname === '/api/tool-logo') { const limited = await enforceRateLimit(request, env, 'tool-logo', [{ key: 'hour', limit: 60, windowSeconds: 3600 }]); if (limited) return limited; try { return await fetchToolLogo(request, env); } catch (error) { return json({ error: error?.message || 'Logo lookup failed.' }, 500, request); } } if (request.method === 'GET' && url.pathname === '/api/tool-logo-image') { const limited = await enforceRateLimit(request, env, 'tool-logo-image', [{ key: 'hour', limit: 60, windowSeconds: 3600 }]); if (limited) return limited; try { return await fetchToolLogoImage(request, env); } catch (error) { return new Response('', { status: 500 }); } } const isAdminPage = url.pathname === '/admin' || url.pathname.startsWith('/admin/'); if (isAdminPage && !(await hasAdminBasicAuth(request, env))) { const limited = await enforceRateLimit(request, env, 'admin-login', [{ key: 'attempts', limit: 10, windowSeconds: 900 }]); if (limited) return limited; return adminUnauthorized(); } let response = await env.ASSETS.fetch(request); const contentType = response.headers.get('content-type') || ''; if (request.method === 'GET' && contentType.includes('text/html')) response = injectHeadCss(response, url.pathname); if (request.method === 'GET' && isAdminPage && contentType.includes('text/html')) { response = injectBodyScript(response, '/admin/input-output-ratio-fallback.js?v=20261106-popup-theme-v1'); response = injectBodyScript(response, '/admin/image-ratio-ui.js?v=20260909-2'); response = injectBodyScript(response, '/admin/thumbnail-crop-ui.js?v=20260909-5'); response = injectBodyScript(response, '/admin/resource-builder.js?v=20260914-5'); response = injectBodyScript(response, '/admin/resource-publisher.js?v=20260914-8'); response = injectBodyScript(response, '/admin/resource-builder-ratio.js?v=20260909-3'); response = injectBodyScript(response, '/admin/image-ratio-publisher.js?v=20260909-2'); response = injectBodyScript(response, '/admin/admin-shell-fix.js?v=20260913-2'); }
     const securityHeaders = new Headers(response.headers);
     securityHeaders.set('X-Content-Type-Options', 'nosniff');
     securityHeaders.set('Referrer-Policy', 'strict-origin-when-cross-origin');

@@ -1597,7 +1597,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-why-cta:hover {
    STAGE 4 — FEATURED RESOURCES (PortfolioSection.tsx) & LATEST RESOURCES (BlogSection.tsx)
    ========================================================================== */
 
-/* Section A — Featured Resources (PortfolioSection.tsx) */
+/* Section A — Trending Resources (automatic 7-day activity carousel) */
 html.sf-redesign-root body.sf-redesign-preview .rp-portfolio {
   font-family: var(--rp-font-section);
   -webkit-font-smoothing: subpixel-antialiased;
@@ -1651,6 +1651,81 @@ html.sf-redesign-root body.sf-redesign-preview .rp-portfolio-heading {
     padding-bottom: 20px;
     margin-left: 0;
     margin-right: 0;
+  }
+}
+
+.rp-portfolio-viewport.is-single-item {
+  cursor: default;
+}
+
+.rp-portfolio-viewport.is-single-item .rp-carousel-track {
+  justify-content: center;
+}
+
+.rp-portfolio-viewport.is-single-item .rp-carousel-slot {
+  width: 62%;
+}
+
+@media (min-width: 768px) {
+  .rp-portfolio-viewport.is-single-item .rp-carousel-slot {
+    width: 56%;
+  }
+}
+
+.rp-portfolio-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  max-width: 672px;
+  margin: 12px auto 0;
+  padding: 28px 20px;
+  border-radius: 18px;
+  background-color: var(--rp-surface-subtle);
+  border: 1px solid var(--rp-outline);
+}
+
+.rp-portfolio-status[hidden] {
+  display: none;
+}
+
+.rp-portfolio-status-title {
+  margin: 0;
+  font-family: var(--rp-font-section);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--rp-ink);
+}
+
+.rp-portfolio-status-desc {
+  margin: 0;
+  font-family: var(--rp-font-section);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--rp-ink-muted);
+  max-width: 520px;
+}
+
+@media (min-width: 768px) {
+  .rp-portfolio-status {
+    margin-top: 20px;
+    padding: 40px 32px;
+    border-radius: 32px;
+    gap: 10px;
+  }
+
+  .rp-portfolio-status-title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .rp-portfolio-status-desc {
+    font-size: 14.5px;
+    line-height: 22px;
   }
 }
 

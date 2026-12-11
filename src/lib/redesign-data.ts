@@ -21,7 +21,7 @@ export interface RedesignSkillCategory {
   thumbnails: [RedesignCategoryThumbnail, RedesignCategoryThumbnail, RedesignCategoryThumbnail];
 }
 
-export interface RedesignFeaturedResource {
+export interface RedesignTrendingResource {
   slug: string;
   href: string;
   title: string;
@@ -72,16 +72,6 @@ const SKILL_CATEGORY_CONFIGS: SkillCategoryConfig[] = [
   },
 ];
 
-/**
- * Manually curated Featured Resources selection for the homepage showcase.
- * Publishing a new resource will NOT automatically alter or replace this list;
- * resources appear in Featured Resources only when explicitly listed here.
- */
-export const CURATED_FEATURED_RESOURCE_SLUGS: readonly string[] = [
-  'cinematic-medieval-knight-video-google-flow',
-  'car-transition-video-ai',
-];
-
 function formatAuthorDisplayName(authorId: string | undefined): string {
   const normalized = authorId?.trim().toLowerCase() ?? '';
   if (!normalized || normalized === SKILL_FOUNDRY_AUTHOR_ID) {
@@ -105,7 +95,7 @@ function formatTagLabel(raw: string): string {
   return trimmed;
 }
 
-function collectFeaturedTags(resource: CollectionEntry<'resources'>): string[] {
+function collectTrendingTags(resource: CollectionEntry<'resources'>): string[] {
   const candidates: string[] = [
     resource.data.category,
     resource.data.tool,
@@ -169,32 +159,26 @@ export async function getRedesignSkillCategories(): Promise<RedesignSkillCategor
   });
 }
 
-export async function getRedesignFeaturedResources(): Promise<RedesignFeaturedResource[]> {
+/**
+ * Returns metadata for all published resources so the homepage Trending Resources
+ * section can map live /api/trending-resources rankings automatically by slug.
+ */
+export async function getRedesignTrendingCatalog(): Promise<RedesignTrendingResource[]> {
   const published = await getPublishedResources();
-  const bySlug = new Map<string, CollectionEntry<'resources'>>();
 
-  for (const resource of published) {
-    bySlug.set(resourceSlug(resource), resource);
-  }
+  return published.map((resource) => {
+    const slug = resourceSlug(resource);
 
-  const curated: RedesignFeaturedResource[] = [];
-
-  for (const slug of CURATED_FEATURED_RESOURCE_SLUGS) {
-    const resource = bySlug.get(slug);
-    if (!resource) continue;
-
-    curated.push({
+    return {
       slug,
       href: `/resources/${slug}/`,
       title: resource.data.title,
       description: resource.data.description,
       thumbnail: resourceThumbnail(resource),
       alt: resourceImageAlt(resource),
-      tags: collectFeaturedTags(resource),
-    });
-  }
-
-  return curated;
+      tags: collectTrendingTags(resource),
+    };
+  });
 }
 
 export async function getRedesignLatestResources(): Promise<RedesignLatestResource[]> {

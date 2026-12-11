@@ -165,3 +165,18 @@ Before adding or styling a component, answer:
 **Prompt blocks:** designated AI prompts, workflow prompts and prompt-pack content are copy-button-only. Users copy prompt text only through the existing Copy Prompt control. The existing Copy Prompt and PDF download handlers must remain intact.
 
 **Central enforcement & review:** global rules are enforced centrally in `src/styles/shell.css`, `src/styles/global.css` and `src/lib/selection-policy.ts` (including capture-phase `selectstart`, `dragstart` and `copy` sanitization for mobile/Android and desktop **Select all**, plus deduplication of infinite-carousel and marquee clones). Every newly created or redesigned page and component must inherit and be verified against this standard before completion.
+
+## 15. Homepage Trending Resources carousel
+
+**Purpose:** automatically surface published resources with the strongest recent 7-day visitor activity on the homepage without manual slug maintenance or redeploys.
+
+**Visual & interaction continuity:**
+- Reuse the established showcase carousel geometry, cutout card frame (`.rp-portfolio-card`), corner arrow indicator (`.rp-portfolio-arrow-btn`), progressive image loading, animated two-slide caption (`.rp-portfolio-caption-viewport`) and header `See All` pill to `/resources/`.
+- Preserve touch swipe, mouse drag, trackpad wheel, keyboard Left/Right navigation and autoplay when 2 or more trending resources are present.
+- When exactly 1 published resource has recent 7-day activity (such as during the initial collection period), render a single centered card (`.rp-portfolio-viewport.is-single-item`) with its caption rather than repeating duplicate copies of the same card across side slots.
+- When 0 published resources have recent 7-day activity or the trending endpoint is unavailable, show a calm, honest status panel (`.rp-portfolio-status`) using existing surface, border and typography tokens. Never substitute lifetime-popular or newest items under the `Trending Resources` heading.
+
+**Data & refresh behaviour:**
+- Fetch rankings from the single cached Worker endpoint (`GET /api/trending-resources`) and map returned slugs against build-time published resource metadata (`getRedesignTrendingCatalog()`).
+- Refresh automatically at a low periodic interval while the tab is visible, and avoid rebuilding the carousel DOM when the ranked slug order has not changed.
+

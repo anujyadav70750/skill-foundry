@@ -1,3 +1,15 @@
+## 2026-12-10 — Replace homepage Featured Resources with automatic Trending Resources
+
+**Type:** Approved homepage feature replacement and D1 analytics extension.
+
+**Implementation:** `migrations/0001_resource_view_daily.sql`, `src/lib/trending-ranking.js`, `src/worker.js`, `astro.config.mjs`, `src/lib/redesign-data.ts`, `src/components/redesign/RedesignPortfolio.astro`, `src/styles/homepage.css`, `design-system/DESIGN-SYSTEM.md`, `design-system/COMPONENT-STANDARDS.md`, and `design-system/CHANGELOG.md`.
+
+**Behaviour:**
+- **Homepage section:** replaced `Featured Resources` and removed the manual `CURATED_FEATURED_RESOURCE_SLUGS` list in `src/lib/redesign-data.ts`. The section now renders `Trending Resources` while preserving the existing carousel layout, cutout card frame, arrow badge, responsive sizing, progressive images and two-slide animated captions.
+- **Daily D1 tracking:** added `resource_view_daily (slug TEXT, view_date TEXT, views INTEGER, PRIMARY KEY (slug, view_date))` with date index `idx_resource_view_daily_date`. Each accepted `POST /api/resource-view` event now atomically batches both the existing cumulative `resource_views` increment and the UTC daily `resource_view_daily` increment while preserving same-origin checks, rate limiting and session duplicate protection.
+- **Independent Popular vs Trending:** `GET /api/resource-views` and the Resources Library `Popular` sort remain untouched and continue ranking strictly by all-time cumulative views. `GET /api/trending-resources` ranks strictly by rolling 7-day recent views (`recentViews > 0`), breaking ties by positive growth over the preceding 7-day period (`recentViews - previousViews`), cached at Cloudflare's edge (`max-age=300, s-maxage=300, stale-while-revalidate=600`).
+- **Automatic eligibility & honest fallback states:** all published resources from `getRedesignTrendingCatalog()` are automatically eligible when they gain recent views, unpublished/unknown slugs are filtered out, 1 trending resource renders cleanly centered without duplicate side slots, 2+ trending resources mount the full infinite carousel with automatic 5-minute background refresh (zero DOM churn when order is unchanged), and insufficient recent data or API failure displays an honest status notice instead of labelling lifetime-popular or newest items as trending.
+
 ## 2026-12-10 — Refine selectable homepage and FAQ copy boundaries
 
 **Type:** Approved follow-up adjustment to the global text-selection and copy policy.
