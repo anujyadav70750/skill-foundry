@@ -2667,14 +2667,23 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss-submit:focus-visible 
 }
 
 .rp-discuss-signals {
-  display: flex;
-  flex-wrap: nowrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  justify-items: stretch;
+  gap: 8px 12px;
   width: 100%;
-  padding: 0 2px;
+  padding: 0 4px;
   margin-top: 12px;
+}
+
+.rp-discuss-signal.is-end {
+  justify-self: end;
+}
+
+.rp-discuss-signal.is-center {
+  grid-column: 1 / -1;
+  justify-self: center;
 }
 
 .rp-discuss-signal {
@@ -2686,6 +2695,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss-submit:focus-visible 
 
 @media (min-width: 640px) {
   .rp-discuss-signals {
+    display: flex;
     gap: 12px;
     padding: 0 6px;
     margin-top: 14px;
@@ -3236,38 +3246,6 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     line-height: 19px;
   }
 
-  .rp-hero-benefits {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-    gap: 12px 10px;
-    padding-top: 2px;
-  }
-
-  .rp-hero-benefit {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-width: 0;
-    color: var(--rp-ink);
-    font-size: 11.5px;
-    line-height: 15px;
-    font-weight: 600;
-    text-align: left;
-  }
-
-  .rp-hero-benefit:last-child {
-    grid-column: 1 / -1;
-    justify-self: center;
-  }
-
-  .rp-hero-benefit .rp-icon {
-    flex: 0 0 auto;
-    color: var(--rp-orange);
-    font-size: 17px;
-    line-height: 1;
-  }
 
   .rp-hero-left-highlight {
     font-size: 18px;
@@ -3414,10 +3392,6 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     display: contents;
   }
 
-  /* The three compact benefit points are a phone-only addition. */
-  .rp-hero-benefits {
-    display: none;
-  }
 
   .rp-hero-quote-wrap {
     grid-column: 1 / span 3;
