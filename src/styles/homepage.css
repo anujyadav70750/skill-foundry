@@ -164,27 +164,22 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  gap: 4px;
 }
 
 .rp-hero-quote-mark {
-  font-size: 24px;
-  font-weight: 700;
+  display: block;
+  width: 24px;
+  height: 24px;
   color: var(--rp-ink);
-  line-height: 1;
-  margin-bottom: -2px;
+  flex: 0 0 auto;
   user-select: none;
 }
 
 @media (min-width: 640px) {
   .rp-hero-quote-mark {
-    font-size: 28px;
-  }
-}
-
-@media (min-width: 768px) {
-  .rp-hero-quote-mark {
-    font-size: 36px;
-    margin-bottom: 2px;
+    width: 28px;
+    height: 28px;
   }
 }
 
@@ -3362,7 +3357,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   }
 
   .rp-hero-quote-mark {
-    font-size: 32px;
+    width: 28px;
+    height: 28px;
   }
 
   .rp-hero-quote {
