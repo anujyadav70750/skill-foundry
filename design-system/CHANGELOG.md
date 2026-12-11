@@ -1,3 +1,13 @@
+## 2026-12-11 — Reduce mobile portrait overlap and remove added edge effects
+
+**Type:** Mobile-only refinement following visual feedback.
+
+**Implementation:** `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:** Reduced the mobile portrait upward offset from 54px to 32px so it covers less of the second headline line. Removed the portrait image's CSS drop-shadow and explicitly cleared border, outline and box-shadow to avoid adding a light halo or edge decoration. Existing portrait asset, copy, CTAs, proof panel and desktop/tablet layout remain unchanged.
+
+**Verification:** CSS-level change committed. Confirm the rendered edge on the live site; if a pale fringe remains, it is likely embedded in the source image's alpha edge and needs source-asset cleanup.
+
 ## 2026-12-11 — Strengthen mobile portrait-over-headline overlay
 
 **Type:** Mobile-only stacking and vertical-position correction after screenshot review.
