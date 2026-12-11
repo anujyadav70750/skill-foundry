@@ -491,7 +491,7 @@ const schema = {
           </div>
 
           <div class="rp-detail-meta" aria-label="Resource metadata">
-            <a class="rp-detail-author" href="/author/" aria-label={`View ${authorName} author profile`}>
+            <div class="rp-detail-byline">
               <img
                 class="rp-detail-avatar"
                 src={authorAvatar}
@@ -501,16 +501,17 @@ const schema = {
                 loading="eager"
                 decoding="async"
               />
-              <span class="rp-detail-author-name">{authorName}</span>
-              <span class="rp-detail-verified" aria-label="Verified publisher">
-                <span class="rp-icon material-symbols-outlined" aria-hidden="true">verified</span>
+              <a class="rp-detail-author" href="/author/" aria-label={`View ${authorName} author profile`}>
+                <span class="rp-detail-author-name">{authorName}</span>
+                <span class="rp-detail-verified" aria-label="Verified publisher">
+                  <span class="rp-icon material-symbols-outlined" aria-hidden="true">verified</span>
+                </span>
+              </a>
+              <span class="rp-detail-date">
+                <span class="rp-icon material-symbols-outlined" aria-hidden="true">calendar_month</span>
+                <time datetime={displayDate.toISOString()}>{formatResourceDate(displayDate)}</time>
               </span>
-            </a>
-
-            <span class="rp-detail-date">
-              <span class="rp-icon material-symbols-outlined" aria-hidden="true">calendar_month</span>
-              <time datetime={displayDate.toISOString()}>{formatResourceDate(displayDate)}</time>
-            </span>
+            </div>
           </div>
 
           <div class="rp-detail-description">
