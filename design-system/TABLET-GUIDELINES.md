@@ -60,3 +60,10 @@ Test portrait and landscape at representative widths around every approved break
 
 - Show the three supporting points in one evenly spaced horizontal row below the email form, with a small orange semantic icon beside each label.
 - Keep labels legible and aligned; preserve the existing form and all contact-section behaviour.
+
+
+## Hero quote mark alignment
+
+- Keep the quotation symbol directly above the first description line, with its visible left edge aligned to the first word.
+- Use the same stacked quote-over-copy arrangement as desktop; do not position the icon beside the paragraph.
+- Preserve tablet typography and icon dimensions.
