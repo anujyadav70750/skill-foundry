@@ -1,3 +1,9 @@
+## 2026-12-11 — Two-line mobile hero description, no quote mark
+
+**Change:** Added a mobile-specific two-line centered description and hid the quote symbol on phone widths only.
+
+**Preserved:** Desktop/tablet three-line staircase description and quote symbol; mobile font size (13px), line height (19px), color, and all other hero elements.
+
 ## 2026-12-11 — Center three-line hero description on mobile
 
 **Change:** At phone widths only, the three approved description lines are now centered as a block instead of using the desktop staircase edge. The quote mark is centered above the description.
