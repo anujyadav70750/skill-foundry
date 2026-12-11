@@ -86,3 +86,5 @@ Review at representative laptop, standard desktop and wide desktop widths. Confi
 - The latest desktop hero CTA placement uses a 20px upward offset for the complete capsule-and-arrow group. Keep the arrow attached to the capsule as one visual unit.
 
 - The desktop homepage hero CTA uses a slightly larger capsule, buttons and pointer arrow for clearer visibility. Keep the capsule and arrow scaled as one group; this sizing adjustment is desktop-only and must not alter mobile/tablet layouts.
+
+- Desktop hero CTA buttons should be visibly larger than the tablet treatment: 52px minimum height, 17px type, generous horizontal padding, with a 60px pointer arrow. Do not reduce the established 768px button typography/padding when adding desktop overrides.
