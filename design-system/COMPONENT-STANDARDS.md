@@ -86,7 +86,7 @@ Do not repeat the same step number in multiple nearby places unless the repetiti
 
 ## Resource detail author/date byline
 
-At phone widths only, show two distinct rounded-rectangle capsules side by side immediately below the hero image: an author capsule containing the 24px portrait, one-line 14px semibold name and existing blue verified badge, plus a date capsule containing the muted calendar icon and 12px date. Use the same subtle surface background and 10px radius as the resource-tag capsules. Keep the author name white-space nowrap; on very narrow screens only the second capsule may move to the next row. Desktop and tablet retain the existing metadata treatment.
+At phone widths only, place the byline immediately below the hero image as one compact horizontal row. Align the 28px author portrait, 15px semibold author name and existing blue verified badge on the left; align the 12px muted date and calendar icon on the right. Do not add a separator, card or background. Desktop and tablet retain their existing metadata treatment.
 
 ## Resource Guide instruction points
 
