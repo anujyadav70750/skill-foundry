@@ -3300,9 +3300,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   .rp-hero-center {
     position: relative;
     z-index: 20;
-    /* Pull the portrait upward far enough for the head to cover part
-       of the second headline line, matching the desktop layering. */
-    margin-top: -32px;
+    /* Increase the portrait overlap slightly while keeping the headline readable. */
+    margin-top: -40px;
   }
 
   .rp-hero-top {
