@@ -153,3 +153,9 @@ After reviewing the first mobile implementation, apply these refinements within 
 - Keep only a modest upward portrait overlap (32px) so the portrait covers a small portion of the second headline line rather than obscuring too much text.
 - Do not add a shadow, border, outline or glow around the portrait cutout.
 - If a light fringe remains after removing CSS effects, inspect and correct the source image's transparent edge rather than hiding it with a background shape.
+
+
+## 13. Fine-tune mobile portrait overlap
+
+- After the 32px overlap review, reduce the mobile portrait upward offset to 16px (half the previous overlap amount).
+- Preserve the headline-behind-portrait layering, but limit how much of the second headline line is covered.
