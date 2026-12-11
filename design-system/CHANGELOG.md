@@ -1,3 +1,16 @@
+## 2026-12-11 — Strengthen the Explore Skills placeholder front layer
+
+**Type:** Follow-up correction to the placeholder-only colour hierarchy.
+
+- Use the same charcoal or highlighted orange base across all three placeholder layers.
+- Set the tint order to back 20%, middle 45%, front/top 70% white.
+- Apply the treatment only when that individual thumbnail is a placeholder, including carousel blueprint clones.
+- Real resource images, layout, carousel, links and interactions remain unchanged.
+
+**Files:** `src/components/redesign/RedesignServices.astro`, `src/styles/homepage.css`, `design-system/COMPONENT-STANDARDS.md`, and this changelog.
+
+**Verification:** Pending build and deployment for the resulting commit.
+
 ## 2026-12-11 — Match Explore Skills placeholder layers to reference colours
 
 **Type:** Placeholder-only colour refinement for the homepage Explore Skills cards.

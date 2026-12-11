@@ -946,17 +946,20 @@ html.sf-redesign-root body.sf-redesign-preview .rp-service-card-title {
 
 /* Reference-matched colour treatment for generated placeholder layers only. */
 .rp-service-layer-back[data-placeholder="true"],
-.rp-service-layer-mid[data-placeholder="true"] {
+.rp-service-layer-mid[data-placeholder="true"],
+.rp-service-layer-front[data-placeholder="true"] {
   background-color: var(--rp-charcoal-card);
 }
 
 .rp-service-layer-back[data-placeholder="true"] .rp-service-layer-media,
-.rp-service-layer-mid[data-placeholder="true"] .rp-service-layer-media {
+.rp-service-layer-mid[data-placeholder="true"] .rp-service-layer-media,
+.rp-service-layer-front[data-placeholder="true"] .rp-service-layer-media {
   display: none;
 }
 
 .rp-service-layer-back[data-placeholder="true"]::after,
-.rp-service-layer-mid[data-placeholder="true"]::after {
+.rp-service-layer-mid[data-placeholder="true"]::after,
+.rp-service-layer-front[data-placeholder="true"]::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -972,8 +975,13 @@ html.sf-redesign-root body.sf-redesign-preview .rp-service-card-title {
   background-color: rgba(255, 255, 255, 0.45);
 }
 
+.rp-service-layer-front[data-placeholder="true"]::after {
+  background-color: rgba(255, 255, 255, 0.70);
+}
+
 .rp-carousel-slot.is-center .rp-service-layer-back[data-placeholder="true"],
-.rp-carousel-slot.is-center .rp-service-layer-mid[data-placeholder="true"] {
+.rp-carousel-slot.is-center .rp-service-layer-mid[data-placeholder="true"],
+.rp-carousel-slot.is-center .rp-service-layer-front[data-placeholder="true"] {
   background-color: var(--rp-orange);
 }
 
@@ -983,6 +991,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-service-card-title {
 
 .rp-carousel-slot.is-center .rp-service-layer-mid[data-placeholder="true"]::after {
   background-color: rgba(255, 255, 255, 0.50);
+}
+
+.rp-carousel-slot.is-center .rp-service-layer-front[data-placeholder="true"]::after {
+  background-color: rgba(255, 255, 255, 0.70);
 }
 
 .rp-service-layer-front {
