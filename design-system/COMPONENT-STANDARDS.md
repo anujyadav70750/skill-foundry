@@ -84,6 +84,10 @@ Use a numbered progress/step pattern rather than ordinary CTA buttons. Clearly d
 
 Do not repeat the same step number in multiple nearby places unless the repetition has a clear instructional purpose.
 
+## Resource detail author/date byline
+
+At phone widths only, the resource detail byline sits between the title and hero image. Keep the existing author portrait and verified badge. Use a compact stacked author/date treatment: portrait on the left; author name and blue verified badge on the first line; muted calendar date below the name. Desktop and tablet keep their current byline position and layout. Do not add a card or extra section.
+
 ## Resource Guide instruction points
 
 Inside each resource workflow card's **Guide** tab, show the **HOW TO USE** instructions as a plain unordered list using the shared `.rp-detail-points` styling. Match the small charcoal dot markers, text styling and spacing used by **Before You Start**, **What’s Included** and **Tips for Better Results**. Do not add internal step numbers, phase labels, orange nodes or connector rails to these individual points. Preserve the resource's own wording and point order; the outer workflow tabs already communicate the sequence.
