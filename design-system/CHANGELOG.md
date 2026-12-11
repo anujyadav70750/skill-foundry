@@ -1,3 +1,17 @@
+## 2026-12-12 — Correct mobile author/date alignment in resource header
+
+**Type:** Corrective mobile-only refinement.
+
+**Implementation:** `src/pages/resources/[slug].astro`, `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, `design-system/COMPONENT-STANDARDS.md`.
+
+**Correction:** The previous CSS-only grid placed the date in a separate implicit column and allowed it to drift alongside the title. The markup now groups the avatar, author link, verified badge and date within one byline grid. On mobile, the avatar spans two rows; the author name and badge occupy the first row; the date sits directly below the name in the second row. Removed negative-margin positioning.
+
+**Approved mobile order:** Title → author/date byline → hero image → description.
+
+**Scope:** Phone widths up to 639px only. Desktop and tablet retain the original metadata row and title → hero image → metadata → description order. No navigation, content, hero image or other page sections changed.
+
+---
+
 ## 2026-12-12 — Move resource author/date byline above hero on mobile
 
 **Type:** Approved mobile-only resource header refinement.
