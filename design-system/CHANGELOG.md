@@ -1,3 +1,19 @@
+## 2026-12-12 — Use simple dot bullets in every resource Guide panel
+
+**Type:** Approved shared resource-page visual correction.
+
+**Implementation:** `src/pages/resources/[slug].astro`, `src/styles/pages/resource-detail.css`, `src/lib/selection-policy.ts`, `design-system/COMPONENT-STANDARDS.md`, and `design-system/DESIGN-SYSTEM.md`.
+
+**Changes:**
+- Replaced the numbered two-column timeline inside each step's **Guide → HOW TO USE** panel with the existing plain `.rp-detail-points` list style.
+- Guide instructions now use the same small charcoal dot markers, typography and spacing as the other point lists on resource pages.
+- Applied through the shared resource template, so all published resources use the same treatment. The original instruction wording and order remain unchanged.
+- Removed obsolete timeline-only styles, helper logic and decorative selection handling.
+
+**Scope:** Guide-panel presentation across all resource pages and screen sizes. The outer workflow step tabs, Guide/Details switch, instruction content, other page sections and navigation remain unchanged.
+
+---
+
 ## 2026-12-11 — Keep Explore Skills placeholder layers colour-stable
 
 **Type:** Carousel selected-state refinement for the three placeholder thumbnail layers.
