@@ -191,3 +191,10 @@ Keep the hero limited to its existing content. Trust points belong below the ema
 - On phone widths, use a balanced two-column first row and center the third point beneath it. Keep icons compact and orange; labels use the muted text token.
 - Keep each point readable and selectable. Do not add ratings, awards, certifications or other unsupported claims.
 - Preserve the email form, its validation and destination, heading, navigation and following marquee.
+
+
+## Hero quote mark alignment
+
+- Keep the quotation symbol directly above the first description line, with its visible left edge aligned to the first word.
+- Do not place the quote symbol beside the paragraph in a horizontal row.
+- Preserve the current mobile icon dimensions and description typography.
