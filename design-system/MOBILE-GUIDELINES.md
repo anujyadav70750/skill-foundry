@@ -175,3 +175,6 @@ Keep the hero limited to its existing content. Trust points belong below the ema
 
 
 - The mobile hero divider should extend slightly beyond the orange semicircle's width and remain clearly visible: use a crisp neutral grey 1.5px line, not a soft blur or orange accent. Keep it inset from the page edges.
+
+
+- The mobile hero divider width must match the description text block width exactly, not the portrait semicircle width or the full viewport. Align its left and right ends with the description block.
