@@ -1,3 +1,13 @@
+## 2026-12-11 — Lower desktop hero CTA group
+
+**Type:** Desktop-only positioning refinement.
+
+**Implementation:** `src/styles/homepage.css` and `design-system/DESKTOP-GUIDELINES.md`.
+
+**Change:** Shifted the complete Explore / Guides CTA anchor downward by 12px on desktop. The white capsule and its black pointer arrow move together, preserving their relative alignment. Mobile and tablet layouts remain unchanged.
+
+**Verification:** Source and design rules committed to `main`; deployment and final visual position require verification.
+
 ## 2026-12-11 — Reduce desktop hero headline overlap
 
 **Type:** Follow-up desktop visual refinement after screenshot review.
