@@ -70,3 +70,9 @@ Review at representative laptop, standard desktop and wide desktop widths. Confi
 - At desktop-width viewports (900px and wider), the hero portrait may grow beyond its normal center-column width by a controlled amount, while staying centered and preserving the source image's aspect ratio.
 - The hero's bottom padding must be zero when the portrait is intended to meet the next section. The image frame's bottom edge should align directly with the top edge of the following section; do not leave a white spacer or overlap the next section.
 - Keep this desktop treatment out of phone layouts and verify it at both desktop-mode mobile browser widths and standard desktop widths.
+
+### Desktop title/portrait layering
+
+- When the homepage portrait overlaps the headline, keep the headline on a lower stacking layer and the portrait on a higher layer so the portrait naturally covers part of the lower headline line.
+- The desktop portrait's upward visual offset must be balanced by an equal negative bottom margin so the portrait's lower edge remains flush with the following Explore Skills section.
+- Keep this layering refinement scoped to desktop widths; preserve the phone/tablet implementation unless separately approved.
