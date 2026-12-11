@@ -214,3 +214,8 @@ For the desktop homepage hero quote, use four separate text lines whose widths v
 ## Desktop staircase quote — single-line spans
 
 When the design calls for a descending staircase right edge, each explicit quote line must stay on one line. Do not allow a line span to wrap based on the narrow grid column, because that creates unexpected extra lines and destroys the stepped silhouette. Keep the full copy and arrange it as progressively shorter single-line phrases.
+
+
+## Desktop quote mark sizing
+
+When specifically requested, the desktop hero quote mark may be scaled independently of the body copy. Preserve its artwork and color; adjust only its dimensions. Do not alter the description typography, spacing or line arrangement as a side effect.
