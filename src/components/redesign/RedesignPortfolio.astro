@@ -437,7 +437,10 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
       inFlight = true;
       try {
         const response = await fetch(TRENDING_API_URL, {
-          headers: { Accept: 'application/json' },
+          method: 'GET',
+          cache: 'no-store',
+          credentials: 'same-origin',
+          headers: { Accept: 'application/json', 'Cache-Control': 'no-cache' },
         });
         if (!response.ok) throw new Error(`Trending API returned ${response.status}`);
         const data = await response.json();
