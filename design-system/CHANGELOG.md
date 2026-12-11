@@ -1,3 +1,9 @@
+## 2026-12-11 — Correct desktop hero CTA direction
+
+**Type:** Correction to the previous desktop CTA adjustment.
+
+**Change:** The previous 12px downward movement was the wrong direction. The complete Explore / Guides capsule and its black pointer arrow are now shifted **12px upward** together on desktop. Mobile and tablet remain unchanged.
+
 ## 2026-12-11 — Lower desktop hero CTA group
 
 **Type:** Desktop-only positioning refinement.
