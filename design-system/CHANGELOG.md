@@ -1,3 +1,13 @@
+## 2026-12-11 — Increase mobile overlap and restore desktop hero layout
+
+**Type:** Mobile-only overlap refinement and tablet/desktop layout correction.
+
+**Changes:** Increased the phone-width portrait upward offset from 40px to 44px. Reworked the tablet/desktop grid placement so the quote and Step-by-Step proof remain in the left column, portrait/CTA remain centred, and Tested Workflows remains on the right. The mobile shared proof panel remains limited to phone widths.
+
+**Scope:** No copy, image, CTA destinations, navigation or unrelated homepage sections changed.
+
+**Verification:** Source committed; rendered tablet/desktop and mobile layouts and production deployment still require visual confirmation.
+
 ## 2026-12-11 — Increase mobile portrait overlap slightly
 
 **Type:** Mobile-only fine adjustment after visual review.
