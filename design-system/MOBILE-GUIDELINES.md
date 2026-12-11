@@ -114,8 +114,8 @@ The mobile homepage hero follows this reading sequence, based on the approved mo
 2. Existing centered headline, with its wording unchanged.
 3. Existing centered hero visual.
 4. Existing primary and secondary CTA capsule overlapping the lower part of the visual.
-5. Existing quote/proof text below the visual.
-6. Existing two proof highlights presented side by side in compact, equal-weight surface panels.
+5. Existing practical-guides description in a shared, soft-surface information panel directly below the hero visual.
+6. Three compact benefit points beneath the description: Practical Skills, Hands-on Projects, and Reusable Workflows.
 
 Implementation rules:
 - Apply this stacked order only at phone widths up to 639px.
@@ -123,8 +123,10 @@ Implementation rules:
 - Reuse existing Skill Foundry text, image, CTA labels, links, and proof highlights. Do not copy the reference portfolio's identity or content.
 - Keep the headline above the image; do not overlap the image with the headline on phone widths.
 - Keep the CTA capsule attached to the lower part of the visual and preserve both existing destinations.
-- Place the quote across the full proof-strip width, then show the two existing proof highlights side by side.
-- Preserve the current theme tokens, type roles, and all existing content/functionality.
+- Keep the description and all three benefit points inside one continuous rounded surface panel; do not create separate cards or divider lines.
+- Display each benefit as a small orange icon followed by a concise dark label. Use a two-column grid for the first two points and center the third point beneath them.
+- Keep the benefit row compact and readable on narrow phones; allow labels to wrap naturally rather than overflow.
+- Preserve the current theme tokens, type roles, and existing headline, description, portrait and CTA content/functionality.
 - Do not change the navigation bar or any other homepage section as part of this hero treatment.
 
 
@@ -135,7 +137,7 @@ After reviewing the first mobile implementation, apply these refinements within 
 
 - Restore a small, intentional overlap between the portrait crown and the lower headline line. The headline remains behind the portrait, as in the existing desktop composition; only a small part of the text should be covered.
 - Keep the existing hero description wording, but use the darker primary ink token for stronger contrast.
-- Place the existing Step-by-Step / Beginner Guides and Tested / Workflows content inside one shared rounded proof panel, with the two content groups side by side and a subtle divider between them.
+- Keep the practical-guides description and three benefit points in one shared rounded information panel. The benefits use small orange icons with dark labels; no separate cards or divider lines.
 - Do not change the headline wording, hero image, CTA labels/destinations, proof wording, navigation, or other homepage sections.
 - Preserve the desktop composition and verify it after the mobile-only refinement.
 
@@ -171,3 +173,13 @@ After reviewing the first mobile implementation, apply these refinements within 
 - Mobile portrait overlap is 44px upward at phone widths only.
 - At tablet and desktop widths, preserve the original three-column hero: quote and Step-by-Step content on the left, portrait and CTA in the centre, Tested Workflows on the right.
 - Mobile proof-panel grouping and mobile portrait positioning must not change tablet or desktop placement.
+
+
+## 17. Mobile hero benefit points
+
+- Beneath the practical-guides description, show three concise benefits: Practical Skills, Hands-on Projects, and Reusable Workflows.
+- Pair each label with a relevant orange Material Symbol icon: lightbulb, handyman, and account_tree respectively.
+- Keep the description and benefits together in the same continuous rounded information panel directly below the hero visual.
+- Use a compact two-column arrangement for the first two points and center the third point on the next row. Allow natural wrapping on narrow phones.
+- Do not add individual benefit cards, separators or extra decorative backgrounds.
+- Keep this benefit row hidden at tablet and desktop widths so the established three-column hero composition remains unchanged.
