@@ -229,3 +229,8 @@ When the user supplies exact line breaks for the hero description, preserve thos
 ## Hero quote mark across responsive versions
 
 The hero quote symbol belongs directly above the description, not beside it. Align the visible glyph edge with the first word at phone, tablet and desktop breakpoints. Account for the SVG's internal side padding with a small negative left offset. Keep icon size responsive and do not alter the description's approved copy or typography.
+
+
+## Hero CTA pointer arrow
+
+The decorative black curved pointer arrow aimed at the hero CTA buttons is removed across every responsive version. Do not reintroduce it unless explicitly requested. Preserve the CTA capsule, button order, labels, sizing and placement.
