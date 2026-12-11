@@ -1,3 +1,15 @@
+## 2026-12-11 — Keep Latest Resources titles stable on touch
+
+**Type:** Touch interaction refinement.
+
+- Prevent Latest Resources card titles from turning orange during or after a touchscreen tap.
+- Keep the normal title colour on touch devices while preserving the existing desktop mouse-hover treatment and arrow interaction.
+- Leave Trending Resources, card layout, carousel behaviour, links and content unchanged.
+
+**Files:** `src/styles/shared-components.css`, `design-system/COMPONENT-STANDARDS.md`, and this changelog.
+
+**Verification:** Build and deployment pending.
+
 ## 2026-12-11 — Set populated Explore Skills layer opacity hierarchy
 
 **Type:** Refined image-layer depth and clarity.

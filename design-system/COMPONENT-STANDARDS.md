@@ -175,6 +175,12 @@ Before adding or styling a component, answer:
 
 **Central enforcement & review:** global rules are enforced centrally in `src/styles/shell.css`, `src/styles/global.css` and `src/lib/selection-policy.ts` (including capture-phase `selectstart`, `dragstart` and `copy` sanitization for mobile/Android and desktop **Select all**, plus deduplication of infinite-carousel and marquee clones). Every newly created or redesigned page and component must inherit and be verified against this standard before completion.
 
+## 16. Homepage Latest Resources cards
+
+- Keep resource titles at the standard text colour while a card is tapped or held on touchscreens. Do not allow a touch-generated sticky hover state to recolour the title.
+- Preserve the existing desktop mouse-hover title treatment and the card's separate arrow-indicator interaction.
+- Scope this rule to the Latest Resources cards; do not alter Trending Resources caption styling, carousel behaviour, navigation or content.
+
 ## 15. Homepage Trending Resources carousel
 
 **Purpose:** automatically surface published resources with the strongest recent 7-day visitor activity on the homepage without manual slug maintenance or redeploys.

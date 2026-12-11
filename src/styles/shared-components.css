@@ -316,6 +316,15 @@ html.sf-redesign-root body.sf-redesign-preview .rp-blog-card:hover .rp-blog-card
   color: var(--rp-orange);
 }
 
+/* Touchscreens should not retain a hover-only title colour after a tap.
+   Keep the desktop pointer hover treatment unchanged. */
+@media (hover: none) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-blog-card:hover .rp-blog-card-title,
+  html.sf-redesign-root body.sf-redesign-preview .rp-blog-card:active .rp-blog-card-title {
+    color: var(--rp-ink);
+  }
+}
+
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-blog-card-title {
     font-size: 15.5px;
