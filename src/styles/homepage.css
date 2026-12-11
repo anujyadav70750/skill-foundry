@@ -3448,11 +3448,17 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     max-width: 250px;
   }
 
-  /* Let the description lines taper naturally like the reference quote. */
+  /* Keep each phrase on one line to create the intended descending staircase edge. */
+  .rp-hero-quote {
+    width: max-content;
+    max-width: none;
+  }
+
   .rp-hero-quote-line {
     display: block;
     width: max-content;
-    max-width: 100%;
+    max-width: none;
+    white-space: nowrap;
   }
 
   .rp-hero-pointer-arrow {
