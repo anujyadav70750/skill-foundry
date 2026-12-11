@@ -3125,6 +3125,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   }
 
   .rp-hero-info-panel {
+    position: relative;
     grid-column: 1 / -1;
     order: 2;
     width: 100%;
@@ -3134,6 +3135,20 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     display: flex;
     flex-direction: column;
     gap: 12px;
+  }
+
+  /* Fine orange divider visually continues the portrait's semicircle baseline. */
+  .rp-hero-info-panel::before {
+    content: "";
+    position: absolute;
+    width: min(80%, 304px);
+    height: 1.5px;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--rp-orange);
+    border-radius: 999px;
+    pointer-events: none;
   }
 
   .rp-hero-quote-wrap {
