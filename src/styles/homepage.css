@@ -705,8 +705,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-services {
 html.sf-redesign-root body.sf-redesign-preview .rp-services-title {
   margin: 0;
   font-family: var(--rp-font-section);
-  font-size: 19px;
-  line-height: 24px;
+  font-size: 20px;
+  line-height: 27px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--rp-on-charcoal);
@@ -716,8 +716,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-services-title {
 
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-services-title {
-    font-size: 26px;
-    line-height: 32px;
+    font-size: 28px;
+    line-height: 36px;
   }
 }
 
@@ -2104,7 +2104,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-testimonials {
 html.sf-redesign-root body.sf-redesign-preview .rp-testimonials-heading {
   margin: 0;
   font-family: var(--rp-font-section);
-  font-size: 21px;
+  font-size: 20px;
   line-height: 27px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -2114,8 +2114,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-testimonials-heading {
 
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-testimonials-heading {
-    font-size: 26px;
-    line-height: 34px;
+    font-size: 28px;
+    line-height: 36px;
   }
 }
 

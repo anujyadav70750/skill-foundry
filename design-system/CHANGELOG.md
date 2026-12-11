@@ -1,3 +1,15 @@
+## 2026-12-11 — Standardise homepage section heading sizes
+
+**Type:** Responsive typography consistency.
+
+- Matched all five homepage section headings — Frequently Asked Questions, Latest Resources, What Learners Say About Skill Foundry, Trending Resources and Explore Skills — to 20px/27px on phones, 28px/36px on tablets (640–767px), and 40px/48px on desktop (768px+).
+- Changed only the previously mismatched What Learners and Explore Skills heading sizes and line heights.
+- Preserved each section's existing colours, orange accents, wording, spacing, layout and interactions.
+
+**Files:** `src/styles/homepage.css`, `design-system/COMPONENT-STANDARDS.md`, and this changelog.
+
+**Verification:** Build and deployment pending.
+
 ## 2026-12-11 — Match Latest Resources heading to Trending Resources
 
 **Type:** Homepage section-heading consistency.

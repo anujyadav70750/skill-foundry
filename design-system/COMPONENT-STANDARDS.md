@@ -270,3 +270,15 @@ At phone widths (under 640px), the hero description uses exactly three centered 
 ## Mobile-only hero description variant
 
 At phone widths, use a separate two-line centered version of the hero description and hide the quote mark. Keep the desktop/tablet three-line staircase version and quote mark visible. Do not change approved typography or copy beyond the line arrangement.
+
+
+## Homepage section heading scale
+
+Use one shared responsive typography scale for these five homepage section headings: **Frequently Asked Questions**, **Latest Resources**, **What Learners Say About Skill Foundry**, **Trending Resources**, and **Explore Skills**.
+
+- Phone: 20px font size with 27px line height.
+- Tablet (640–767px): 28px font size with 36px line height.
+- Desktop (768px and wider): 40px font size with 48px line height.
+- Keep the shared section-heading font family, 700 weight and -0.02em letter spacing.
+- Keep each section's existing foreground and orange-accent colour treatment for contrast; this rule standardises size and line height, not colour.
+- When a new homepage section heading is added, use this scale unless a different hierarchy is explicitly approved.
