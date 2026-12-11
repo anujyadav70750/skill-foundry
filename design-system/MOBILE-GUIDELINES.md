@@ -164,3 +164,5 @@ Keep the hero limited to its existing content. Trust points belong below the ema
 - On phone widths, the hero description panel may carry a single fine orange divider directly above it, centered and sized to visually continue the orange portrait semicircle.
 - The divider is part of the existing hero composition, not a separate section border or container.
 - Keep the portrait asset, description, navigation and wider-screen hero layout unchanged.
+
+- Keep the mobile hero description panel above the portrait's stacking layer when its orange divider must meet the semicircle baseline; the panel's own background remains below the divider, with no new section border.
