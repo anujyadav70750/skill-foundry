@@ -410,3 +410,8 @@ This file records approved changes to the Skill Foundry design rules. Keep entri
 **Important audit finding:** the existing main stylesheet and isolated homepage redesign preview currently use different colour/font systems. The rulebook records this conflict rather than declaring either one the final global standard. A canonical palette, theme treatment and typography system remain pending approval.
 
 **Next design-system work:** audit the existing live pages and shared components, agree the canonical site-wide palette and font system, then approve the mobile typography/spacing/component measurements using the Resource page as the first reference. Update the relevant guides as each decision is made.
+
+## 2026-12-11 — Desktop homepage hero CTA sizing
+- Increased the desktop hero CTA capsule, button height/type size and pointer arrow together for improved visibility.
+- Preserved the approved 20px upward placement and kept the change scoped to desktop widths; mobile and tablet styles remain unchanged.
+- Updated `design-system/DESKTOP-GUIDELINES.md` to record the sizing rule.
