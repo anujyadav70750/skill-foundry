@@ -320,30 +320,13 @@ export async function getResourceViews(request, env) {
 export async function getTrendingResources(request, env, ctx = null, now = new Date()) {
   const url = new URL(request.url);
   const limit = clampTrendingLimit(url.searchParams.get('limit'));
-  const cacheControl = `public, max-age=${TRENDING_CACHE_SECONDS}, s-maxage=${TRENDING_CACHE_SECONDS}, stale-while-revalidate=${TRENDING_STALE_SECONDS}`;
-  const edgeCache = typeof caches !== 'undefined' && caches?.default ? caches.default : null;
-  const cacheKey = new Request(`https://trending.internal/api/trending-resources?limit=${limit}`, { method: 'GET' });
-
-  if (edgeCache) {
-    try {
-      const cached = await edgeCache.match(cacheKey);
-      if (cached) {
-        const headers = new Headers(cached.headers);
-        headers.set('Cache-Control', cacheControl);
-        headers.set('X-Content-Type-Options', 'nosniff');
-        headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-        const cors = corsHeaders(request);
-        for (const [k, v] of Object.entries(cors)) headers.set(k, v);
-        return new Response(cached.body, { status: cached.status, headers });
-      }
-    } catch {
-      // Proceed to D1 if edge cache read fails
-    }
-  }
+  // Trending is a live activity feed. Avoid edge/browser caching so a newly
+  // recorded visit is visible on the next homepage fetch or manual refresh.
+  const noStoreHeaders = { 'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0' };
 
   const limited = await enforceRateLimit(request, env, 'trending-resources-read', [{ key: 'hour', limit: 300, windowSeconds: 3600 }]);
   if (limited) return limited;
-  if (!env.DB) return json({ error: 'Resource analytics are not connected yet.' }, 503, request);
+  if (!env.DB) return json({ error: 'Resource analytics are not connected yet.' }, 503, request, noStoreHeaders);
 
   await ensureResourceViewDailyTable(env.DB);
   const period = getTrendingDateWindows(now, TRENDING_WINDOW_DAYS);
@@ -377,27 +360,7 @@ export async function getTrendingResources(request, env, ctx = null, now = new D
     generatedAt: (now instanceof Date ? now : new Date(now)).toISOString(),
   };
 
-  // Empty results are deliberately not cached: the first new page view should be
-  // visible on the next homepage refresh rather than waiting for the cache TTL.
-  if (edgeCache && items.length > 0) {
-    const cacheableResponse = new Response(JSON.stringify(payload), {
-      status: 200,
-      headers: {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': cacheControl,
-        'X-Content-Type-Options': 'nosniff',
-        'Referrer-Policy': 'strict-origin-when-cross-origin',
-      },
-    });
-    const putPromise = edgeCache.put(cacheKey, cacheableResponse).catch(() => {});
-    if (ctx && typeof ctx.waitUntil === 'function') {
-      ctx.waitUntil(putPromise);
-    } else {
-      await putPromise;
-    }
-  }
-
-  return json(payload, 200, request, { 'Cache-Control': cacheControl });
+  return json(payload, 200, request, noStoreHeaders);
 }
 
 const validEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
