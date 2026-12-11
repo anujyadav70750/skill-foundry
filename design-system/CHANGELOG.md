@@ -415,3 +415,7 @@ This file records approved changes to the Skill Foundry design rules. Keep entri
 - Increased the desktop hero CTA capsule, button height/type size and pointer arrow together for improved visibility.
 - Preserved the approved 20px upward placement and kept the change scoped to desktop widths; mobile and tablet styles remain unchanged.
 - Updated `design-system/DESKTOP-GUIDELINES.md` to record the sizing rule.
+
+## 2026-12-11 — Desktop hero CTA sizing correction
+- Corrected the desktop override so it no longer reduces the 768px button sizing: desktop buttons are now 52px high with 17px type and larger horizontal padding; pointer arrow is 60px.
+- Preserved the upward group position and left mobile/tablet styles untouched.
