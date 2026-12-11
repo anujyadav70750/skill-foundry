@@ -159,3 +159,13 @@ Review at representative laptop, standard desktop and wide desktop widths. Confi
 
 - Current desktop quote mark size: 42px × 42px, reduced from 56px after visual review.
 - Preserve all other approved quote layout values unless specifically changed.
+
+
+## Desktop hero description — approved three-line copy
+
+Use these exact three lines for the desktop left-side hero description:
+1. Practical guides to help you learn new
+2. skills, create useful things, and put
+3. your knowledge into practice.
+
+Keep each line on one row to preserve the user's chosen line arrangement. Do not add or remove words or create a fourth line. Preserve the approved quote mark size, description typography, gap and vertical position.
