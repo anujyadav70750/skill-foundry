@@ -1,3 +1,13 @@
+## 2026-12-11 — Halve the mobile portrait upward overlap
+
+**Type:** Mobile-only fine adjustment after visual review.
+
+**Implementation:** `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Change:** Reduced the mobile portrait's upward offset from 32px to 16px (half), keeping the existing stacking order and all other hero elements unchanged.
+
+**Verification:** Source-level change committed; live visual result and deployment remain unverified.
+
 ## 2026-12-11 — Reduce mobile portrait overlap and remove added edge effects
 
 **Type:** Mobile-only refinement following visual feedback.
