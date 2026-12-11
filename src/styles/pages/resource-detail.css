@@ -2131,26 +2131,3 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
   }
 }
 
-
-/* Mobile-only resource description treatment:
-   show a two-line preview with an opening quote at the start.
-   Tablet and desktop breakpoints, navigation, and other page versions are untouched. */
-@media (max-width: 639px) {
-  html.sf-redesign-root body.sf-redesign-preview .rp-detail-description p {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
-  }
-
-  html.sf-redesign-root body.sf-redesign-preview .rp-detail-description p::before {
-    content: "“";
-    display: inline;
-    margin-right: 2px;
-    font-family: Georgia, serif;
-    font-size: 1.12em;
-    font-weight: 700;
-    line-height: 0;
-  }
-}
