@@ -189,3 +189,8 @@ Before adding or styling a component, answer:
 ## Email CTA supporting points
 
 The contact section may show three selectable value statements immediately below its email form: “Beginner-friendly guides”, “Step-by-step workflows” and “Prompts, tools and resources”. Use semantically matched icons, orange icon colour and muted label colour. Phone layout is two items above and the third centered below; tablet/desktop layout is a single horizontal row. These are descriptive service statements, not quantified testimonials or credentials. Do not alter form validation, query parameters or navigation.
+
+
+## Homepage hero supporting quote
+
+Use a compact, plain-text quote block beside the portrait when a hero needs a supporting explanation. Keep the quote mark smaller and visually subordinate to the copy. Constrain the text width to create short, easy-to-scan lines; do not add a card or background panel just to contain the quote. Preserve approved copy and typography. Apply position and width refinements only to the approved responsive breakpoint.
