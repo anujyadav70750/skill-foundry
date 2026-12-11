@@ -1,3 +1,7 @@
+## 2026-12-11 — Reduce desktop hero quote mark
+
+**Change:** Reduced the desktop quote mark from 56px × 56px to 42px × 42px, reversing half of the previous 28px increase. No other hero values changed.
+
 ## 2026-12-11 — Double desktop hero quote mark
 
 **Type:** User-requested desktop-only size adjustment.
