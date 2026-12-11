@@ -1,3 +1,16 @@
+## 2026-12-11 — Correct populated thumbnail brightness to use layer opacity
+
+**Type:** Correction to the populated-image brightness implementation.
+
+- Removed the translucent white overlays that were washing out resource thumbnails.
+- Applied the requested opacity levels directly to the image media: side-card back 20%, middle 45%, front/top 70%; highlighted centre-card back 25%, middle 50%, front/top 70%.
+- Kept the original empty-placeholder tint colours and levels unchanged.
+- Preserved the hidden-blueprint front-layer marker so placeholder styling remains consistent after every carousel loop.
+
+**Files:** `src/styles/homepage.css`, `design-system/COMPONENT-STANDARDS.md`, and this changelog.
+
+**Verification:** Build and deployment pending.
+
 ## 2026-12-11 — Keep Explore Skills layer brightness consistent through carousel loops
 
 **Type:** Infinite-carousel clone consistency fix and matching image-layer brightness treatment.
