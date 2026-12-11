@@ -2713,23 +2713,23 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss-submit:focus-visible 
 }
 
 .rp-discuss-check {
-  width: 11px;
-  height: 11px;
+  width: auto;
+  height: auto;
   color: var(--rp-orange);
+  font-size: 14px;
+  line-height: 1;
   flex-shrink: 0;
 }
 
 @media (min-width: 640px) {
   .rp-discuss-check {
-    width: 14px;
-    height: 14px;
+    font-size: 16px;
   }
 }
 
 @media (min-width: 768px) {
   .rp-discuss-check {
-    width: 16px;
-    height: 16px;
+    font-size: 18px;
   }
 }
 
