@@ -73,3 +73,9 @@ Test portrait and landscape at representative widths around every approved break
 
 - Do not show the decorative black curved arrow pointing toward the hero CTA buttons.
 - Keep the CTA capsule and both buttons unchanged.
+
+
+## Tablet hero portrait-to-headline gap correction
+- Preserve the approved tablet headline exactly: wording, line breaks, alignment and typography do not change.
+- The portrait is positioned 12px lower than its previous tablet placement to reduce its overlap with the headline.
+- This is a gap-only adjustment. Portrait size, CTA capsule, grid layout and all other tablet styling remain unchanged.

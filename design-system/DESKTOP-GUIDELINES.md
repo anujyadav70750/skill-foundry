@@ -194,3 +194,9 @@ Keep each line on one row to preserve the user's chosen line arrangement. Do not
 - Center the complete Explore/Guides capsule on the horizontal centerline of the portrait/hero stage.
 - Use `left: 50%` with `translateX(-50%)`; vertical offsets may be applied independently.
 - Do not retain the previous 30px left shift, which was only associated with the removed pointer arrow.
+
+
+## Desktop hero portrait-to-headline gap correction
+- Preserve the approved desktop headline exactly: wording, line breaks, alignment and typography do not change.
+- The portrait is positioned 12px lower than its previous desktop placement to reduce its overlap with the headline.
+- Preserve the portrait size, existing desktop visual transform, CTA placement and connection to the following section. No other desktop hero styling changes.

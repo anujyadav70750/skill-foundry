@@ -1,3 +1,16 @@
+## 2026-12-11 — Match tablet and desktop hero text-to-portrait gap
+
+**Type:** Gap-only responsive correction, matching the 12px portrait clearance already applied on mobile.
+
+- Moved the portrait down by 12px at tablet and desktop breakpoints by reducing the effective negative top margins.
+- Preserved each viewport's headline wording, line breaks, alignment and typography.
+- Preserved portrait size, CTA capsule, responsive grid layout, desktop visual transform and all other section styling.
+- Mobile values and the Explore Skills section are untouched.
+
+**Files:** `src/styles/homepage.css`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, and this changelog.
+
+**Verification:** Source committed to main; Cloudflare deployment must succeed before calling it live.
+
 ## 2026-12-11 — Remove unrequested mobile Explore Skills separator
 
 **Correction:** The vertical separator between “Explore Skills” and its description was added without approval and has been removed.
