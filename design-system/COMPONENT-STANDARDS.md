@@ -199,3 +199,8 @@ Use a compact, plain-text quote block beside the portrait when a hero needs a su
 ## Quote/description blocks with a descending edge
 
 When matching a reference that uses a stair-step quote block, control the line breaks explicitly. Keep each line left-aligned and make successive lines shorter so the right edge descends in steps. The quote mark should remain clearly visible and larger than the body text, not smaller than it. Preserve established copy and typography; change wrapping and positioning rather than reducing the type size. Scope the treatment to the approved breakpoint.
+
+
+## Desktop hero quote spacing and compact line count
+
+For a quote-style hero description that follows a reference with a descending edge, use four deliberate lines when the copy allows. Keep the quote mark distinct and larger than the body copy, leave a small gap beneath it, and make only a slight text-size adjustment when requested. Do not change font family, color or other approved typography without approval.
