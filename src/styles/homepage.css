@@ -3560,3 +3560,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     padding-left: 18px;
   }
 }
+
+
+/* Keep the mobile headline readable beside the portrait overlap. */
+@media (max-width: 639px) {
+  .rp-hero-title {
+    transform: translateX(8px);
+  }
+}

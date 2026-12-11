@@ -1,3 +1,10 @@
+## 2026-12-11 — Improve mobile headline visibility beside portrait
+
+- Added an 8px horizontal offset to the mobile hero headline only, reducing the portion visually covered by the portrait while keeping the portrait and vertical overlap in place.
+- Headline wording and typography are unchanged. Tablet and desktop are unaffected.
+- Files: `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and this changelog.
+
+**Verification:** Source committed to main; deployment pending.
 ## 2026-12-11 — Tighten mobile hero divider position and visibility
 
 **Type:** Small phone-only spacing and divider-weight correction from screenshot comparison.

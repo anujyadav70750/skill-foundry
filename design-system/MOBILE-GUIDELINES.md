@@ -242,3 +242,9 @@ The homepage hero supporting statement is platform description copy, not a testi
 - Keep the quotation mark hidden on phones.
 - Preserve the existing mobile headline, portrait, CTA sizing/placement and navigation.
 - Tablet and desktop copy, typography, quote mark, layout and spacing must remain unchanged.
+
+
+## Mobile headline and portrait overlap
+- On phone widths only, offset the centered hero headline slightly to the right (8px) to reduce the part visually obscured by the portrait's hair.
+- Keep the portrait position, image size, headline wording, font size, line height and vertical overlap unchanged.
+- Do not apply this offset to tablet or desktop.
