@@ -1,3 +1,21 @@
+## 2026-12-12 — Group the mobile author and date capsules together
+
+**Type:** Mobile-only alignment correction based on the live-page screenshot.
+
+**Implementation:** `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/COMPONENT-STANDARDS.md`.
+
+**Changes:**
+- Removed the automatic left margin from the date capsule so it no longer moves to the far-right edge of the row.
+- The author capsule and date capsule now sit next to each other, grouped on the left, using the existing 8px byline gap.
+- Preserved both capsule styles, the author photo/name/verified mark, the date/calendar, and the existing title → hero image → metadata → description order.
+- No markup, content, hero spacing, description spacing, navigation, tablet or desktop styling was changed.
+
+**Scope:** Phone widths up to 639px only.
+
+**Verification:** Source and scope checked; build and production deployment pending.
+
+---
+
 ## 2026-12-12 — Reapply separate author/date capsules without changing the mobile header layout
 
 **Type:** Mobile-only resource metadata styling correction.

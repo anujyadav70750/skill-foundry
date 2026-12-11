@@ -1879,7 +1879,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
     align-items: center;
     gap: 6px;
     min-height: 36px;
-    margin: 0 0 0 auto;
+    margin: 0;
     padding: 0 9px;
     border: 1px solid transparent;
     border-radius: 10px;
