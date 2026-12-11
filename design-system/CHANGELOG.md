@@ -1,3 +1,9 @@
+## 2026-12-11 — Allow natural mobile hero description wrapping
+
+**Change:** Kept the exact complete desktop wording in one mobile text span. Removed forced no-wrap and allowed the sentence to wrap naturally according to the available phone width.
+
+**Preserved:** Existing mobile centering, typography, divider, hidden quotation mark, and all other mobile layout. Desktop/tablet and navigation remain unchanged.
+
 ## 2026-12-11 — Match mobile hero description wording to desktop
 
 **Correction:** Mobile retains its existing centered two-line presentation, typography, width, and spacing. Only the wording is synchronized with desktop; desktop line breaks and layout are not copied to mobile.

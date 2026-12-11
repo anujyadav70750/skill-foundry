@@ -3246,8 +3246,9 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     display: block;
     width: 100%;
     max-width: none;
-    white-space: nowrap;
+    white-space: normal;
     text-align: center;
+    text-wrap: pretty;
   }
 
 

@@ -229,8 +229,9 @@ The homepage hero supporting statement is platform description copy, not a testi
 - Hide the decorative quotation symbol on phone widths.
 - Keep a short, centered neutral divider between the hero visual/CTA area and the supporting copy: 72px wide, 2px thick, light neutral grey (#D9DDE3), with rounded ends.
 - Place the divider in normal layout flow as its own flex item; do not position it with a negative offset or overlay it on the supporting text.
-- Keep the mobile description's existing centered placement, typography, width, and two-line arrangement.
-- Use exactly the same wording as desktop, but let the mobile version wrap that wording into its own two lines: “Practical guides to help you learn new skills,” / “create useful things, and put your knowledge into practice.”
-- Do not copy desktop line breaks, font sizing, or placement to mobile. Only the words must match.
+- Keep the mobile description's existing centered placement, typography, width, and divider treatment.
+- Use exactly the same complete wording as desktop in one continuous mobile text span.
+- Allow natural line wrapping at the available mobile width; do not force a fixed number of lines or copy desktop line breaks.
+- Keep the text centered and prevent horizontal overflow.
 - Keep the original desktop/tablet description arrangement and quotation symbol unchanged.
 - Do not modify the navigation bar, hero title, portrait, CTA buttons or other homepage sections as part of this treatment.
