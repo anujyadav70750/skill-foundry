@@ -1,3 +1,15 @@
+## 2026-12-11 — Keep Explore Skills layer brightness consistent through carousel loops
+
+**Type:** Infinite-carousel clone consistency fix and matching image-layer brightness treatment.
+
+- Added the missing front-layer `data-placeholder` marker to the hidden carousel blueprints. Newly cloned cards now retain the same front-layer placeholder styling as the initial server-rendered cards through every full animation cycle.
+- Applied the existing progressive brightness hierarchy to populated image layers as translucent white overlays while keeping each actual resource image visible: back 20% (25% on the highlighted centre card), middle 45% (50% on the highlighted centre card), and front/top 70%.
+- Kept the existing empty-placeholder colours and tint hierarchy unchanged.
+
+**Files:** `src/components/redesign/RedesignServices.astro`, `src/styles/homepage.css`, `design-system/COMPONENT-STANDARDS.md`, and this changelog.
+
+**Verification:** Build and deployment pending.
+
 ## 2026-12-11 — Correct the existing Explore Skills card divider
 
 **Type:** Correction of the previous divider update.

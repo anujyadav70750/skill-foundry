@@ -997,6 +997,38 @@ html.sf-redesign-root body.sf-redesign-preview .rp-service-card-title {
   background-color: rgba(255, 255, 255, 0.70);
 }
 
+/* Apply the same progressive brightness hierarchy to populated image layers.
+   The image stays visible; only a translucent white tint is layered over it. */
+.rp-service-layer-back:not([data-placeholder="true"])::after,
+.rp-service-layer-mid:not([data-placeholder="true"])::after,
+.rp-service-layer-front:not([data-placeholder="true"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.rp-service-layer-back:not([data-placeholder="true"])::after {
+  background-color: rgba(255, 255, 255, 0.20);
+}
+
+.rp-service-layer-mid:not([data-placeholder="true"])::after {
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.rp-service-layer-front:not([data-placeholder="true"])::after {
+  background-color: rgba(255, 255, 255, 0.70);
+}
+
+.rp-carousel-slot.is-center .rp-service-layer-back:not([data-placeholder="true"])::after {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.rp-carousel-slot.is-center .rp-service-layer-mid:not([data-placeholder="true"])::after {
+  background-color: rgba(255, 255, 255, 0.50);
+}
+
 .rp-service-layer-front {
   position: relative;
   z-index: 20;

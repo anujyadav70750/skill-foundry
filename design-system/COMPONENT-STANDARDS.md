@@ -108,9 +108,11 @@ Rules:
 
 ### Homepage Explore Skills placeholder stack
 - Keep the existing three-thumbnail slot behaviour: missing resource slots use the existing placeholder asset.
-- For placeholder slots only, use a progressive tint hierarchy: back 20% white, middle 45% white, and front/top 70% white over the same charcoal base.
-- On the highlighted centre card, keep the same orange base with 25% white on the back layer, 50% on the middle layer, and 70% on the front/top layer.
-- Apply these tints only to missing-image placeholder slots. Real resource images, layout, carousel and links remain unchanged.
+- For missing-image placeholder slots, use a progressive tint hierarchy over the charcoal base: back 20% white, middle 45% white, and front/top 70% white.
+- On the highlighted centre card, keep the orange base with 25% white on the back layer, 50% on the middle layer, and 70% on the front/top layer.
+- Apply the same brightness hierarchy over populated resource images without hiding or replacing the images: back 20% white (25% on the highlighted centre card), middle 45% white (50% on the highlighted centre card), and front/top 70% on all cards.
+- Keep all three thumbnail layers' `data-placeholder` markers consistent in both visible markup and hidden carousel blueprints so the styling survives every virtual-slot clone and complete animation cycle.
+- Preserve image sources, layer geometry, card layout, carousel timing, links and interactions.
 - Keep the existing 1px divider directly beneath each card title. Brighten it only slightly: side cards use #383838 instead of #343434, and the highlighted centre card uses 28% white instead of 25%. Do not add a second divider above the thumbnail stack.
 
 ## 8. Filters, search and sort controls

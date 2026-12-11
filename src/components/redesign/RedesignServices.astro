@@ -180,7 +180,7 @@ const initialSlot = 0;
                       </div>
                     </div>
 
-                    <div class="rp-service-layer-front">
+                    <div class="rp-service-layer-front" data-placeholder={service.thumbnails[0].isPlaceholder ? 'true' : undefined}>
                       <div class="rp-service-layer-media rp-img-wrap" data-rp-img-wrap>
                         <img
                           src={service.thumbnails[0].src}
