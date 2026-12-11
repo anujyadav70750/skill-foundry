@@ -3437,14 +3437,21 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   }
 
   .rp-hero-quote-mark {
-    width: 20px;
-    height: 20px;
+    width: 28px;
+    height: 28px;
   }
 
   .rp-hero-quote {
     font-size: 14.5px;
     line-height: 22px;
-    max-width: 190px;
+    max-width: 250px;
+  }
+
+  /* Let the description lines taper naturally like the reference quote. */
+  .rp-hero-quote-line {
+    display: block;
+    width: max-content;
+    max-width: 100%;
   }
 
   .rp-hero-pointer-arrow {
