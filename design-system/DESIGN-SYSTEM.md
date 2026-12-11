@@ -149,3 +149,9 @@ If the source code and this rulebook disagree, do not silently assume one is cor
 - **Reliable view recording:** a resource page may mark a view as counted for the current session only after `POST /api/resource-view` succeeds. Failed requests must remain retryable; use a versioned session key when changing this behaviour so old failed markers cannot suppress a retry.
 - **Fresh rankings after visits and navigation:** invalidate cached Trending responses after a successful D1 view write; do not cache empty rankings. The homepage must refresh when returning from a resource page through browser Back/Forward and when the tab becomes visible, and must restart its polling timer after a back-forward-cache restore.
 
+## Quotation-mark symbol system
+- Use the exact paired curly-quotation SVG path from the approved Jenny desktop/mobile reference files for visual quote marks. Do not substitute a single text glyph or Material Symbols `format_quote`; the double-mark silhouette must remain visually identical wherever used.
+- Use the symbol only to frame actual quoted/supporting statements: the homepage hero description and testimonial/review cards are the current approved placements.
+- Hero: dark symbol on light surface, 24px on phones and 28px from 640px upward. On phones place it beside the description; on tablet/desktop stack it above the description.
+- Testimonial cards: use the same SVG rotated 180 degrees as a closing watermark at the footer's far edge; white at 15% opacity, 44px below 768px and 48px from 768px upward.
+- Keep the symbol decorative (`aria-hidden`, non-selectable) and never alter quote copy to accommodate it. Shared responsive CSS must govern phone, tablet and desktop rather than separate competing icon implementations.
