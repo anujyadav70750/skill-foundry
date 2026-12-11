@@ -1,3 +1,13 @@
+## 2026-12-11 — Double desktop hero quote mark
+
+**Type:** User-requested desktop-only size adjustment.
+
+**Change:** Increased `.rp-hero-quote-mark` from 28px × 28px to 56px × 56px at the desktop breakpoint (900px and wider).
+
+**Preserved:** Icon artwork/color, 15px description font, 22px line height, four-line descending layout, 8px quote-to-copy gap, 82px vertical position, and all tablet/mobile rules.
+
+**Verification:** Source and design documentation committed to `main`; Cloudflare deployment status is being checked.
+
 ## 2026-12-11 — Prevent wrapping in desktop hero staircase quote
 
 **Type:** Correction after checking the live screenshot.
