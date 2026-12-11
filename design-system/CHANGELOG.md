@@ -1,3 +1,13 @@
+## 2026-12-11 — Connect the mobile hero description to the portrait semicircle
+
+**Type:** Mobile-only visual refinement.
+
+**Implementation:** `src/styles/homepage.css` and `design-system/MOBILE-GUIDELINES.md`.
+
+**Change:** Added a thin, centered orange divider above the existing hero description panel. It visually continues the baseline of the orange semicircle behind the portrait; it is a pseudo-element within the existing panel, not a new section border or container. The portrait asset, hero copy, navigation and tablet/desktop layout are unchanged.
+
+**Verification:** CSS and responsive scope inspected; live visual appearance and deployment still require confirmation.
+
 ## 2026-12-11 — Permanently remove email-section trust points
 
 **Type:** User-requested removal.
