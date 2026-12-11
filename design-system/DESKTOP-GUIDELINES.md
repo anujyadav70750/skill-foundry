@@ -129,3 +129,10 @@ Review at representative laptop, standard desktop and wide desktop widths. Confi
 - The quote mark remains 28px. The desktop description is 15px with 22px line height.
 - Keep the description beside the portrait at its approved 82px lower offset.
 - Keep these refinements scoped to desktop widths (900px and wider); do not change phone/tablet styles.
+
+
+### Stair-step line widths: desktop hero description
+
+- Use four explicit lines with a clearly descending right edge: first line longest, then each following line shorter.
+- Approved wording order: “Practical guides to help you learn new” / “skills, create useful things,” / “and put your knowledge” / “into practice.”
+- Do not let automatic wrapping determine the shape; keep each line as its own block.
