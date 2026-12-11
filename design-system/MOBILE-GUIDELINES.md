@@ -166,3 +166,9 @@ Keep the hero limited to its existing content. Trust points belong below the ema
 - Keep the portrait asset, description, navigation and wider-screen hero layout unchanged.
 
 - Keep the mobile hero description panel above the portrait's stacking layer when its orange divider must meet the semicircle baseline; the panel's own background remains below the divider, with no new section border.
+
+
+## Homepage hero portrait-to-description join
+- The mobile hero description must remain on the same page background; do not place it in a separate tinted card or rounded panel.
+- Use a thin neutral divider, inset from both page edges, between the portrait's semicircle baseline and the description.
+- The divider is a structural separator, not a brand-orange accent. Keep the description copy and quotation mark unchanged.
