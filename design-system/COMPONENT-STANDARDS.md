@@ -180,3 +180,7 @@ Before adding or styling a component, answer:
 - Fetch rankings from the single cached Worker endpoint (`GET /api/trending-resources`) and map returned slugs against build-time published resource metadata (`getRedesignTrendingCatalog()`).
 - Refresh automatically at a low periodic interval while the tab is visible, and avoid rebuilding the carousel DOM when the ranked slug order has not changed.
 
+## Quote mark component treatment
+- Quote marks in the homepage hero and testimonial cards use the same double-curly-quote SVG silhouette from the approved reference files.
+- Do not mix font-rendered quote characters, `format_quote` Material Symbols and the reference SVG for the same visual role.
+- Hero placement is responsive: inline-left of the description on phones; above the description from tablet upward. Testimonial cards use the same mark rotated 180 degrees as a low-contrast footer watermark.
