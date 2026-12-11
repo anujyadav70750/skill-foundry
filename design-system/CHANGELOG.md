@@ -1,3 +1,16 @@
+## 2026-12-11 — Correct hero portrait-to-description divider
+
+**Type:** User clarification and visual correction.
+
+**Implementation:** `src/styles/homepage.css` and `design-system/MOBILE-GUIDELINES.md`.
+
+**Changes:**
+- Replaced the orange accent with a thin neutral grey divider, inset from both page edges.
+- Removed the description panel's tinted background and rounded-card treatment so the description sits directly on the hero's existing page background.
+- Kept the divider attached to the portrait/description boundary; preserved the portrait, description copy, navigation and other hero content.
+
+**Verification:** Source committed to main; deployment and live appearance require confirmation.
+
 ## 2026-12-11 — Fix mobile hero divider stacking
 
 **Type:** Visibility correction to the mobile hero divider.
