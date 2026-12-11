@@ -1,3 +1,7 @@
+## 2026-12-11 — Raise desktop hero CTA group a little more
+
+**Change:** Increased the upward desktop offset of the complete Explore / Guides capsule and black pointer arrow from 12px to 20px. The capsule and arrow remain together. Mobile and tablet are unchanged.
+
 ## 2026-12-11 — Correct desktop hero CTA direction
 
 **Type:** Correction to the previous desktop CTA adjustment.
