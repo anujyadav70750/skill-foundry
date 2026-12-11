@@ -1,3 +1,15 @@
+## 2026-12-11 — Fix resource view recording and Trending refresh
+
+**Type:** Functional reliability fix for the homepage Trending Resources data flow.
+
+**Implementation:** `src/worker.js`, `src/pages/resources/[slug].astro`, `src/components/redesign/RedesignPortfolio.astro`, and `design-system/CHANGELOG.md`.
+
+**Behaviour:**
+- **Confirm before deduplicating:** resource pages now save the session view marker only after `POST /api/resource-view` returns a successful response. Failed requests remain retryable, and a versioned key prevents stale failure markers from the previous implementation from blocking a retry.
+- **Invalidate stale rankings:** after a view is written to D1, all supported trending cache variants are invalidated. Empty trending responses are not cached, so a first recorded visit can appear on the next fetch rather than being hidden by a cached empty result.
+- **Refresh after navigation:** the homepage fetches Trending again when restored through browser Back/Forward and when the tab becomes visible. Its five-minute refresh timer is restarted after a page is restored from the browser back-forward cache.
+- **Scope preserved:** the 7-day ranking formula, published-resource filtering, homepage design, and separate lifetime Popular sorting remain unchanged.
+
 ## 2026-12-10 — Replace homepage Featured Resources with automatic Trending Resources
 
 **Type:** Approved homepage feature replacement and D1 analytics extension.
