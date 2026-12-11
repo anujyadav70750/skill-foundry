@@ -1,3 +1,12 @@
+## 2026-12-11 — Set desktop hero description to three approved lines
+
+**Change:** Replaced the four-line desktop quote with the user's exact three-line arrangement:
+- Practical guides to help you learn new
+- skills, create useful things, and put
+- your knowledge into practice.
+
+**Preserved:** Existing wording, quote mark dimensions (42px desktop), 15px body type, 22px line height, quote gap, 82px vertical position, and desktop-only non-wrapping behavior. Mobile/tablet styles and all other hero elements unchanged.
+
 ## 2026-12-11 — Reduce desktop hero quote mark
 
 **Change:** Reduced the desktop quote mark from 56px × 56px to 42px × 42px, reversing half of the previous 28px increase. No other hero values changed.
