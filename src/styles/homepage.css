@@ -175,10 +175,6 @@
   display: none;
 }
 
-.rp-hero-quote-mark-mobile {
-  display: none;
-}
-
 .rp-hero-quote-mark {
   display: block;
   width: 24px;
@@ -3207,13 +3203,13 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   .rp-hero-info-panel::before {
     content: "";
     position: absolute;
-    width: min(100%, 100%);
-    height: 1.5px;
+    width: 72px;
+    height: 2px;
     top: -12px;
-    left: 0;
-    transform: none;
-    background: #98A2B3;
-    border-radius: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #D9DDE3;
+    border-radius: 9999px;
     pointer-events: none;
   }
 
@@ -3228,15 +3224,6 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
 
   .rp-hero-quote-mark {
     display: none;
-  }
-
-  .rp-hero-quote-mark-mobile {
-    display: inline-block;
-    width: 16px;
-    height: 16px;
-    margin: 0 3px 0 0;
-    vertical-align: -2px;
-    color: var(--rp-ink);
   }
 
   .rp-hero-quote {
@@ -3255,7 +3242,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     display: block;
     width: 100%;
     max-width: none;
-    white-space: normal;
+    white-space: nowrap;
     text-align: center;
   }
 
