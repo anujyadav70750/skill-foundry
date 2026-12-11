@@ -3345,7 +3345,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
 
   /* Keep the CTA group raised and scale the capsule and pointer together on desktop. */
   .rp-hero-cta-anchor {
-    transform: translate(-50%, -28px);
+    transform: translate(calc(-50% - 30px), -28px);
   }
 
   .rp-hero-pointer-arrow {
