@@ -3130,24 +3130,24 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     grid-column: 1 / -1;
     order: 2;
     width: 100%;
-    padding: 14px 14px 12px;
-    border-radius: 22px;
-    background: var(--rp-surface-subtle);
+    padding: 14px 0 12px;
+    border-radius: 0;
+    background: transparent;
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
 
-  /* Fine orange divider visually continues the portrait's semicircle baseline. */
+  /* Neutral, inset separator joins the portrait and its description without a card. */
   .rp-hero-info-panel::before {
     content: "";
     position: absolute;
     width: min(80%, 304px);
-    height: 1.5px;
+    height: 1px;
     top: -12px;
     left: 50%;
     transform: translateX(-50%);
-    background: var(--rp-orange);
+    background: var(--rp-outline-variant);
     border-radius: 999px;
     pointer-events: none;
   }
