@@ -1,3 +1,16 @@
+## 2026-12-11 — Inset mobile email CTA points below the pill's straight edge
+
+**Type:** Phone-only horizontal alignment correction based on the email pill's rounded end geometry.
+
+- Reduced the mobile supporting-points grid width by 44px (22px inset on each side), moving the first point inward from the left and the second inward from the right.
+- The two points remain on their existing first row. The symmetric inset keeps the third point centered in its existing second row.
+- Restored the full 100% signal width from 640px upward, leaving tablet and desktop unchanged.
+- Preserved labels, checkmark SVGs, type styling, vertical spacing, email form, heading, navigation and marquee.
+
+**Files:** `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and this changelog.
+
+**Verification:** Source committed to `main`; production deployment must complete before calling this live.
+
 ## 2026-12-11 — Refine homepage email CTA supporting points across screen sizes
 
 **Type:** Approved copy and responsive visual refinement of the three points beneath the homepage email form.
