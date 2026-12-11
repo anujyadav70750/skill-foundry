@@ -194,3 +194,8 @@ The contact section may show three selectable value statements immediately below
 ## Homepage hero supporting quote
 
 Use a compact, plain-text quote block beside the portrait when a hero needs a supporting explanation. Keep the quote mark smaller and visually subordinate to the copy. Constrain the text width to create short, easy-to-scan lines; do not add a card or background panel just to contain the quote. Preserve approved copy and typography. Apply position and width refinements only to the approved responsive breakpoint.
+
+
+## Quote/description blocks with a descending edge
+
+When matching a reference that uses a stair-step quote block, control the line breaks explicitly. Keep each line left-aligned and make successive lines shorter so the right edge descends in steps. The quote mark should remain clearly visible and larger than the body text, not smaller than it. Preserve established copy and typography; change wrapping and positioning rather than reducing the type size. Scope the treatment to the approved breakpoint.
