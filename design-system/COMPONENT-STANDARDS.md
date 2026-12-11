@@ -204,3 +204,8 @@ When matching a reference that uses a stair-step quote block, control the line b
 ## Desktop hero quote spacing and compact line count
 
 For a quote-style hero description that follows a reference with a descending edge, use four deliberate lines when the copy allows. Keep the quote mark distinct and larger than the body copy, leave a small gap beneath it, and make only a slight text-size adjustment when requested. Do not change font family, color or other approved typography without approval.
+
+
+### Stair-step quote line shape
+
+For the desktop homepage hero quote, use four separate text lines whose widths visibly decrease from top to bottom. The first line must be the longest; every next line must be shorter than the previous one. Preserve the sentence wording and order. Do not use a conventional paragraph wrap that produces equal or increasing line widths.
