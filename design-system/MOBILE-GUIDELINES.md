@@ -212,3 +212,11 @@ Keep the hero limited to its existing content. Trust points belong below the ema
 - Center-align all three lines as a compact text block; do not use the desktop staircase/right-edge treatment on phone widths.
 - Center the quote mark above the description block.
 - Preserve the existing 13px font size, 19px line height, wording and icon size.
+
+
+## Mobile hero description — two-line version
+
+- Show the description in exactly two centered lines on phone widths.
+- Hide the quotation mark on mobile only.
+- Keep desktop and tablet three-line staircase copy and quote mark unchanged.
+- Preserve the existing mobile font size, color and line height.
