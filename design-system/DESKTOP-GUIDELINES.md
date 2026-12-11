@@ -153,3 +153,9 @@ Review at representative laptop, standard desktop and wide desktop widths. Confi
 - Keep the quote mark's existing color and icon artwork; change dimensions only.
 - Keep the 15px description, 22px line height, four-line descending layout, 8px gap and 82px vertical offset unchanged.
 - This 2× sizing applies only at the desktop breakpoint (900px and wider); tablet and mobile sizes remain unchanged.
+
+
+## Desktop hero quote mark adjustment
+
+- Current desktop quote mark size: 42px × 42px, reduced from 56px after visual review.
+- Preserve all other approved quote layout values unless specifically changed.
