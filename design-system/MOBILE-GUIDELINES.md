@@ -220,3 +220,15 @@ Keep the hero limited to its existing content. Trust points belong below the ema
 - Hide the quotation mark on mobile only.
 - Keep desktop and tablet three-line staircase copy and quote mark unchanged.
 - Preserve the existing mobile font size, color and line height.
+
+
+## 9. Approved homepage hero supporting copy (mobile)
+
+The homepage hero supporting statement is platform description copy, not a testimonial.
+
+- Hide the decorative quotation symbol on phone widths.
+- Keep a short, centered neutral divider between the hero visual/CTA area and the supporting copy: 72px wide, 2px thick, light neutral grey (#D9DDE3), with rounded ends.
+- Use two centered mobile-only lines: “Practical guides to build useful skills,” and “create things you can put into practice.”
+- Keep the mobile hero copy at 13px with 19px line height and prevent the two authored lines from wrapping into extra lines at the supported phone width.
+- Keep the original desktop/tablet description arrangement and quotation symbol unchanged.
+- Do not modify the navigation bar, hero title, portrait, CTA buttons or other homepage sections as part of this treatment.
