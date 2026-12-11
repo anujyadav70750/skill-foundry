@@ -1,20 +1,3 @@
-## 2026-12-12 — Refine mobile resource metadata and included-points spacing
-
-**Type:** Approved mobile-only visual refinement following screenshot review.
-
-**Implementation:** `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, `design-system/COMPONENT-STANDARDS.md`, and `design-system/DESIGN-SYSTEM.md`.
-
-**Changes at phone widths up to 639px:**
-- Reduced the gap before the **What’s Included** heading from 18px to 14px.
-- Tightened list-item spacing from 10px to 8px and reduced the text inset from 17px to 14px, keeping the existing 5px charcoal dot.
-- Applied balanced wrapping to the first included point to improve the break around hyphenated wording.
-- Made the date/calendar treatment quieter using muted colour and medium weight.
-- Changed the verified-publisher mark from bright blue to a neutral muted tone on mobile only.
-
-**Scope preserved:** Desktop/tablet styles, navigation, hero image, resource wording, author name, page structure and existing interactions remain unchanged.
-
----
-
 ## 2026-12-12 — Use simple dot bullets in every resource Guide panel
 
 **Type:** Approved shared resource-page visual correction.
