@@ -111,7 +111,7 @@ Rules:
 - For placeholder slots only, use a progressive tint hierarchy: back 20% white, middle 45% white, and front/top 70% white over the same charcoal base.
 - On the highlighted centre card, keep the same orange base with 25% white on the back layer, 50% on the middle layer, and 70% on the front/top layer.
 - Apply these tints only to missing-image placeholder slots. Real resource images, layout, carousel and links remain unchanged.
-- Add a thin, very subtle dark horizontal divider immediately above the three-layer stack only when that card contains at least one placeholder thumbnail.
+- Keep the existing 1px divider directly beneath each card title. Brighten it only slightly: side cards use #383838 instead of #343434, and the highlighted centre card uses 28% white instead of 25%. Do not add a second divider above the thumbnail stack.
 
 ## 8. Filters, search and sort controls
 

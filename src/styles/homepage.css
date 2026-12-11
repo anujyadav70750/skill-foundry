@@ -841,7 +841,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-service-card {
 .rp-service-card-header {
   padding: 0 12px 8px;
   margin-bottom: 8px;
-  border-bottom: 1px solid var(--rp-charcoal-border);
+  border-bottom: 1px solid #383838;
   transition: border-color 500ms ease-in-out;
 }
 
@@ -853,7 +853,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-service-card {
 }
 
 .rp-carousel-slot.is-center .rp-service-card-header {
-  border-bottom-color: rgba(255, 255, 255, 0.25);
+  border-bottom-color: rgba(255, 255, 255, 0.28);
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-service-card-title {
@@ -877,16 +877,6 @@ html.sf-redesign-root body.sf-redesign-preview .rp-service-card-title {
     font-size: 20px;
     line-height: 28px;
   }
-}
-
-/* Subtle divider above Explore Skills cards that contain placeholder layers. */
-.rp-service-stack-wrap:has([data-placeholder="true"])::before {
-  content: "";
-  display: block;
-  width: 100%;
-  height: 1px;
-  margin: 0 0 12px;
-  background-color: rgba(0, 0, 0, 0.18);
 }
 
 .rp-service-stack-wrap {

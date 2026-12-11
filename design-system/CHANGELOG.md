@@ -1,14 +1,14 @@
-## 2026-12-11 — Add a subtle divider above placeholder card stacks
+## 2026-12-11 — Correct the existing Explore Skills card divider
 
-**Type:** Placeholder-card-only visual separator.
+**Type:** Correction of the previous divider update.
 
-- Add a 1px low-contrast dark horizontal line immediately above the layered image stack when a carousel card contains at least one placeholder thumbnail.
-- Leave cards with three real resource thumbnails unchanged.
-- Preserve card dimensions, layer colours, carousel behaviour and all content.
+- Removed the incorrectly added extra line above the thumbnail stack.
+- Kept the original divider directly beneath each carousel card title and made it only slightly brighter: side cards #383838 (previously #343434) and the highlighted centre card 28% white (previously 25%).
+- Preserved divider position, 1px thickness, card layout, placeholder colours, images, carousel behaviour and content.
 
 **Files:** `src/styles/homepage.css`, `design-system/COMPONENT-STANDARDS.md`, and this changelog.
 
-**Verification:** Pending build and deployment for the resulting commit.
+**Verification:** Build and deployment pending for this correction.
 
 ## 2026-12-11 — Strengthen the Explore Skills placeholder front layer
 
