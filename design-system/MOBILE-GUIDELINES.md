@@ -178,3 +178,8 @@ Keep the hero limited to its existing content. Trust points belong below the ema
 
 
 - The mobile hero divider width must match the description text block width exactly, not the portrait semicircle width or the full viewport. Align its left and right ends with the description block.
+
+### Quotation marks
+- Use the approved paired curly-quote SVG silhouette (same exact path as the desktop version), not a text quote glyph or alternate icon.
+- In the hero supporting description, place the 24px dark mark to the left of the copy with an 8px gap and top alignment.
+- In testimonial cards, place the same symbol rotated 180 degrees at the footer's far edge, 44px square and white at 15% opacity.
