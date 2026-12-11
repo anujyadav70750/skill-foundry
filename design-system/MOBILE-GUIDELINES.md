@@ -183,3 +183,11 @@ Keep the hero limited to its existing content. Trust points belong below the ema
 - Use the approved paired curly-quote SVG silhouette (same exact path as the desktop version), not a text quote glyph or alternate icon.
 - In the hero supporting description, place the 24px dark mark to the left of the copy with an 8px gap and top alignment.
 - In testimonial cards, place the same symbol rotated 180 degrees at the footer's far edge, 44px square and white at 15% opacity.
+
+
+## Email CTA supporting points
+
+- Place three concise Skill Foundry value points directly below the email form, inside the same contact section.
+- On phone widths, use a balanced two-column first row and center the third point beneath it. Keep icons compact and orange; labels use the muted text token.
+- Keep each point readable and selectable. Do not add ratings, awards, certifications or other unsupported claims.
+- Preserve the email form, its validation and destination, heading, navigation and following marquee.
