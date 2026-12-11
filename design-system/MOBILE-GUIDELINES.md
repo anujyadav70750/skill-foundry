@@ -104,14 +104,7 @@ The following values were approved for the Resource detail page at phone widths 
 
 The already-approved resource header spacing remains separate: hero-to-author row 6px and author row-to-description 6px.
 
-**Additional approved phone-only refinements for the header and “What’s Included”:**
-- Keep the description-to-“What’s Included” gap compact: 14px.
-- Keep the list 13px below its heading, with 8px between points.
-- Use a 14px text inset from the list edge and the existing 5px charcoal dot.
-- Use balanced wrapping on the first included point so a hyphenated phrase is less likely to split awkwardly.
-- Keep the date at 11.5px/17px, medium weight, with muted text and calendar icon. Keep the verified-publisher symbol neutral and muted so it does not compete with the author name.
-
-These values are mobile-only. Desktop, navigation, typography, card dimensions, touch targets, content and interactions are unchanged by this spacing pass. Desktop, navigation, typography, card dimensions, touch targets, content and interactions are unchanged by this spacing pass.
+These values are mobile-only. Desktop, navigation, typography, card dimensions, touch targets, content and interactions are unchanged by this spacing pass.
 
 ## 9. Mobile homepage hero structure (phone widths up to 639px)
 
