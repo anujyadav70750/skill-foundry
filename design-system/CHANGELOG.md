@@ -1,3 +1,9 @@
+## 2026-12-11 — Align hero quote symbol across all versions
+
+**Change:** Applied the quote symbol alignment to phone, tablet and desktop. On phone/tablet the quote block now stacks the symbol above the description instead of placing it in a horizontal row. Added the same small left offset used on desktop so the visible glyph aligns with the first word.
+
+**Preserved:** Responsive icon sizes, three-line description content, font styles, desktop position and all unrelated hero elements.
+
 ## 2026-12-11 — Align desktop hero quote mark with first description line
 
 **Change:** Shifted the 42px desktop quote SVG left by 8px so the visible quotation glyph aligns with the left edge of the first description word, matching the reference. The 8px quote-to-copy gap, three-line copy, text typography, position and mobile/tablet styles remain unchanged.
