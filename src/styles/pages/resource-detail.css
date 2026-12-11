@@ -1794,7 +1794,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
 }
 
 
-/* Mobile-only resource header: compact editorial byline below the title. */
+/* Mobile-only resource header: restore author/date row below the hero image. */
 @media (max-width: 639px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-band-hero {
     padding-top: 18px;
@@ -1814,7 +1814,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-meta {
-    order: 2;
+    order: 3;
     display: block;
     width: 100%;
     margin-top: 14px;
@@ -1832,9 +1832,9 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-avatar {
-    flex: 0 0 36px;
-    width: 36px;
-    height: 36px;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-author {
@@ -1867,9 +1867,9 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
     flex: 0 0 auto;
     align-self: center;
     justify-self: auto;
-    margin: 0 0 0 2px;
-    padding-left: 9px;
-    border-left: 1px solid var(--rp-outline);
+    margin: 0 0 0 auto;
+    padding-left: 0;
+    border-left: 0;
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -1882,15 +1882,15 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-date .rp-icon {
-    font-size: 14px;
+    font-size: 15px;
     line-height: 18px;
     color: var(--rp-ink-muted);
     font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20;
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-hero-media {
-    order: 3;
-    margin-top: 18px;
+    order: 2;
+    margin-top: 17px;
     border-radius: 18px;
   }
 
