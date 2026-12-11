@@ -145,3 +145,11 @@ Review at representative laptop, standard desktop and wide desktop widths. Confi
 - Keep the first line longest, then shorten each following line.
 - Preserve the full description wording, approved 15px desktop type, 22px line height, 28px quote mark, 8px quote-to-copy gap, and 82px lowered position.
 - Scope the line-locking behaviour to desktop widths (900px and wider). Mobile/tablet copy remains naturally wrapped.
+
+
+## Desktop hero quote mark scale
+
+- The desktop left quote mark is 56px by 56px (double the previous 28px size), as explicitly requested.
+- Keep the quote mark's existing color and icon artwork; change dimensions only.
+- Keep the 15px description, 22px line height, four-line descending layout, 8px gap and 82px vertical offset unchanged.
+- This 2× sizing applies only at the desktop breakpoint (900px and wider); tablet and mobile sizes remain unchanged.
