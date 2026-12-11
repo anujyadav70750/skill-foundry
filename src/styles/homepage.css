@@ -3528,8 +3528,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
 @media (max-width: 639px) {
   /* Match the reference's narrower, larger three-line supporting statement. */
   .rp-hero-info-panel {
-    padding: 6px 0 16px;
+    padding: 0 0 16px;
     gap: 16px;
+  }
+
+  .rp-hero-info-panel::before {
+    height: 3px;
   }
 
   .rp-hero-quote {

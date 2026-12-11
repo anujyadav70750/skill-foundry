@@ -1,3 +1,17 @@
+## 2026-12-11 — Tighten mobile hero divider position and visibility
+
+**Type:** Small phone-only spacing and divider-weight correction from screenshot comparison.
+
+- Removed the extra 6px top padding above the divider so it sits closer to the portrait's orange semicircle.
+- Increased divider thickness from 2px to 3px while preserving its 72px width, centered alignment, rounded ends and neutral #D9DDE3 colour.
+- Preserved the divider-to-description gap, description typography/width, and all other mobile hero content.
+
+**Scope:** Existing phone-only reference-match override below 640px. No tablet or desktop changes.
+
+**Files:** `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and this changelog.
+
+**Verification:** Source committed to main; Cloudflare deployment must complete before calling it live.
+
 ## 2026-12-11 — Match mobile hero description and Explore Skills header to reference
 
 **Type:** Phone-only visual alignment based on side-by-side screenshot comparison.

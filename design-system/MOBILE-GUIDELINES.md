@@ -238,7 +238,7 @@ The homepage hero supporting statement is platform description copy, not a testi
 - Place the divider in normal layout flow as its own flex item; do not position it with a negative offset or overlay it on the supporting text.
 - Keep the mobile description centered in a compact reading block: 320px maximum width, 15px type and 22px line height at standard phone widths. At narrower widths, let the block shrink naturally without horizontal overflow.
 - Use exactly the same complete wording as desktop in one continuous mobile text span. Let it wrap naturally; at a 393px-wide CSS viewport it should read as a balanced three-line block similar to the approved reference, not a nearly full-width two-line sentence.
-- Keep the neutral divider 72px wide and 2px thick. Bring it closer to the portrait baseline, then leave a deliberate gap before the description. The current phone treatment uses 6px top and 16px bottom panel padding with a 16px divider-to-copy flex gap.
+- Keep the neutral divider 72px wide and 3px thick in #D9DDE3. Place it closer to the portrait baseline with no extra top padding on the information panel, then leave a deliberate 16px gap before the description. Do not change the divider width or description block alignment.
 - Keep the quotation mark hidden on phones.
 - Preserve the existing mobile headline, portrait, CTA sizing/placement and navigation.
 - Tablet and desktop copy, typography, quote mark, layout and spacing must remain unchanged.
