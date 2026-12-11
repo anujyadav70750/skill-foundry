@@ -1,3 +1,13 @@
+## 2026-12-11 — Add three value points below the homepage email CTA
+
+**Type:** Approved responsive contact-section refinement.
+
+**Implementation:** `src/components/redesign/RedesignDiscuss.astro`, `src/styles/homepage.css`, and the mobile, tablet, desktop and component design guides.
+
+**Changes:** Added three factual Skill Foundry value statements — beginner-friendly guides, step-by-step workflows, and prompts/tools/resources — with matching orange line icons. Phone layout uses two points on the first row and the third centered below; tablet and desktop use one horizontal row. Existing email form validation, destination, heading, navigation and following marquee are unchanged. The labels remain selectable reading content.
+
+**Verification:** Source and documentation updated. Production deployment status is pending workflow verification.
+
 ## 2026-12-11 — Raise desktop hero CTA group a little more
 
 **Change:** Increased the upward desktop offset of the complete Explore / Guides capsule and black pointer arrow from 12px to 20px. The capsule and arrow remain together. Mobile and tablet are unchanged.
