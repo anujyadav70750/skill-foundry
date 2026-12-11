@@ -1,3 +1,13 @@
+## 2026-12-11 — Correct the desktop hero quote's staircase shape
+
+**Type:** Follow-up correction after reviewing the live screenshot.
+
+**Implementation:** `src/components/redesign/RedesignHero.astro` and desktop/component design guidance.
+
+**Change:** Reordered only the line breaks in the existing four-line description so its line widths now descend clearly from the longest first line to the shortest fourth line. Exact wording and order are preserved. No font, color, size, spacing, quote mark, position, mobile/tablet layout, or other hero elements changed.
+
+**Verification:** Source and design guidance committed to `main`; deployment status requires workflow verification.
+
 ## 2026-12-11 — Refine desktop hero description line count and spacing
 
 **Type:** User-requested desktop typography/layout refinement.
