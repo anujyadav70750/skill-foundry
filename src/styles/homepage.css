@@ -3142,13 +3142,13 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   .rp-hero-info-panel::before {
     content: "";
     position: absolute;
-    width: min(80%, 304px);
-    height: 1px;
+    width: min(92%, 360px);
+    height: 1.5px;
     top: -12px;
     left: 50%;
     transform: translateX(-50%);
-    background: var(--rp-outline-variant);
-    border-radius: 999px;
+    background: #98A2B3;
+    border-radius: 0;
     pointer-events: none;
   }
 
