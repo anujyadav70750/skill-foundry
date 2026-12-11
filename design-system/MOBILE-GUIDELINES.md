@@ -204,3 +204,11 @@ Keep the hero limited to its existing content. Trust points belong below the ema
 
 - Do not show the decorative black curved arrow pointing toward the hero CTA buttons.
 - Keep the CTA capsule and both buttons unchanged.
+
+
+## Mobile hero description alignment
+
+- Show the hero description in exactly three lines.
+- Center-align all three lines as a compact text block; do not use the desktop staircase/right-edge treatment on phone widths.
+- Center the quote mark above the description block.
+- Preserve the existing 13px font size, 19px line height, wording and icon size.
