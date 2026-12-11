@@ -3211,13 +3211,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     border: 0;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 0;
   }
 
   .rp-hero-quote-mark {
-    width: 24px;
-    height: 24px;
-    margin-left: 0;
+    display: none;
   }
 
   .rp-hero-quote {
@@ -3232,8 +3230,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     display: block;
     width: 100%;
     max-width: none;
-    white-space: nowrap;
+    white-space: normal;
     text-align: center;
+  }
+
+  .rp-hero-quote-line:nth-child(1)::after {
+    content: " ";
   }
 
 
