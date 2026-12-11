@@ -681,7 +681,7 @@ export function mountRedesignCarousel(
   const onMouseDown = (event: MouseEvent) => {
     if (event.button !== 0 || count <= 1) return;
     const target = event.target as HTMLElement | null;
-    if (target?.closest('button')) return;
+    if (target?.closest('button, .rp-testimonial-quote')) return;
 
     const startX = event.clientX;
     let dragAnchorX = startX;

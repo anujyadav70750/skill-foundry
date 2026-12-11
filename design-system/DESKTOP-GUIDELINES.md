@@ -61,5 +61,6 @@ Review at representative laptop, standard desktop and wide desktop widths. Confi
 - Navigation and action hierarchy remain clear.
 - Hover and keyboard focus states work.
 - Mobile/tablet behaviour has not regressed due to a desktop change.
+- Global text-selection and copy boundaries hold across desktop viewports (`Ctrl+A` / `Cmd+A` and pointer drag): ordinary reading text is selectable and copyable, while header/navigation/footer, buttons, action links, tabs, filters, icons, media, metadata, complete app/tool tiles and copy-button-only prompt blocks remain excluded.
 
 **PENDING APPROVAL:** exact desktop test widths and breakpoint matrix.

@@ -2038,37 +2038,5 @@ const schema = {
         closeLightbox();
       }
     });
-
-    // 8. Visible-Text Copy Selection Handler (strips hidden step panels & decorative UI labels)
-    detailRoot.addEventListener('copy', (event) => {
-      const selection = window.getSelection();
-      if (!selection || selection.isCollapsed || selection.rangeCount === 0) return;
-      const range = selection.getRangeAt(0);
-      if (!detailRoot.contains(range.commonAncestorContainer)) return;
-      const anchorEl =
-        range.commonAncestorContainer.nodeType === Node.ELEMENT_NODE
-          ? (range.commonAncestorContainer as HTMLElement)
-          : range.commonAncestorContainer.parentElement;
-      if (anchorEl?.closest('[data-prompt-content]')) return;
-
-      const fragment = range.cloneContents();
-      const scratch = document.createElement('div');
-      scratch.appendChild(fragment);
-      scratch
-        .querySelectorAll(
-          '[hidden], [aria-hidden="true"], [data-copy-ignore], [data-prompt-content], script, style, img, picture, svg, video, audio, iframe, canvas, object, embed, button, input, select, textarea, nav, .rp-icon, .material-symbols-outlined'
-        )
-        .forEach((el) => el.remove());
-
-      const cleaned = (scratch.textContent || '')
-        .replace(/[ \t]+\n/g, '\n')
-        .replace(/\n{3,}/g, '\n\n')
-        .trim();
-
-      if (cleaned && event.clipboardData) {
-        event.clipboardData.setData('text/plain', cleaned);
-        event.preventDefault();
-      }
-    });
   }
 </script>

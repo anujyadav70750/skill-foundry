@@ -47,5 +47,6 @@ Test portrait and landscape at representative widths around every approved break
 - Reading order remains logical.
 - Theme and component states remain consistent.
 - The same content and functionality are available as on mobile and desktop.
+- Global text-selection boundaries hold across portrait and landscape tablet layouts: ordinary reading content remains selectable, while header/navigation/footer, buttons, controls, tabs, filters, icons, media, metadata, complete app/tool tiles and prompt text remain excluded, and the Copy Prompt control works normally.
 
 **PENDING APPROVAL:** exact tablet test widths and breakpoint matrix.

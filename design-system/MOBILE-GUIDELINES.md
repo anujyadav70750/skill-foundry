@@ -84,6 +84,7 @@ Check:
 - Dialogs, popovers, dropdowns and filters fit on screen and can be dismissed.
 - The page retains all content and functionality.
 - Light/dark theme variants are legible wherever both are supported.
+- Text selection follows the global standard on touch devices (Android phones and iPhones): long-pressing ordinary reading text selects normally, choosing **Select all** from reading text selects/copies only eligible reading content, and navigation (including the open mobile menu), footer, buttons, tabs, filters, app/tool tiles (icons and visible names), media, metadata and copy-button-only prompt text remain excluded while the Copy Prompt button continues to work.
 
 **PENDING APPROVAL:** the exact smallest supported viewport and the final mobile test-width matrix.
 

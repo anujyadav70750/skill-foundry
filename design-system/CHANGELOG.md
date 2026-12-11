@@ -1,3 +1,32 @@
+## 2026-12-10 — Refine selectable homepage and FAQ copy boundaries
+
+**Type:** Approved follow-up adjustment to the global text-selection and copy policy.
+
+**Implementation:** `src/styles/shell.css`, `src/styles/global.css`, `src/lib/selection-policy.ts`, `src/lib/redesign-carousel.ts`, `design-system/DESIGN-SYSTEM.md`, `design-system/COMPONENT-STANDARDS.md`, and `design-system/CHANGELOG.md`.
+
+**Behaviour:**
+- **Now selectable and copyable:** every FAQ question (`.rp-faq-question`, while keeping `.rp-faq-toggle-icon` excluded), the three points under the email CTA (`.rp-discuss-signals`), the moving category names below them (`.rp-marquee-item`, deduplicated cleanly during Select All while keeping `.rp-marquee-star` excluded), learner review quotes only (`.rp-testimonial-quote`, explicitly overriding `.rp-carousel-viewport` and deduplicated across virtual carousel slots), the points under steps in *How You'll Learn* and resource timelines (`.rp-experience-phase`, `.rp-detail-timeline-phase`), and the homepage `Welcome!` text (`.rp-hero-greeting-pill`, keeping `.rp-hero-spark` excluded).
+- **Strictly excluded:** nothing above `Welcome!` on the homepage (`.rp-header`, `.rp-nav`, `.rp-mobile-menu`, `.rp-brand`, `.rp-brand-badge`, `.rp-brand-name`) can be selected or copied; inside review cards, writer name (`.rp-testimonial-name`), DP/avatar (`.rp-testimonial-avatar-wrap`), writer category/role (`.rp-testimonial-role`), stars (`.rp-testimonial-stars`), rating (`.rp-testimonial-rating`), and `.rp-testimonial-footer` / `.rp-testimonial-top` remain excluded.
+
+**Scope:** behaviour-only update across all viewports. Zero changes to visual styling, layout, content, navigation or prompt-copy controls.
+
+## 2026-12-10 — Centralise site-wide text selection and copy policy across all public layouts
+
+**Type:** Global interaction correction and permanent design-system rule.
+
+**Implementation:** `src/styles/shell.css`, `src/styles/global.css`, `src/lib/selection-policy.ts`, `src/components/redesign/RedesignHeader.astro`, `src/layouts/BaseLayout.astro`, `src/pages/resources/[slug].astro`, and `design-system/*.md`.
+
+**Root cause addressed:** previous selection rules were placed only in `src/styles/global.css` and `src/layouts/BaseLayout.astro` (which only wrap `/admin/`), whereas all public Skill Foundry pages (`src/pages/index.astro` and `src/layouts/RedesignLayout.astro`) load `src/styles/shell.css` and `src/components/redesign/RedesignHeader.astro`. In addition, a blanket `header, header *` selector would have disabled selection inside content headers (`.rp-detail-header`, `.author-channel-header`, `.rp-lib-header`, `.rp-service-card-header`) that wrap selectable page titles (`<h1>`) and descriptions (`<p>`), and the local `copy` listener on `/resources/[slug]/` bypassed ranges whose common ancestor was above the article root during **Select all** and contained an early return for `[data-prompt-content]`.
+
+**Behaviour:**
+- Ordinary reading text (paragraphs, headings and subheadings, resource descriptions, step-by-step instructional text, lists, FAQ answers and legal copy) remains selectable and copyable across every page.
+- Site header and navigation bar (`.rp-header`, `.rp-nav`, `.rp-mobile-menu`, `.site-header`, `.site-back-bar`, `nav`), footer (`.rp-footer`, `.site-footer`), buttons and button labels (`button`, `[role="button"]`), button-like links and action pills, tabs, filters, icons, logos, decorative symbols, images, videos, thumbnails, embedded media, non-reading interface labels/metadata and complete app/tool tiles (both icons/logos and visible tool names, including `.rp-detail-tool-tile`, `.rp-detail-tool-label`, `.rp-detail-tools-carousel` and `.rp-detail-spec-val.is-tool`) have `-webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none;`.
+- Designated prompt containers and prompt text (`.rp-detail-prompt-wrap`, `.rp-detail-prompt-box`, `.rp-detail-prompt-pre`, `[data-prompt-content]`, `.prompt-shell`, `.workflow-prompt`) are unselectable and copy-button-only, while existing `[data-copy-prompt]` and `[data-download-prompt]` handlers remain completely intact.
+- Form text inputs and textareas remain selectable for user typing and editing.
+- `src/lib/selection-policy.ts` registers capture-phase `selectstart`, `dragstart` and `copy` handlers on every page so starting selection on excluded elements is blocked and copying a page-wide selection (**Select all** on Android, iOS, tablet or desktop) strips all excluded interface, media, tool-tile and prompt nodes before writing to the clipboard.
+
+**Scope:** behaviour-only update across all pages, responsive breakpoints and themes. Zero changes to page content, typography, spacing, colours, layout or navigation destinations.
+
 ## 2026-12-10 — Correct selection behaviour for interface elements
 
 **Type:** Follow-up correction after the previous blanket rule still allowed selection of page UI.

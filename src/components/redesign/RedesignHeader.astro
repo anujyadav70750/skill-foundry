@@ -101,6 +101,10 @@ const allLinks = [...leftLinks, ...rightLinks];
 </header>
 
 <script>
+  import { initGlobalSelectionPolicy } from '../../lib/selection-policy';
+
+  initGlobalSelectionPolicy();
+
   const menuBtn = document.getElementById('mobile-menu-btn') as HTMLButtonElement | null;
   const menuIcon = document.getElementById('mobile-menu-icon') as HTMLSpanElement | null;
   const mobileMenu = document.getElementById('mobile-menu') as HTMLDivElement | null;

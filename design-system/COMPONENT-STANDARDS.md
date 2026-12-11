@@ -154,11 +154,14 @@ Before adding or styling a component, answer:
 6. Which states must be visible: default, hover, focus, selected, disabled, loading, success or error?
 7. Does it work in every supported theme?
 8. Have any exact values that are not approved been clearly marked as pending?
+9. Does it follow the global text-selection policy (genuine reading text selectable; buttons, controls, tabs, filters, icons, media, metadata, app/tool tiles including visible tool names, and prompt text excluded via `src/styles/shell.css` and `src/lib/selection-policy.ts`)?
 
 ## 14. Text selection: reading content versus interface
 
-**Reading content:** normal paragraphs, headings, resource descriptions and instructional text remain selectable and copyable.
+**Reading content:** normal paragraphs, headings and subheadings, the homepage `Welcome!` greeting text, step sub-points under timeline steps, resource descriptions and explanations, step-by-step instructional text, learner review quotes only (excluding writer name, DP/avatar, writer category/role, stars and rating), the three points under the email CTA, the moving category names, every FAQ question and open FAQ answer, and legal copy remain selectable and copyable. Do not wrap genuine reading headings or descriptions inside selectors that carry `user-select: none`.
 
-**Interface and media:** the header, navigation, footer, buttons and their labels, button-like links, tabs, icons, images, videos and embeds are not manually selectable. App/tool tiles are treated as a single interface element, including their visible tool names.
+**Interface and media:** everything above `Welcome!` on the homepage (the header and navigation bar, including mobile menu items), the footer and its contents, action buttons and their labels (with `.rp-faq-question` text inside `.rp-faq-trigger` explicitly allowed while `.rp-faq-toggle-icon` remains excluded), button-like links and action controls, tabs, filters, review author/rating metadata, icons, logos, decorative symbols, images, videos, thumbnails, embedded media and non-reading interface labels/metadata are not manually selectable. App/tool tiles are treated as complete interface components — neither their icons/logos nor their visible tool names may be selectable. Form inputs (`input`, `textarea`) remain selectable for user text entry.
 
-**Prompt blocks:** prompt text is copy-button-only. The existing Copy and download controls must continue to work. Do not make the entire page or every descendant of `main` selectable; exclude interface elements with targeted rules while preserving ordinary reading text.
+**Prompt blocks:** designated AI prompts, workflow prompts and prompt-pack content are copy-button-only. Users copy prompt text only through the existing Copy Prompt control. The existing Copy Prompt and PDF download handlers must remain intact.
+
+**Central enforcement & review:** global rules are enforced centrally in `src/styles/shell.css`, `src/styles/global.css` and `src/lib/selection-policy.ts` (including capture-phase `selectstart`, `dragstart` and `copy` sanitization for mobile/Android and desktop **Select all**, plus deduplication of infinite-carousel and marquee clones). Every newly created or redesigned page and component must inherit and be verified against this standard before completion.
