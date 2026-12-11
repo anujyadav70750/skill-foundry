@@ -1826,36 +1826,27 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     width: 100%;
     gap: 8px;
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-avatar {
-    flex: 0 0 24px;
-    width: 24px;
-    height: 24px;
-    border: 0;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-author {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
     min-width: 0;
     justify-self: auto;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 5px;
     min-height: 36px;
-    padding: 5px 10px 5px 6px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    background-color: var(--rp-surface-subtle);
-    color: var(--rp-ink);
-    font-size: 14px;
-    line-height: 18px;
-    font-weight: 700;
-    white-space: nowrap;
-    box-sizing: border-box;
+    font-size: 15px;
+    line-height: 20px;
     transform: none;
   }
 
@@ -1878,14 +1869,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
     justify-self: auto;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     min-height: 36px;
-    margin: 0;
-    padding: 0 10px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    background-color: var(--rp-surface-subtle);
-    box-sizing: border-box;
+    margin: 0 0 0 auto;
+    padding-left: 0;
+    border-left: 0;
     white-space: nowrap;
     font-size: 12px;
     line-height: 18px;
@@ -1895,9 +1883,9 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-date .rp-icon {
-    font-size: 14px;
+    font-size: 15px;
     line-height: 18px;
-    color: var(--rp-on-surface-muted);
+    color: var(--rp-ink-muted);
     font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20;
   }
 
