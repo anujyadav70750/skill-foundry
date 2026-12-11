@@ -1,3 +1,14 @@
+## 2026-12-11 — Remove caching from live Trending rankings
+
+**Type:** Follow-up reliability fix after the first view-tracking refresh patch.
+
+**Implementation:** `src/worker.js`, `src/components/redesign/RedesignPortfolio.astro`, and `design-system/CHANGELOG.md`.
+
+**Behaviour:**
+- The Trending API now reads the current D1 daily-view aggregates on every request and returns explicit no-store headers. It no longer serves or writes a Cloudflare edge-cache entry.
+- The homepage requests Trending with browser caching disabled.
+- This removes cache as a possible reason that a successfully recorded new resource visit remains hidden after a homepage refresh. The 7-day ranking formula and Popular sorting are unchanged.
+
 ## 2026-12-11 — Fix resource view recording and Trending refresh
 
 **Type:** Functional reliability fix for the homepage Trending Resources data flow.
