@@ -1,6 +1,6 @@
-## 2026-12-11 — Match mobile hero description to desktop
+## 2026-12-11 — Match mobile hero description wording to desktop
 
-**Change:** Mobile now uses the same description text and the same three line breaks as desktop. Removed the separate mobile copy so the wording cannot drift between versions.
+**Correction:** Mobile retains its existing centered two-line presentation, typography, width, and spacing. Only the wording is synchronized with desktop; desktop line breaks and layout are not copied to mobile.
 
 **Preserved:** Mobile quotation mark remains hidden; the centered 72px neutral divider remains in normal layout flow. Navigation, hero headline, portrait, buttons, desktop/tablet layout, and other sections are unchanged.
 

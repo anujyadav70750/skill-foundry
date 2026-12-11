@@ -3239,15 +3239,15 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   }
 
   .rp-hero-quote-desktop {
-    display: block;
-    width: max-content;
-    max-width: none;
-    white-space: nowrap;
-    text-align: center;
+    display: none;
   }
 
   .rp-hero-quote-mobile {
-    display: none;
+    display: block;
+    width: 100%;
+    max-width: none;
+    white-space: nowrap;
+    text-align: center;
   }
 
 
