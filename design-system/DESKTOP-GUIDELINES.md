@@ -182,3 +182,10 @@ Keep each line on one row to preserve the user's chosen line arrangement. Do not
 
 - Do not show the decorative black curved arrow pointing toward the hero CTA buttons.
 - Keep the CTA capsule and both buttons unchanged.
+
+
+## Hero CTA centering
+
+- Center the complete Explore/Guides capsule on the horizontal centerline of the portrait/hero stage.
+- Use `left: 50%` with `translateX(-50%)`; vertical offsets may be applied independently.
+- Do not retain the previous 30px left shift, which was only associated with the removed pointer arrow.
