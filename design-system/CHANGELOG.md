@@ -1,3 +1,18 @@
+## 2026-12-11 — Correct desktop hero quote hierarchy and line shape
+
+**Type:** User-requested correction after comparing the actual Skill Foundry and reference screenshots.
+
+**Implementation:** `src/components/redesign/RedesignHero.astro`, `src/styles/homepage.css`, and desktop/component design guidance.
+
+**Changes:**
+- Restored the desktop quote mark from 20px to 28px so it reads larger than the description text, as in the reference.
+- Restored the description's 250px maximum width and kept the existing 14.5px font size, 22px line height, weight and color.
+- Preserved the full description wording but added controlled desktop line breaks with progressively shorter lines, creating the requested descending stair-step right edge.
+- Kept the already-approved 82px lower position beside the portrait.
+- Left phone/tablet treatment, heading, portrait, CTA buttons, navigation and other homepage sections unchanged.
+
+**Verification:** Source and design rules committed to `main`; deployment and live desktop rendering require workflow verification.
+
 ## 2026-12-11 — Compact desktop homepage hero description
 
 **Type:** User-requested desktop hero alignment and proportion refinement.
