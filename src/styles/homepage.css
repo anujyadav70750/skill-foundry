@@ -3400,9 +3400,9 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     padding-bottom: 0;
   }
 
-  /* Keep the CTA group raised and scale the capsule and pointer together on desktop. */
+  /* Keep the CTA group vertically raised and precisely centered on desktop. */
   .rp-hero-cta-anchor {
-    transform: translate(calc(-50% - 30px), -28px);
+    transform: translate(-50%, -28px);
   }
 
   .rp-hero-quote-wrap {
