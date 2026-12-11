@@ -1,3 +1,15 @@
+## 2026-12-11 — Prevent wrapping in desktop hero staircase quote
+
+**Type:** Correction after checking the live screenshot.
+
+**Cause:** The four manually authored spans were still allowed to wrap within the narrow left grid column. In particular, the first phrase broke into two visible rows, so the result did not have the intended four-step descending edge.
+
+**Fix:** Replaced the phrases with four progressively shorter lines and added desktop-only `white-space: nowrap` plus max-content sizing so each phrase stays on one row.
+
+**Preserved:** Full wording, 15px description type, 22px line height, 28px quote mark, 8px icon-to-copy gap, 82px lowered position, mobile/tablet wrapping, portrait, heading, buttons and navigation.
+
+**Verification:** Source and design rules committed to `main`; deployment and live visual result require workflow verification.
+
 ## 2026-12-11 — Correct the desktop hero quote's staircase shape
 
 **Type:** Follow-up correction after reviewing the live screenshot.
