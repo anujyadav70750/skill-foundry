@@ -167,6 +167,14 @@
   gap: 4px;
 }
 
+.rp-hero-quote-desktop {
+  display: block;
+}
+
+.rp-hero-quote-mobile {
+  display: none;
+}
+
 .rp-hero-quote-mark {
   display: block;
   width: 24px;
@@ -3226,16 +3234,16 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     text-align: center;
   }
 
-  .rp-hero-quote-line {
+  .rp-hero-quote-desktop {
+    display: none;
+  }
+
+  .rp-hero-quote-mobile {
     display: block;
     width: 100%;
     max-width: none;
     white-space: normal;
     text-align: center;
-  }
-
-  .rp-hero-quote-line:nth-child(1)::after {
-    content: " ";
   }
 
 
