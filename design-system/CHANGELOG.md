@@ -1,3 +1,18 @@
+## 2026-12-12 — Compact the mobile resource author byline into one row
+
+**Type:** Approved mobile-only visual refinement after screenshot review.
+
+**Implementation:** `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/COMPONENT-STANDARDS.md`.
+
+**Changes:**
+- Replaced the two-line author/date profile treatment with a single horizontal byline below the title and above the hero image.
+- 36px author portrait, 15px semibold author name, existing blue verified badge, subtle vertical divider, and 12px muted date with calendar icon.
+- Removed the stacked two-row date alignment so the byline reads as one compact article attribution.
+
+**Scope:** Phone widths up to 639px only. Desktop/tablet layout, navigation, content, hero image, and all other resource sections remain unchanged.
+
+---
+
 ## 2026-12-12 — Correct mobile author/date alignment in resource header
 
 **Type:** Corrective mobile-only refinement.
