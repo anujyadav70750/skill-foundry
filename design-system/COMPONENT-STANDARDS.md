@@ -244,3 +244,8 @@ The Explore/Guides CTA capsule must be horizontally centered relative to the her
 ## Mobile hero description
 
 At phone widths (under 640px), the hero description uses exactly three centered lines rather than the desktop staircase alignment. Center the quote mark above the centered text block. Keep desktop/tablet line alignment unchanged.
+
+
+## Mobile-only hero description variant
+
+At phone widths, use a separate two-line centered version of the hero description and hide the quote mark. Keep the desktop/tablet three-line staircase version and quote mark visible. Do not change approved typography or copy beyond the line arrangement.
