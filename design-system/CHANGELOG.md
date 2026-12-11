@@ -1,3 +1,9 @@
+## 2026-12-11 — Center three-line hero description on mobile
+
+**Change:** At phone widths only, the three approved description lines are now centered as a block instead of using the desktop staircase edge. The quote mark is centered above the description.
+
+**Preserved:** Exact wording and three-line count, 13px font size, 19px line height, 24px quote mark, and all tablet/desktop styling.
+
 ## 2026-12-11 — Center hero CTA capsule on desktop
 
 **Finding:** Mobile/tablet base positioning already used `left: 50%` and `translateX(-50%)`. Desktop added an extra 30px left shift, which made the CTA capsule visibly off-center after the decorative arrow was removed.
