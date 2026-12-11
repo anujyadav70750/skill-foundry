@@ -171,7 +171,7 @@
   display: block;
 }
 
-.rp-hero-quote-mobile {
+.rp-hero-quote-line.rp-hero-quote-mobile {
   display: none;
 }
 
@@ -3242,7 +3242,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     display: none;
   }
 
-  .rp-hero-quote-mobile {
+  .rp-hero-quote-line.rp-hero-quote-mobile {
     display: block;
     width: 100%;
     max-width: none;

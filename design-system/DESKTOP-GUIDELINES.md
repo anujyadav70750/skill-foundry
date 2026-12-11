@@ -104,6 +104,11 @@ Review at representative laptop, standard desktop and wide desktop widths. Confi
 - Use compact orange icons and muted labels; avoid decorative cards, borders or unsupported trust claims.
 
 
+## Responsive quote-copy visibility
+
+- The desktop three-line description and the single continuous mobile description are separate text spans. At tablet and desktop widths (640px and above), the mobile span must remain hidden even when `.rp-hero-quote-line` receives shared block/nowrap styling. Use a selector with sufficient specificity, such as `.rp-hero-quote-line.rp-hero-quote-mobile`, to prevent the mobile copy from appearing as an extra desktop line.
+- At phone widths (below 640px), explicitly show the mobile span with the same specific selector. Do not change desktop copy or its approved line treatment when adjusting mobile wording or wrapping.
+
 ## Homepage hero left description block (desktop)
 
 - Keep the left-side quote and description beside the portrait, vertically lowered to align with the portrait rather than sitting close to the headline.

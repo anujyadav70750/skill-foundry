@@ -1,3 +1,13 @@
+## 2026-12-11 — Prevent mobile hero copy from appearing on desktop
+
+**Type:** Desktop regression fix caused by competing CSS selector specificity.
+
+**Root cause:** The desktop rule for `.rp-hero-quote-line` set every line to `display: block` and overrode the earlier, equally specific `.rp-hero-quote-mobile { display: none; }`. That exposed the full mobile sentence as an unwanted extra desktop line.
+
+**Fix:** Scoped visibility with the more specific `.rp-hero-quote-line.rp-hero-quote-mobile` selector: hidden at tablet/desktop widths and explicitly visible only within the phone-width media query. Desktop's three intended copy lines and their typography, quote mark, placement and staircase treatment remain unchanged.
+
+**Files:** `src/styles/homepage.css`, `design-system/DESKTOP-GUIDELINES.md`, and this changelog.
+
 ## 2026-12-11 — Allow natural mobile hero description wrapping
 
 **Change:** Kept the exact complete desktop wording in one mobile text span. Removed forced no-wrap and allowed the sentence to wrap naturally according to the available phone width.
