@@ -1,3 +1,18 @@
+## 2026-12-11 — Refine desktop hero description line count and spacing
+
+**Type:** User-requested desktop typography/layout refinement.
+
+**Implementation:** `src/components/redesign/RedesignHero.astro`, `src/styles/homepage.css`, and desktop/component design guidance.
+
+**Changes:**
+- Reduced the manually controlled desktop description from five lines to four while retaining the descending stair-step right edge and exact wording.
+- Increased the gap between the quote symbol and description from 4px to 8px.
+- Increased desktop description font size slightly from 14.5px to 15px; kept line height at 22px and preserved font family, weight and color.
+- Kept the 28px quote mark, 250px text width and approved 82px lowered position.
+- Phone/tablet layouts and all other hero elements remain unchanged.
+
+**Verification:** Source and design guidance committed to `main`; production deployment and rendered appearance require workflow verification.
+
 ## 2026-12-11 — Correct desktop hero quote hierarchy and line shape
 
 **Type:** User-requested correction after comparing the actual Skill Foundry and reference screenshots.
