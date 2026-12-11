@@ -164,3 +164,10 @@ After reviewing the first mobile implementation, apply these refinements within 
 ## 14. Final small mobile portrait overlap adjustment
 
 - Increase the mobile portrait upward offset from 32px to 40px after visual review, keeping the portrait in front of the headline and the heading readable.
+
+
+## 16. Keep desktop hero layout independent from mobile changes
+
+- Mobile portrait overlap is 44px upward at phone widths only.
+- At tablet and desktop widths, preserve the original three-column hero: quote and Step-by-Step content on the left, portrait and CTA in the centre, Tested Workflows on the right.
+- Mobile proof-panel grouping and mobile portrait positioning must not change tablet or desktop placement.
