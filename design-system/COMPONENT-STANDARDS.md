@@ -184,3 +184,8 @@ Before adding or styling a component, answer:
 - Quote marks in the homepage hero and testimonial cards use the same double-curly-quote SVG silhouette from the approved reference files.
 - Do not mix font-rendered quote characters, `format_quote` Material Symbols and the reference SVG for the same visual role.
 - Hero placement is responsive: inline-left of the description on phones; above the description from tablet upward. Testimonial cards use the same mark rotated 180 degrees as a low-contrast footer watermark.
+
+
+## Email CTA supporting points
+
+The contact section may show three selectable value statements immediately below its email form: “Beginner-friendly guides”, “Step-by-step workflows” and “Prompts, tools and resources”. Use semantically matched icons, orange icon colour and muted label colour. Phone layout is two items above and the third centered below; tablet/desktop layout is a single horizontal row. These are descriptive service statements, not quantified testimonials or credentials. Do not alter form validation, query parameters or navigation.
