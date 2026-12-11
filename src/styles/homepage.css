@@ -171,6 +171,7 @@
   display: block;
   width: 24px;
   height: 24px;
+  margin-left: -8px;
   color: var(--rp-ink);
   flex: 0 0 auto;
   user-select: none;
@@ -3235,15 +3236,15 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     width: 100%;
     padding: 0;
     border: 0;
-    flex-direction: row;
+    flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
+    gap: 4px;
   }
 
   .rp-hero-quote-mark {
     width: 24px;
     height: 24px;
-    margin: 0;
+    margin-left: -8px;
   }
 
   .rp-hero-quote {
