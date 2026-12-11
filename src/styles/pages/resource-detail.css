@@ -1797,6 +1797,88 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
     letter-spacing: -0.02em;
   }
 
+  /* Mobile byline: title -> author/date -> hero image -> description. */
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-header {
+    display: flex;
+    flex-direction: column;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-title {
+    order: 1;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-meta {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0;
+    margin-top: 15px;
+    transform: none;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-author {
+    order: 1;
+    display: grid;
+    grid-template-columns: 44px auto auto;
+    grid-template-rows: 22px 22px;
+    column-gap: 8px;
+    align-items: center;
+    justify-self: auto;
+    min-height: 44px;
+    transform: none;
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-avatar {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 44px;
+    height: 44px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-author-name {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-verified {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: end;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-date {
+    order: 2;
+    align-self: flex-start;
+    margin: -20px 0 0 52px;
+    transform: none;
+    gap: 6px;
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--rp-ink-muted);
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-date .rp-icon {
+    font-size: 16px;
+    line-height: 20px;
+    color: var(--rp-ink-muted);
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-hero-media {
+    order: 3;
+    margin-top: 18px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-description {
+    order: 4;
+    margin-top: 16px;
+  }
+
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-hero-media {
     margin-top: 17px;
     border-radius: 18px;
