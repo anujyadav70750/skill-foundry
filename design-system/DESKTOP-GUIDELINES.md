@@ -202,3 +202,10 @@ Keep each line on one row to preserve the user's chosen line arrangement. Do not
 - Preserve the approved desktop headline exactly: wording, line breaks, alignment and typography do not change.
 - The portrait is positioned 12px lower than its previous desktop placement to reduce its overlap with the headline.
 - Preserve the portrait size, existing desktop visual transform, CTA placement and connection to the following section. No other desktop hero styling changes.
+
+
+### Small desktop portrait size refinement
+
+- The approved desktop-only portrait width caps are 490px from 900px viewport width and 530px from 1200px viewport width (reduced by 10px from the previous caps).
+- Preserve the existing `aspect-ratio: 1 / 1`, centered position, upward 24px visual offset and matching negative bottom margin. The portrait's lower edge must remain flush with the next section (Explore Skills), with no added gap or overlap.
+- Keep the existing `calc(100% + 56px)` and `calc(100% + 64px)` responsive constraints. Phone and tablet widths remain unchanged.

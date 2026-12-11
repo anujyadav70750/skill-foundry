@@ -1,3 +1,15 @@
+## 2026-12-11 — Slightly reduce desktop hero portrait size
+
+**Type:** Desktop-only portrait scale refinement.
+
+- Reduced the desktop hero portrait width cap by 10px: 500px to 490px from 900px viewport width, and 540px to 530px from 1200px upward.
+- Preserved the existing portrait aspect ratio, horizontal centering, CTA position, upward visual offset and matching negative bottom margin so the portrait remains flush with the following Explore Skills section.
+- Left the phone and tablet portrait sizes and all other hero content, layout and interactions unchanged.
+
+**Files:** `src/styles/homepage.css`, `design-system/DESKTOP-GUIDELINES.md`, and this changelog.
+
+**Verification:** Build and deployment pending.
+
 ## 2026-12-11 — Prevent sticky touch hover on FAQ questions
 
 **Type:** Touch interaction state correction for FAQ accordions.
