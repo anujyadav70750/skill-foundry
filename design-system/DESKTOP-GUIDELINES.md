@@ -136,3 +136,12 @@ Review at representative laptop, standard desktop and wide desktop widths. Confi
 - Use four explicit lines with a clearly descending right edge: first line longest, then each following line shorter.
 - Approved wording order: “Practical guides to help you learn new” / “skills, create useful things,” / “and put your knowledge” / “into practice.”
 - Do not let automatic wrapping determine the shape; keep each line as its own block.
+
+
+## Desktop hero quote: prevent automatic wrapping
+
+- The description must form four visible single lines with a progressively shorter right edge.
+- Use explicit line lengths and prevent each line from wrapping; automatic wrapping inside a line span breaks the staircase treatment.
+- Keep the first line longest, then shorten each following line.
+- Preserve the full description wording, approved 15px desktop type, 22px line height, 28px quote mark, 8px quote-to-copy gap, and 82px lowered position.
+- Scope the line-locking behaviour to desktop widths (900px and wider). Mobile/tablet copy remains naturally wrapped.
