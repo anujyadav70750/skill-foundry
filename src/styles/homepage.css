@@ -3348,9 +3348,24 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     transform: translate(calc(-50% - 30px), -28px);
   }
 
+  .rp-hero-quote-wrap {
+    padding-bottom: 0;
+    transform: translateY(8px);
+  }
+
+  .rp-hero-quote-mark {
+    font-size: 32px;
+  }
+
+  .rp-hero-quote {
+    font-size: 14.5px;
+    line-height: 22px;
+    max-width: 250px;
+  }
+
   .rp-hero-pointer-arrow {
-    width: 60px;
-    height: 60px;
+    width: 52px;
+    height: 52px;
   }
 
   .rp-hero-cta-capsule {
