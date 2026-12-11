@@ -3126,6 +3126,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
 
   .rp-hero-info-panel {
     position: relative;
+    z-index: 21;
     grid-column: 1 / -1;
     order: 2;
     width: 100%;
