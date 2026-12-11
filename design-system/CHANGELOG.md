@@ -432,3 +432,9 @@ This file records approved changes to the Skill Foundry design rules. Keep entri
 - Lowered the supporting description slightly to create more breathing room below the headline, reduced its visual weight, and made the quote mark more restrained.
 - Reduced the decorative curved pointer from 60px to 52px to better match the reference's lighter treatment.
 - Preserved CTA capsule sizing/position and left mobile/tablet unchanged.
+
+## 2026-12-11 — Reference quotation-mark system across responsive versions
+- Replaced the homepage hero's single text quote glyph with the exact paired curly-quotation SVG path from the approved desktop/mobile reference files.
+- Replaced the testimonial footer Material Symbols `format_quote` icon in both the live carousel markup and its blueprint markup with the same SVG rotated 180 degrees.
+- Matched responsive sizing and placement: hero 24px inline-left on phones and 28px stacked above copy from 640px upward; testimonial watermark 44px below 768px and 48px from 768px upward at white 15% opacity.
+- Updated desktop, tablet, mobile, component and global design rules. No quote copy, review content, navigation, or section structure changed.
