@@ -1,3 +1,11 @@
+## 2026-12-11 — Remove black pointer arrow from hero CTA
+
+**Change:** Removed the decorative curved black arrow pointing toward the Explore/Guides button capsule from the hero component and deleted its responsive CSS rules.
+
+**Scope:** All versions — mobile, tablet and desktop.
+
+**Preserved:** Portrait, CTA capsule, both buttons, button styling and placement, quote mark, description and navigation.
+
 ## 2026-12-11 — Align hero quote symbol across all versions
 
 **Change:** Applied the quote symbol alignment to phone, tablet and desktop. On phone/tablet the quote block now stacks the symbol above the description instead of placing it in a horizontal row. Added the same small left offset used on desktop so the visible glyph aligns with the first word.
