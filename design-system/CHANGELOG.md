@@ -1,3 +1,18 @@
+## 2026-12-11 — Permanently remove email-section trust points
+
+**Type:** User-requested removal.
+
+**Implementation:** `src/components/redesign/RedesignDiscuss.astro`, `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, `design-system/DESIGN-SYSTEM.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- Removed all three trust-point labels and their icons from beneath the email form.
+- Removed the associated responsive layout and icon/text styling.
+- Kept the email form, its validation and contact destination unchanged.
+- Updated the design guidelines so the removed points are no longer part of the approved layout or text-selection rules.
+- The three points are not to be reintroduced unless explicitly requested.
+
+**Verification:** Source changes committed to main; rendered production appearance and deployment remain to be checked.
+
 ## 2026-12-11 — Move trust points from hero to email section
 
 **Type:** Content-placement correction and mobile layout refinement.
