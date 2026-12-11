@@ -3549,16 +3549,6 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     max-width: 320px;
   }
 
-  /* Restore the fine vertical separator between the title and its description. */
-  .rp-services-header {
-    gap: 22px;
-  }
-
-  .rp-services-desc {
-    box-sizing: border-box;
-    border-left: 1px solid rgba(255, 255, 255, 0.18);
-    padding-left: 18px;
-  }
 }
 
 

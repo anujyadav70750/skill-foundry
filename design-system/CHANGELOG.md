@@ -1,3 +1,17 @@
+## 2026-12-11 — Remove unrequested mobile Explore Skills separator
+
+**Correction:** The vertical separator between “Explore Skills” and its description was added without approval and has been removed.
+
+- Removed the phone-only vertical border and its added left padding from the description.
+- Removed the extra phone-only header gap that was added solely to accommodate that separator.
+- Restored the original Explore Skills header spacing and appearance. The section title, paragraph, horizontal divider, cards, carousel and all content remain unchanged.
+
+**Scope:** Only the unrequested phone-width Explore Skills CSS and its matching design-guideline entry were removed. No other Explore Skills styling or functionality was changed.
+
+**Files:** `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and this changelog.
+
+**Verification:** Source committed to main; Cloudflare deployment must complete before this correction is considered live.
+
 ## 2026-12-11 — Restore mobile headline and correct overlap using portrait position
 
 **Correction:** The previous attempt moved the “Digital Skills” line horizontally. That was not the right approach and is removed.

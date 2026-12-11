@@ -118,13 +118,6 @@ The mobile homepage hero follows this reading sequence:
 Keep the hero limited to its existing content. Trust points belong below the email form in the Project Discussion section, not in the hero. Preserve headline, description, portrait, CTA labels/destinations and navigation.
 
 
-## 9A. Mobile Explore Skills header separator
-
-- At phone widths (up to 639px), keep the existing Explore Skills title and descriptive paragraph side by side.
-- Add one thin, low-contrast vertical separator between the title and paragraph. Use a 1px neutral-white line with 18px left inset before the paragraph text and a 22px gap after the title.
-- Keep the existing title and description copy, mobile type sizes, dark section styling and horizontal divider above the category carousel unchanged.
-- This separator is phone-only; tablet and desktop header styling must not change.
-
 ## 10. Mobile hero portrait refinement
 
 - Keep the approved small portrait overlap at phone widths only, with the portrait layered above a small part of the second headline line.
