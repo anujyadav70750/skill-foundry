@@ -234,3 +234,8 @@ The hero quote symbol belongs directly above the description, not beside it. Ali
 ## Hero CTA pointer arrow
 
 The decorative black curved pointer arrow aimed at the hero CTA buttons is removed across every responsive version. Do not reintroduce it unless explicitly requested. Preserve the CTA capsule, button order, labels, sizing and placement.
+
+
+## Hero CTA capsule alignment
+
+The Explore/Guides CTA capsule must be horizontally centered relative to the hero portrait stage at every breakpoint. Apply only vertical transforms independently; avoid breakpoint-specific horizontal offsets unless explicitly requested.
