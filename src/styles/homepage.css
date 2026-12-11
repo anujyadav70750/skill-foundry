@@ -3298,8 +3298,28 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   }
 
   .rp-hero-center {
+    position: relative;
     z-index: 20;
-    margin-top: -22px;
+    /* Pull the portrait upward far enough for the head to cover part
+       of the second headline line, matching the desktop layering. */
+    margin-top: -54px;
+  }
+
+  .rp-hero-top {
+    position: relative;
+    z-index: 10;
+  }
+
+  .rp-hero-title {
+    position: relative;
+    z-index: 1;
+  }
+
+  .rp-hero-portrait-frame,
+  .rp-hero-portrait-wrap,
+  .rp-hero-portrait-img {
+    position: relative;
+    z-index: 2;
   }
 
   /* The supporting description should read darker and clearer. */
