@@ -1,3 +1,7 @@
+## 2026-12-11 — Align desktop hero quote mark with first description line
+
+**Change:** Shifted the 42px desktop quote SVG left by 8px so the visible quotation glyph aligns with the left edge of the first description word, matching the reference. The 8px quote-to-copy gap, three-line copy, text typography, position and mobile/tablet styles remain unchanged.
+
 ## 2026-12-11 — Set desktop hero description to three approved lines
 
 **Change:** Replaced the four-line desktop quote with the user's exact three-line arrangement:
