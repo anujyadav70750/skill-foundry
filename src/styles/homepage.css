@@ -3336,11 +3336,35 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   }
 }
 
-/* DESKTOP HERO — enlarge the portrait and connect its bottom edge to Explore Skills.
-   Scoped above 900px so the phone layout and narrow tablet layout remain unchanged. */
+/* DESKTOP HERO — larger portrait layered over the headline, with its lower edge
+   remaining flush with the Explore Skills section. Phone/tablet layouts are unchanged. */
 @media (min-width: 900px) {
   .rp-hero {
     padding-bottom: 0;
+  }
+
+  .rp-hero-top {
+    position: relative;
+    z-index: 10;
+  }
+
+  .rp-hero-title {
+    position: relative;
+    z-index: 1;
+  }
+
+  .rp-hero-center {
+    position: relative;
+    z-index: 20;
+    transform: translateY(-48px);
+    margin-bottom: -48px;
+  }
+
+  .rp-hero-portrait-frame,
+  .rp-hero-portrait-wrap,
+  .rp-hero-portrait-img {
+    position: relative;
+    z-index: 2;
   }
 
   .rp-hero-visual-box {
