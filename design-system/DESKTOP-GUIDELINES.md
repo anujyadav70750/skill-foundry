@@ -111,3 +111,12 @@ Review at representative laptop, standard desktop and wide desktop widths. Confi
 - Constrain the description to a compact reading width (190px) so it wraps into short lines like the reference instead of reading as a wide paragraph.
 - Preserve the existing description copy, text font family, size, line height, weight and color.
 - This refinement applies only at 900px and wider. Do not change phone or tablet positioning or typography.
+
+
+## Desktop hero description: descending line treatment
+
+- Keep the left-side description beside the portrait and at its approved lowered vertical position.
+- Use manually controlled, left-aligned line breaks where the reference calls for a descending/stair-step right edge: each successive line should be shorter than the line above it.
+- Keep the quote mark visually prominent and larger than the body text (28px desktop).
+- Preserve the approved body font, size, line height, weight and color. Do not shrink the quote icon or body copy to force the line shape.
+- Keep this treatment scoped to desktop widths (900px and wider); phone layout remains unchanged.
