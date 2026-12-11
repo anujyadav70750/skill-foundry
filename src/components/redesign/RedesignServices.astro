@@ -1,6 +1,5 @@
 ---
 import { getRedesignSkillCategories } from '../../lib/redesign-data';
-import EmptyCategoryArtwork from './EmptyCategoryArtwork.astro';
 import { wrapIndex } from '../../lib/redesign-carousel';
 
 const categories = await getRedesignSkillCategories();
@@ -60,12 +59,8 @@ const initialSlot = 0;
                       </header>
 
                       <div class="rp-service-stack-wrap">
-                        <div class="rp-service-stack" data-empty-category={service.resourceCount === 0 ? service.id : undefined}>
+                        <div class="rp-service-stack">
                           <div class="rp-service-layer-back">
-                {service.resourceCount === 0 ? (
-                  <div class="rp-service-empty-plane rp-service-empty-plane--back" aria-hidden="true"></div>
-                ) : (
-
                             <div class="rp-service-layer-media rp-img-wrap" data-rp-img-wrap>
                               <img
                                 src={service.thumbnails[2].src}
@@ -81,14 +76,9 @@ const initialSlot = 0;
                                 <span class="rp-icon material-symbols-outlined">image</span>
                               </span>
                             </div>
-                )}
-              </div>
+                          </div>
 
                           <div class="rp-service-layer-mid">
-                {service.resourceCount === 0 ? (
-                  <div class="rp-service-empty-plane rp-service-empty-plane--mid" aria-hidden="true"></div>
-                ) : (
-
                             <div class="rp-service-layer-media rp-img-wrap" data-rp-img-wrap>
                               <img
                                 src={service.thumbnails[1].src}
@@ -104,14 +94,9 @@ const initialSlot = 0;
                                 <span class="rp-icon material-symbols-outlined">image</span>
                               </span>
                             </div>
-                )}
-              </div>
+                          </div>
 
                           <div class="rp-service-layer-front">
-                {service.resourceCount === 0 ? (
-                  <EmptyCategoryArtwork category={service.title} />
-                ) : (
-
                             <div class="rp-service-layer-media rp-img-wrap" data-rp-img-wrap>
                               <img
                                 src={service.thumbnails[0].src}
@@ -127,8 +112,7 @@ const initialSlot = 0;
                                 <span class="rp-icon material-symbols-outlined">image</span>
                               </span>
                             </div>
-                )}
-              </div>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -159,12 +143,8 @@ const initialSlot = 0;
                 </header>
 
                 <div class="rp-service-stack-wrap">
-                  <div class="rp-service-stack" data-empty-category={service.resourceCount === 0 ? service.id : undefined}>
+                  <div class="rp-service-stack">
                     <div class="rp-service-layer-back">
-                {service.resourceCount === 0 ? (
-                  <div class="rp-service-empty-plane rp-service-empty-plane--back" aria-hidden="true"></div>
-                ) : (
-
                       <div class="rp-service-layer-media rp-img-wrap" data-rp-img-wrap>
                         <img
                           src={service.thumbnails[2].src}
@@ -179,15 +159,10 @@ const initialSlot = 0;
                         <span class="rp-img-fallback" aria-hidden="true">
                           <span class="rp-icon material-symbols-outlined">image</span>
                         </span>
-                            </div>
-                )}
-              </div>
+                      </div>
+                    </div>
 
                     <div class="rp-service-layer-mid">
-                {service.resourceCount === 0 ? (
-                  <div class="rp-service-empty-plane rp-service-empty-plane--mid" aria-hidden="true"></div>
-                ) : (
-
                       <div class="rp-service-layer-media rp-img-wrap" data-rp-img-wrap>
                         <img
                           src={service.thumbnails[1].src}
@@ -202,15 +177,10 @@ const initialSlot = 0;
                         <span class="rp-img-fallback" aria-hidden="true">
                           <span class="rp-icon material-symbols-outlined">image</span>
                         </span>
-                            </div>
-                )}
-              </div>
+                      </div>
+                    </div>
 
                     <div class="rp-service-layer-front">
-                {service.resourceCount === 0 ? (
-                  <EmptyCategoryArtwork category={service.title} />
-                ) : (
-
                       <div class="rp-service-layer-media rp-img-wrap" data-rp-img-wrap>
                         <img
                           src={service.thumbnails[0].src}
@@ -225,9 +195,8 @@ const initialSlot = 0;
                         <span class="rp-img-fallback" aria-hidden="true">
                           <span class="rp-icon material-symbols-outlined">image</span>
                         </span>
-                            </div>
-                )}
-              </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

@@ -105,7 +105,6 @@ Rules:
 - Keep the title primary, supporting details secondary and metadata tertiary.
 - Do not add borders, shadows or boxed containers by default. Use them only when they improve grouping or contrast.
 - Use consistent image ratios within the same card family.
-- In the homepage Explore Skills carousel, a category with zero published resources keeps its clickable card but uses coordinated back/middle visual planes and a distinct category-specific front illustration. This artwork identifies the category; it is not a resource thumbnail. Preserve the same card geometry and selected-state treatment across breakpoints.
 
 ## 8. Filters, search and sort controls
 

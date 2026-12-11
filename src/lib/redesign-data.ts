@@ -18,7 +18,6 @@ export interface RedesignSkillCategory {
   id: number;
   title: string;
   href: string;
-  resourceCount: number;
   thumbnails: [RedesignCategoryThumbnail, RedesignCategoryThumbnail, RedesignCategoryThumbnail];
 }
 
@@ -155,7 +154,6 @@ export async function getRedesignSkillCategories(): Promise<RedesignSkillCategor
       id: config.id,
       title: config.title,
       href: `/resources/?category=${encodeURIComponent(config.title)}`,
-      resourceCount: matching.length,
       thumbnails: [thumbs[0], thumbs[1], thumbs[2]],
     };
   });
