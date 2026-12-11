@@ -158,11 +158,3 @@ Keep the hero limited to its existing content. Trust points belong below the ema
 - Mobile proof-panel grouping and mobile portrait positioning must not change tablet or desktop placement.
 
 
-## 17. Email-section trust points
-
-- Place three trust points directly below the email form in the Project Discussion section, never in the homepage hero.
-- Use the exact labels: “4.9/5 Average Ratings”, “25+ Winning Awards”, and “Certified Product Designer”.
-- Pair them with orange Material Symbols: check_circle, verified, and workspace_premium respectively.
-- On phones, arrange the first two points on one row (left and right aligned) and center the third point on a second row.
-- At wider widths, retain a single horizontal row.
-- Keep the points compact and readable without separate cards or divider lines.
