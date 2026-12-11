@@ -1,3 +1,13 @@
+## 2026-12-11 — Extend and sharpen mobile hero divider
+
+**Type:** User-requested visibility refinement.
+
+**Implementation:** `src/styles/homepage.css` and `design-system/MOBILE-GUIDELINES.md`.
+
+**Change:** Increased the inset divider width from 80% (maximum 304px) to 92% (maximum 360px), increased thickness to 1.5px, and changed it to a crisp neutral grey. Removed rounded line ends to avoid a soft, blurred appearance. The line remains separate from the page edges and is not orange.
+
+**Verification:** Source committed to main; deployment and live visual appearance require confirmation.
+
 ## 2026-12-11 — Correct hero portrait-to-description divider
 
 **Type:** User clarification and visual correction.
