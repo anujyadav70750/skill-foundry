@@ -67,3 +67,9 @@ Test portrait and landscape at representative widths around every approved break
 - Keep the quotation symbol directly above the first description line, with its visible left edge aligned to the first word.
 - Use the same stacked quote-over-copy arrangement as desktop; do not position the icon beside the paragraph.
 - Preserve tablet typography and icon dimensions.
+
+
+## Hero CTA arrow removal
+
+- Do not show the decorative black curved arrow pointing toward the hero CTA buttons.
+- Keep the CTA capsule and both buttons unchanged.
