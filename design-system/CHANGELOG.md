@@ -1,8 +1,8 @@
-## 2026-12-11 — Refine mobile homepage hero supporting copy
+## 2026-12-11 — Correct mobile homepage hero supporting copy and divider
 
-**Change:** Removed the quotation symbol from the phone layout, added a short centered neutral divider (72px × 2px, #D9DDE3) above the supporting copy, and shortened the mobile-only statement to two centered lines. The two mobile lines use non-wrapping text so they remain exactly two lines at supported phone widths.
+**Correction:** Restored the original approved mobile description wording across two centered lines. Kept the quotation mark hidden on mobile. Moved the short neutral divider into normal flex layout flow so it sits in its own space above the copy rather than overlapping adjacent content. Adjusted the mobile text width and type size responsively to keep the original two-line copy intact without horizontal page overflow.
 
-**Preserved:** Desktop/tablet quote mark and original copy, mobile type size and line height, navigation bar, hero headline, portrait, CTA buttons, and all other homepage sections.
+**Preserved:** Desktop/tablet quote mark and original copy, navigation bar, hero headline, portrait, CTA buttons, and all other homepage sections.
 
 ## 2026-12-11 — Two-line mobile hero description, no quote mark
 

@@ -3202,12 +3202,15 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   /* Neutral, inset separator joins the portrait and its description without a card. */
   .rp-hero-info-panel::before {
     content: "";
-    position: absolute;
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    align-self: center;
+    flex: 0 0 auto;
     width: 72px;
     height: 2px;
-    top: -12px;
-    left: 50%;
-    transform: translateX(-50%);
+    margin: 0;
     background: #D9DDE3;
     border-radius: 9999px;
     pointer-events: none;
@@ -3227,10 +3230,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   }
 
   .rp-hero-quote {
-    width: 100%;
+    width: calc(100% + 24px);
     max-width: none;
-    font-size: 13px;
-    line-height: 19px;
+    margin-left: -12px;
+    font-size: clamp(10.5px, 3.2vw, 11.5px);
+    line-height: clamp(16.5px, 4.9vw, 18px);
     text-align: center;
   }
 
