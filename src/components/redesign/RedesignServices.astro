@@ -144,7 +144,7 @@ const initialSlot = 0;
 
                 <div class="rp-service-stack-wrap">
                   <div class="rp-service-stack">
-                    <div class="rp-service-layer-back">
+                    <div class="rp-service-layer-back" data-placeholder={service.thumbnails[2].isPlaceholder ? 'true' : undefined}>
                       <div class="rp-service-layer-media rp-img-wrap" data-rp-img-wrap>
                         <img
                           src={service.thumbnails[2].src}
@@ -162,7 +162,7 @@ const initialSlot = 0;
                       </div>
                     </div>
 
-                    <div class="rp-service-layer-mid">
+                    <div class="rp-service-layer-mid" data-placeholder={service.thumbnails[1].isPlaceholder ? 'true' : undefined}>
                       <div class="rp-service-layer-media rp-img-wrap" data-rp-img-wrap>
                         <img
                           src={service.thumbnails[1].src}
