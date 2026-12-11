@@ -891,6 +891,77 @@ html.sf-redesign-root body.sf-redesign-preview .rp-service-card-title {
   width: 100%;
 }
 
+
+/* Empty Explore Skills categories: layered visual planes + unique front artwork. */
+.rp-service-stack[data-empty-category="1"] {
+  --rp-empty-back: #29263d;
+  --rp-empty-mid: #34304b;
+  --rp-empty-glow: rgba(145, 126, 255, 0.28);
+}
+.rp-service-stack[data-empty-category="2"] {
+  --rp-empty-back: #203632;
+  --rp-empty-mid: #2a443f;
+  --rp-empty-glow: rgba(72, 211, 177, 0.24);
+}
+.rp-service-stack[data-empty-category="3"] {
+  --rp-empty-back: #352832;
+  --rp-empty-mid: #49313a;
+  --rp-empty-glow: rgba(253, 86, 35, 0.24);
+}
+.rp-service-stack[data-empty-category] .rp-service-layer-back {
+  background:
+    radial-gradient(ellipse at 78% 28%, var(--rp-empty-glow), transparent 58%),
+    linear-gradient(128deg, var(--rp-empty-back), #242424 88%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.rp-service-stack[data-empty-category] .rp-service-layer-mid {
+  background:
+    radial-gradient(ellipse at 76% 24%, var(--rp-empty-glow), transparent 58%),
+    linear-gradient(128deg, var(--rp-empty-mid), #292929 88%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+.rp-service-empty-plane {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.rp-service-empty-plane--back::before,
+.rp-service-empty-plane--mid::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+}
+.rp-service-empty-plane--back::before {
+  background: repeating-linear-gradient(
+    132deg,
+    transparent 0 22px,
+    rgba(255, 255, 255, 0.075) 23px,
+    transparent 24px 38px
+  );
+  opacity: 0.42;
+}
+.rp-service-empty-plane--mid::before {
+  background:
+    linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.10) 48%, transparent 68%),
+    radial-gradient(ellipse at 72% 0%, rgba(255, 255, 255, 0.12), transparent 54%);
+  opacity: 0.72;
+}
+.rp-carousel-slot.is-center .rp-service-stack[data-empty-category] {
+  --rp-empty-glow: rgba(255, 255, 255, 0.22);
+  --rp-empty-back: #e85d38;
+  --rp-empty-mid: #f47a55;
+}
+.rp-carousel-slot.is-center .rp-service-stack[data-empty-category] .rp-service-layer-back,
+.rp-carousel-slot.is-center .rp-service-stack[data-empty-category] .rp-service-layer-mid {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.rp-service-empty-artwork {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .rp-service-layer-back {
   position: absolute;
   left: 20px;

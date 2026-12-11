@@ -1,3 +1,18 @@
+## 2026-12-11 — Replace repeated placeholders in empty Explore Skills cards
+
+**Type:** Approved homepage visual refinement for categories with no published resources.
+
+**Implementation:**
+- Added a resource-count signal to the homepage skill-category data so new artwork appears only when a category has zero published resources.
+- Replaced repeated placeholder images in empty cards' back and middle layers with coordinated category-tinted planes. The back layer is darker; the middle layer is brighter and more defined.
+- Added original front-layer SVG artwork for AI Images, Automation and Video Editing: an image-composition canvas, a connected workflow and a video-editing timeline.
+- Preserved card dimensions, 16:9 media framing, layer offsets, title, category link, carousel behaviour and orange selected-card treatment.
+- Kept published-resource thumbnails unchanged, including the existing partial fallback for AI Video.
+
+**Files:** `src/components/redesign/EmptyCategoryArtwork.astro`, `src/components/redesign/RedesignServices.astro`, `src/lib/redesign-data.ts`, `src/styles/homepage.css`, `design-system/DESIGN-SYSTEM.md`, `design-system/COMPONENT-STANDARDS.md`, and this changelog.
+
+**Verification:** Build and deployment must be checked against this exact commit. Responsive visual inspection is still required after deployment.
+
 ## 2026-12-11 — Align tablet and desktop email CTA supporting points
 
 **Type:** Responsive alignment refinement for the homepage contact section.

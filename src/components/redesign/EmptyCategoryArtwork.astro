@@ -1,0 +1,98 @@
+---
+interface Props {
+  category: string;
+}
+const { category } = Astro.props;
+const variant = category === 'AI Images' ? 'ai-images' : category === 'Automation' ? 'automation' : 'video-editing';
+---
+
+<svg
+  class={`rp-service-empty-artwork rp-service-empty-artwork--${variant}`}
+  viewBox="0 0 640 360"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  {variant === 'ai-images' && (
+    <g>
+      <rect width="640" height="360" fill="#22283A" />
+      <circle cx="520" cy="72" r="140" fill="#9D8BFF" opacity="0.14" />
+      <circle cx="102" cy="314" r="108" fill="#FD5623" opacity="0.10" />
+      <rect x="68" y="38" width="504" height="286" rx="24" fill="#30394F" stroke="#8290B1" stroke-opacity="0.42" stroke-width="2" />
+      <rect x="88" y="58" width="464" height="246" rx="16" fill="#65758F" />
+      <path d="M88 221L188 142L266 205L350 125L552 256V288Q552 304 536 304H104Q88 304 88 288Z" fill="#8795B9" />
+      <path d="M88 248L212 185L306 244L410 170L552 260V288Q552 304 536 304H104Q88 304 88 288Z" fill="#4D5D86" />
+      <path d="M88 268L220 221L302 263L398 219L552 278V288Q552 304 536 304H104Q88 304 88 288Z" fill="#354563" />
+      <circle cx="432" cy="116" r="31" fill="#FFD09A" />
+      <circle cx="432" cy="116" r="46" fill="#FFD09A" opacity="0.12" />
+      <rect x="394" y="194" width="158" height="110" rx="16" fill="#242B3D" stroke="#9A8EFF" stroke-opacity="0.72" stroke-width="2" />
+      <rect x="410" y="210" width="126" height="76" rx="10" fill="#475575" />
+      <circle cx="506" cy="230" r="10" fill="#FFD09A" />
+      <path d="M410 270L445 240L470 258L490 245L536 280V286H410Z" fill="#8A9BC3" />
+      <path d="M126 92L134 110L152 118L134 126L126 144L118 126L100 118L118 110Z" fill="#FFFFFF" opacity="0.92" />
+      <path d="M334 76L340 90L354 96L340 102L334 116L328 102L314 96L328 90Z" fill="#FD9A73" />
+      <path d="M365 130L370 141L381 146L370 151L365 162L360 151L349 146L360 141Z" fill="#FFFFFF" opacity="0.72" />
+      <rect x="118" y="278" width="110" height="8" rx="4" fill="#FFFFFF" opacity="0.48" />
+    </g>
+  )}
+  {variant === 'automation' && (
+    <g>
+      <rect width="640" height="360" fill="#1E2D2B" />
+      <circle cx="510" cy="75" r="152" fill="#49D0AA" opacity="0.12" />
+      <circle cx="90" cy="330" r="125" fill="#FD5623" opacity="0.09" />
+      <path d="M194 177C225 177 224 116 258 116H286M390 116H416C447 116 432 214 464 214" fill="none" stroke="#8AE0C6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" />
+      <path d="M270 104L286 116L270 128M448 202L464 214L448 226" fill="none" stroke="#8AE0C6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="52" y="128" width="154" height="136" rx="20" fill="#2D403D" stroke="#70CDB0" stroke-opacity="0.56" stroke-width="2" />
+      <rect x="72" y="148" width="44" height="44" rx="13" fill="#3D6258" />
+      <circle cx="94" cy="170" r="10" fill="#A4E8D2" />
+      <rect x="128" y="155" width="54" height="8" rx="4" fill="#E6F8F2" opacity="0.85" />
+      <rect x="128" y="171" width="38" height="6" rx="3" fill="#9DBAB1" opacity="0.75" />
+      <rect x="72" y="210" width="112" height="8" rx="4" fill="#A4E8D2" opacity="0.5" />
+      <rect x="72" y="228" width="78" height="8" rx="4" fill="#A4E8D2" opacity="0.3" />
+      <rect x="248" y="46" width="154" height="142" rx="20" fill="#334944" stroke="#80DCC0" stroke-opacity="0.7" stroke-width="2" />
+      <rect x="269" y="68" width="44" height="44" rx="13" fill="#466A60" />
+      <path d="M281 90H301M291 80V100" stroke="#B8F1DF" stroke-width="5" stroke-linecap="round" />
+      <rect x="323" y="75" width="55" height="8" rx="4" fill="#F2FBF7" opacity="0.88" />
+      <rect x="323" y="91" width="40" height="6" rx="3" fill="#B6D4CB" opacity="0.72" />
+      <rect x="269" y="134" width="108" height="8" rx="4" fill="#B8F1DF" opacity="0.5" />
+      <rect x="269" y="151" width="76" height="8" rx="4" fill="#B8F1DF" opacity="0.3" />
+      <rect x="434" y="176" width="154" height="136" rx="20" fill="#3B413A" stroke="#F2A078" stroke-opacity="0.66" stroke-width="2" />
+      <rect x="454" y="196" width="44" height="44" rx="13" fill="#76513F" />
+      <path d="M466 218L476 228L490 208" fill="none" stroke="#FFD1B9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="510" y="203" width="56" height="8" rx="4" fill="#FFF4ED" opacity="0.88" />
+      <rect x="510" y="219" width="40" height="6" rx="3" fill="#D8B9AA" opacity="0.72" />
+      <rect x="454" y="258" width="112" height="8" rx="4" fill="#FFD1B9" opacity="0.5" />
+      <rect x="454" y="276" width="76" height="8" rx="4" fill="#FFD1B9" opacity="0.3" />
+      <circle cx="218" cy="177" r="8" fill="#FD5623" />
+      <circle cx="412" cy="116" r="8" fill="#FD5623" />
+    </g>
+  )}
+  {variant === 'video-editing' && (
+    <g>
+      <rect width="640" height="360" fill="#29242E" />
+      <circle cx="520" cy="72" r="150" fill="#FD5623" opacity="0.12" />
+      <rect x="48" y="34" width="544" height="190" rx="20" fill="#383440" stroke="#716174" stroke-opacity="0.6" stroke-width="2" />
+      <rect x="66" y="52" width="508" height="154" rx="12" fill="#4B5264" />
+      <path d="M66 160L170 100L254 147L344 80L574 176V194Q574 206 562 206H78Q66 206 66 194Z" fill="#7C758F" />
+      <path d="M66 178L187 130L282 177L383 119L574 184V194Q574 206 562 206H78Q66 206 66 194Z" fill="#50596E" />
+      <circle cx="455" cy="93" r="22" fill="#F6C48D" />
+      <circle cx="320" cy="130" r="35" fill="#171717" opacity="0.58" />
+      <path d="M311 111L311 149L342 130Z" fill="#FFFFFF" />
+      <rect x="48" y="240" width="544" height="88" rx="14" fill="#211E27" stroke="#6E5B69" stroke-opacity="0.62" stroke-width="2" />
+      <path d="M66 259H574" stroke="#625B6C" stroke-width="2" />
+      <path d="M66 280H574M66 305H574" stroke="#524A5B" stroke-width="2" />
+      <rect x="82" y="266" width="154" height="13" rx="5" fill="#8B78A4" />
+      <rect x="246" y="266" width="186" height="13" rx="5" fill="#A45B53" />
+      <rect x="442" y="266" width="120" height="13" rx="5" fill="#74658D" />
+      <rect x="82" y="291" width="116" height="8" rx="4" fill="#5DC8AD" opacity="0.8" />
+      <rect x="207" y="291" width="174" height="8" rx="4" fill="#5DC8AD" opacity="0.56" />
+      <rect x="389" y="291" width="173" height="8" rx="4" fill="#5DC8AD" opacity="0.34" />
+      <path d="M224 253V320" stroke="#FD5623" stroke-width="4" stroke-linecap="round" />
+      <path d="M216 253L224 245L232 253Z" fill="#FD5623" />
+      <circle cx="111" cy="314" r="3" fill="#D8D1DF" />
+      <circle cx="126" cy="314" r="3" fill="#D8D1DF" opacity="0.75" />
+      <circle cx="141" cy="314" r="3" fill="#D8D1DF" opacity="0.5" />
+    </g>
+  )}
+</svg>

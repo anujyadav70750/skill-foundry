@@ -100,6 +100,15 @@ A visual treatment communicates a role. Do not use the same treatment for compon
 
 See `COMPONENT-STANDARDS.md` for the exact context in which each pattern should be used.
 
+### Explore Skills categories with no published resources
+
+- Keep empty categories visible and clickable in the homepage carousel; the category card remains a route to its filtered resource-library view.
+- For a category with zero published resources, use three coordinated visual planes: a restrained dark back layer, a slightly brighter middle layer, and a distinct category-specific illustration in the front 16:9 layer.
+- The illustrations are decorative category artwork, not previews of published resources. Do not present them as real projects or imply resources are already available.
+- Preserve the existing card title, link, dimensions, layer offsets, carousel behaviour and orange selected-card treatment. Categories with published resources keep their real thumbnails and current fallback behaviour for any missing preview slot.
+- Apply the same composition on phone, tablet and desktop; fit the front artwork inside its existing media frame without changing card geometry.
+
+
 ## 7. Accessibility and interaction basics
 
 - Every interactive element must have a clear purpose and a visible interaction state.
