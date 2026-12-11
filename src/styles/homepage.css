@@ -3433,6 +3433,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
 
   .rp-hero-quote-wrap {
     padding-bottom: 0;
+    gap: 8px;
     transform: translateY(82px);
   }
 
@@ -3442,7 +3443,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   }
 
   .rp-hero-quote {
-    font-size: 14.5px;
+    font-size: 15px;
     line-height: 22px;
     max-width: 250px;
   }
