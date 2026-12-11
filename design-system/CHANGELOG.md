@@ -1,3 +1,17 @@
+## 2026-12-11 — Reorder mobile homepage hero to match approved reference structure
+
+**Type:** Mobile-only hero layout refinement using existing Skill Foundry elements.
+
+**Implementation:** `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Behaviour and layout:**
+- Phone widths up to 639px now follow this order: existing greeting and headline, existing hero visual with its overlapping CTA capsule, existing quote, then the two existing proof highlights in a compact two-column strip.
+- The quote spans the proof area above the two proof panels.
+- Existing copy, image asset, CTA labels/destinations, proof text, theme tokens and interactions are preserved.
+- The existing tablet/desktop three-column hero layout is unchanged. Navigation and all other homepage sections are untouched.
+
+**Verification status:** Source and responsive CSS inspected. A live mobile visual check is still required; build/deployment status must be verified separately.
+
 ## 2026-12-11 — Remove caching from live Trending rankings
 
 **Type:** Follow-up reliability fix after the first view-tracking refresh patch.
