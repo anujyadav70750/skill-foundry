@@ -1,3 +1,13 @@
+## 2026-12-11 — Match hero divider to description width
+
+**Type:** User-requested alignment refinement.
+
+**Implementation:** `src/styles/homepage.css` and `design-system/MOBILE-GUIDELINES.md`.
+
+**Change:** Set the mobile divider to the full width of the existing description panel's content area, aligning its endpoints with the description block rather than using a fixed or viewport-relative width. Kept the neutral grey color and crisp 1.5px thickness.
+
+**Verification:** Source committed to main; deployment and live visual appearance require confirmation.
+
 ## 2026-12-11 — Extend and sharpen mobile hero divider
 
 **Type:** User-requested visibility refinement.
