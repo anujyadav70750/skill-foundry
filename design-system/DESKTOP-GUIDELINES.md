@@ -100,7 +100,7 @@ Review at representative laptop, standard desktop and wide desktop widths. Confi
 
 ## Email CTA supporting points
 
-- Show “Made for beginners”, “Tested workflows” and “Practical digital skills” in one evenly spaced horizontal row below the email form, aligned within the same 640px maximum width.
+- Show “Made for beginners”, “Tested workflows” and “Practical digital skills” in one evenly spaced horizontal row below the email form. Inset the row 22px from both sides of the email form's 640px maximum-width wrapper so the outer points clear the pill's rounded ends.
 - Use the exact orange 16×16px checkmark SVG from the approved reference. Labels are muted, semibold, 13px with an 18px line height.
 - Keep the points on one line without decorative cards or borders. Do not add ratings, awards, certifications or other unsupported trust claims.
 - Preserve the email form, its validation and destination, heading, navigation and following marquee.

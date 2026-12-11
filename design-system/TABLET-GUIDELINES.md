@@ -60,7 +60,7 @@ Test portrait and landscape at representative widths around every approved break
 
 - Show “Made for beginners”, “Tested workflows” and “Practical digital skills” in one evenly spaced horizontal row below the email form.
 - Use the exact orange 16×16px checkmark SVG from the approved reference, with muted semibold labels (12px/16px from 640px to 767px; 13px/18px from 768px upward).
-- Keep the group within the same 640px maximum width as the email form and distribute the three points evenly without wrapping.
+- Keep the group inset 16px from both sides of the email form at tablet widths (640–767px), within the same 640px maximum-width wrapper. Distribute all three points evenly in one horizontal row without wrapping.
 - Preserve the email form, its validation and destination, heading, navigation and following marquee.
 
 

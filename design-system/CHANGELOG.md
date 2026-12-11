@@ -1,3 +1,17 @@
+## 2026-12-11 — Align tablet and desktop email CTA supporting points
+
+**Type:** Responsive alignment refinement for the homepage contact section.
+
+- Tablet (640–767px): inset the single horizontal row by 16px on each side (32px total width reduction).
+- Desktop (768px and above): inset the single horizontal row by 22px on each side (44px total width reduction).
+- Keep all three points evenly spaced on one row. Labels, orange checkmark SVGs, type sizes, form behavior and section content remain unchanged.
+- Preserve the approved phone layout with an 11px inset on each side.
+- Updated the tablet and desktop design guides to record their respective measurements.
+
+**Files:** `src/styles/homepage.css`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, and this changelog.
+
+**Verification:** Source update committed to `main`; deployment status to be checked for this exact commit.
+
 ## 2026-12-11 — Reduce mobile email CTA point inset by half
 
 **Type:** Fine adjustment to the phone-only horizontal alignment.

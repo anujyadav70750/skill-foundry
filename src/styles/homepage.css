@@ -2467,7 +2467,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss-heading {
 
 @media (min-width: 640px) {
   .rp-discuss-signals {
-    width: 100%;
+    width: calc(100% - 32px);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -2490,6 +2490,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss-heading {
 
 @media (min-width: 768px) {
   .rp-discuss-signals {
+    width: calc(100% - 44px);
     margin-top: 24px;
     gap: 18px;
   }
