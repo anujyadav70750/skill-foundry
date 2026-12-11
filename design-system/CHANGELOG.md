@@ -1,3 +1,22 @@
+## 2026-12-12 — Reapply separate author/date capsules without changing the mobile header layout
+
+**Type:** Mobile-only resource metadata styling correction.
+
+**Implementation:** `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/COMPONENT-STANDARDS.md`.
+
+**Changes:**
+- Styled the existing author link and date element as two separate, subtle surface capsules; no markup, content or element order was changed.
+- Preserved the single non-wrapping byline row, with the author capsule on the left and the date capsule held at the right using its existing auto margin.
+- Kept the existing header order: title → hero image → author/date row → description.
+- The author capsule uses the existing 24px portrait, a one-line 14px semibold name and the existing blue verified badge. The date capsule keeps 12px muted text and uses a smaller 14px calendar icon.
+- Reused the existing subtle surface token and 10px radius. Existing margins, hero spacing, description spacing and all other page sections remain unchanged.
+
+**Scope:** Phone widths up to 639px only. Tablet/desktop styling, navigation, hero media, page content and functionality are unchanged.
+
+**Verification:** Source scope and layout safeguards checked. Build, deployment and rendered mobile verification are pending.
+
+---
+
 ## 2026-12-12 — Revert mobile author/date capsule styling
 
 **Type:** Reversal of the separate capsule treatment on resource detail pages.

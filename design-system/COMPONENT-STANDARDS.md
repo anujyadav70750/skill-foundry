@@ -86,7 +86,7 @@ Do not repeat the same step number in multiple nearby places unless the repetiti
 
 ## Resource detail author/date byline
 
-At phone widths only, place the byline immediately below the hero image as one compact horizontal row. Align the 28px author portrait, 15px semibold author name and existing blue verified badge on the left; align the 12px muted date and calendar icon on the right. Do not add a separator, card or background. Desktop and tablet retain their existing metadata treatment.
+At phone widths only, place the byline immediately below the hero image as one compact, non-wrapping horizontal row. Use two separate subtle surface capsules: the author capsule stays on the left and contains the 24px portrait, one-line 14px semibold name and existing blue verified badge; the date capsule stays on the right and contains the 12px muted date and smaller calendar icon. Reuse the existing `--rp-surface-subtle` token and 10px radius. Preserve the byline's existing position, row gap and outer spacing. Do not alter the markup or add a divider. Desktop and tablet retain their existing metadata treatment and receive no capsule styling.
 
 ## Resource Guide instruction points
 
