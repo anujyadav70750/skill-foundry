@@ -127,3 +127,14 @@ Implementation rules:
 - Preserve the current theme tokens, type roles, and all existing content/functionality.
 - Do not change the navigation bar or any other homepage section as part of this hero treatment.
 
+
+
+## 10. Mobile homepage hero — approved visual refinements
+
+After reviewing the first mobile implementation, apply these refinements within the same phone-width scope (up to 639px):
+
+- Restore a small, intentional overlap between the portrait crown and the lower headline line. The headline remains behind the portrait, as in the existing desktop composition; only a small part of the text should be covered.
+- Keep the existing hero description wording, but use the darker primary ink token for stronger contrast.
+- Place the existing Step-by-Step / Beginner Guides and Tested / Workflows content inside one shared rounded proof panel, with the two content groups side by side and a subtle divider between them.
+- Do not change the headline wording, hero image, CTA labels/destinations, proof wording, navigation, or other homepage sections.
+- Preserve the desktop composition and verify it after the mobile-only refinement.
