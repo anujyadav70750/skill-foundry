@@ -1,3 +1,21 @@
+## 2026-12-11 — Match mobile hero description and Explore Skills header to reference
+
+**Type:** Phone-only visual alignment based on side-by-side screenshot comparison.
+
+**Hero supporting copy:**
+- Changed the phone description from a nearly full-width, small two-line treatment to a centered reading block with a 320px maximum width, 15px font size and 22px line height. The complete existing sentence is unchanged and wraps naturally at narrower widths.
+- Moved the 72px neutral divider closer to the portrait baseline and increased the separation between the divider and description. The description remains on the page background, with no card or quote mark.
+
+**Explore Skills header:**
+- Added the missing subtle vertical separator between the existing title and description at phone widths only.
+- Preserved the existing horizontal separator above the category carousel and all section copy/cards.
+
+**Scope:** `max-width: 639px` only. No changes to tablet/desktop layout, navigation, hero headline, portrait asset, CTA buttons or destinations, section content, carousel behaviour or card data.
+
+**Files:** `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and this changelog.
+
+**Verification:** Source-level change committed to `main`; rendered appearance and Cloudflare deployment still require confirmation.
+
 ## 2026-12-11 — Prevent mobile hero copy from appearing on desktop
 
 **Type:** Desktop regression fix caused by competing CSS selector specificity.

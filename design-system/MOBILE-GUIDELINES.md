@@ -118,6 +118,13 @@ The mobile homepage hero follows this reading sequence:
 Keep the hero limited to its existing content. Trust points belong below the email form in the Project Discussion section, not in the hero. Preserve headline, description, portrait, CTA labels/destinations and navigation.
 
 
+## 9A. Mobile Explore Skills header separator
+
+- At phone widths (up to 639px), keep the existing Explore Skills title and descriptive paragraph side by side.
+- Add one thin, low-contrast vertical separator between the title and paragraph. Use a 1px neutral-white line with 18px left inset before the paragraph text and a 22px gap after the title.
+- Keep the existing title and description copy, mobile type sizes, dark section styling and horizontal divider above the category carousel unchanged.
+- This separator is phone-only; tablet and desktop header styling must not change.
+
 ## 10. Mobile hero portrait refinement
 
 - Keep the approved small portrait overlap at phone widths only, with the portrait layered above a small part of the second headline line.
@@ -229,9 +236,9 @@ The homepage hero supporting statement is platform description copy, not a testi
 - Hide the decorative quotation symbol on phone widths.
 - Keep a short, centered neutral divider between the hero visual/CTA area and the supporting copy: 72px wide, 2px thick, light neutral grey (#D9DDE3), with rounded ends.
 - Place the divider in normal layout flow as its own flex item; do not position it with a negative offset or overlay it on the supporting text.
-- Keep the mobile description's existing centered placement, typography, width, and divider treatment.
-- Use exactly the same complete wording as desktop in one continuous mobile text span.
-- Allow natural line wrapping at the available mobile width; do not force a fixed number of lines or copy desktop line breaks.
-- Keep the text centered and prevent horizontal overflow.
-- Keep the original desktop/tablet description arrangement and quotation symbol unchanged.
-- Do not modify the navigation bar, hero title, portrait, CTA buttons or other homepage sections as part of this treatment.
+- Keep the mobile description centered in a compact reading block: 320px maximum width, 15px type and 22px line height at standard phone widths. At narrower widths, let the block shrink naturally without horizontal overflow.
+- Use exactly the same complete wording as desktop in one continuous mobile text span. Let it wrap naturally; at a 393px-wide CSS viewport it should read as a balanced three-line block similar to the approved reference, not a nearly full-width two-line sentence.
+- Keep the neutral divider 72px wide and 2px thick. Bring it closer to the portrait baseline, then leave a deliberate gap before the description. The current phone treatment uses 6px top and 16px bottom panel padding with a 16px divider-to-copy flex gap.
+- Keep the quotation mark hidden on phones.
+- Preserve the existing mobile headline, portrait, CTA sizing/placement and navigation.
+- Tablet and desktop copy, typography, quote mark, layout and spacing must remain unchanged.
