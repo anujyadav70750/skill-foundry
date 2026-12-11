@@ -1,3 +1,13 @@
+## 2026-12-11 — Reduce desktop hero headline overlap
+
+**Type:** Follow-up desktop visual refinement after screenshot review.
+
+**Implementation:** `src/styles/homepage.css` and `design-system/DESKTOP-GUIDELINES.md`.
+
+**Change:** Reduced the portrait's upward desktop offset from 48px to 24px and matched the negative bottom margin to the same value. This makes the portrait cover less of the lower headline while keeping its bottom edge aligned with the top of the Explore Skills section. Mobile/tablet layout, copy, image asset and controls are unchanged.
+
+**Verification:** Source and design guidance committed to `main`; build and live deployment must be verified.
+
 ## 2026-12-11 — Layer desktop hero portrait in front of headline
 
 **Type:** Desktop-only visual correction after screenshot review.
