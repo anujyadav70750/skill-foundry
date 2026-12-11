@@ -219,3 +219,8 @@ When the design calls for a descending staircase right edge, each explicit quote
 ## Desktop quote mark sizing
 
 When specifically requested, the desktop hero quote mark may be scaled independently of the body copy. Preserve its artwork and color; adjust only its dimensions. Do not alter the description typography, spacing or line arrangement as a side effect.
+
+
+## Hero description line breaks
+
+When the user supplies exact line breaks for the hero description, preserve those exact lines. Render each as a separate non-wrapping line at the desktop breakpoint; do not let automatic wrapping create extra lines or silently rearrange the copy.
