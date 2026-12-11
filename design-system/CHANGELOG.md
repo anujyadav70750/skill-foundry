@@ -1,3 +1,16 @@
+## 2026-12-11 — Set populated Explore Skills layer opacity hierarchy
+
+**Type:** Refined image-layer depth and clarity.
+
+- Set populated front/top image media to 100% opacity, matching Trending Resources image clarity.
+- Set populated middle image media to 65% and back image media to 40% to create progressively subdued depth.
+- Kept the opacity on the image media itself; no white overlays are applied to real resource images.
+- Left empty placeholder colour/tint styling, carousel loop markers, whole-card carousel opacity, image sources, geometry and interactions unchanged.
+
+**Files:** `src/styles/homepage.css`, `design-system/COMPONENT-STANDARDS.md`, and this changelog.
+
+**Verification:** Build and deployment pending.
+
 ## 2026-12-11 — Correct populated thumbnail brightness to use layer opacity
 
 **Type:** Correction to the populated-image brightness implementation.
