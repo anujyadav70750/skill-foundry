@@ -1,3 +1,18 @@
+## 2026-12-11 — Add three compact benefit points to the mobile hero
+
+**Type:** Mobile-only content presentation refinement based on the approved portfolio reference.
+
+**Implementation:** src/components/redesign/RedesignHero.astro, src/styles/homepage.css, design-system/MOBILE-GUIDELINES.md, and design-system/CHANGELOG.md.
+
+**Changes:**
+- Added three concise benefits below the existing practical-guides description: Practical Skills, Hands-on Projects, and Reusable Workflows.
+- Paired them with orange lightbulb, tools, and workflow icons respectively.
+- Kept the description and benefits together in the existing shared rounded information panel. The first two benefits sit in a two-column row; the third is centered beneath them.
+- No individual benefit cards or divider lines. The new benefit row is hidden at tablet/desktop widths to preserve the established three-column hero layout.
+- Existing headline, description, portrait, CTA destinations, navigation and unrelated homepage sections remain unchanged.
+
+**Verification:** Source and responsive rules updated. Rendered mobile/desktop appearance and production deployment still require confirmation.
+
 ## 2026-12-11 — Remove hero proof labels
 
 **Type:** Follow-up correction to the mobile hero content.
