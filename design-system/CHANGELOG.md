@@ -1,3 +1,16 @@
+## 2026-12-11 — Enlarge desktop hero portrait and align it with Explore Skills
+
+**Type:** Desktop-only visual correction based on the supplied Chrome desktop-mode screenshot.
+
+**Implementation:** `src/styles/homepage.css` and `design-system/DESKTOP-GUIDELINES.md`.
+
+**Changes:**
+- Increased the desktop hero portrait from the smaller center-column size to a larger, centered visual box, with the width capped responsively.
+- Removed the desktop hero's bottom padding so the portrait frame meets the top edge of the black Explore Skills section without a white spacer or overlap.
+- Scoped the changes to viewports 900px and wider; phone styling, hero copy, image asset, CTA links and navigation remain unchanged.
+
+**Verification:** Source and design rules committed to `main`. Production deployment and rendered alignment still require workflow/live-site verification.
+
 ## 2026-12-11 — Match hero divider to description width
 
 **Type:** User-requested alignment refinement.
