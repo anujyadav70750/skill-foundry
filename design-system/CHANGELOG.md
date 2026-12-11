@@ -1,3 +1,15 @@
+## 2026-12-11 — Match Explore Skills placeholder layers to reference colours
+
+**Type:** Placeholder-only colour refinement for the homepage Explore Skills cards.
+
+- Apply the uploaded reference's charcoal and orange base surfaces with the matching white tints to placeholder back and middle layers only.
+- Preserve the existing front/top layer, all real resource thumbnails, three-slot placeholder behaviour, card layout, carousel, links and interactions.
+- No content or responsive geometry changes.
+
+**Files:** `src/components/redesign/RedesignServices.astro`, `src/lib/redesign-data.ts`, `src/styles/homepage.css`, `design-system/COMPONENT-STANDARDS.md`, and this changelog.
+
+**Verification:** Pending build and deployment for the resulting commit.
+
 ## 2026-12-11 — Align tablet and desktop email CTA supporting points
 
 **Type:** Responsive alignment refinement for the homepage contact section.

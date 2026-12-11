@@ -12,6 +12,7 @@ import { SKILL_FOUNDRY_AUTHOR_ID } from './author';
 export interface RedesignCategoryThumbnail {
   src: string;
   alt: string;
+  isPlaceholder?: boolean;
 }
 
 export interface RedesignSkillCategory {
@@ -143,6 +144,7 @@ export async function getRedesignSkillCategories(): Promise<RedesignSkillCategor
     while (thumbs.length < 3) {
       thumbs.push({
         src: PLACEHOLDER_IMAGE,
+        isPlaceholder: true,
         alt:
           matching.length === 0
             ? `Skill Foundry placeholder preview for ${config.title}; resources are being prepared`
