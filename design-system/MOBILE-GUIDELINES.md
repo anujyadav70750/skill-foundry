@@ -158,3 +158,9 @@ Keep the hero limited to its existing content. Trust points belong below the ema
 - Mobile proof-panel grouping and mobile portrait positioning must not change tablet or desktop placement.
 
 
+
+
+## Homepage hero divider
+- On phone widths, the hero description panel may carry a single fine orange divider directly above it, centered and sized to visually continue the orange portrait semicircle.
+- The divider is part of the existing hero composition, not a separate section border or container.
+- Keep the portrait asset, description, navigation and wider-screen hero layout unchanged.
