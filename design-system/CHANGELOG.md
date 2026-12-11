@@ -1,3 +1,13 @@
+## 2026-12-11 — Reduce mobile portrait overlap to 8px
+
+**Type:** Mobile-only fine adjustment after visual review.
+
+**Implementation:** `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Change:** Halved the mobile portrait's upward offset from 16px to 8px. Existing stacking order, text, image, CTA and proof panel remain unchanged.
+
+**Verification:** Source-level change committed; live visual result and deployment are not yet verified.
+
 ## 2026-12-11 — Halve the mobile portrait upward overlap
 
 **Type:** Mobile-only fine adjustment after visual review.
