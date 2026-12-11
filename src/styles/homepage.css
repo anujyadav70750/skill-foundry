@@ -3343,6 +3343,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     padding-bottom: 0;
   }
 
+  /* Lower the complete CTA group so the white capsule and its pointer arrow
+     sit more centrally on the orange portrait backdrop. */
+  .rp-hero-cta-anchor {
+    transform: translate(-50%, 12px);
+  }
+
   .rp-hero-top {
     position: relative;
     z-index: 10;
