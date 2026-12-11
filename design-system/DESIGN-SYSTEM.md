@@ -127,11 +127,7 @@ When a rule is approved or changed:
 
 If the source code and this rulebook disagree, do not silently assume one is correct. Identify the difference, check the latest approved decision, and reconcile the implementation and documentation.
 
-## 9. Mobile Resource detail hierarchy
-
-At phone widths up to 639px, keep the resource metadata subordinate to the author name and page content: use muted date text/icon and a neutral muted verified-publisher mark. In the **What’s Included** block, preserve the compact spacing and charcoal dot-list treatment recorded in `MOBILE-GUIDELINES.md`. These rules do not change desktop/tablet styling, the shared navigation, resource content or interactions.
-
-## 10. Text selection and copy behaviour
+## 9. Text selection and copy behaviour
 
 - Ordinary reading content remains selectable and copyable by default, including: normal paragraphs, headings and subheadings, the homepage `Welcome!` greeting text (`.rp-hero-greeting-pill`), homepage step explanations (`.rp-experience-phase`), resource Guide points (`.rp-detail-points li`), resource descriptions and explanations, step-by-step instructional text, learner review quotes only (`.rp-testimonial-quote`), the moving category names (`.rp-marquee-item`), every FAQ question (`.rp-faq-question`) and expanded FAQ answer (`.rp-faq-answer`), list items and legal copy.
 - Nothing above `Welcome!` on the homepage (the shared header and navigation bar `.rp-header`, `.rp-nav`, `.rp-mobile-menu`, `.site-header`, `.site-back-bar`, `nav`) may be selected or copied.
@@ -143,7 +139,7 @@ At phone widths up to 639px, keep the resource metadata subordinate to the autho
 - Central implementation lives in `src/styles/shell.css` (shared by `src/pages/index.astro` and `src/layouts/RedesignLayout.astro`), `src/styles/global.css` (shared by `src/layouts/BaseLayout.astro`), and `src/lib/selection-policy.ts` (loaded by `src/components/redesign/RedesignHeader.astro` and `src/layouts/BaseLayout.astro`), which provides capture-phase `selectstart`, `dragstart` and `copy` sanitization so mobile/Android and desktop **Select all** + **Copy** copies only eligible reading content cleanly without duplicate infinite-carousel or marquee clones.
 - Every newly created or redesigned page must inherit this shared selection policy automatically, and every new component must be reviewed against this rule before completion.
 
-## 11. Homepage Trending Resources versus Popular sorting
+## 10. Homepage Trending Resources versus Popular sorting
 
 - The homepage showcase section is **Trending Resources** (`src/components/redesign/RedesignPortfolio.astro`), replacing the previous manually curated Featured Resources list.
 - **No manual curation:** Trending Resources must not depend on hardcoded resource slugs. Every published resource is automatically eligible as soon as it receives valid recent views, while draft or unpublished resources are excluded.
