@@ -1,3 +1,11 @@
+## 2026-12-11 — Shift only the mobile lower headline line
+
+- Replaced the ineffective whole-headline 8px offset with a 22px rightward shift on only the second line, “Digital Skills”.
+- Kept “Build Practical” centered and unchanged.
+- The portrait position, portrait size, vertical headline-to-portrait spacing, and all tablet/desktop styles remain unchanged.
+- Files: `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and this changelog.
+
+**Verification:** Committed to main; Cloudflare deployment pending.
 ## 2026-12-11 — Improve mobile headline visibility beside portrait
 
 - Added an 8px horizontal offset to the mobile hero headline only, reducing the portion visually covered by the portrait while keeping the portrait and vertical overlap in place.

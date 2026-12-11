@@ -3562,9 +3562,14 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
 }
 
 
-/* Keep the mobile headline readable beside the portrait overlap. */
+/* Shift only the lower headline line clear of the portrait's hair on phones. */
 @media (max-width: 639px) {
   .rp-hero-title {
-    transform: translateX(8px);
+    transform: none;
+  }
+
+  .rp-hero-title .rp-nowrap {
+    display: inline-block;
+    transform: translateX(22px);
   }
 }

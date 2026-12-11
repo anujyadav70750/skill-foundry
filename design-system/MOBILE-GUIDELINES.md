@@ -245,6 +245,6 @@ The homepage hero supporting statement is platform description copy, not a testi
 
 
 ## Mobile headline and portrait overlap
-- On phone widths only, offset the centered hero headline slightly to the right (8px) to reduce the part visually obscured by the portrait's hair.
-- Keep the portrait position, image size, headline wording, font size, line height and vertical overlap unchanged.
+- On phone widths only, keep the first headline line centered and shift only the second line (the `.rp-nowrap` span containing “Digital Skills”) 22px to the right to reduce overlap with the portrait's hair.
+- Keep the overall headline centered, portrait position and image size unchanged. Do not add vertical distance between the headline and portrait. Preserve headline wording, font size, line height and vertical overlap.
 - Do not apply this offset to tablet or desktop.
