@@ -176,3 +176,9 @@ Keep each line on one row to preserve the user's chosen line arrangement. Do not
 - Align the visible left edge of the quote glyph with the first character of the description, not merely the SVG element box.
 - The current desktop SVG has internal left padding, so use a small desktop-only negative left margin to align the visible mark with the text.
 - Preserve the 42px icon box, 8px vertical gap and all description typography/content.
+
+
+## Hero CTA arrow removal
+
+- Do not show the decorative black curved arrow pointing toward the hero CTA buttons.
+- Keep the CTA capsule and both buttons unchanged.
