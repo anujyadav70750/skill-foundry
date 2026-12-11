@@ -471,24 +471,46 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
       }
     };
 
-    loadTrendingResources();
+    let refreshTimer: number | null = null;
 
-    const refreshTimer = window.setInterval(() => {
-      if (!document.hidden) {
-        loadTrendingResources();
-      }
-    }, TRENDING_REFRESH_INTERVAL_MS);
-
-    window.addEventListener(
-      'pagehide',
-      () => {
-        window.clearInterval(refreshTimer);
-        if (carouselController) {
-          carouselController.destroy();
-          carouselController = null;
+    const startRefreshTimer = () => {
+      if (refreshTimer !== null) return;
+      refreshTimer = window.setInterval(() => {
+        if (!document.hidden) {
+          loadTrendingResources();
         }
-      },
-      { once: true }
-    );
+      }, TRENDING_REFRESH_INTERVAL_MS);
+    };
+
+    const stopRefreshTimer = () => {
+      if (refreshTimer === null) return;
+      window.clearInterval(refreshTimer);
+      refreshTimer = null;
+    };
+
+    const handlePageShow = () => {
+      // Browsers can restore this page from back/forward cache after a resource
+      // visit. Restart polling and fetch the latest ranking immediately.
+      startRefreshTimer();
+      if (!document.hidden) loadTrendingResources();
+    };
+
+    const handleVisibilityChange = () => {
+      if (!document.hidden) loadTrendingResources();
+    };
+
+    loadTrendingResources();
+    startRefreshTimer();
+
+    window.addEventListener('pageshow', handlePageShow);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    window.addEventListener('pagehide', () => {
+      stopRefreshTimer();
+      if (carouselController) {
+        carouselController.destroy();
+        carouselController = null;
+      }
+    });
   });
 </script>
