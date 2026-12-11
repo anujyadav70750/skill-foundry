@@ -88,6 +88,12 @@ Do not repeat the same step number in multiple nearby places unless the repetiti
 
 Inside each resource workflow card's **Guide** tab, show the **HOW TO USE** instructions as a plain unordered list using the shared `.rp-detail-points` styling. Match the small charcoal dot markers, text styling and spacing used by **Before You Start**, **What’s Included** and **Tips for Better Results**. Do not add internal step numbers, phase labels, orange nodes or connector rails to these individual points. Preserve the resource's own wording and point order; the outer workflow tabs already communicate the sequence.
 
+## Resource detail mobile metadata and points
+
+At phone widths up to 639px, keep metadata secondary to the resource title and description. The author remains the strongest item in the metadata row; the date and calendar icon use muted styling, and the verified-publisher mark uses a neutral muted tone rather than a bright accent colour.
+
+For the mobile **What’s Included** block, use a compact 14px gap above the block, an 8px vertical gap between list points and a 14px text inset after the existing 5px charcoal dot. Prefer balanced wrapping for the first point to avoid an awkward split inside a hyphenated phrase. Do not change desktop/tablet values or the page navigation.
+
 ## 6. Identity, category and status labels
 
 **Use a badge or label when:** information identifies a role, author, category, status or attribute rather than asking the user to perform an action.
