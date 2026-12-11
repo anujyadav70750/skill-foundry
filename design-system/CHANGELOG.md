@@ -1,3 +1,18 @@
+## 2026-12-12 — Restore mobile resource author/date row below hero image
+
+**Type:** Approved mobile-only layout restoration.
+
+**Implementation:** `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/COMPONENT-STANDARDS.md`.
+
+**Changes:**
+- Restored the mobile order: title → hero image → author/date row → description.
+- The author portrait, name and blue verified badge sit together on the left; the date and calendar icon sit on the right.
+- Returned to a compact 28px portrait and removed the divider introduced in the previous iteration.
+
+**Scope:** Phone widths up to 639px only. Desktop and tablet layouts, navigation, page content and other sections remain unchanged.
+
+---
+
 ## 2026-12-12 — Compact the mobile resource author byline into one row
 
 **Type:** Approved mobile-only visual refinement after screenshot review.
