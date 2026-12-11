@@ -50,3 +50,7 @@ Test portrait and landscape at representative widths around every approved break
 - Global text-selection boundaries hold across portrait and landscape tablet layouts: ordinary reading content remains selectable, while header/navigation/footer, buttons, controls, tabs, filters, icons, media, metadata, complete app/tool tiles and prompt text remain excluded, and the Copy Prompt control works normally.
 
 **PENDING APPROVAL:** exact tablet test widths and breakpoint matrix.
+
+### Quotation marks
+- Use the same approved paired curly-quote SVG path as phone and desktop. In the hero description the 28px dark symbol sits above the copy, not inline.
+- Testimonial cards use the same mark rotated 180 degrees as a subtle footer watermark: 44px square below 768px; 48px from 768px upward; white at 15% opacity.
