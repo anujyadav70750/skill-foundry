@@ -1,4 +1,5 @@
 import {
+  MAX_TRENDING_LIMIT,
   TRENDING_WINDOW_DAYS,
   clampTrendingLimit,
   formatUtcDate,
@@ -285,6 +286,20 @@ export async function recordResourceView(request, env, now = new Date()) {
     env.DB.prepare('INSERT INTO resource_views (slug, views, updated_at) VALUES (?1, 1, unixepoch()) ON CONFLICT(slug) DO UPDATE SET views = views + 1, updated_at = unixepoch()').bind(slug),
     env.DB.prepare('INSERT INTO resource_view_daily (slug, view_date, views) VALUES (?1, ?2, 1) ON CONFLICT(slug, view_date) DO UPDATE SET views = views + 1').bind(slug, viewDate)
   ]);
+
+  // A new view can change the homepage ranking immediately. Invalidate every
+  // supported limit so no cached ranking continues to show the previous result.
+  const edgeCache = typeof caches !== 'undefined' && caches?.default ? caches.default : null;
+  if (edgeCache) {
+    await Promise.all(
+      Array.from({ length: MAX_TRENDING_LIMIT }, (_, index) =>
+        edgeCache
+          .delete(new Request(`https://trending.internal/api/trending-resources?limit=${index + 1}`))
+          .catch(() => false)
+      )
+    );
+  }
+
   return json({ ok: true }, 200, request);
 }
 
@@ -362,7 +377,9 @@ export async function getTrendingResources(request, env, ctx = null, now = new D
     generatedAt: (now instanceof Date ? now : new Date(now)).toISOString(),
   };
 
-  if (edgeCache) {
+  // Empty results are deliberately not cached: the first new page view should be
+  // visible on the next homepage refresh rather than waiting for the cache TTL.
+  if (edgeCache && items.length > 0) {
     const cacheableResponse = new Response(JSON.stringify(payload), {
       status: 200,
       headers: {
