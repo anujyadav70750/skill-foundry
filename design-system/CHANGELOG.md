@@ -1,3 +1,20 @@
+## 2026-12-12 — Use separate tag-style author and date capsules on mobile
+
+**Type:** Approved mobile-only resource byline refinement.
+
+**Implementation:** `src/pages/resources/[slug].astro`, `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/COMPONENT-STANDARDS.md`.
+
+**Changes:**
+- Kept the order title → hero image → author/date capsules → description.
+- Split the attribution into two separate rounded-rectangle capsules, matching the subtle surface treatment used by resource tags.
+- Author capsule retains the original portrait and blue verified badge; the author name is kept on one line.
+- Date capsule uses a smaller muted calendar icon and 12px muted date text.
+- The date capsule may wrap on exceptionally narrow screens; the author name must never wrap.
+
+**Scope:** Phone widths up to 639px only. Desktop and tablet styling and metadata position remain unchanged.
+
+---
+
 ## 2026-12-12 — Restore mobile resource author/date row below hero image
 
 **Type:** Approved mobile-only layout restoration.
