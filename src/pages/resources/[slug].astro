@@ -389,137 +389,6 @@ const formatCompactResultTitle = (rawLabel: string, stepTitle: string) => {
   return s || 'Step Output';
 };
 
-const deriveTimelineStep = (rawPoint: string, stepIndex: number, stepToolName: string) => {
-  const text = String(rawPoint || '').trim();
-  const lower = text.toLowerCase();
-  const appLabel = stepToolName || 'the app';
-
-  if (lower.startsWith('open ') && text.length <= 44) {
-    return {
-      phase: 'Launch Tool',
-      title: text.replace(/\.$/, ''),
-      description: `Open ${appLabel} so your workspace is ready for this step.`,
-    };
-  }
-  if (lower.includes('open ') && lower.includes('start a new')) {
-    return {
-      phase: 'Workspace Setup',
-      title: `Open ${appLabel}`,
-      description: text,
-    };
-  }
-  if (lower.includes('tap the three-dot') || lower.includes('three-dot menu')) {
-    return {
-      phase: 'Video Controls',
-      title: 'Open the Video Menu',
-      description: text,
-    };
-  }
-  if (lower.includes('tap download')) {
-    return {
-      phase: 'Save Asset',
-      title: 'Download the Reference Video',
-      description: text,
-    };
-  }
-  if (lower.includes('wait for the download')) {
-    return {
-      phase: 'Local Gallery',
-      title: 'Confirm File in Gallery',
-      description: text,
-    };
-  }
-  if (lower.includes('upload')) {
-    if (lower.includes('character sheet')) {
-      return {
-        phase: 'Identity Reference',
-        title: 'Upload the Character Sheet',
-        description: text,
-      };
-    }
-    if (lower.includes('helmet') || lower.includes('sword') || lower.includes('prop')) {
-      return {
-        phase: 'Prop Reference',
-        title: 'Upload the Props Reference',
-        description: text,
-      };
-    }
-    if (lower.includes('location')) {
-      return {
-        phase: 'Scene Reference',
-        title: 'Upload the Location Reference',
-        description: text,
-      };
-    }
-    if (lower.includes('reference video') || lower.includes('downloaded')) {
-      return {
-        phase: 'Source Media',
-        title: 'Upload the Reference Video',
-        description: text,
-      };
-    }
-    if (lower.includes('car')) {
-      return {
-        phase: 'Vehicle Reference',
-        title: 'Upload Your Car Photo',
-        description: text,
-      };
-    }
-    return {
-      phase: 'Reference Input',
-      title: 'Upload Your Reference Media',
-      description: text,
-    };
-  }
-  if (lower.includes('copy') && lower.includes('prompt')) {
-    return {
-      phase: 'Prompt Input',
-      title: 'Paste the Master Prompt',
-      description: text,
-    };
-  }
-  if (lower.includes('apply the settings') || lower.includes('details tab')) {
-    return {
-      phase: 'Generation Setup',
-      title: 'Apply Details & Generate',
-      description: text,
-    };
-  }
-  if (lower.includes('playback speed') || lower.includes('0.6')) {
-    return {
-      phase: 'Timing Adjustment',
-      title: 'Adjust Playback Speed',
-      description: text,
-    };
-  }
-  if (lower.includes('add music') || lower.includes('filters')) {
-    return {
-      phase: 'Audio & Polish',
-      title: 'Add Music & Final Touches',
-      description: text,
-    };
-  }
-  if (lower.startsWith('download ')) {
-    return {
-      phase: 'Save Output',
-      title: 'Download the Generated Result',
-      description: text,
-    };
-  }
-  if (lower.includes('save the video') || lower.includes('review the finished') || lower.includes('share it')) {
-    return {
-      phase: 'Export & Share',
-      title: 'Export or Share Your Reel',
-      description: text,
-    };
-  }
-  return {
-    phase: `Action ${String(stepIndex + 1).padStart(2, '0')}`,
-    title: `Complete Step ${String(stepIndex + 1).padStart(2, '0')}`,
-    description: text,
-  };
-};
-
 const hasInstagramEmbed = Boolean(
   (data.videoEmbedUrl && data.videoEmbedUrl.includes('instagram.com')) ||
     workflowSteps.some((step, idx) => {
@@ -1092,44 +961,11 @@ const schema = {
                         >
                           <div class="rp-detail-micro-label">HOW TO USE</div>
 
-                          {/* Sequential Steps — Exact Homepage Two-Sided Center Dotted-Ring Timeline (Alternating Black / Orange / Black) */}
-                          <ol class="rp-detail-timeline">
-                            {guideSteps.map((point: string, i: number) => {
-                              const isLast = i === guideSteps.length - 1;
-                              const dotFill = i % 2 === 0 ? '#262626' : '#FD5623';
-                              const parsedStep = deriveTimelineStep(point, i, stepToolName);
-                              return (
-                                <li class={`rp-detail-timeline-row${isLast ? ' is-last' : ''}`}>
-                                  <div class="rp-detail-timeline-left">
-                                    <h4 class="rp-detail-timeline-col-title">
-                                      Step {String(i + 1).padStart(2, '0')}
-                                    </h4>
-                                    <p class="rp-detail-timeline-phase">{parsedStep.phase}</p>
-                                  </div>
-                                  <div class="rp-detail-timeline-axis" aria-hidden="true">
-                                    <svg viewBox="0 0 36 36" class="rp-detail-timeline-node-svg">
-                                      <circle
-                                        cx="18"
-                                        cy="18"
-                                        r="16"
-                                        fill="#FFFFFF"
-                                        stroke="#525252"
-                                        stroke-width="1.8"
-                                        stroke-dasharray="1.4 2.8"
-                                        stroke-linecap="round"
-                                      />
-                                      <circle cx="18" cy="18" r="11.2" fill={dotFill} />
-                                    </svg>
-                                    {!isLast && <span class="rp-experience-dotted-line" />}
-                                  </div>
-                                  <div class="rp-detail-timeline-right">
-                                    <h4 class="rp-detail-timeline-col-title">{parsedStep.title}</h4>
-                                    <p class="rp-detail-timeline-desc">{parsedStep.description}</p>
-                                  </div>
-                                </li>
-                              );
-                            })}
-                          </ol>
+                          <ul class="rp-detail-points">
+                            {guideSteps.map((point: string) => (
+                              <li>{point}</li>
+                            ))}
+                          </ul>
 
                           {stepHandoff && (
                             <p class="rp-detail-handoff">
