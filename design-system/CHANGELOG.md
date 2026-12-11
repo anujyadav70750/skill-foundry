@@ -1,3 +1,16 @@
+## 2026-12-11 — Layer desktop hero portrait in front of headline
+
+**Type:** Desktop-only visual correction after screenshot review.
+
+**Implementation:** `src/styles/homepage.css` and `design-system/DESKTOP-GUIDELINES.md`.
+
+**Changes:**
+- Set explicit desktop stacking order so the portrait sits above the headline, matching the mobile visual hierarchy.
+- Shifted the desktop portrait upward by 48px and balanced it with an equal negative bottom margin, keeping its lower edge aligned with the top of the black Explore Skills section.
+- Kept the phone/tablet rules, portrait asset, copy, navigation and CTA destinations unchanged.
+
+**Verification:** Source and design rules committed to `main`; build, deployment and final live visual alignment still require verification.
+
 ## 2026-12-11 — Enlarge desktop hero portrait and align it with Explore Skills
 
 **Type:** Desktop-only visual correction based on the supplied Chrome desktop-mode screenshot.
