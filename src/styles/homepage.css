@@ -3289,3 +3289,95 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   }
 }
 
+/* Mobile hero refinements requested after visual review */
+@media (max-width: 639px) {
+  /* Restore the desktop-style layered relationship: the portrait crown
+     sits slightly in front of the lower headline line. */
+  .rp-hero-top {
+    z-index: 10;
+  }
+
+  .rp-hero-center {
+    z-index: 20;
+    margin-top: -22px;
+  }
+
+  /* The supporting description should read darker and clearer. */
+  .rp-hero-quote {
+    color: var(--rp-ink);
+  }
+
+  /* Present both existing proof highlights as one shared surface. */
+  .rp-hero-proof-panel {
+    grid-column: 1 / -1;
+    order: 3;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+    min-width: 0;
+    padding: 12px 14px;
+    border-radius: 22px;
+    background: var(--rp-surface-subtle);
+  }
+
+  .rp-hero-proof-step,
+  .rp-hero-right {
+    min-width: 0;
+    min-height: 0;
+    padding: 2px 10px;
+    background: transparent;
+    border-radius: 0;
+    justify-content: center;
+  }
+
+  .rp-hero-proof-step {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    border-right: 1px solid var(--rp-outline);
+    text-align: left;
+  }
+
+  .rp-hero-right {
+    grid-column: auto;
+    order: initial;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .rp-hero-right-rule {
+    width: 100%;
+  }
+}
+
+/* Keep the established three-column desktop composition while allowing
+   the two proof items to share one wrapper in the markup. */
+@media (min-width: 640px) {
+  .rp-hero-proof-panel {
+    display: contents;
+  }
+
+  .rp-hero-proof-step {
+    grid-column: 1 / span 3;
+    grid-row: 2;
+    order: 2;
+    padding-bottom: 32px;
+  }
+
+  .rp-hero-left {
+    grid-row: 1 / span 2;
+  }
+
+  .rp-hero-center {
+    grid-row: 1 / span 2;
+  }
+
+  .rp-hero-right {
+    grid-column: 10 / span 3;
+    grid-row: 1 / span 2;
+    order: 3;
+  }
+}
+
