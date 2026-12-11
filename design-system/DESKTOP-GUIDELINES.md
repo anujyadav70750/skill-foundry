@@ -77,7 +77,7 @@ Review at representative laptop, standard desktop and wide desktop widths. Confi
 - The desktop portrait's upward visual offset must be balanced by an equal negative bottom margin so the portrait's lower edge remains flush with the following Explore Skills section.
 - Keep this layering refinement scoped to desktop widths; preserve the phone/tablet implementation unless separately approved.
 
-- Keep the desktop portrait/headline overlap restrained. The current approved adjustment uses a 24px upward visual offset with an equal negative bottom margin to preserve the flush connection to the following section; do not increase the overlap without screenshot review.
+- Keep a visible clearance between the portrait's head and the headline. The current approved desktop adjustment uses a 12px upward visual offset with an equal negative bottom margin; this reduces the portrait overlap while keeping its lower edge flush with the following Explore Skills section. Do not increase the overlap without screenshot review.
 
 - When the desktop hero CTA capsule appears too high on the portrait backdrop, move the entire `.rp-hero-cta-anchor` group together. Preserve the capsule-to-pointer-arrow relationship; do not reposition the white capsule and arrow independently.
 

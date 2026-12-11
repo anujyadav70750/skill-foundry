@@ -3567,8 +3567,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   .rp-hero-center {
     position: relative;
     z-index: 20;
-    transform: translateY(-24px);
-    margin-bottom: -24px;
+    transform: translateY(-12px);
+    margin-bottom: -12px;
   }
 
   .rp-hero-portrait-frame,

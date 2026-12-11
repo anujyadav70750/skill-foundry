@@ -1,3 +1,15 @@
+## 2026-12-11 — Increase desktop hero head-to-headline clearance
+
+**Type:** Desktop-only portrait position refinement.
+
+- Reduced the desktop portrait's upward visual offset from 24px to 12px, increasing the visible gap between the lady's head and the “Build Practical / Digital Skills” headline.
+- Matched the negative bottom margin to the new 12px transform so the portrait's lower edge remains flush with the Explore Skills section.
+- Left the desktop portrait width, scale, horizontal alignment, CTA placement, headline typography, mobile and tablet layouts unchanged.
+
+**Files:** `src/styles/homepage.css`, `design-system/DESKTOP-GUIDELINES.md`, and this changelog.
+
+**Verification:** Build and deployment pending.
+
 ## 2026-12-11 — Slightly reduce desktop hero portrait size
 
 **Type:** Desktop-only portrait scale refinement.
