@@ -146,3 +146,10 @@ After reviewing the first mobile implementation, apply these refinements within 
 - Keep the headline behind the portrait through explicit stacking order.
 - Preserve the headline copy, portrait asset, CTAs, proof panel, navigation and all non-mobile layouts.
 - Review the actual rendered result to ensure only a small, intentional portion of the second line is covered and the text remains understandable.
+
+
+## 12. Mobile portrait overlap and clean-edge treatment
+
+- Keep only a modest upward portrait overlap (32px) so the portrait covers a small portion of the second headline line rather than obscuring too much text.
+- Do not add a shadow, border, outline or glow around the portrait cutout.
+- If a light fringe remains after removing CSS effects, inspect and correct the source image's transparent edge rather than hiding it with a background shape.
