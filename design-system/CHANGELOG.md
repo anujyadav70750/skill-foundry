@@ -1,3 +1,13 @@
+## 2026-12-11 — Increase mobile portrait overlap slightly
+
+**Type:** Mobile-only fine adjustment after visual review.
+
+**Implementation:** `src/styles/homepage.css` and `design-system/MOBILE-GUIDELINES.md`.
+
+**Change:** Increased the phone-width portrait upward offset from 32px to 40px. Headline content, portrait asset, CTA, proof panel, navigation and tablet/desktop layouts are unchanged.
+
+**Verification:** Source change committed; production deployment and rendered appearance still need confirmation.
+
 ## 2026-12-11 — Reduce mobile portrait overlap to 8px
 
 **Type:** Mobile-only fine adjustment after visual review.
