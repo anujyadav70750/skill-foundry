@@ -1,3 +1,17 @@
+## 2026-12-11 — Combine mobile hero description and proof points in one panel
+
+**Type:** Mobile-only layout refinement based on the requested placement.
+
+**Implementation:** `src/components/redesign/RedesignHero.astro`, `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- Grouped the existing practical-guides description and its quotation-mark icon with the existing Step-by-Step / Beginner Guides and Tested / Workflows highlights.
+- Placed them in one continuous shared background panel below the hero visual.
+- Removed the internal divider between the two proof highlights and removed the separate proof-panel background.
+- Kept all wording, icons, portrait, CTA destinations and navigation unchanged. Tablet and desktop retain their three-column layout.
+
+**Verification:** Source changes committed. Rendered mobile/desktop appearance and production deployment still require visual confirmation.
+
 ## 2026-12-11 — Increase mobile overlap and restore desktop hero layout
 
 **Type:** Mobile-only overlap refinement and tablet/desktop layout correction.
