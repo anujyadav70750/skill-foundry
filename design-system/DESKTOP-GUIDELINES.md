@@ -76,3 +76,5 @@ Review at representative laptop, standard desktop and wide desktop widths. Confi
 - When the homepage portrait overlaps the headline, keep the headline on a lower stacking layer and the portrait on a higher layer so the portrait naturally covers part of the lower headline line.
 - The desktop portrait's upward visual offset must be balanced by an equal negative bottom margin so the portrait's lower edge remains flush with the following Explore Skills section.
 - Keep this layering refinement scoped to desktop widths; preserve the phone/tablet implementation unless separately approved.
+
+- Keep the desktop portrait/headline overlap restrained. The current approved adjustment uses a 24px upward visual offset with an equal negative bottom margin to preserve the flush connection to the following section; do not increase the overlap without screenshot review.
