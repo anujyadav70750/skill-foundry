@@ -1,3 +1,19 @@
+## 2026-12-12 — Move resource author/date byline above hero on mobile
+
+**Type:** Approved mobile-only resource header refinement.
+
+**Implementation:** `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/COMPONENT-STANDARDS.md`.
+
+**Changes:**
+- Mobile order is now title → author/date byline → hero image → description.
+- Kept the existing author portrait and blue verified badge; enlarged the portrait to 44px.
+- Author name is 16px semibold. Date is 13px muted grey with a smaller calendar icon, placed beneath the author name and aligned with its text.
+- No extra card, border or background was added.
+
+**Scope:** Phone widths up to 639px only. Tablet and desktop order, navigation, hero image, article text and other resource sections remain unchanged.
+
+---
+
 ## 2026-12-12 — Use simple dot bullets in every resource Guide panel
 
 **Type:** Approved shared resource-page visual correction.
