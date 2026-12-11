@@ -2,7 +2,7 @@
 
 ## Resource detail byline (mobile only)
 
-On resource detail pages at phone widths (up to 639px), restore the order title → hero image → author/date row → description. Keep the original author portrait and blue verified badge. Place the author portrait and name on the left, with the date and calendar icon aligned on the right of the same row. Use a compact 28px portrait, a 15px semibold author name, and a 12px muted date. Do not add a separator, card or background. Desktop and tablet retain their existing title → hero image → metadata → description order.
+On resource detail pages at phone widths (up to 639px), keep the order title → hero image → author/date capsules → description. Show two separate compact rounded-rectangle capsules side by side below the image: (1) the author capsule with the existing portrait, one-line author name and blue verified badge; (2) the date capsule with a muted calendar icon and date. Use a subtle surface background matching resource tags, 10px corner radius, 36px minimum height, 24px portrait, 14px semibold author name, and 12px muted date. The author name must never wrap onto two lines. At very narrow widths, the date capsule may wrap to a second row, but the author name remains one line. Desktop and tablet retain their existing title → hero image → metadata → description order.
 
 
 
