@@ -91,3 +91,8 @@ Review at representative laptop, standard desktop and wide desktop widths. Confi
 - Latest approved desktop CTA placement uses a 28px upward offset for the complete capsule-and-arrow group; preserve their relative alignment.
 - For the desktop hero CTA, visually center the white capsule over the orange portrait backdrop, not the combined capsule-plus-arrow bounding box. Offset the full group left by approximately half the arrow width while keeping the arrow attached.
 - Desktop hero supporting description should sit with clear breathing room below the headline, use compact readable typography, and stay visually secondary to the portrait/title. The decorative curved pointer should remain subtle and not compete with the CTA; keep these refinements desktop-only unless separately approved.
+
+### Quotation marks
+- Use the exact approved paired curly-quote SVG silhouette used by the mobile design; do not substitute font glyphs or Material Symbols.
+- The hero description uses a 28px dark symbol above the supporting copy.
+- Testimonial cards use the same symbol rotated 180 degrees at the footer's far edge, 48px square and white at 15% opacity.
