@@ -3302,7 +3302,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     z-index: 20;
     /* Pull the portrait upward far enough for the head to cover part
        of the second headline line, matching the desktop layering. */
-    margin-top: -54px;
+    margin-top: -32px;
   }
 
   .rp-hero-top {
@@ -3320,6 +3320,14 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   .rp-hero-portrait-img {
     position: relative;
     z-index: 2;
+  }
+
+  /* Keep the transparent portrait edge clean: no added halo or shadow. */
+  .rp-hero-portrait-img {
+    filter: none;
+    box-shadow: none;
+    outline: none;
+    border: 0;
   }
 
   /* The supporting description should read darker and clearer. */
