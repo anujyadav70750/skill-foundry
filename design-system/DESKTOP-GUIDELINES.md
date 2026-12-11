@@ -102,3 +102,12 @@ Review at representative laptop, standard desktop and wide desktop widths. Confi
 
 - Show the three supporting points in one evenly spaced horizontal row below the email form, centered within the form width.
 - Use compact orange icons and muted labels; avoid decorative cards, borders or unsupported trust claims.
+
+
+## Homepage hero left description block (desktop)
+
+- Keep the left-side quote and description beside the portrait, vertically lowered to align with the portrait rather than sitting close to the headline.
+- Keep the quote mark visually smaller than the description text (20px on desktop).
+- Constrain the description to a compact reading width (190px) so it wraps into short lines like the reference instead of reading as a wide paragraph.
+- Preserve the existing description copy, text font family, size, line height, weight and color.
+- This refinement applies only at 900px and wider. Do not change phone or tablet positioning or typography.
