@@ -1,3 +1,13 @@
+## 2026-12-11 — Strengthen mobile portrait-over-headline overlay
+
+**Type:** Mobile-only stacking and vertical-position correction after screenshot review.
+
+**Implementation:** `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:** Increased the mobile portrait stage's upward overlap and made the headline/portrait stacking order explicit so the portrait visibly sits above and covers part of the second headline line. All copy, image assets, CTA destinations, proof content, navigation and desktop/tablet layouts remain unchanged.
+
+**Verification:** Source-level change only; rendered mobile appearance and deployment still require confirmation.
+
 ## 2026-12-11 — Refine mobile hero overlap, description contrast and proof panel
 
 **Type:** Follow-up mobile-only visual refinement based on screenshot review.
