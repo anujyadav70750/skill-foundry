@@ -1,3 +1,15 @@
+## 2026-12-11 — Fix mobile hero divider stacking
+
+**Type:** Visibility correction to the mobile hero divider.
+
+**Implementation:** `src/styles/homepage.css` and `design-system/MOBILE-GUIDELINES.md`.
+
+**Cause:** The portrait container's higher stacking level covered the divider where it overlaps the portrait's bottom edge.
+
+**Fix:** Raised the existing hero description panel above the portrait stacking layer so its thin orange pseudo-element can sit visibly against the semicircle baseline. Divider dimensions, hero copy, portrait asset, navigation and desktop/tablet layout remain unchanged.
+
+**Verification:** Source correction committed; deployment and live visual appearance must be checked separately.
+
 ## 2026-12-11 — Connect the mobile hero description to the portrait semicircle
 
 **Type:** Mobile-only visual refinement.
