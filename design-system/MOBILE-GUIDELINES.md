@@ -1,5 +1,11 @@
 # Mobile Design Guidelines
 
+## Resource detail byline (mobile only)
+
+On resource detail pages at phone widths (up to 639px), place the author/date byline directly below the title and above the hero image. Keep the existing author portrait and blue verified badge; use a 44px portrait, a 16px semibold author name, and a 13px muted date with a calendar icon beneath the name. Align the date with the author-name text, not the portrait. Keep the hero image and description after the byline. Desktop and tablet retain the existing title → hero image → metadata → description order. Do not add a separate author card, border or background.
+
+
+
 **Scope:** Phone-sized viewports and touch-first use. This guide is the first responsive stage in the planned page-by-page improvement process.
 
 ## 1. Mobile objective
