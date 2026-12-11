@@ -209,3 +209,8 @@ For a quote-style hero description that follows a reference with a descending ed
 ### Stair-step quote line shape
 
 For the desktop homepage hero quote, use four separate text lines whose widths visibly decrease from top to bottom. The first line must be the longest; every next line must be shorter than the previous one. Preserve the sentence wording and order. Do not use a conventional paragraph wrap that produces equal or increasing line widths.
+
+
+## Desktop staircase quote — single-line spans
+
+When the design calls for a descending staircase right edge, each explicit quote line must stay on one line. Do not allow a line span to wrap based on the narrow grid column, because that creates unexpected extra lines and destroys the stepped silhouette. Keep the full copy and arrange it as progressively shorter single-line phrases.
