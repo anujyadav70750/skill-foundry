@@ -3349,32 +3349,32 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   }
 
   .rp-hero-pointer-arrow {
-    width: 56px;
-    height: 56px;
+    width: 60px;
+    height: 60px;
   }
 
   .rp-hero-cta-capsule {
-    padding: 7px;
-    gap: 9px;
+    padding: 8px;
+    gap: 10px;
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-btn-hero-primary,
   html.sf-redesign-root body.sf-redesign-preview .rp-btn-hero-secondary {
-    min-height: 44px;
-    padding-top: 8px;
-    padding-bottom: 8px;
-    font-size: 14px;
-    line-height: 20px;
+    min-height: 52px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    font-size: 17px;
+    line-height: 24px;
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-btn-hero-primary {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-left: 30px;
+    padding-right: 30px;
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-btn-hero-secondary {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding-left: 34px;
+    padding-right: 34px;
   }
 
   .rp-hero-top {
