@@ -1,3 +1,13 @@
+## 2026-12-11 — Remove hero proof labels
+
+**Type:** Follow-up correction to the mobile hero content.
+
+**Implementation:** `src/components/redesign/RedesignHero.astro`, `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:** Removed the complete Step-by-Step / Beginner Guides and Tested / Workflows proof section, including its decorative stars. The practical-guides description and quotation-mark icon remain together in the shared information panel below the hero visual. The portrait, CTA links, headline and navigation are unchanged.
+
+**Verification:** Source changes committed; rendered appearance and production deployment still require confirmation.
+
 ## 2026-12-11 — Combine mobile hero description and proof points in one panel
 
 **Type:** Mobile-only layout refinement based on the requested placement.
