@@ -169,3 +169,10 @@ Use these exact three lines for the desktop left-side hero description:
 3. your knowledge into practice.
 
 Keep each line on one row to preserve the user's chosen line arrangement. Do not add or remove words or create a fourth line. Preserve the approved quote mark size, description typography, gap and vertical position.
+
+
+## Desktop hero quote mark alignment
+
+- Align the visible left edge of the quote glyph with the first character of the description, not merely the SVG element box.
+- The current desktop SVG has internal left padding, so use a small desktop-only negative left margin to align the visible mark with the text.
+- Preserve the 42px icon box, 8px vertical gap and all description typography/content.
