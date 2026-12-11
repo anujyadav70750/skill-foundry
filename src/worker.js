@@ -87,7 +87,7 @@ export class RateLimitDO {
         const key = String(policy?.key || '');
         const limit = Number(policy?.limit);
         const windowSeconds = Number(policy?.windowSeconds);
-        if (!/^[a-z0-9_-]{1,32}$/i.test(key) || !Number.isInteger(limit) || limit < 1 || limit > 1000 ||
+        if (!/^[a-z0-9_-]{1,32}$/i.test(key) || !Number.isInteger(limit) || limit < 1 || limit > 5000 ||
             !Number.isInteger(windowSeconds) || windowSeconds < 1 || windowSeconds > 86400) {
           throw new Error('Invalid rate-limit policy.');
         }
