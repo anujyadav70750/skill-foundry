@@ -1,10 +1,4 @@
 ---
-const TRUST_SIGNALS: readonly string[] = [
-  '4.9/5 Average Ratings',
-  '25+ Winning Awards',
-  'Certified Product Designer',
-];
-
 const MARQUEE_ITEMS: readonly string[] = [
   'AI Video',
   'AI Images',
@@ -74,18 +68,6 @@ const repeats = [0, 1, 2];
       </button>
     </form>
 
-    <div class="rp-discuss-signals">
-      {TRUST_SIGNALS.map((signal, idx) => (
-        <div
-          class={`rp-discuss-signal${idx === 1 ? ' is-end' : ''}${idx === 2 ? ' is-center' : ''}`}
-        >
-          <span class="rp-discuss-check material-symbols-outlined" aria-hidden="true">
-            {idx === 0 ? 'check_circle' : idx === 1 ? 'verified' : 'workspace_premium'}
-          </span>
-          <span class="rp-discuss-signal-text">{signal}</span>
-        </div>
-      ))}
-    </div>
   </div>
 </section>
 
