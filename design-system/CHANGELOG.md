@@ -1,3 +1,15 @@
+## 2026-12-11 — Reduce mobile email CTA point inset by half
+
+**Type:** Fine adjustment to the phone-only horizontal alignment.
+
+- Reduced the two-column signal group's symmetric inset from 22px to 11px per side (44px to 22px total width reduction).
+- This moves the first point 11px back toward the left and the second point 11px back toward the right, keeping both on the same row.
+- The centered third point remains centered. Tablet and desktop retain their full-width row.
+
+**Files:** `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and this changelog.
+
+**Verification:** Source committed to `main`; production deployment must complete before calling this live.
+
 ## 2026-12-11 — Inset mobile email CTA points below the pill's straight edge
 
 **Type:** Phone-only horizontal alignment correction based on the email pill's rounded end geometry.

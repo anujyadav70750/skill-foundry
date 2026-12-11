@@ -189,7 +189,7 @@ Keep the hero limited to its existing content. Trust points belong below the ema
 
 - Use these exact three short labels below the email form: “Made for beginners”, “Tested workflows” and “Practical digital skills”.
 - Use the exact orange checkmark SVG from the approved Jenny portfolio reference: `viewBox="0 0 16 16"`, `fill="currentColor"`, path `M1.2 8.2L5.8 10.4L14.6 2.4L6.0 13.6L1.2 8.2Z`. Keep it 16×16px at every breakpoint.
-- On phone widths, keep the first two points on their current row but inset the complete two-column group by 22px on both sides. This aligns the first point and second point beneath the straight horizontal section of the email pill, clear of its rounded ends. Keep the third point centered on the second row; the symmetric inset must not shift its center.
+- On phone widths, keep the first two points on their current row but inset the complete two-column group by 11px on both sides. This aligns the first point and second point beneath the straight horizontal section of the email pill, with a smaller inset from its rounded ends. Keep the third point centered on the second row; the symmetric inset must not shift its center.
 - Keep labels at 11.5px/16px, semibold, using the muted text token. Keep all three points selectable. Do not add ratings, awards, certifications or other unsupported claims.
 - Preserve the email form, its validation and destination, heading, navigation and following marquee.
 

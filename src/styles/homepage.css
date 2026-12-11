@@ -2422,7 +2422,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss-heading {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 8px;
   row-gap: 10px;
-  width: calc(100% - 44px);
+  width: calc(100% - 22px);
   max-width: 640px;
   margin: 18px auto 0;
   padding: 0;
