@@ -379,33 +379,6 @@
   }
 }
 
-.rp-hero-pointer-arrow {
-  width: 32px;
-  height: 32px;
-  color: var(--rp-ink);
-  margin-right: -6px;
-  margin-top: -24px;
-  flex-shrink: 0;
-  pointer-events: none;
-  user-select: none;
-}
-
-@media (min-width: 640px) {
-  .rp-hero-pointer-arrow {
-    width: 40px;
-    height: 40px;
-    margin-top: -16px;
-  }
-}
-
-@media (min-width: 768px) {
-  .rp-hero-pointer-arrow {
-    width: 48px;
-    height: 48px;
-    margin-top: -40px;
-  }
-}
-
 .rp-hero-cta-capsule {
   background-color: var(--rp-surface);
   border: 1px solid var(--rp-outline);
@@ -3461,11 +3434,6 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     width: max-content;
     max-width: none;
     white-space: nowrap;
-  }
-
-  .rp-hero-pointer-arrow {
-    width: 52px;
-    height: 52px;
   }
 
   .rp-hero-cta-capsule {
