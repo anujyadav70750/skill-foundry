@@ -1,3 +1,15 @@
+## 2026-12-11 — Match Latest Resources heading to Trending Resources
+
+**Type:** Homepage section-heading consistency.
+
+- Matched Latest Resources heading font sizes to Trending Resources at phone, tablet and desktop breakpoints (20px, 28px and 40px).
+- Applied the same orange accent to the word “Resources” while keeping “Latest” in the normal heading colour.
+- Preserved heading line breaks, section spacing, cards and interactions.
+
+**Files:** `src/components/redesign/RedesignBlog.astro`, `src/styles/shared-components.css`, `design-system/COMPONENT-STANDARDS.md`, and this changelog.
+
+**Verification:** Build and deployment pending.
+
 ## 2026-12-11 — Keep Latest Resources titles stable on touch
 
 **Type:** Touch interaction refinement.

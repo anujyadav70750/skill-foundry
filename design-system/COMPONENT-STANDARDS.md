@@ -1,3 +1,9 @@
+## 17. Homepage Latest Resources heading
+
+- Match the Trending Resources heading typography at every breakpoint: 20px on phones, 28px from 640px, and 40px from 768px, with matching line heights and weight.
+- Colour only the word “Resources” with the established orange accent treatment, matching the Trending Resources heading; keep “Latest” in the normal heading colour.
+- Preserve the two-line heading layout and all card/touch interactions.
+
 # Component Standards — When to Use Each Pattern
 
 This file explains **when a component should be used, why it should be used, and how it should look/behave in context**. Do not choose a component only because it looks attractive. Choose it because its purpose matches the user's task.
