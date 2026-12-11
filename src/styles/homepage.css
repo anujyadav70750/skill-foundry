@@ -3207,12 +3207,22 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     display: contents;
   }
 
-  .rp-hero-quote-wrap {
+  .rp-hero-info-panel {
     grid-column: 1 / -1;
     order: 2;
     width: 100%;
-    padding-top: 12px;
-    border-top: 1px solid var(--rp-outline);
+    padding: 14px 14px 12px;
+    border-radius: 22px;
+    background: var(--rp-surface-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .rp-hero-quote-wrap {
+    width: 100%;
+    padding: 0;
+    border: 0;
   }
 
   .rp-hero-quote-mark {
@@ -3334,18 +3344,15 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     color: var(--rp-ink);
   }
 
-  /* Present both existing proof highlights as one shared surface. */
+  /* Description and both proof points share one continuous panel below the hero visual. */
   .rp-hero-proof-panel {
-    grid-column: 1 / -1;
-    order: 3;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: stretch;
     gap: 0;
     min-width: 0;
-    padding: 12px 14px;
-    border-radius: 22px;
-    background: var(--rp-surface-subtle);
+    padding: 0;
+    background: transparent;
   }
 
   .rp-hero-proof-step,
@@ -3363,7 +3370,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
     flex-direction: column;
     align-items: flex-start;
     gap: 2px;
-    border-right: 1px solid var(--rp-outline);
+    border: 0;
     text-align: left;
   }
 
@@ -3383,6 +3390,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
    Only phone widths use the grouped proof-panel treatment above. */
 @media (min-width: 640px) {
   .rp-hero-left {
+    display: contents;
+  }
+
+  .rp-hero-info-panel {
     display: contents;
   }
 
