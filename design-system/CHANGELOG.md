@@ -423,3 +423,7 @@ This file records approved changes to the Skill Foundry design rules. Keep entri
 ## 2026-12-11 — Desktop hero CTA position refinement
 - Moved the complete CTA capsule-and-arrow group 8px farther upward (20px to 28px total offset).
 - Preserved its relative alignment and left mobile/tablet unchanged.
+
+## 2026-12-11 — Desktop hero CTA visual centering
+- Screenshot review showed the CTA capsule sat right of the orange backdrop's visual center because the left pointer arrow was included in the group's centering width.
+- Shifted the complete group 30px left so the capsule centers over the orange backdrop while the arrow remains attached; vertical placement and mobile/tablet remain unchanged.
