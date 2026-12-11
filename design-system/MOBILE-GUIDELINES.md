@@ -159,3 +159,8 @@ After reviewing the first mobile implementation, apply these refinements within 
 
 - After the 32px overlap review, reduce the mobile portrait upward offset to 16px (half the previous overlap amount).
 - Preserve the headline-behind-portrait layering, but limit how much of the second headline line is covered.
+
+
+## 14. Final small mobile portrait overlap adjustment
+
+- Reduce the mobile portrait upward offset from 16px to 8px, keeping the portrait in front of the headline.
