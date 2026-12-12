@@ -13,6 +13,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-shell {
   padding-top: 64px;
 }
 
+@media (max-width: 639px) {
+  .rp-main {
+    padding-top: 66px;
+  }
+}
+
 @media (min-width: 640px) {
   .rp-main {
     padding-top: 68px;
@@ -341,6 +347,21 @@ html.sf-redesign-root body.sf-redesign-preview .rp-mobile-link:focus-visible {
   font-size: 18px;
 }
 
+@media (max-width: 639px) {
+  .rp-nav {
+    padding: 5px 12px 5px var(--rp-gutter-md);
+  }
+
+  .rp-mobile-menu-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .rp-mobile-menu-btn .rp-icon {
+    font-size: 20px;
+  }
+}
+
 @media (min-width: 768px) {
   .rp-mobile-menu-btn {
     display: none;
@@ -420,6 +441,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-footer {
   border-radius: 22px 22px 0 0;
   padding: 28px var(--rp-gutter-md) 24px;
   margin-top: var(--rp-gutter-md);
+}
+
+@media (max-width: 639px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-footer {
+    margin-top: var(--rp-gutter-lg);
+  }
 }
 
 @media (min-width: 640px) {
@@ -544,6 +571,19 @@ html.sf-redesign-root body.sf-redesign-preview .rp-footer-cta-btn:focus-visible 
 
 .rp-footer-cta-btn .rp-icon {
   font-size: 15px;
+}
+
+@media (max-width: 639px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-footer-top-heading {
+    font-size: 20px;
+    line-height: 27px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-footer-cta-btn {
+    min-height: 40px;
+    padding: 9px 18px;
+    font-weight: 600;
+  }
 }
 
 @media (min-width: 640px) {
@@ -763,6 +803,23 @@ html.sf-redesign-root body.sf-redesign-preview .rp-footer-social-btn:focus-visib
   display: block;
 }
 
+@media (max-width: 639px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-footer-bio {
+    font-size: 12.5px;
+    line-height: 18px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-footer-social-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .rp-footer-social-svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
 @media (min-width: 768px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-footer-social-btn {
     width: 40px;
@@ -970,6 +1027,22 @@ html.sf-redesign-root body.sf-redesign-preview .rp-footer-send-btn:focus-visible
 
 .rp-footer-send-btn .rp-icon {
   font-size: 16px;
+}
+
+@media (max-width: 639px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-footer-input {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-footer-send-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .rp-footer-send-btn .rp-icon {
+    font-size: 18px;
+  }
 }
 
 @media (min-width: 768px) {

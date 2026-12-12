@@ -1,3 +1,56 @@
+## 2026-12-12 — Harmonize mobile homepage font weights, card titles, descriptions & metadata hierarchy (`<=639px`)
+
+**Type:** Mobile-only (`<=639px`) typography consistency pass keeping the header (`Urbanist`) and all Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`) rules unchanged.
+
+**Implementation:** `src/styles/homepage.css`, `src/styles/shared-components.css`, `src/styles/shell.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Unified Button Weight (`600`) & Heading Line Height (`27px`):** Updated `.rp-why-cta` and `.rp-footer-cta-btn` to `font-weight: 600` (matching `Explore`, `Guides`, `See All`, `View All`, `All FAQs`, and `Get in Touch`) and aligned `.rp-why-heading` line height to `27px` so all nine mobile section headings use `20px / 27px` Bold (`700`).
+- **Unified `14px` Card & Step Titles (`700`):** Updated `.rp-service-card-title` (`14px / 20px`, `700`) and `.rp-experience-col-title` (`14px / 20px`, `700`) to match `.rp-blog-card-title` (`14px / 20px`, `700`) and `.rp-faq-trigger` (`14px / 21px`, `700`).
+- **Balanced `12.5px` Descriptions vs `11.5px` Metadata:** Aligned `.rp-services-desc` (`12.5px / 18px`), `.rp-portfolio-desc` (`12.5px / 18.5px`, `37px` height), `.rp-testimonials-subtitle` (`12.5px / 18.5px`), and `.rp-testimonial-quote` (`12.5px / 18.5px`) with `.rp-experience-desc` and `.rp-why-desc`, while keeping `.rp-blog-meta` subordinate at `11.5px / 16px`.
+- **Micro-Text & Tag Polish:** Raised `.rp-testimonial-role` from `10.5px / 14px` to `11px / 15px` and aligned `.rp-blog-category-pill` line height (`16px`) with `.rp-portfolio-tag`.
+
+**Scope:** Homepage and shared footer/blog-card mobile typography (`<=639px`) only.
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, and `restart_dev_server` verified.
+
+---
+
+## 2026-12-12 — Refine mobile homepage section sizes, typography legibility, and touch targets (`<=639px`)
+
+**Type:** Mobile-only (`<=639px`) proportion, typography, and touch-target polish keeping Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`) unchanged.
+
+**Implementation:** `src/styles/homepage.css`, `src/styles/shell.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **How You'll Learn Column & Text Balance (`src/styles/homepage.css`):** Rebalanced `.rp-experience-row` to `minmax(0, 0.74fr) 24px minmax(0, 1.26fr)` (`8px` left / `12px` right padding) and bumped `.rp-experience-phase` (`11.5px/16px`) and `.rp-experience-desc` (`12.5px/18.5px`) for cleaner line lengths and scanning on phones.
+- **Legible Descriptions & Narrow-Phone Portrait Safety (`src/styles/homepage.css`, `src/styles/shell.css`):** Upgraded small `11.5px` mobile copy in `.rp-services-desc` (`12px/17.5px`, wrapping cleanly under `360px`), `.rp-why-desc` (`12.5px/18.5px`), `.rp-why-highlight-label` (`11.5px/16px`), and `.rp-footer-bio` (`12.5px/18px`), and made `.rp-why-portrait-box` fluid (`width: min(126px, 100%); height: auto; aspect-ratio: 1 / 1;`) on `<=639px` so ultra-narrow `320px` screens never squeeze.
+- **Mobile Tap Targets & Input Ergonomics (`src/styles/homepage.css`, `src/styles/shell.css`):** Increased Hero CTAs and `.rp-why-cta` to `min-height: 42px`, `.rp-discuss-submit` & `.rp-discuss-mail-badge` to `38px` (`16px` input text to avoid iOS Safari auto-zoom, `13px` placeholder), `.rp-footer-cta-btn` to `min-height: 40px`, `.rp-mobile-menu-btn` / `.rp-footer-social-btn` / `.rp-footer-send-btn` to `40px × 40px` (`16px` footer input text), and matched `.rp-main` mobile `padding-top: 66px`.
+- **Unified `20px` Section Headings (`src/styles/homepage.css`, `src/styles/shell.css`):** Aligned `.rp-experience-heading`, `.rp-why-heading`, `.rp-discuss-heading`, and `.rp-footer-top-heading` to `20px` on phones, matching the rest of the homepage sections.
+
+**Scope:** Homepage & shared shell header/footer on phones (`<=639px`) only.
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, and `restart_dev_server` verified.
+
+---
+
+## 2026-12-12 — Normalize mobile homepage section spacing, marquee balance, and side gutters (`<=639px`)
+
+**Type:** Mobile-only (`<=639px`) homepage spacing and gutter refinement keeping Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`) untouched.
+
+**Implementation:** `src/styles/homepage.css`, `src/styles/shell.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Balanced Tilted Marquee & Latest Resources Gaps (`src/styles/homepage.css`):** Under `@media (max-width: 639px)`, adjusted `.rp-discuss` padding to `32px var(--rp-gutter-md) 24px`, `.rp-marquee-banner` padding to `8px 0`, and `.rp-blog` padding to `24px var(--rp-gutter-md)`, equalizing the vertical white space around the orange marquee band from `44px / 48px` to a symmetric `32px` above and `32px` below.
+- **Consistent `16px` Side Gutters on How You'll Learn (`src/styles/homepage.css`):** Under `@media (max-width: 639px)`, updated `.rp-experience` to `margin-left: 0; margin-right: 0; padding: 36px var(--rp-gutter-md);` so its content aligns with the `16px` page gutters used across all other mobile sections (previously `22px`).
+- **Matched `24px` FAQ-to-Footer Gap (`src/styles/shell.css`):** Under `@media (max-width: 639px)`, set `.rp-footer` `margin-top: var(--rp-gutter-lg)` (`24px`, up from `16px`), matching the `24px` white transitions below Hero and Latest Resources.
+
+**Scope:** Homepage mobile layout (`<=639px`) and mobile `.rp-footer` top spacing (`<=639px`).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, and `restart_dev_server` verified.
+
+---
+
 ## 2026-12-12 — Mobile-only Hero refinement: hide quote mark, halve divider-to-portrait gap, and center description (`<=639px`)
 
 **Type:** Mobile-only (`<=639px`) Hero (`#home`) layout refinement keeping Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`) black quote marks and 3-line staircase layouts unchanged.

@@ -317,6 +317,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-blog-card:focus-visible {
   margin-bottom: 6px;
 }
 
+@media (max-width: 639px) {
+  .rp-blog-category-pill {
+    line-height: 16px;
+  }
+}
+
 @media (min-width: 768px) {
   .rp-blog-category-pill {
     padding: 4px var(--rp-gutter-md);
@@ -676,5 +682,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-answer {
   html.sf-redesign-root body.sf-redesign-preview .rp-blog-meta {
     font-size: 12px;
     line-height: 17px;
+  }
+}
+
+@media (max-width: 639px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-blog-meta {
+    font-size: 11.5px;
+    line-height: 16px;
   }
 }
