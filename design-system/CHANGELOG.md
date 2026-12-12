@@ -1,22 +1,3 @@
-## 2026-12-12 — Refine resource workflow step-card hierarchy without changing interactions
-
-**Type:** Cross-device visual refinement of the Create It Step by Step section.
-
-**Implementation:** src/pages/resources/[slug].astro, src/styles/pages/resource-detail.css, and design-system/COMPONENT-STANDARDS.md.
-
-**Changes:**
-- Kept the existing soft-grey section, white step card, step navigation, output/media component and card layout.
-- Centred each step title and purpose, with a subtle divider beneath the heading group.
-- Added three decorative red/yellow/green dots beside the existing PROMPT label; retained the PDF download and Copy controls unchanged.
-- Flattened the Details specification tiles into simple rows, using one column on phones and two columns at wider viewport sizes.
-- Preserved every field label, icon, value, tool logo/link, Guide/Details panel and prompt/media interaction.
-
-**Scope:** Resource detail page workflow card only. Other page sections, navigation, resource content and shared components remain unchanged.
-
-**Verification:** Source-level diff and interaction-hook preservation checked. Build/deployment status will be checked against this commit.
-
----
-
 ## 2026-12-12 — Place mobile author/date capsules above the resource title
 
 **Type:** Mobile-only resource header ordering adjustment.
