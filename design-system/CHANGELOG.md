@@ -1,3 +1,22 @@
+## 2026-12-12 — Place mobile author/date capsules above the resource title
+
+**Type:** Mobile-only resource header ordering adjustment.
+
+**Implementation:** `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/COMPONENT-STANDARDS.md`.
+
+**Changes:**
+- Reordered the mobile header to author/date capsules at the top-left → resource title → hero image → description.
+- Removed the previous top margin from the metadata row and set a restrained 12px gap below it before the title.
+- Reused the existing metadata markup and capsule styling; author photo, blue verification badge, date, sizes, colours, and interactions are unchanged.
+- Kept desktop and tablet order and styling unchanged.
+- No other page sections, navigation, content or functionality changed.
+
+**Scope:** Phone widths up to 639px only.
+
+**Verification:** Source-level scope checked; Cloudflare deployment pending.
+
+---
+
 ## 2026-12-12 — Move mobile author/date metadata above the hero image
 
 **Type:** Mobile-only resource header ordering adjustment.

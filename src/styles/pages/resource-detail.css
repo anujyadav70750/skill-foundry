@@ -1798,7 +1798,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
 }
 
 
-/* Mobile-only resource header: place author/date metadata between the title and hero image. */
+/* Mobile-only resource header: place author/date metadata at the top-left above the title. */
 @media (max-width: 639px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-band-hero {
     padding-top: 18px;
@@ -1818,10 +1818,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-meta {
-    order: 2;
+    order: 0;
     display: block;
     width: 100%;
-    margin-top: 14px;
+    margin: 0 0 12px;
     transform: none;
   }
 
