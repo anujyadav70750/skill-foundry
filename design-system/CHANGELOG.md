@@ -1,3 +1,23 @@
+## 2026-12-12 — Reduce mobile author/date metadata visual weight
+
+**Type:** Mobile-only resource byline refinement based on the latest phone screenshot.
+
+**Implementation:** `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/COMPONENT-STANDARDS.md`.
+
+**Changes:**
+- Reduced the existing author portrait from 24px to 22px while retaining the same image.
+- Reduced author name typography to 12.5px semibold and the existing blue verification icon to 13px.
+- Reduced both separate full-pill capsules to 30px minimum height and tightened their internal gaps and padding.
+- Reduced date typography to 11.5px regular/medium and the calendar icon to 12px.
+- Preserved the existing subtle grey surface, light outline, separate left-grouped arrangement and 8px gap between capsules.
+- Kept the title → hero image → author/date row → description order and did not change markup or page content.
+
+**Scope:** Phone widths up to 639px only. Tablet/desktop styles, navigation, hero, description and all other sections remain unchanged.
+
+**Verification:** Source-level scope checked; build and Cloudflare deployment pending.
+
+---
+
 ## 2026-12-12 — Refine mobile author/date capsule proportions
 
 **Type:** Mobile-only resource metadata visual refinement based on the live screenshot.
