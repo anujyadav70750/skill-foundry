@@ -1279,11 +1279,13 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-copy-btn {
 .rp-detail-subtabs-wrap {
   display: flex;
   justify-content: center;
+  width: 100%;
 }
 
 .rp-detail-subtabs {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  width: 100%;
   gap: 4px;
   padding: 4px;
   border-radius: 9999px;
@@ -1293,9 +1295,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-copy-btn {
 
 html.sf-redesign-root body.sf-redesign-preview .rp-detail-subtab {
   display: inline-flex;
+  flex: 1 1 0;
+  min-width: 0;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 0;
   height: 34px;
   padding: 0 18px;
   border: 0;
@@ -1320,7 +1324,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-subtab {
 }
 
 .rp-detail-subtab .rp-icon {
-  font-size: 16px;
+  display: none;
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-detail-subtab:hover:not(.is-active) {

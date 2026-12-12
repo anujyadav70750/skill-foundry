@@ -1,3 +1,22 @@
+## 2026-12-12 — Widen Guide / Details segmented bar and simplify labels
+
+**Type:** Resource workflow segmented-control layout refinement across screen sizes.
+
+**Implementation:** `src/styles/pages/resource-detail.css` and `design-system/COMPONENT-STANDARDS.md`.
+
+**Changes:**
+- Expanded the outer track to fill the available width of the workflow card.
+- Made Guide and Details equal-width options, each occupying half of the inner track.
+- Hid the decorative book and info icons so the options show centred text labels only.
+- Preserved the full-pill outer and inner shapes, subtle light-grey track, black selected pill, white selected text, muted unselected text, existing heights, responsive font sizes, padding, gap, hover/focus states, transitions and tab behaviour.
+- No markup, accessible tab semantics, content panels, workflow content or surrounding layout changed.
+
+**Scope:** All viewport sizes.
+
+**Verification:** Source-level scope checked; build and production deployment pending.
+
+---
+
 ## 2026-12-12 — Make the Guide / Details switch fully pill-shaped
 
 **Type:** Resource workflow segmented-control shape refinement across screen sizes.

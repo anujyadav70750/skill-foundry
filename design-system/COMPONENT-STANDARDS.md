@@ -86,11 +86,13 @@ Do not repeat the same step number in multiple nearby places unless the repetiti
 
 ## Resource workflow Guide / Details segmented switch
 
-For the Guide/Details control inside each workflow step, use a full-pill segmented control at every viewport:
-- The outer track is a full pill with the existing subtle surface background and thin outline.
-- Both inner options (Guide and Details) are full pills, nested inside the outer track.
-- The selected option uses the existing charcoal/black fill with white icon and text; the unselected option remains transparent with muted text and icon.
-- Preserve the existing centered placement, icons, labels, gap, padding, heights, hover/focus feedback, smooth colour transition and working tab behaviour. Do not change the content panels or workflow layout.
+For the Guide/Details control inside each workflow step, use a wide, full-width segmented bar:
+- The outer track fills the available width inside the workflow card, with a full-pill shape, the existing subtle light-grey surface and thin outline.
+- Divide the track into two equal-width options. Each option fills exactly half of the available inner track.
+- Show text labels only: **Guide** and **Details**. Hide the decorative book and info icons; do not remove or change the accessible tab labels or interaction semantics.
+- Both inner options use full-pill shapes. The selected option uses the existing charcoal/black fill with white text; the unselected option remains transparent with muted text.
+- Keep labels horizontally and vertically centred. Preserve the existing heights, responsive type sizes, inner padding, track gap, hover/focus feedback, smooth colour transition and working tab behaviour.
+- Do not change the tab order, content panels, workflow card or surrounding layout.
 
 ## Resource detail author/date byline
 
