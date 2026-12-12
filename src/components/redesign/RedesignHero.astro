@@ -213,9 +213,6 @@ const categoriesUnit = categoriesCountValue === 1 ? 'Track' : 'Tracks';
           behavior: prefersReducedMotion ? 'auto' : 'smooth',
           block: 'start',
         });
-        if (window.history?.replaceState) {
-          window.history.replaceState(null, '', selector);
-        }
       });
     });
 

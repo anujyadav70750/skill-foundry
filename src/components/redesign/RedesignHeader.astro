@@ -1,7 +1,7 @@
 ---
 const currentPath = Astro.url.pathname;
 const isHome = currentPath === '/' || currentPath === '';
-const homeHref = isHome ? '#home' : '/';
+const homeHref = '/';
 
 const activeId = isHome
   ? 'home'
@@ -140,21 +140,45 @@ const allLinks = [...leftLinks, ...rightLinks];
     setMenuOpen(!menuOpen);
   });
 
-  brandLink?.addEventListener('click', () => {
+  const isHomePage = window.location.pathname === '/' || window.location.pathname === '';
+  const scrollToHomeTop = (event: MouseEvent) => {
+    if (!isHomePage) return;
+    event.preventDefault();
+    if (window.location.hash && window.history?.replaceState) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+  };
+
+  brandLink?.addEventListener('click', (event) => {
     setActiveNav('home');
     setMenuOpen(false);
+    scrollToHomeTop(event);
   });
 
   desktopLinks.forEach((el) => {
-    el.addEventListener('click', () => {
+    el.addEventListener('click', (event) => {
       if (el.dataset.rpNavId) setActiveNav(el.dataset.rpNavId);
+      if (el.dataset.rpNavId === 'home') {
+        scrollToHomeTop(event);
+      }
     });
   });
 
   mobileLinks.forEach((el) => {
-    el.addEventListener('click', () => {
+    el.addEventListener('click', (event) => {
       if (el.dataset.rpMobileId) setActiveNav(el.dataset.rpMobileId);
       setMenuOpen(false);
+      if (el.dataset.rpMobileId === 'home') {
+        scrollToHomeTop(event);
+      }
     });
   });
 

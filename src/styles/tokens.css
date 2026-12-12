@@ -65,7 +65,7 @@ html.sf-redesign-root {
 
   /* Keep browser refresh/scroll restoration instant; smooth scrolling is opt-in per interaction. */
   scroll-behavior: auto;
-  scroll-padding-top: 68px;
+  scroll-padding-top: 78px;
   overscroll-behavior-x: none;
   overscroll-behavior-y: auto;
   background-color: #FFFFFF;

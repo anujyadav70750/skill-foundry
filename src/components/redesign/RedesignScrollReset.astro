@@ -1,0 +1,98 @@
+---
+// Shared early-head scroll-position guard for all redesigned pages.
+// Ensures first loads and page refreshes without an explicit section hash
+// always open cleanly at the top of the page (y = 0) instead of restoring
+// a stale scroll offset or jumping to a #home hash.
+---
+
+<script is:inline>
+  (function () {
+    try {
+      var hash = window.location.hash || '';
+      var navEntry =
+        typeof performance !== 'undefined' &&
+        typeof performance.getEntriesByType === 'function'
+          ? performance.getEntriesByType('navigation')[0]
+          : null;
+      var navType = navEntry && 'type' in navEntry ? navEntry.type : 'navigate';
+
+      if (hash === '#home') {
+        if (window.history && typeof window.history.replaceState === 'function') {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        hash = '';
+      }
+
+      var shouldStartAtTop = !hash && navType !== 'back_forward';
+      if (!shouldStartAtTop) {
+        return;
+      }
+
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+
+      var userInteracted = false;
+      var cleanupListeners = function () {
+        window.removeEventListener('wheel', markInteracted, true);
+        window.removeEventListener('touchstart', markInteracted, true);
+        window.removeEventListener('pointerdown', markInteracted, true);
+        window.removeEventListener('keydown', markInteracted, true);
+      };
+      var markInteracted = function () {
+        userInteracted = true;
+        cleanupListeners();
+      };
+
+      window.addEventListener('wheel', markInteracted, { passive: true, capture: true });
+      window.addEventListener('touchstart', markInteracted, { passive: true, capture: true });
+      window.addEventListener('pointerdown', markInteracted, { passive: true, capture: true });
+      window.addEventListener('keydown', markInteracted, { passive: true, capture: true });
+
+      var resetToTop = function () {
+        if (userInteracted) return;
+        if (
+          window.scrollY !== 0 ||
+          window.pageYOffset !== 0 ||
+          document.documentElement.scrollTop !== 0 ||
+          (document.body && document.body.scrollTop !== 0)
+        ) {
+          window.scrollTo(0, 0);
+          document.documentElement.scrollTop = 0;
+          if (document.body) document.body.scrollTop = 0;
+        }
+      };
+
+      resetToTop();
+
+      document.addEventListener(
+        'DOMContentLoaded',
+        function () {
+          resetToTop();
+          requestAnimationFrame(resetToTop);
+        },
+        { once: true }
+      );
+
+      window.addEventListener('pageshow', function (event) {
+        if (event && event.persisted) return;
+        resetToTop();
+        requestAnimationFrame(resetToTop);
+      });
+
+      window.addEventListener(
+        'load',
+        function () {
+          resetToTop();
+          requestAnimationFrame(function () {
+            resetToTop();
+            cleanupListeners();
+          });
+        },
+        { once: true }
+      );
+    } catch (_err) {
+      // Ignore restricted history/storage environments
+    }
+  })();
+</script>

@@ -4,6 +4,7 @@ import '../styles/shell.css';
 import '../styles/inner-shared.css';
 import RedesignHeader from '../components/redesign/RedesignHeader.astro';
 import RedesignFooter from '../components/redesign/RedesignFooter.astro';
+import RedesignScrollReset from '../components/redesign/RedesignScrollReset.astro';
 import SeoMeta, {
   DEFAULT_OG_HEIGHT,
   DEFAULT_OG_IMAGE,
@@ -53,6 +54,7 @@ const {
       content="width=device-width, initial-scale=1.0, minimum-scale=0.25, maximum-scale=5.0, user-scalable=yes"
     />
     <meta name="theme-color" content="#FFFFFF" />
+    <RedesignScrollReset />
     <SeoMeta
       title={title}
       description={description}

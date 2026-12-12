@@ -1,3 +1,20 @@
+## 2026-12-12 — Fix pre-scrolled opening position on first load and page refresh
+
+**Type:** Cross-page scroll-position and URL-hash hygiene fix ensuring all redesigned pages open cleanly at the very top (`y = 0`) on first load and refresh without breaking intentional section anchors or back/forward navigation.
+
+**Implementation:** `src/components/redesign/RedesignScrollReset.astro`, `src/pages/index.astro`, `src/layouts/RedesignLayout.astro`, `src/components/redesign/RedesignHeader.astro`, `src/components/redesign/RedesignHero.astro`, `src/styles/tokens.css`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Early `<head>` Scroll-Top Guard (`RedesignScrollReset.astro`, `index.astro`, `RedesignLayout.astro`):** Added a shared inline `<head>` script across the homepage and every `RedesignLayout` inner page that sets `history.scrollRestoration = 'manual'` on fresh loads and reloads without a section hash (and strips stray `#home` hashes), resetting scroll to `(0, 0)` before paint, at `DOMContentLoaded`, on non-bfcache `pageshow`, and at `load` while immediately yielding if the visitor begins scrolling.
+- **Clean Home/Brand & Hero Shortcut URLs (`RedesignHeader.astro`, `RedesignHero.astro`):** Switched header Home/Brand links to canonical `/` with smooth top-of-page scrolling when already on `/`, and stopped the Hero Categories shortcut from writing `#services` into the URL bar so subsequent refreshes always open from the top.
+- **Mobile Anchor Clearance (`src/styles/tokens.css`):** Raised `< 768px` `scroll-padding-top` from `68px` to `78px` (`88px` on `>= 768px`) so intentional deep section links clear the fixed floating header cleanly.
+
+**Scope:** Homepage and all `RedesignLayout` pages across Mobile, Small Tablet, Tablet, and Desktop.
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, and `restart_dev_server` verified.
+
+---
+
 ## 2026-12-12 — Upgrade 100% stat in Why Learn With Skill Foundry to smooth 000% → 100% GPU rolling odometer
 
 **Type:** Animation smoothness and fixed 3-digit width fix for `#about` (`Tested Workflows`).
