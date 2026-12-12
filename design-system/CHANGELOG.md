@@ -1,3 +1,181 @@
+## 2026-12-12 — Add live orange breathing beacon, interactive Hero metric shortcuts, small-tablet balance, and choreographed Hero motion
+
+**Type:** Cross-device Homepage Hero polish adding an unmistakable live signal, interactive metric shortcuts, small-tablet (`640–767px`) structural harmony, and GPU-only entrance/hover micro-interactions.
+
+**Implementation:** `src/components/redesign/RedesignHero.astro`, `src/styles/homepage.css`, `src/styles/shell.css`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, and `design-system/DESKTOP-GUIDELINES.md`.
+
+**Changes:**
+- **Live Orange Beacon (`#FD5623`):** Added a calm `7px` brand-orange breathing pulse dot (with an expanding `2.4s` soft halo ring) beside **Live Resources** across phone, tablet, and desktop so the live metric visibly feels active without adding neon status badges or pill chrome.
+- **Interactive Hero Metric Shortcuts:** Upgraded **02 / Live Resources** into a clean interactive link to `/resources/` and **★★★★★ / 04 Tracks / Categories** into an interactive link that smooth-scrolls to `#services` (*Explore Skills* carousel right below the Hero), with unboxed typographic hover transitions (`@media (hover: hover) and (pointer: fine)`), subtle directional micro-arrows (`north_east` / `south` on `>=768px`), an animated orange sweep along the right dark underline, `>=44px` tap targets, clear `:focus-visible` rings, and non-selectable interactive UI control rules in `src/styles/shell.css` while keeping Hero headline and description copy selectable.
+- **Small-Tablet (`640–767px`) Structural Harmony:** Extended the clean symmetrical portrait-on-top stack (`display: contents` on `.rp-hero-left`) through `767px` with dedicated `640–767px` intermediate scaling (`64px` hairline, `440px` centered description at `14.5px/22px`, `240px`-capped symmetrical metric halves = `480px` centered bar, `26px/32px` bold stats, `13px/18px` labels), while keeping `768px+` tablet and `1024px+` desktop in their 3-column diagonal stage.
+- **Choreographed Entrance & Tactile Micro-Interactions:** Added staggered GPU-only entrance (`rp-hero-rise` with `backwards` fill-mode so hover lifts remain unobstructed), synced the GPU rolling odometer start (`160ms` entrance offset), added gentle ambient float to the greeting spark and shoulder star, refined dual-CTA capsule hover/active feedback (`Explore ↗` arrow glide + elevation lift), and disabled all non-essential animation under `@media (prefers-reduced-motion: reduce)`.
+
+**Scope:** Homepage Hero (`#home`) across phone (`<=639px`), small tablet (`640–767px`), tablet (`768–1023px`), and desktop (`>=1024px`).
+
+**Verification:** Build, lint, and local preview verified; awaiting user approval before GitHub sync and Cloudflare deployment.
+
+---
+
+## 2026-12-12 — Update Homepage Hero left metric label to Live Resources across all viewports
+
+**Type:** Cross-device Hero metric copy refinement for cleaner visual balance alongside **Categories**.
+
+**Implementation:** `src/components/redesign/RedesignHero.astro`, `src/lib/redesign-data.ts`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, and `design-system/DESKTOP-GUIDELINES.md`.
+
+**Changes:**
+- Updated the Hero left-side live resource count label and accessible `aria-label` from **Published Resources** to **Live Resources** across phone, tablet, and desktop (matching `getRedesignWhyStats()` labels).
+
+**Scope:** Homepage Hero (`#home`) across phone, tablet, and desktop.
+
+**Verification:** Build, lint, and local preview verified; awaiting user approval before GitHub sync and Cloudflare deployment.
+
+---
+
+## 2026-12-12 — Rebalance mobile Homepage Hero with centered description and symmetrical 2-column live metric row
+
+**Type:** Mobile-only (`<= 639px`) Homepage Hero layout refinement fixing lopsided column heights and cramped description width while keeping tablet (`640px+`) and desktop (`1024px+`) untouched.
+
+**Implementation:** `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`.
+
+**Changes:**
+- Scoped a `@media (max-width: 639px)` layout rule using `display: contents` on `.rp-hero-left` so the mobile Hero flows cleanly in three balanced vertical bands below the headline: centered portrait + dual-CTA capsule → full-width centered description (`56px × 2px` subtle neutral divider, quote icon hidden on phones, readable `13.5px/20px` `Montserrat` `#1D2939`, `max-width: 316px`, `text-wrap: balance`) → symmetrical 2-column live metric row (`1px` subtle top divider `#EAECF0` and center vertical divider `#D0D5DD`).
+- Centered **02 / Published Resources** on the left half and **5 filled orange stars (14px) + 04 Tracks / Categories** on the right half (`clamp(21px, 6vw, 24px)/28px` bold counts + `11.5px/16px` semibold labels, asymmetric bottom underline hidden on phones) so both stats align evenly with zero empty void or narrow-screen crowding.
+- Left all `640px+` small-tablet, `768–1023px` tablet, and `1024px+` desktop Hero rules, portrait offsets, and smooth rolling odometer animations untouched.
+
+**Scope:** Homepage Hero (`#home`) on mobile widths (`<= 639px`) only.
+
+**Verification:** Build, lint, and local preview verified; awaiting user approval before GitHub sync and Cloudflare deployment.
+
+---
+
+## 2026-12-12 — Unify Hero typography with Skill Foundry design system, simplify Categories label, and upgrade smooth rolling number animations
+
+**Type:** Homepage Hero typographic cohesion, right-label simplification, and silky-smooth 60fps count-animation upgrade across phone, tablet, and desktop.
+
+**Implementation:** `src/components/redesign/RedesignHero.astro`, `src/components/redesign/RedesignWhy.astro`, `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, and `design-system/DESKTOP-GUIDELINES.md`.
+
+**Changes:**
+- **Hero Typographic & Ink Cohesion (`#home`):**
+  - Bound all Hero typography selectors (`.rp-hero`, `.rp-hero-greeting-pill`, `.rp-hero-title`, `.rp-hero-quote`, `.rp-hero-left-stat`, `.rp-hero-left-stat-label`, `.rp-hero-right-highlight`, `.rp-hero-right-sublabel`, `.rp-btn-hero-primary`, `.rp-btn-hero-secondary`) explicitly to `Montserrat` (`var(--rp-font-section)`) with the exact same `html.sf-redesign-root body.sf-redesign-preview` specificity used across all other homepage sections.
+  - Restored Hero description ink to `#1D2939` (`var(--rp-ink-deep)`, medium `500`, `11.5px → 13px → 12px → 13.5px → 14.5px`) and the approved `24px / 28px` curly quote mark.
+  - Unified left (`02`) and right (`04 Tracks`) stat values (`700` bold `#171717`, matched `20px → 24px → 24px → 28px → 30px`) and sublabels (`600` semibold `#3F4756`, matched `11px → 12.5px → 12.5px → 13.5px → 14px`) to match *Why Learn With Skill Foundry* (`#about`).
+  - Simplified the right-side sublabel from **Skill Categories** to **Categories**, preserving all approved placement, portrait offsets, diagonal balance, and 3-line descending staircase layout.
+- **Smooth Count-Up Animations:**
+  - Upgraded the Hero's live small counts (`02` and `04`) from choppy discrete integer jumps to a GPU-accelerated vertical rolling digit odometer (`translate3d`, `cubic-bezier(0.16, 1, 0.3, 1)`, subtle vertical edge mask while rolling, waits for `document.fonts.ready` + double `rAF` before starting, restores crisp plain text on finish, `prefers-reduced-motion` compliant).
+  - Smoothed `0% → 100%` in *Why Learn With Skill Foundry* with `1350ms` `easeOutQuart`, frame-settled start, and change-only DOM writes.
+
+**Scope:** Homepage Hero (`#home`) and Why Learn With Skill Foundry (`#about`) across phone, tablet, and desktop.
+
+**Verification:** Build, lint, and local preview verified; awaiting user approval before GitHub sync and Cloudflare deployment.
+
+---
+
+## 2026-12-12 — Rebalance Homepage Hero with live Resource & Category counts, staircase copy, and restored count-up animations
+
+**Type:** Approved Homepage Hero reference-matched visual alignment (`HeroSection.tsx` + uploaded Jenny desktop screenshot) and *Why Learn With Skill Foundry* value-pillar update.
+
+**Implementation:** `src/components/redesign/RedesignHero.astro`, `src/components/redesign/RedesignWhy.astro`, `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, and `design-system/DESKTOP-GUIDELINES.md`.
+
+**Changes:**
+- **Homepage Hero (`#home`):**
+  - Shaped the left description into a single-DOM 3-line descending staircase (`Practical guides to help you learn new` / `skills, create useful things, and` / `put them into practice.`) at `768px+` (`display: block; white-space: nowrap`, `11px → 12.5px → 13.5px`) while keeping natural inline wrapping on phones and small tablets (`< 768px`).
+  - Moved the live, build-time **Published Resources** count (`02`) below the left description with reference-matched airy vertical rhythm (`12px` phone → `16px` sm → `28px` `768px` → `36px` `900px` → `42px` desktop) and live **Skill Categories** count (`04 Tracks` / `Skill Categories`) into the slightly elevated right column (`padding-bottom: 52px / 60px / 72px`, `152px` desktop dark bottom rule) for clean diagonal visual balance.
+  - Restored smooth `easeOutCubic` (`1100ms`, `prefers-reduced-motion` compliant, tabular-nums) count-up animations on both live Hero metrics (`00 → 02`, `00 → 04`), and softened prose and sublabels to medium `#475467` so the bold `#171717` metrics stand out crisply.
+  - Preserved the calibrated Hero portrait spacing (`-25px / -30px / -30px / -34px / -39px`) and centered dual-CTA capsule (`Explore ↗` / `Guides`) untouched.
+- **Why Learn With Skill Foundry (`#about`):**
+  - Replaced the moved resource and category counts with **`100%` / `Tested Workflows`** (with restored scroll-triggered `0% → 100%` `easeOutCubic` count-up animation and `prefers-reduced-motion` compliance) and **`Free` / `Practical Guides`**.
+  - Preserved the exact restored mobile (`<=639px`) 12-column (`5 / 7`) compact layout and `640px+` tablet/desktop grid proportions unchanged.
+
+**Scope:** Homepage Hero (`#home`) and Why Learn With Skill Foundry (`#about`) across phone, tablet, and desktop.
+
+**Verification:** Build, lint, and local preview verified; awaiting user approval before GitHub sync and Cloudflare deployment.
+
+---
+
+## 2026-12-12 — Refine primary navigation bar across phone, tablet, and desktop
+
+**Type:** Cross-device floating navigation pill spacing, center brand alignment, and phone touch-target refinement.
+
+**Implementation:** `src/components/redesign/RedesignHeader.astro`, `src/styles/shell.css`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, and `design-system/DESKTOP-GUIDELINES.md`.
+
+**Changes:**
+- Kept all 6 inline navigation links visible starting at `768px` while replacing `flex / space-between` with a centered 3-column grid (`minmax(0, 1fr) auto minmax(0, 1fr)`) so **SF Skill Foundry** stays dead-center above the centered Hero headline on both tablet and desktop.
+- Tightened `768–899px` tablet pill proportions (`24px` outer gutters, `8px 14px` pill padding, `12px` column gap, `4px` link gap, `7px 11px` link padding at `12.5px`, `30px` brand badge and `16px/22px` brand name) and added a smooth `900–1023px` intermediate step (`28px` gutters, `9px 18px` padding, `6px` link gap, `8px 13px` links at `13px`, `33px` badge, `17px/24px` brand) before full `1024px+` desktop spacing (`32px` gutters, `10px 24px` padding, `8px 16px` links, `36px` badge, `18px/26px` brand).
+- Added intermediate `640–767px` small-tablet padding (`24px` gutters, `8px 20px` pill) and improved phone (`<=639px`) touch usability: `36px × 36px` menu toggle button (`18px` icon), `42px`-tall open dropdown links (`padding: 11px 16px`, `14px/20px`, `6px` gap), aligned `.rp-main` top offset (`64px` phone / `68px` tablet / `72px` desktop), and a `matchMedia('(min-width: 768px)')` reset in `RedesignHeader.astro` so rotating from phone to landscape cleanly closes the drawer state.
+- Scoped link and menu-button hover states to `@media (hover: hover) and (pointer: fine)` to prevent sticky touch highlights on touch devices.
+- Preserved all navigation link labels, destinations, focus indicators, and global text-selection boundaries.
+
+**Scope:** Primary floating navigation bar across all pages (phone, tablet, and desktop).
+
+**Verification:** Build, lint, and local preview verified; awaiting user approval before GitHub sync and Cloudflare deployment.
+
+---
+
+## 2026-12-12 — Refine Homepage Hero and Why Learn With Skill Foundry across phone, tablet, and desktop
+
+**Type:** Cross-device layout, symmetry, and typography refinement aligned to the homepage reference design (`HeroSection.tsx` and `WhyHireMeSection.tsx`).
+
+**Implementation:** `src/components/redesign/RedesignHero.astro`, `src/components/redesign/RedesignWhy.astro`, `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, and `design-system/DESKTOP-GUIDELINES.md`.
+
+**Changes:**
+- **Hero Section (`#home`):**
+  - Restored balanced 3-column symmetry by adding the factual right-side Skill Foundry highlight block (5 filled orange stars, **Step-by-Step**, **Tested Workflows**, and the signature dark bottom rule) alongside the left supporting description and center portrait.
+  - Replaced five conflicting legacy CSS override blocks in `src/styles/homepage.css` with one clean mobile-first cascade: center portrait + 2-column proof row below on phone (`<=639px`) and small tablet (`640–767px`), switching cleanly to an explicit 3-column grid (`1fr 2fr 1fr`) flush with Explore Skills at `768px+` and full `468px` desktop proportions at `1024px+`.
+  - Calibrated headline-to-portrait offsets (`-25px` phone / `-30px` small tablet & `768px` tablet / `-34px` `900px` tablet / `-39px` desktop) using the portrait cutout's exact visible hairline (`y=59/840`) and Montserrat headline baseline metrics so every screen size shares the exact same proportional breathing room (`~1.4–1.5%` of portrait height) below **Digital Skills** with zero overlap; anchored the centered **Explore / Guides** CTA capsule cleanly near the semicircle baseline (`10px / 14px / 18px / 20px`), balanced `768px` right highlight typography (`20px`/`24px`/`28px`), eliminated `nowrap` quote overflow into the portrait on `900–1100px` screens, and scoped hover states to pointer-fine devices.
+- **Why Learn With Skill Foundry (`#about`):**
+  - Kept phone widths (`<=639px`) completely unchanged from the original reference implementation (`28px 16px` padding, `126px` circular portrait, `19px/24px` heading, `11.5px/16.5px` body copy, `20px` live counters with `10.5px` labels, `12.5px` CTA), scoping all layout/scaling upgrades strictly to `640px+`.
+  - Switched `640px+` to an explicit 2-column grid (`minmax(0, 5fr) minmax(0, 7fr)`) so column gaps never squeeze the portrait track, smoothed tablet progression (`640–767px`: `min(212px, 100%)` circle, `28px/35px` heading; `768–1023px`: `min(264px, 100%)` circle, `34px/42px` heading), and refined desktop proportions (`1024px+`: `56px 40px` padding, `1088px` inner grid, `48px` gap, `min(336px, 100%)` / `min(356px, 100%)` circular portrait, `40px/48px` heading, `16px/25px` body, `34px` live counters).
+  - Added `prefers-reduced-motion: reduce` support to the live counter animation in `RedesignWhy.astro`.
+- Preserved all existing wording, portrait assets, live counter data, CTA destinations, global text-selection boundaries, and unrelated sections.
+
+**Scope:** Homepage Hero (`#home`) and Why Learn With Skill Foundry (`#about`) sections across phone, tablet, and desktop.
+
+**Verification:** Build, lint, and preview verification run locally; awaiting user approval before GitHub sync and Cloudflare deployment.
+
+---
+
+## 2026-12-12 — Fix homepage Learner Reviews carousel responsiveness across phone, tablet, and desktop
+
+**Type:** Cross-device responsive layout and polish fix for the homepage Reviews section (`What Learners Say About Skill Foundry`).
+
+**Implementation:** `src/lib/redesign-carousel.ts`, `src/components/redesign/RedesignTestimonials.astro`, `src/styles/homepage.css`, `design-system/COMPONENT-STANDARDS.md`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, and `design-system/DESKTOP-GUIDELINES.md`.
+
+**Changes:**
+- Added optional `tabletBreakpoint`, `tabletCardRatio`, `tabletMaxCardWidth`, `tabletGap`, and `desktopBreakpoint` options to `mountRedesignCarousel` (defaulting `desktopBreakpoint` to `768` so all other homepage and resource carousels remain unchanged).
+- **Phone (`<= 639px`):** Preserved the original phone review carousel proportions (`mobileCardRatio: 0.62`, `12px` gap, `14px` card padding, `10px` top/bottom viewport padding) per user review.
+- **Tablet (`640–1023px`):** Replaced the cramped 3-card squeeze at `768–1023px` with a balanced tablet layout (`tabletCardRatio: 0.56`, `tabletMaxCardWidth: 380px`, `20px` gap) and added smooth `640px` intermediate card styling (`20px` radius/padding, `17px` stars, `36px` avatar, `14px/19px` name, `11.5px/15px` role).
+- **Desktop (`>= 1024px`):** Enabled the 3-visible-card layout at `1024px+` and increased `.rp-testimonials-viewport` vertical padding to `22px`/`24px` so the scaled center card (`1.04x`) and its shadow never clip.
+- Scoped `.rp-testimonials-inline-link:hover` to `@media (hover: hover) and (pointer: fine)` and updated the carousel `aria-label` from `"Skill Foundry review preview carousel"` to `"Skill Foundry learner reviews carousel"`.
+- Expanded the Learner Reviews carousel to **7 distinct learner reviews**, each with its own unique portrait avatar (preserving the existing 4 review quotes and adding 3 new balanced-length learner reviews with unique portraits in `src/assets/images/`).
+- Preserved heading scale, closing quote SVG dimensions, text-selection rules, and carousel interactions.
+
+**Scope:** Homepage Learner Reviews section (`#reviews`) across mobile, tablet, and desktop.
+
+**Verification:** Build, lint, and local preview verified; awaiting user approval before GitHub sync and Cloudflare deployment.
+
+---
+
+## 2026-12-12 — Unify Resource page Author & Date byline across mobile, tablet, and desktop
+
+**Type:** Approved cross-device Resource detail header byline redesign.
+
+**Implementation:** `src/pages/resources/[slug].astro`, `src/styles/pages/resource-detail.css`, `design-system/COMPONENT-STANDARDS.md`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, and `design-system/DESKTOP-GUIDELINES.md`.
+
+**Changes:**
+- Unified the reading and DOM order across phone, tablet, and desktop to **Title → Author & Date Byline → Hero Image → Description**, removing mobile CSS `order` overrides and desktop far-left/far-right stretching (`margin-left: auto`).
+- Replaced mobile pill capsules and the single stretched desktop row with a clean, unboxed left-aligned **two-line editorial block**: circular portrait on the left (`36px` phone / `38px` tablet / `40px` desktop), author name + blue verified badge on line 1 (`13.5px/18px` phone, `14px/20px` tablet, `14.5px/20px` desktop, semibold `600`), and plain muted publish date (`12px/16px` phone, `12.5px/17px` tablet, `13px/18px` desktop, medium `500`, `tabular-nums`) `2px` below on line 2.
+- Removed the calendar icon beside the publish date while preserving `<time datetime="...">` semantics and `formatResourceDate(displayDate)`.
+- Scoped hover color transitions to `@media (hover: hover) and (pointer: fine)` to prevent sticky touch hover states, preserved a single keyboard Tab stop with a visible `:focus-visible` outline, and preserved the global metadata text-selection exclusion.
+- Set consistent vertical header spacing: Title→Byline `12px/14px/16px`, Byline→Hero `16px/20px/24px`, Hero→Description `16px/18px/20px`.
+- Changed the main resource page `<h1>` title (`.rp-detail-title`) from `text-wrap: balance` and desktop `max-width: 960px` to full-row natural wrapping (`width: 100%`, `max-width: none`, `text-wrap: wrap`, `-0.025em` tracking) with smooth proportional sizing across devices: `clamp(18.5px, 4.9vw, 21px)` / `1.3` on phones (`<= 639px`), `clamp(24px, 3.3vw, 31px)` / `1.24` on tablet and small laptops (`640–1023px`), and `36px` / `44px` on desktop (`>= 1024px`), removing the abrupt `768px` jump to `40px` while preserving existing section heading (`.rp-detail-h2`) typography and wrapping.
+- Preserved all page copy, hero media, descriptions, workflow sections, view tracking, and unrelated pages untouched.
+
+**Scope:** All resource detail pages (`/resources/[slug]/`) across mobile, tablet, and desktop.
+
+**Verification:** Build, lint, and preview verification run locally; awaiting user approval before GitHub sync and Cloudflare deployment.
+
+---
+
 ## 2026-12-12 — Place mobile author/date capsules above the resource title
 
 **Type:** Mobile-only resource header ordering adjustment.

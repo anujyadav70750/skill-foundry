@@ -81,3 +81,32 @@ Test portrait and landscape at representative widths around every approved break
 - Preserve the approved tablet headline exactly: wording, line breaks, alignment and typography do not change.
 - The portrait is positioned 12px lower than its previous tablet placement to reduce its overlap with the headline.
 - This is a gap-only adjustment. Portrait size, CTA capsule, grid layout and all other tablet styling remain unchanged.
+
+
+## Resource detail author/date byline
+
+- At tablet widths (`640–767px` and intermediate landscape widths up to `1023px`), keep the shared resource header order: **title → author/date byline → hero image → description**, with the main `<h1>` title spanning the full content row naturally (`text-wrap: wrap`, `max-width: none`, `clamp(24px, 3.3vw, 31px)`, `1.24` line height, `-0.025em` tracking — avoiding an abrupt jump to desktop heading size at `768px`; balanced wrapping remains on section headings only).
+- Use the unified unboxed two-line editorial block directly below the title (`14px` top gap, `20px` gap before the hero image, `18px` hero-to-description gap): `38px × 38px` circular avatar (`11px` column gap), `14px/20px` semibold author name with `15px` blue verified badge on line 1, and `12.5px/17px` medium muted plain date (no calendar icon, no pill border, no far-right stretching) `2px` below on line 2.
+
+
+## Homepage Learner Reviews carousel
+
+- Across tablet widths (`640–1023px`), keep a balanced centered card with generous side-card peeks (`tabletCardRatio: 0.56`, `tabletMaxCardWidth: 380px`, `20px` gap) instead of squeezing three narrow columns at `768px`.
+- Upgrade card proportions smoothly at `640px` (`20px` radius, `20px` padding, `14px` top spacing, `17px` stars, `36px` avatar, `14px/19px` name, `11.5px/15px` role) before reaching full `768px` card tokens (`24px` radius/padding, `40px` avatar, `18px` stars, `48px` quote watermark) and `22px`/`24px` vertical viewport clearance.
+
+
+## Homepage Hero & Why Learn With Skill Foundry (tablet `640–1023px`)
+
+- **Hero (`#home`):** At `640–767px`, extend the symmetrical portrait-on-top composition (`display: contents` on `.rp-hero-left` through `767px`) with intermediate small-tablet scaling: centered portrait (`364px`, `-30px` top offset matching mobile's exact proportional clearance right under the headline baseline with zero letter overlap, `bottom: 14px` CTA anchor) above a centered description block (`64px × 2px` subtle neutral accent bar, quote icon hidden below `768px`, `14.5px/22px` `Montserrat` medium `#1D2939` copy with `max-width: 440px` and `text-wrap: balance`), followed by a centered symmetrical 2-column interactive live metric bar (`max-width: 240px` per half = `480px` centered, `1px` `#EAECF0` top hairline and `#D0D5DD` center divider, `26px/32px` `Montserrat` bold GPU-rolling counts and `13px/18px` semibold `#3F4756` labels, directional micro-arrows and bottom rule hidden below `768px`): left **02 / Live Resources** (with `7px` brand-orange `#FD5623` breathing pulse dot, linking to `/resources/`) and right **5 stars + 04 Tracks / Categories** (smooth-scrolling to `#services`). At `768–1023px`, switch to the explicit 3-column grid (`minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr)`, `padding-bottom: 0` flush into Explore Skills, `width: min(400px, 100%)` portrait, `-30px` top offset at `768–899px` and `-34px` at `900–1023px`, `bottom: 18px` CTA anchor), flanked diagonally by the left `28px` quote mark + 3-line descending staircase description (`12px/18px` at `768px`, `13.5px/20px` at `900px`, `Montserrat` medium `#1D2939`, `28px–36px` vertical gap above the interactive **02 / Live Resources** link with `7px` orange breathing beacon, subtle `north_east` micro-arrow, `24px–28px` bold count and `12.5px–13.5px` semibold label) and the slightly elevated right interactive **5 stars + 04 Tracks / Categories** link (`padding-bottom: 52px–60px`, smooth-scrolls to `#services`, `24px–28px` bold count, subtle `south` micro-arrow, `118px–134px` dark underline with animated orange sweep on pointer-fine hover). Include GPU-only choreographed entrance (`rp-hero-rise`), gentle ambient spark/star float, and tactile CTA capsule feedback (`prefers-reduced-motion` compliant).
+- **Why Learn With Skill Foundry (`#about`):** Switch to an explicit 2-column grid (`minmax(0, 5fr) minmax(0, 7fr)`) at `640px` so column gaps never squeeze the portrait track, with smooth intermediate scaling (`min(212px, 100%)` portrait and `28px/35px` heading at `640–767px`; `min(264px, 100%)` portrait and `34px/42px` heading at `768–1023px`, `14px–15px` body copy, `44px–46px` CTA height), displaying **`100%` / `Tested Workflows`** (smooth scroll count-up `0% → 100%`, `prefers-reduced-motion` compliant) and **`Free` / `Practical Guides`**.
+
+
+## Primary navigation bar (tablet `640–1023px`)
+
+- At `640–767px`, keep the compact floating pill with `24px` outer gutters, `8px 20px` inner padding, `30px` brand badge (`16.5px` brand name), and a `36px × 36px` menu toggle button.
+- Starting at `768px`, display all 6 inline navigation links in a centered 3-column grid (`minmax(0, 1fr) auto minmax(0, 1fr)`) so **SF Skill Foundry** stays dead-center above the centered Hero headline despite asymmetric left/right link widths:
+  - `768–899px`: `24px` outer gutters, `8px 14px` pill padding, `12px` column gap, `4px` link gap, `7px 11px` link padding (`12.5px` label), `30px` badge + `16px/22px` brand name.
+  - `900–1023px`: `28px` outer gutters, `9px 18px` pill padding, `16px` column gap, `6px` link gap, `8px 13px` link padding (`13px` label), `33px` badge + `17px/24px` brand name.
+- Scope hover color transitions to `@media (hover: hover) and (pointer: fine)` to prevent sticky hover highlights on touch tablets.
+
+

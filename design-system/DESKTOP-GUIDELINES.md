@@ -209,3 +209,31 @@ Keep each line on one row to preserve the user's chosen line arrangement. Do not
 - The approved desktop-only portrait width caps are 490px from 900px viewport width and 530px from 1200px viewport width (reduced by 10px from the previous caps).
 - Preserve the existing `aspect-ratio: 1 / 1`, centered position, upward 24px visual offset and matching negative bottom margin. The portrait's lower edge must remain flush with the next section (Explore Skills), with no added gap or overlap.
 - Keep the existing `calc(100% + 56px)` and `calc(100% + 64px)` responsive constraints. Phone and tablet widths remain unchanged.
+
+
+## Resource detail author/date byline
+
+- At desktop widths (`768px` and wider), keep the shared resource header order: **title → author/date byline → hero image → description**.
+- Let the main resource `<h1>` title span the full content row width (`width: 100%`, `max-width: none`, `text-wrap: wrap`) aligned with the hero image below rather than capping it at `960px` or breaking lines early with `text-wrap: balance`. Use `clamp(24px, 3.3vw, 31px)` / `1.24` line height across `640–1023px` and `36px` / `44px` line height (`-0.025em` tracking) at `1024px` and wider; keep balanced wrapping on section headings only.
+- Render the byline directly below the title (`16px` top gap, `24px` gap before the hero image, `20px` hero-to-description gap) as an unboxed, left-aligned two-line editorial block — never stretched to opposite edges across the full container width.
+- Use a `40px × 40px` circular portrait (`1px` subtle outline, `12px` column gap), `14.5px/20px` semibold author name (`--rp-ink`) with `16px` blue verified badge on line 1, and `13px/18px` medium muted plain date (`--rp-ink-muted`, `tabular-nums`, no calendar icon) `2px` below on line 2.
+- Apply the orange hover accent only on pointer-fine hover (`@media (hover: hover) and (pointer: fine)`) and keep a clear `:focus-visible` ring on keyboard focus.
+
+
+## Homepage Learner Reviews carousel
+
+- Switch the Learner Reviews carousel to its 3-visible-card desktop layout (`28px` gap) at `1024px` and wider (`desktopBreakpoint: 1024`) so every card maintains comfortable reading and footer width (`>= 301px` card width at `1024px`, `344px` at `1152px+`).
+- Keep `22px` top and `24px` bottom padding on `.rp-testimonials-viewport` from `768px` upward so the scaled center card (`1.04x`) and its drop shadow never clip inside the carousel viewport.
+
+
+## Homepage Hero & Why Learn With Skill Foundry (desktop `>=1024px`)
+
+- **Hero (`#home`):** Use a single clean 3-column grid (`minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr)`, `24px` gap, `padding: 32px 32px 0` flush with Explore Skills) with diagonal reference-matched left and right interactive live-metric anchors unified in Skill Foundry's `Montserrat` system: left `28px` curly quote mark + 3-line descending staircase description (`14.5px/22px`, `Montserrat` medium `#1D2939`, `38 → 33 → 23` characters curving away from the orange semicircle) stacked with `42px` gap above the interactive **Live Resources** shortcut link (`/resources/`, live GPU-rolling `00 → 02`, `30px/36px` `Montserrat` bold `#171717` + calm `7px` brand-orange `#FD5623` breathing live pulse dot + semibold `14px/20px` `#3F4756` label + subtle `north_east` micro-arrow gliding on hover), center `min(468px, 100%)` portrait (`-39px` top offset matching mobile's exact proportional headline-to-hair clearance with zero overlap) and baseline-anchored centered dual-CTA capsule (`bottom: 20px`, `44px` min-height buttons, no curved pointer arrow, tactile hover elevation and `Explore ↗` arrow glide), and elevated right interactive category metric shortcut (`padding-bottom: 72px`, smooth-scrolls to `#services`, 5 filled orange stars at `19px`, live GPU-rolling `30px/36px` `Montserrat` bold tabular **`04 Tracks`**, semibold `14px/20px` `#3F4756` `Categories` sublabel with subtle `south` micro-arrow, and `148px` dark underline with an animated orange hover sweep). Scope hover treatments to `@media (hover: hover) and (pointer: fine)`, keep metric shortcut links non-selectable with clear `:focus-visible` outlines, and pair the stage with GPU-only staggered entrance (`rp-hero-rise`, `backwards` fill-mode) and gentle ambient float on the greeting spark and shoulder star (`prefers-reduced-motion` compliant).
+- **Why Learn With Skill Foundry (`#about`):** Use `56px 40px` outer padding, `max-width: 1088px` explicit 2-column grid (`minmax(0, 5fr) minmax(0, 7fr)`) with `48px` gap, `min(336px, 100%)` circular portrait (`min(356px, 100%)` at `1200px+`), `40px/48px` heading, `16px/25px` body copy (`max-width: 480px`), two factual value pillars (**`100%` / `Tested Workflows`** with smooth `0% → 100%` scroll count-up animation and **`Free` / `Practical Guides`** instant display at `34px/40px` bold with `14px/21px` labels), and a `48px` tall primary orange `Start Learning ↗` CTA.
+
+
+## Primary navigation bar (desktop `>=1024px`)
+
+- Keep the floating dark charcoal pill centered with a 3-column grid (`minmax(0, 1fr) auto minmax(0, 1fr)`, `20px` column gap, `32px` outer gutters, `10px 24px` pill padding) so **SF Skill Foundry** (`36px` orange badge + `18px/26px` brand text) stays geometrically centered above the Hero headline while left (`Home`, `Resources`, `Guides`) and right (`About`, `FAQ`, `Contact`) link groups keep `8px` gaps and `8px 16px` (`13px`) link padding.
+
+

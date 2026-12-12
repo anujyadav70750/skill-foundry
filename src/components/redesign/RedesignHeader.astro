@@ -172,4 +172,14 @@ const allLinks = [...leftLinks, ...rightLinks];
     if (mobileMenu?.contains(target) || menuBtn?.contains(target)) return;
     setMenuOpen(false);
   });
+
+  const tabletMediaQuery = window.matchMedia('(min-width: 768px)');
+  const handleViewportExpand = (event: MediaQueryListEvent | MediaQueryList) => {
+    if (event.matches && menuOpen) {
+      setMenuOpen(false);
+    }
+  };
+  if (typeof tabletMediaQuery.addEventListener === 'function') {
+    tabletMediaQuery.addEventListener('change', handleViewportExpand);
+  }
 </script>

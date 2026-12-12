@@ -1,9 +1,5 @@
 ---
 import hirePortrait from '../../../redesign-reference/new-homepage/src/assets/images/hire_jenny_portrait.webp';
-import { getRedesignWhyStats } from '../../lib/redesign-data';
-
-const whyStats = await getRedesignWhyStats();
-const formatStatCount = (value: number) => String(value).padStart(2, '0');
 ---
 
 <section id="about" class="rp-why">
@@ -37,7 +33,7 @@ const formatStatCount = (value: number) => String(value).padStart(2, '0');
       </div>
     </div>
 
-    <!-- Right Content & Live Animated Counters -->
+    <!-- Right Content & Factual Learning Pillars -->
     <div class="rp-why-content-col">
       <h2 class="rp-why-heading">
         Why Learn With
@@ -51,18 +47,16 @@ const formatStatCount = (value: number) => String(value).padStart(2, '0');
       </p>
 
       <div class="rp-why-highlights" data-rp-why-stats>
-        {whyStats.map((stat, index) => (
-          <div class={`rp-why-highlight-item${index === 1 ? ' is-second' : ''}`}>
-            <p
-              class="rp-why-highlight-head"
-              aria-label={String(stat.value)}
-              data-rp-count-target={stat.value}
-            >
-              {formatStatCount(stat.value)}
-            </p>
-            <p class="rp-why-highlight-label">{stat.label}</p>
-          </div>
-        ))}
+        <div class="rp-why-highlight-item">
+          <p class="rp-why-highlight-head" aria-label="100%">
+            <span data-rp-why-count="100">100</span>%
+          </p>
+          <p class="rp-why-highlight-label">Tested Workflows</p>
+        </div>
+        <div class="rp-why-highlight-item is-second">
+          <p class="rp-why-highlight-head">Free</p>
+          <p class="rp-why-highlight-label">Practical Guides</p>
+        </div>
       </div>
 
       <a href="/resources/" class="rp-why-cta">
@@ -74,42 +68,40 @@ const formatStatCount = (value: number) => String(value).padStart(2, '0');
 </section>
 
 <script>
-  const COUNT_DURATION_MS = 1600;
+  const WHY_COUNT_DURATION_MS = 1350;
 
-  function easeOutCubic(t: number): number {
-    return 1 - Math.pow(1 - t, 3);
-  }
-
-  function formatCount(value: number): string {
-    return String(value).padStart(2, '0');
+  function easeOutQuart(t: number): number {
+    return 1 - Math.pow(1 - t, 4);
   }
 
   const statContainers = document.querySelectorAll<HTMLElement>('[data-rp-why-stats]');
 
   statContainers.forEach((container) => {
-    if (container.dataset.rpCounterBound === 'true') return;
-    container.dataset.rpCounterBound = 'true';
+    if (container.dataset.rpWhyCounterBound === 'true') return;
+    container.dataset.rpWhyCounterBound = 'true';
 
-    const valueNodes = Array.from(
-      container.querySelectorAll<HTMLElement>('[data-rp-count-target]')
-    );
+    const valueNodes = Array.from(container.querySelectorAll<HTMLElement>('[data-rp-why-count]'));
     if (!valueNodes.length) return;
 
     const targets = valueNodes.map((node) => {
-      const parsed = Number(node.dataset.rpCountTarget || '0');
-      return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+      const parsed = Number(node.dataset.rpWhyCount || '0');
+      return Number.isFinite(parsed) && parsed >= 0 ? Math.floor(parsed) : 0;
     });
 
-    if (typeof IntersectionObserver === 'undefined') {
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (typeof IntersectionObserver === 'undefined' || prefersReducedMotion) {
       valueNodes.forEach((node, idx) => {
-        node.textContent = formatCount(targets[idx]);
+        node.textContent = String(targets[idx]);
       });
       return;
     }
 
-    // Start from 00 until scrolled into view, matching WhyHireMeSection.tsx
+    const lastRendered = targets.map(() => 0);
     valueNodes.forEach((node) => {
-      node.textContent = formatCount(0);
+      node.textContent = '0';
     });
 
     let hasTriggered = false;
@@ -118,27 +110,37 @@ const formatStatCount = (value: number) => String(value).padStart(2, '0');
       if (hasTriggered) return;
       hasTriggered = true;
 
-      const startTime = performance.now();
+      requestAnimationFrame(() => {
+        const startTime = performance.now();
 
-      const tick = (now: number) => {
-        const elapsed = now - startTime;
-        const progress = Math.min(1, elapsed / COUNT_DURATION_MS);
-        const eased = easeOutCubic(progress);
+        const tick = (now: number) => {
+          const elapsed = now - startTime;
+          const progress = Math.min(1, elapsed / WHY_COUNT_DURATION_MS);
+          const eased = easeOutQuart(progress);
 
-        valueNodes.forEach((node, idx) => {
-          node.textContent = formatCount(Math.round(targets[idx] * eased));
-        });
-
-        if (progress < 1) {
-          requestAnimationFrame(tick);
-        } else {
           valueNodes.forEach((node, idx) => {
-            node.textContent = formatCount(targets[idx]);
+            const nextValue = Math.round(targets[idx] * eased);
+            if (nextValue !== lastRendered[idx]) {
+              lastRendered[idx] = nextValue;
+              node.textContent = String(nextValue);
+            }
           });
-        }
-      };
 
-      requestAnimationFrame(tick);
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            valueNodes.forEach((node, idx) => {
+              const finalValue = targets[idx];
+              if (lastRendered[idx] !== finalValue) {
+                lastRendered[idx] = finalValue;
+                node.textContent = String(finalValue);
+              }
+            });
+          }
+        };
+
+        requestAnimationFrame(tick);
+      });
     };
 
     const observer = new IntersectionObserver(
@@ -148,7 +150,7 @@ const formatStatCount = (value: number) => String(value).padStart(2, '0');
           startCountAnimation();
         }
       },
-      { threshold: 0.35 }
+      { threshold: 0.25 }
     );
 
     observer.observe(container);

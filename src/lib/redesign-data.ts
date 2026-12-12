@@ -229,11 +229,11 @@ export async function getRedesignWhyStats(): Promise<RedesignWhyStat[]> {
   return [
     {
       value: published.length,
-      label: 'Published Resources',
+      label: 'Live Resources',
     },
     {
       value: totalCategories,
-      label: 'Categories Covered',
+      label: 'Categories',
     },
   ];
 }

@@ -2,6 +2,11 @@ export interface RedesignCarouselOptions {
   count: number;
   initialIndex?: number;
   mobileCardRatio?: number;
+  tabletBreakpoint?: number;
+  tabletCardRatio?: number;
+  tabletMaxCardWidth?: number;
+  tabletGap?: number;
+  desktopBreakpoint?: number;
   desktopVisibleCount?: 3 | 1;
   desktopCardRatio?: number;
   maxCardWidth?: number;
@@ -104,6 +109,11 @@ export function mountRedesignCarousel(
   const count = blueprints.length;
   const initialIndex = options.initialIndex ?? 0;
   const mobileCardRatio = options.mobileCardRatio ?? 0.66;
+  const tabletBreakpoint = options.tabletBreakpoint;
+  const tabletCardRatio = options.tabletCardRatio;
+  const tabletMaxCardWidth = options.tabletMaxCardWidth;
+  const tabletGap = options.tabletGap;
+  const desktopBreakpoint = options.desktopBreakpoint ?? 768;
   const desktopVisibleCount = options.desktopVisibleCount ?? 3;
   const desktopCardRatio = options.desktopCardRatio;
   const maxCardWidth = options.maxCardWidth;
@@ -148,17 +158,26 @@ export function mountRedesignCarousel(
   };
 
   const computeLayout = () => {
-    const isDesktop = window.innerWidth >= 768;
-    const width = viewportEl.clientWidth || (isDesktop ? 1024 : 375);
-    const gap = isDesktop ? desktopGap : mobileGap;
+    const winWidth = window.innerWidth;
+    const isDesktop = winWidth >= desktopBreakpoint;
+    const isTablet =
+      !isDesktop && tabletBreakpoint !== undefined && winWidth >= tabletBreakpoint;
+    const width = viewportEl.clientWidth || (isDesktop ? 1024 : isTablet ? 700 : 375);
+    const gap = isDesktop ? desktopGap : isTablet ? (tabletGap ?? mobileGap) : mobileGap;
     const rawCardWidth = isDesktop
       ? desktopVisibleCount === 3
         ? (width - 2 * gap) / 3
         : desktopCardRatio
           ? Math.round(width * desktopCardRatio)
           : width
-      : Math.round(width * mobileCardRatio);
-    const activeMaxWidth = isDesktop ? (desktopMaxCardWidth ?? maxCardWidth) : maxCardWidth;
+      : isTablet
+        ? Math.round(width * (tabletCardRatio ?? mobileCardRatio))
+        : Math.round(width * mobileCardRatio);
+    const activeMaxWidth = isDesktop
+      ? (desktopMaxCardWidth ?? maxCardWidth)
+      : isTablet
+        ? (tabletMaxCardWidth ?? maxCardWidth)
+        : maxCardWidth;
     const cardWidth = activeMaxWidth ? Math.min(rawCardWidth, activeMaxWidth) : rawCardWidth;
 
     layout.effectiveWidth = width;

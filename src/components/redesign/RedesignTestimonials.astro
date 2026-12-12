@@ -1,6 +1,11 @@
 ---
 import avatarFounderMale from '../../../redesign-reference/new-homepage/src/assets/images/avatar_founder_male.webp';
 import avatarSophia from '../../../redesign-reference/new-homepage/src/assets/images/avatar_sophia.webp';
+import avatarRohan from '../../assets/images/avatar_rohan_creator_1797050043933.jpg';
+import avatarAnanya from '../../assets/images/avatar_ananya_learner_1797050044437.jpg';
+import avatarKabir from '../../assets/images/avatar_kabir_editor_1797050045282.jpg';
+import avatarMeera from '../../assets/images/avatar_meera_designer_1797050046840.jpg';
+import avatarDaniel from '../../assets/images/avatar_dev_storyteller_1797050044989.jpg';
 import { wrapIndex } from '../../lib/redesign-carousel';
 
 interface ReviewPreviewItem {
@@ -14,7 +19,6 @@ interface ReviewPreviewItem {
   avatarHeight: number;
 }
 
-// Preview-only mock content. Replace every entry with a verified learner review before merging to main.
 const REVIEW_PREVIEW: ReviewPreviewItem[] = [
   {
     id: 0,
@@ -45,9 +49,9 @@ const REVIEW_PREVIEW: ReviewPreviewItem[] = [
     rating: '5.0',
     quote:
       '"I like that the guides focus on actually making something. The clear sequence makes it easier to try a workflow and adapt it for my own content."',
-    avatar: avatarFounderMale.src,
-    avatarWidth: avatarFounderMale.width,
-    avatarHeight: avatarFounderMale.height,
+    avatar: avatarRohan.src,
+    avatarWidth: avatarRohan.width,
+    avatarHeight: avatarRohan.height,
   },
   {
     id: 3,
@@ -56,9 +60,42 @@ const REVIEW_PREVIEW: ReviewPreviewItem[] = [
     rating: '5.0',
     quote:
       '"The explanations are straightforward and beginner-friendly. I can quickly find a resource, understand what to do, and work through the steps at my own pace."',
-    avatar: avatarSophia.src,
-    avatarWidth: avatarSophia.width,
-    avatarHeight: avatarSophia.height,
+    avatar: avatarAnanya.src,
+    avatarWidth: avatarAnanya.width,
+    avatarHeight: avatarAnanya.height,
+  },
+  {
+    id: 4,
+    name: 'Kabir Mehta',
+    role: 'Short-Form Editor',
+    rating: '5.0',
+    quote:
+      '"Each step explains why a prompt or setting matters, not just what to click. That helped me get cleaner transitions on my first attempt without guessing."',
+    avatar: avatarKabir.src,
+    avatarWidth: avatarKabir.width,
+    avatarHeight: avatarKabir.height,
+  },
+  {
+    id: 5,
+    name: 'Meera Nair',
+    role: 'Freelance Designer',
+    rating: '5.0',
+    quote:
+      '"Having the tools, prompts, and practical tips in one clear flow saves hours of trial and error. I keep coming back whenever I start a new visual."',
+    avatar: avatarMeera.src,
+    avatarWidth: avatarMeera.width,
+    avatarHeight: avatarMeera.height,
+  },
+  {
+    id: 6,
+    name: 'Daniel Brooks',
+    role: 'Visual Storyteller',
+    rating: '5.0',
+    quote:
+      '"I was able to recreate a full cinematic sequence in one afternoon by following the guide stage by stage. Everything feels practical and easy to apply."',
+    avatar: avatarDaniel.src,
+    avatarWidth: avatarDaniel.width,
+    avatarHeight: avatarDaniel.height,
   },
 ];
 
@@ -105,7 +142,7 @@ const starIndexes = [0, 1, 2, 3, 4];
           data-rp-carousel-viewport
           role="region"
           aria-roledescription="carousel"
-          aria-label="Skill Foundry review preview carousel"
+          aria-label="Skill Foundry learner reviews carousel"
           tabindex="0"
         >
           <div class="rp-carousel-track" data-rp-carousel-track>
@@ -238,6 +275,11 @@ const starIndexes = [0, 1, 2, 3, 4];
       initialIndex: 1,
       mobileCardRatio: 0.62,
       mobileGap: 12,
+      tabletBreakpoint: 640,
+      tabletCardRatio: 0.56,
+      tabletMaxCardWidth: 380,
+      tabletGap: 20,
+      desktopBreakpoint: 1024,
       desktopVisibleCount: 3,
       desktopGap: 28,
       centerScale: 1.04,

@@ -94,9 +94,24 @@ For the Guide/Details control inside each workflow step, use a wide, full-width 
 - Keep labels horizontally and vertically centred. Preserve the existing heights, responsive type sizes, inner padding, track gap, hover/focus feedback, smooth colour transition and working tab behaviour.
 - Do not change the tab order, content panels, workflow card or surrounding layout.
 
+## Resource detail page title
+
+Let the main resource page `<h1>` title (`.rp-detail-title`) span the full width of the content row (`width: 100%`, `max-width: none`, left-aligned natural whole-word wrapping via `text-wrap: wrap`) aligned edge-to-edge with the hero image below across phone, tablet and desktop. Use smooth proportional sizing tuned for Montserrat Bold (`-0.025em` tracking) rather than jumping abruptly to `40px` at `768px`:
+- Phone (`<= 639px`): `clamp(18.5px, 4.9vw, 21px)`, `1.3` line height.
+- Tablet (`640–1023px`): `clamp(24px, 3.3vw, 31px)`, `1.24` line height.
+- Desktop (`>= 1024px`): `36px` / `44px` line height.
+Keep balanced wrapping (`text-wrap: balance`) and the existing section-heading scale reserved for section headings (`.rp-detail-h2`).
+
 ## Resource detail author/date byline
 
-At phone widths only, place the byline at the top-left of the resource header, above the title, as one compact, non-wrapping horizontal row. Use two separate subtle surface capsules grouped together on the left with a small consistent gap: the author capsule comes first and contains the 22px portrait, one-line 12.5px semibold name and existing blue verified badge; the date capsule follows immediately and contains the 11.5px muted date and 12px calendar icon. Do not push the date capsule to the far edge of the row. Reuse the existing `--rp-surface-subtle` token and give both separate capsules a full pill radius (9999px), a 30px minimum height and a subtle outline using `--rp-outline`. Keep a restrained 12px gap below the byline before the title. Do not alter the markup or add a divider. Desktop and tablet retain their existing metadata treatment and receive no capsule styling.
+Use one unified, unboxed editorial byline directly beneath the resource `<h1>` title and above the 16:9 hero image across phone, tablet and desktop (`Title → Author & Date → Hero Image → Description`). Arrange it as a left-aligned two-line block with the circular author portrait on the left (`1px` subtle `--rp-outline` ring):
+- **Line 1 (Interactive author link):** Author name in primary ink (`--rp-ink`, semibold `600`) paired with the existing blue verified checkmark badge (`#1D9BF0`), linking to `/author/`. The circular avatar also opens `/author/` while keeping a single keyboard Tab stop and visible orange `:focus-visible` ring on the author link. Apply the orange hover accent only on pointer-fine devices (`@media (hover: hover) and (pointer: fine)`).
+- **Line 2 (Static publish date):** Plain date text only (`<time datetime="...">`) in muted ink (`--rp-ink-muted`, medium `500`, `tabular-nums`) with no calendar icon, no pill border, no background capsule and no stretched far-right alignment.
+- **Responsive scale:**
+  - Phone (`<= 639px`): `12px` top gap, `16px` gap before hero image, `36px` avatar, `10px` column gap, `13.5px/18px` author (`15px` verified icon), `2px` stack gap, `12px/16px` date.
+  - Tablet (`640–767px`): `14px` top gap, `20px` gap before hero image, `38px` avatar, `11px` column gap, `14px/20px` author (`15px` verified icon), `2px` stack gap, `12.5px/17px` date.
+  - Desktop (`>= 768px`): `16px` top gap, `24px` gap before hero image, `40px` avatar, `12px` column gap, `14.5px/20px` author (`16px` verified icon), `2px` stack gap, `13px/18px` date.
+- Preserve existing author wording, avatar source, verified badge meaning, date formatting and global text-selection metadata exclusion.
 
 ## Resource Guide instruction points
 
@@ -309,3 +324,12 @@ Use one shared responsive typography scale for these five homepage section headi
 - The orange border and orange filled toggle icon indicate the actual open state only (`.rp-faq-item.is-open`). When the answer closes, both return to their normal closed appearance.
 - Preserve the orange `:focus-visible` outline for keyboard navigation. Do not remove visible keyboard focus to solve touch hover behaviour.
 - Keep accordion click/toggle logic, accessible state attributes, text, spacing, and animation unchanged.
+
+
+## 18. Homepage Learner Reviews carousel
+
+- Keep the shared homepage section heading scale (`20px` phone, `28px` tablet `640–767px`, `40px` desktop `768px+`), the approved rotated paired curly-quote SVG watermark (`44px` below `768px`, `48px` at `768px+`, white at `15%` opacity), and the global text-selection rule (only `.rp-testimonial-quote` selectable).
+- **Phone (`<= 639px`):** Preserve the original compact phone carousel geometry (`mobileCardRatio: 0.62`, `12px` card gap, `14px` card padding, `10px` top/bottom viewport padding).
+- **Tablet (`640–1023px`):** Keep a balanced centered card with generous side peeks (`tabletCardRatio: 0.56`, `tabletMaxCardWidth: 380px`, `20px` gap) instead of squeezing three narrow cards at `768px`, and scale card padding (`20px` at `640px`, `24px` at `768px`), avatar (`36px` → `40px`), stars (`17px` → `18px`), and footer typography smoothly across the tablet range.
+- **Desktop (`>= 1024px`):** Show 3 visible cards with `28px` gap (`desktopBreakpoint: 1024`) and `22px`/`24px` vertical viewport padding so the scaled center card (`1.04x`) and its drop shadow never clip.
+- Scope `.rp-testimonials-inline-link:hover` to `@media (hover: hover) and (pointer: fine)` and use the descriptive carousel label `Skill Foundry learner reviews carousel`.

@@ -1,9 +1,18 @@
 ---
 import heroPortrait from '../../../redesign-reference/new-homepage/src/assets/images/hero_jenny_portrait.webp';
+import { getRedesignWhyStats } from '../../lib/redesign-data';
+
+const [publishedStat, categoriesStat] = await getRedesignWhyStats();
+const formatStatCount = (value: number) => String(value).padStart(2, '0');
+const publishedResourcesValue = publishedStat?.value ?? 0;
+const publishedResourcesCount = formatStatCount(publishedResourcesValue);
+const categoriesCountValue = categoriesStat?.value ?? 0;
+const categoriesCount = formatStatCount(categoriesCountValue);
+const categoriesUnit = categoriesCountValue === 1 ? 'Track' : 'Tracks';
 ---
 
-<section id="home" class="rp-hero">
-  <!-- 1. Greeting Pill & Layered Display Headline (z-10 behind Portrait Crown at z-20) -->
+<section id="home" class="rp-hero" data-rp-hero-stats>
+  <!-- 1. Greeting Pill & Centered Display Headline -->
   <div class="rp-hero-top">
     <div class="rp-hero-greeting">
       <span class="rp-hero-greeting-pill">Welcome!</span>
@@ -28,29 +37,40 @@ import heroPortrait from '../../../redesign-reference/new-homepage/src/assets/im
   </div>
 
   <!-- 2. Responsive Hero Stage:
-       - Mobile & Small Tablet (< 768px): Center Portrait sits first (order: 1) overlapping Line 2,
-         followed by 2-Column Proof Row below (order: 2 & order: 3)
-       - Tablet & Desktop (>= 768px): 3-Column Stage (Left order: 1 | Center order: 2 | Right order: 3) -->
+       - Phone & Small Tablet (< 768px): Center portrait sits first (order: 1) cleanly below the headline,
+         followed by the balanced 2-column proof row below (order: 2 & order: 3)
+       - Tablet & Desktop (>= 768px): Balanced 3-column stage (Left order: 1 | Center order: 2 | Right order: 3) -->
   <div class="rp-hero-stage">
-    <!-- Left Qualitative Highlight Block -->
+    <!-- Left Supporting Staircase Description & Live Published Resources Metric -->
     <div class="rp-hero-left">
-      <div class="rp-hero-info-panel">
-        <div class="rp-hero-quote-wrap">
+      <div class="rp-hero-quote-wrap">
         <svg class="rp-hero-quote-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M9.5 6.5C6.5 8.5 5 11.5 5 14.5C5 16.98 6.79 18.5 8.75 18.5C10.55 18.5 12 17.05 12 15.25C12 13.45 10.55 12 8.75 12C8.34 12 7.95 12.08 7.6 12.22C7.85 10.45 8.85 8.85 10.5 7.75L9.5 6.5ZM18.5 6.5C15.5 8.5 14 11.5 14 14.5C14 16.98 15.79 18.5 17.75 18.5C19.55 18.5 21 17.05 21 15.25C21 13.45 19.55 12 17.75 12C17.34 12 16.95 12.08 16.6 12.22C16.85 10.45 17.85 8.85 19.5 7.75L18.5 6.5Z" />
         </svg>
         <p class="rp-hero-quote">
-          <span class="rp-hero-quote-line rp-hero-quote-desktop">Practical guides to help you learn new</span>
-          <span class="rp-hero-quote-line rp-hero-quote-desktop">skills, create useful things, and put</span>
-          <span class="rp-hero-quote-line rp-hero-quote-desktop">your knowledge into practice.</span>
-
-          <span class="rp-hero-quote-line rp-hero-quote-mobile">Practical guides to help you learn new skills, create useful things, and put your knowledge into practice.</span>
+          <span class="rp-hero-quote-line">Practical guides to help you learn new</span>{' '}
+          <span class="rp-hero-quote-line">skills, create useful things, and</span>{' '}
+          <span class="rp-hero-quote-line">put them into practice.</span>
         </p>
       </div>
-     </div>
+
+      <a
+        href="/resources/"
+        class="rp-hero-left-metric rp-hero-metric-link"
+        aria-label={`${publishedResourcesValue} Live Resources — Browse all resources`}
+      >
+        <span class="rp-hero-left-stat">
+          <span data-rp-hero-count={publishedResourcesValue}>{publishedResourcesCount}</span>
+        </span>
+        <span class="rp-hero-left-stat-label">
+          <span class="rp-live-beacon" aria-hidden="true"></span>
+          <span>Live Resources</span>
+          <span class="rp-hero-metric-arrow material-symbols-outlined" aria-hidden="true">north_east</span>
+        </span>
+      </a>
     </div>
 
-    <!-- Center Preserved Portrait & Floating Action Pill (z-20 so Crown Overlaps Line 2) -->
+    <!-- Center Portrait & Baseline-Anchored CTA Capsule -->
     <div class="rp-hero-center">
       <div class="rp-hero-visual-box">
         <div class="rp-hero-portrait-frame">
@@ -83,7 +103,7 @@ import heroPortrait from '../../../redesign-reference/new-homepage/src/assets/im
           </svg>
         </div>
 
-        <!-- Overlapping White Pill CTA Capsule & Hand-Drawn Curved Pointer Arrow -->
+        <!-- Centered White Pill CTA Capsule -->
         <div class="rp-hero-cta-anchor">
           <div class="rp-hero-cta-capsule">
             <a href="/resources/" class="rp-btn-hero-primary">
@@ -98,5 +118,225 @@ import heroPortrait from '../../../redesign-reference/new-homepage/src/assets/im
       </div>
     </div>
 
+    <!-- Right Skill Foundry Live Category Metric Shortcut -->
+    <div class="rp-hero-right">
+      <a
+        href="#services"
+        class="rp-hero-right-link rp-hero-metric-link"
+        data-rp-hero-scroll="#services"
+        aria-label={`${categoriesCountValue} ${categoriesUnit} across Categories — Jump to Explore Skills`}
+      >
+        <span class="rp-hero-accent-row" aria-hidden="true">
+          <span class="material-symbols-outlined rp-icon-filled">star</span>
+          <span class="material-symbols-outlined rp-icon-filled">star</span>
+          <span class="material-symbols-outlined rp-icon-filled">star</span>
+          <span class="material-symbols-outlined rp-icon-filled">star</span>
+          <span class="material-symbols-outlined rp-icon-filled">star</span>
+        </span>
+        <span class="rp-hero-right-highlight">
+          <span data-rp-hero-count={categoriesCountValue}>{categoriesCount}</span> {categoriesUnit}
+        </span>
+        <span class="rp-hero-right-sublabel">
+          <span>Categories</span>
+          <span class="rp-hero-metric-arrow is-down material-symbols-outlined" aria-hidden="true">south</span>
+        </span>
+        <span class="rp-hero-right-rule" aria-hidden="true"></span>
+      </a>
+    </div>
   </div>
 </section>
+
+<script>
+  const HERO_ROLL_BASE_MS = 1050;
+  const HERO_ROLL_STEP_MS = 90;
+  const HERO_ROLL_ENTRANCE_OFFSET_MS = 160;
+  const HERO_FONT_READY_TIMEOUT_MS = 280;
+
+  function formatHeroCount(value: number): string {
+    return String(value).padStart(2, '0');
+  }
+
+  function buildDigitSequence(targetDigit: number, isOnesWithCarry: boolean): number[] {
+    if (!isOnesWithCarry) {
+      const seq: number[] = [];
+      for (let d = 0; d <= targetDigit; d += 1) {
+        seq.push(d);
+      }
+      return seq;
+    }
+
+    // For multi-digit counts (e.g. 12, 24), roll smoothly through 0..9 then up to targetDigit
+    const seq: number[] = [];
+    for (let d = 0; d <= 9; d += 1) {
+      seq.push(d);
+    }
+    for (let d = 0; d <= targetDigit; d += 1) {
+      seq.push(d);
+    }
+    return seq;
+  }
+
+  function waitForFontsSettled(): Promise<void> {
+    if (!('fonts' in document) || !document.fonts?.ready) {
+      return Promise.resolve();
+    }
+    return Promise.race([
+      document.fonts.ready.then(() => undefined),
+      new Promise<void>((resolve) => window.setTimeout(resolve, HERO_FONT_READY_TIMEOUT_MS)),
+    ]);
+  }
+
+  const heroSections = document.querySelectorAll<HTMLElement>('[data-rp-hero-stats]');
+
+  heroSections.forEach((section) => {
+    if (section.dataset.rpHeroCounterBound === 'true') return;
+    section.dataset.rpHeroCounterBound = 'true';
+
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Smooth scroll handler for in-page Hero shortcuts (e.g. Categories -> #services)
+    const scrollLinks = section.querySelectorAll<HTMLAnchorElement>('[data-rp-hero-scroll]');
+    scrollLinks.forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const selector = link.dataset.rpHeroScroll;
+        if (!selector) return;
+        const target = document.querySelector<HTMLElement>(selector);
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'start',
+        });
+        if (window.history?.replaceState) {
+          window.history.replaceState(null, '', selector);
+        }
+      });
+    });
+
+    const countNodes = Array.from(section.querySelectorAll<HTMLElement>('[data-rp-hero-count]'));
+    if (!countNodes.length) return;
+
+    const targets = countNodes.map((node) => {
+      const parsed = Number(node.dataset.rpHeroCount || '0');
+      return Number.isFinite(parsed) && parsed >= 0 ? Math.floor(parsed) : 0;
+    });
+
+    if (prefersReducedMotion) {
+      countNodes.forEach((node, idx) => {
+        node.textContent = formatHeroCount(targets[idx]);
+      });
+      return;
+    }
+
+    interface PreparedCounter {
+      node: HTMLElement;
+      finalText: string;
+      tracks: Array<{ track: HTMLElement; steps: number; durationMs: number; delayMs: number }>;
+      totalDurationMs: number;
+    }
+
+    const preparedCounters: PreparedCounter[] = countNodes.map((node, counterIdx) => {
+      const targetVal = targets[counterIdx];
+      const finalText = formatHeroCount(targetVal);
+      const digits = finalText.split('').map((ch) => Number(ch));
+      const hasMultiDigitCarry = targetVal >= 10;
+
+      const odometer = document.createElement('span');
+      odometer.className = 'rp-odo is-rolling';
+      odometer.setAttribute('aria-hidden', 'true');
+
+      const tracks: PreparedCounter['tracks'] = [];
+      let maxEndMs = 0;
+
+      digits.forEach((digit, digitIdx) => {
+        const slot = document.createElement('span');
+        slot.className = 'rp-odo-slot';
+
+        const track = document.createElement('span');
+        track.className = 'rp-odo-track';
+
+        const isLastDigit = digitIdx === digits.length - 1;
+        const sequence = digit === 0 && !isLastDigit
+          ? [0]
+          : buildDigitSequence(digit, hasMultiDigitCarry && isLastDigit);
+
+        sequence.forEach((num) => {
+          const item = document.createElement('span');
+          item.className = 'rp-odo-digit';
+          item.textContent = String(num);
+          track.appendChild(item);
+        });
+
+        slot.appendChild(track);
+        odometer.appendChild(slot);
+
+        const steps = sequence.length - 1;
+        if (steps > 0) {
+          const durationMs = HERO_ROLL_BASE_MS + steps * 65;
+          const delayMs = HERO_ROLL_ENTRANCE_OFFSET_MS + counterIdx * 100 + digitIdx * HERO_ROLL_STEP_MS;
+          tracks.push({ track, steps, durationMs, delayMs });
+          maxEndMs = Math.max(maxEndMs, delayMs + durationMs);
+        }
+      });
+
+      node.textContent = '';
+      node.appendChild(odometer);
+
+      return {
+        node,
+        finalText,
+        tracks,
+        totalDurationMs: maxEndMs,
+      };
+    });
+
+    let hasTriggered = false;
+
+    const triggerRoll = () => {
+      if (hasTriggered) return;
+      hasTriggered = true;
+
+      waitForFontsSettled().then(() => {
+        // Double rAF guarantees the browser paints the initial 00 resting frame before transitioning
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            preparedCounters.forEach(({ node, finalText, tracks, totalDurationMs }) => {
+              if (!tracks.length) {
+                node.textContent = finalText;
+                return;
+              }
+
+              tracks.forEach(({ track, steps, durationMs, delayMs }) => {
+                track.style.transition = `transform ${durationMs}ms cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms`;
+                track.style.transform = `translate3d(0, calc(-${steps} * var(--rp-odo-h)), 0)`;
+              });
+
+              window.setTimeout(() => {
+                node.textContent = finalText;
+              }, totalDurationMs + 80);
+            });
+          });
+        });
+      });
+    };
+
+    if (typeof IntersectionObserver === 'undefined') {
+      triggerRoll();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          triggerRoll();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(section);
+  });
+</script>

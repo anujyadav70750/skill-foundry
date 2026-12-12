@@ -10,10 +10,16 @@ html.sf-redesign-root body.sf-redesign-preview .rp-shell {
 
 .rp-main {
   flex: 1 1 0%;
-  padding-top: 60px;
+  padding-top: 64px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
+  .rp-main {
+    padding-top: 68px;
+  }
+}
+
+@media (min-width: 1024px) {
   .rp-main {
     padding-top: 72px;
   }
@@ -59,7 +65,21 @@ html.sf-redesign-root body.sf-redesign-preview .rp-shell {
   pointer-events: none;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
+  .rp-header {
+    padding-left: var(--rp-gutter-lg);
+    padding-right: var(--rp-gutter-lg);
+  }
+}
+
+@media (min-width: 900px) {
+  .rp-header {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
   .rp-header {
     padding-left: var(--rp-gutter-xl);
     padding-right: var(--rp-gutter-xl);
@@ -80,8 +100,32 @@ html.sf-redesign-root body.sf-redesign-preview .rp-shell {
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
 }
 
+@media (min-width: 640px) {
+  .rp-nav {
+    padding: 8px 20px;
+  }
+}
+
 @media (min-width: 768px) {
   .rp-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 12px;
+    padding: 8px 14px;
+  }
+}
+
+@media (min-width: 900px) {
+  .rp-nav {
+    column-gap: 16px;
+    padding: 9px 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rp-nav {
+    column-gap: 20px;
     padding: 10px var(--rp-gutter-lg);
   }
 }
@@ -89,12 +133,33 @@ html.sf-redesign-root body.sf-redesign-preview .rp-shell {
 .rp-nav-group {
   display: none;
   align-items: center;
-  gap: var(--rp-gutter-sm);
+  gap: 4px;
+  min-width: 0;
 }
 
 @media (min-width: 768px) {
   .rp-nav-group {
     display: flex;
+  }
+
+  .rp-nav-group:first-of-type {
+    justify-self: start;
+  }
+
+  .rp-nav-group:last-of-type {
+    justify-self: end;
+  }
+}
+
+@media (min-width: 900px) {
+  .rp-nav-group {
+    gap: 6px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rp-nav-group {
+    gap: var(--rp-gutter-sm);
   }
 }
 
@@ -102,11 +167,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-nav-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px var(--rp-gutter-md);
+  padding: 7px 11px;
   border-radius: 9999px;
   color: var(--rp-on-charcoal);
   font-family: var(--rp-font-ui);
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 18px;
   font-weight: 600;
   letter-spacing: 0;
@@ -116,16 +181,31 @@ html.sf-redesign-root body.sf-redesign-preview .rp-nav-link {
     background-color var(--rp-duration-state) var(--rp-ease-state);
 }
 
-html.sf-redesign-root body.sf-redesign-preview .rp-nav-link:hover {
-  color: var(--rp-orange);
+@media (min-width: 900px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-nav-link {
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-nav-link {
+    padding: 8px var(--rp-gutter-md);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-nav-link:hover {
+    color: var(--rp-orange);
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-nav-link.is-active:hover {
+    color: var(--rp-on-charcoal);
+  }
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-nav-link.is-active {
   background-color: var(--rp-orange);
-  color: var(--rp-on-charcoal);
-}
-
-html.sf-redesign-root body.sf-redesign-preview .rp-nav-link.is-active:hover {
   color: var(--rp-on-charcoal);
 }
 
@@ -143,6 +223,19 @@ html.sf-redesign-root body.sf-redesign-preview .rp-mobile-link:focus-visible {
   gap: var(--rp-gutter-sm);
   flex-shrink: 0;
   border-radius: 9999px;
+}
+
+@media (min-width: 768px) {
+  .rp-brand {
+    justify-self: center;
+    gap: 6px;
+  }
+}
+
+@media (min-width: 900px) {
+  .rp-brand {
+    gap: var(--rp-gutter-sm);
+  }
 }
 
 .rp-brand-badge {
@@ -170,7 +263,46 @@ html.sf-redesign-root body.sf-redesign-preview .rp-mobile-link:focus-visible {
   white-space: nowrap;
 }
 
+@media (min-width: 640px) {
+  .rp-brand-badge {
+    width: 30px;
+    height: 30px;
+    font-size: 13.5px;
+  }
+
+  .rp-brand-name {
+    font-size: 16.5px;
+    line-height: 24px;
+  }
+}
+
 @media (min-width: 768px) {
+  .rp-brand-badge {
+    width: 30px;
+    height: 30px;
+    font-size: 13.5px;
+  }
+
+  .rp-brand-name {
+    font-size: 16px;
+    line-height: 22px;
+  }
+}
+
+@media (min-width: 900px) {
+  .rp-brand-badge {
+    width: 33px;
+    height: 33px;
+    font-size: 14px;
+  }
+
+  .rp-brand-name {
+    font-size: 17px;
+    line-height: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
   .rp-brand-badge {
     width: 36px;
     height: 36px;
@@ -187,8 +319,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-mobile-link:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 9999px;
   border: 0;
   padding: 0;
@@ -199,12 +331,14 @@ html.sf-redesign-root body.sf-redesign-preview .rp-mobile-link:focus-visible {
   transition: background-color var(--rp-duration-state) var(--rp-ease-state);
 }
 
-.rp-mobile-menu-btn:hover {
-  background-color: #333333;
+@media (hover: hover) and (pointer: fine) {
+  .rp-mobile-menu-btn:hover {
+    background-color: #333333;
+  }
 }
 
 .rp-mobile-menu-btn .rp-icon {
-  font-size: 16px;
+  font-size: 18px;
 }
 
 @media (min-width: 768px) {
@@ -237,22 +371,24 @@ html.sf-redesign-root body.sf-redesign-preview .rp-mobile-link:focus-visible {
 .rp-mobile-menu-list {
   display: flex;
   flex-direction: column;
-  gap: var(--rp-gutter-xs);
+  gap: 6px;
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-mobile-link {
   display: block;
-  padding: 8px var(--rp-gutter-md);
+  padding: 11px var(--rp-gutter-md);
   border-radius: 9999px;
   color: var(--rp-on-charcoal);
   font-family: var(--rp-font-ui);
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 600;
 }
 
-html.sf-redesign-root body.sf-redesign-preview .rp-mobile-link:hover {
-  color: var(--rp-orange);
+@media (hover: hover) and (pointer: fine) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-mobile-link:hover {
+    color: var(--rp-orange);
+  }
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-mobile-link.is-active {
@@ -920,6 +1056,8 @@ a[class*="pill"] *,
 .rp-hero-cta-anchor *,
 .rp-hero-cta-capsule,
 .rp-hero-cta-capsule *,
+.rp-hero-metric-link,
+.rp-hero-metric-link *,
 .rp-section-cta-pill,
 .rp-section-cta-pill *,
 .rp-why-cta,

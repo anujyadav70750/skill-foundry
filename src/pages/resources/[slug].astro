@@ -477,6 +477,38 @@ const schema = {
         <header class="rp-detail-header">
           <h1 class="rp-detail-title">{data.title}</h1>
 
+          <div class="rp-detail-meta" aria-label="Resource metadata">
+            <div class="rp-detail-byline">
+              <a
+                class="rp-detail-avatar-link"
+                href="/author/"
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                <img
+                  class="rp-detail-avatar"
+                  src={authorAvatar}
+                  alt=""
+                  width="40"
+                  height="40"
+                  loading="eager"
+                  decoding="async"
+                />
+              </a>
+              <div class="rp-detail-byline-text">
+                <a class="rp-detail-author" href="/author/" aria-label={`View ${authorName} author profile`}>
+                  <span class="rp-detail-author-name">{authorName}</span>
+                  <span class="rp-detail-verified" aria-label="Verified publisher">
+                    <span class="rp-icon material-symbols-outlined" aria-hidden="true">verified</span>
+                  </span>
+                </a>
+                <time class="rp-detail-date" datetime={displayDate.toISOString()}>
+                  {formatResourceDate(displayDate)}
+                </time>
+              </div>
+            </div>
+          </div>
+
           <div class="rp-detail-hero-media">
             <img
               src={heroImage}
@@ -488,30 +520,6 @@ const schema = {
               decoding="async"
               referrerpolicy="no-referrer"
             />
-          </div>
-
-          <div class="rp-detail-meta" aria-label="Resource metadata">
-            <div class="rp-detail-byline">
-              <a class="rp-detail-author" href="/author/" aria-label={`View ${authorName} author profile`}>
-                <img
-                  class="rp-detail-avatar"
-                  src={authorAvatar}
-                  alt=""
-                  width="26"
-                  height="26"
-                  loading="eager"
-                  decoding="async"
-                />
-                <span class="rp-detail-author-name">{authorName}</span>
-                <span class="rp-detail-verified" aria-label="Verified publisher">
-                  <span class="rp-icon material-symbols-outlined" aria-hidden="true">verified</span>
-                </span>
-              </a>
-              <span class="rp-detail-date">
-                <span class="rp-icon material-symbols-outlined" aria-hidden="true">calendar_month</span>
-                <time datetime={displayDate.toISOString()}>{formatResourceDate(displayDate)}</time>
-              </span>
-            </div>
           </div>
 
           <div class="rp-detail-description">

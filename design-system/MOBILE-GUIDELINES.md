@@ -1,8 +1,10 @@
 # Mobile Design Guidelines
 
-## Resource detail byline (mobile only)
+## Resource detail byline (unified across devices)
 
-On resource detail pages at phone widths (up to 639px), keep the order author/date row at the top-left → title → hero image → description. Present the author and date as two separate, subtle rounded capsules grouped together on the left of the same horizontal row, with a small consistent gap between them. The author capsule contains the existing 22px portrait, one-line 12.5px semibold name and blue verified badge; the date capsule follows immediately with an 11.5px muted date and a 12px calendar icon. Keep the byline non-wrapping. Give both capsules a full pill radius (9999px), 30px minimum height and a very light outline using the existing outline token, with the existing subtle surface token. Keep them separate and grouped together on the left; do not add a divider or change the row's position or surrounding spacing. Desktop and tablet retain their existing title → hero image → metadata → description order and styling.
+On resource detail pages at phone widths (up to 639px), follow the shared reading sequence: **title → author/date byline → hero image → description** (matching tablet and desktop with no CSS reordering). Keep the main `<h1>` title spanning the full content row with natural whole-word wrapping (`text-wrap: wrap`, `max-width: none`, `clamp(18.5px, 4.9vw, 21px)`, `1.3` line height, `-0.025em` letter spacing; keep balanced wrapping on section headings only). Render the byline as an unboxed, left-aligned two-line editorial block directly below the title (`12px` top gap, `16px` gap before the hero image, `16px` hero-to-description gap):
+- Left: `36px × 36px` circular author portrait with a subtle `1px` `--rp-outline` border and an expanded `44px` transparent touch hit area (`4px` padding / `-4px` margin).
+- Right (`10px` column gap, `2px` line gap): Line 1 shows the semibold `13.5px/18px` author name (`--rp-ink`) and `15px` blue verified badge linking to `/author/`; Line 2 shows the plain static publish date (`12px/16px`, medium `500`, `--rp-ink-muted`, `tabular-nums`) with no calendar icon and no pill borders or background capsules.
 
 
 
@@ -108,7 +110,7 @@ The following values were approved for the Resource detail page at phone widths 
 - Tags list top gap: 12px.
 - Related Resources section: 24px top and bottom padding.
 
-The already-approved resource header spacing remains separate: hero-to-author row 6px and author row-to-description 6px.
+The approved resource header spacing is: title-to-byline 12px, byline-to-hero 16px, and hero-to-description 16px.
 
 These values are mobile-only. Desktop, navigation, typography, card dimensions, touch targets, content and interactions are unchanged by this spacing pass.
 
@@ -249,3 +251,22 @@ The homepage hero supporting statement is platform description copy, not a testi
 - When the portrait hair obscures the lower headline line, correct the overlap by adjusting the portrait stage vertically, not by moving or rewriting the text.
 - Keep the image and headline visually close, with a small clear gap rather than hair covering any letters.
 - This rule applies only to phone widths; tablet and desktop remain unchanged.
+
+
+## Homepage Learner Reviews carousel (mobile)
+
+- Preserve the original phone review carousel proportions (`mobileCardRatio: 0.62`, `12px` gap, `14px` card padding, `10px` top/bottom viewport padding) with the approved `44px` closing quote watermark; tablet and desktop layout improvements remain scoped to `640px` and wider.
+
+
+## Homepage Hero & Why Learn With Skill Foundry (mobile `<=639px`)
+
+- **Hero (`#home`):** Keep the greeting pill (`Welcome!`) and display headline (`Build Practical Digital Skills`) centered tightly above the portrait (`margin-top: -25px`, `width: min(324px, 88vw)`, sitting cleanly right under the headline baseline with proportional breathing room and zero letter overlap) with the white dual-CTA capsule (`Explore ↗` / `Guides`, no pointer arrow, tactile tap compression) anchored `10px` above the portrait baseline. Directly below the portrait (using `display: contents` on `.rp-hero-left` for `<=767px` so tablet `768px+` and desktop stay untouched), render a full-width centered description block (`56px × 2px` subtle rounded `#D0D5DD` accent bar, quote icon hidden on phones, centered `13.5px/20px` `Montserrat` medium `#1D2939` copy with `max-width: 316px` and `text-wrap: balance`), followed underneath by a symmetrical 2-column interactive live metric row (`1px` subtle top border `#EAECF0`, `1px` center vertical divider `#D0D5DD`, `>=44px` tap targets, non-selectable shortcut links with `:focus-visible` outlines): left centered **02 / Live Resources** (navigating to `/resources/`, paired with a calm `7px` brand-orange `#FD5623` breathing live pulse dot beside **Live Resources**) and right centered **5 filled orange stars (14px) + 04 Tracks / Categories** (smooth-scrolling to `#services`, `clamp(21px, 6vw, 24px)/28px` `Montserrat` bold `#171717` GPU-rolling odometer counts + `11.5px/16px` semibold `#3F4756` labels, directional micro-arrows and asymmetric bottom rule hidden on `<=767px`). Pair the Hero with a subtle GPU-only choreographed entrance (`rp-hero-rise`) and gentle ambient float on the greeting spark and shoulder star (`prefers-reduced-motion` compliant).
+- **Why Learn With Skill Foundry (`#about`):** Kept completely unchanged in structure and spacing on phones (`<=639px`) from the original reference 12-column (`5 / 7`) side-by-side implementation (`28px 16px` padding, `14px` gap, `126px` circular portrait, `19px/24px` heading, `11.5px/16.5px` body copy, `20px` bold headlines with `10.5px` labels, `12.5px` `Start Learning ↗` pill CTA), displaying **`100%` / `Tested Workflows`** (smooth scroll count-up `0% → 100%`, `prefers-reduced-motion` compliant) and **`Free` / `Practical Guides`**. Tablet (`640px+`) and desktop (`1024px+`) scaling improvements remain scoped strictly to wider breakpoints.
+
+
+## Primary navigation bar (mobile `<=639px`)
+
+- Keep the floating dark charcoal pill (`padding: 6px 16px`, `64px` top main offset) with the `28px` orange `SF` badge + `16px` `Skill Foundry` brand on the left and a `36px × 36px` circular menu toggle button (`18px` icon) on the right.
+- Inside the open mobile dropdown, keep `6px` vertical gaps and `42px`-tall full-pill links (`padding: 11px 16px`, `14px/20px` Urbanist semibold) for comfortable thumb tapping, and reset the drawer state cleanly whenever the viewport expands to `768px` or wider.
+
+

@@ -1,4 +1,0 @@
-{
-  "summary":  "Security review summary and verification results covering dependency patching, Vite host restrictions, Cloudflare Worker authentication/proxy hardening, response security headers, and static asset hygiene.",
-  "updatedAt":  "2026-12-09T01:00:36.988070478Z"
-}
