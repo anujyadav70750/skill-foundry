@@ -1,3 +1,50 @@
+## 2026-12-12 — Mobile-only Hero refinement: hide quote mark, halve divider-to-portrait gap, and center description (`<=639px`)
+
+**Type:** Mobile-only (`<=639px`) Hero (`#home`) layout refinement keeping Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`) black quote marks and 3-line staircase layouts unchanged.
+
+**Implementation:** `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Hide Quote Mark on Mobile (`<=639px`):** Added `@media (max-width: 639px)` override hiding `.rp-hero-quote-mark` on phone screens only while preserving the black `#171717` quote mark on `640px+` devices.
+- **Halve Divider-to-Portrait Gap & Center Description (`<=639px`):** Set `margin-top: -6px` on `.rp-hero-quote-wrap` (halving the `12px` gap between the portrait bottom and the top divider line to `6px`) and centered `.rp-hero-quote` (`max-width: 330px`, `text-align: center`, `text-wrap: balance`, `margin: 0 auto`).
+
+**Scope:** Homepage Hero (`#home`) on phones (`<=639px`) only.
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, and `restart_dev_server` verified.
+
+---
+
+## 2026-12-12 — Change Hero section quote mark to black (`#171717`)
+
+**Type:** Cross-breakpoint visual token update switching the Hero quote mark from brand orange (`--rp-orange`) to primary black (`--rp-ink` / `#171717`) across Mobile, Small Tablet, Tablet, and Desktop.
+
+**Implementation:** `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Hero Quote Mark (`src/styles/homepage.css`):** Updated both `.rp-hero-quote-mark` and the mobile `.rp-hero-quote-mark.rp-hero-quote-mark-block` rule from `color: var(--rp-orange)` to `color: var(--rp-ink)` (`#171717`) without altering icon sizing, optical offset, or layout across any breakpoint.
+
+**Scope:** Homepage Hero (`#home`) across all viewport sizes.
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, and `restart_dev_server` verified.
+
+---
+
+## 2026-12-12 — Align Trending Resources sliding text edge clipping with resource cards
+
+**Type:** Cross-breakpoint carousel polish ensuring Trending Resources sliding caption text (`tags`, `title`, `description`) wraps/clips at the exact same outer page boundary as the Trending Resources cards instead of clipping early inside an inner `720px` / padded container.
+
+**Implementation:** `src/components/redesign/RedesignPortfolio.astro`, `src/styles/homepage.css`, `design-system/COMPONENT-STANDARDS.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Full-Width Caption Viewport (`RedesignPortfolio.astro`, `homepage.css`):** Moved `.rp-portfolio-caption-viewport` outside `.rp-portfolio-container` directly under `.rp-carousel-root`, removed its `max-width: 720px` constraint so it spans `100%` page width (`margin: 14px 0 0` / `var(--rp-gutter-xl)` at `768px+`), and applied the matching `48px` outer linear alpha fade mask at `>= 1600px` so sliding text glides and clips at the exact same edges as `.rp-portfolio-viewport`.
+- **Preserved Centered Text Proportions at Rest (`homepage.css`):** Added `padding: 0 var(--rp-gutter-md)` (`0 var(--rp-gutter-xl)` at `>=768px`) and `box-sizing: border-box` directly onto `.rp-portfolio-caption`, keeping centered tags, title (`max-width: 576px`), and description (`max-width: 672px`) spacing identical at rest across mobile, tablet, and desktop.
+
+**Scope:** Homepage `#trending` section (`RedesignPortfolio.astro`).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, and `restart_dev_server` verified.
+
+---
+
 ## 2026-12-12 — Prevent Trending and Latest Resources carousel side cards from turning orange on tap, press, or hover
 
 **Type:** Cross-device carousel interaction fix aligning Trending Resources and Latest Resources card arrows with Explore Skills so only the centered card arrow turns orange.

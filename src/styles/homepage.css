@@ -288,7 +288,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-hero-title {
   width: 24px;
   height: 24px;
   margin-left: -4px;
-  color: var(--rp-orange);
+  color: var(--rp-ink);
   flex: 0 0 auto;
   user-select: none;
 }
@@ -1170,7 +1170,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-hero-right-sublabel {
     width: 21px;
     height: 21px;
     margin: 0 0 0 -4px;
-    color: var(--rp-orange);
+    color: var(--rp-ink);
     flex: 0 0 auto;
   }
 
@@ -1293,6 +1293,36 @@ html.sf-redesign-root body.sf-redesign-preview .rp-hero-right-sublabel {
   .rp-hero-left-metric:hover,
   .rp-hero-right-link:hover {
     transform: none;
+  }
+}
+
+/* Mobile-Only Hero Description Refinement (<= 639px):
+   Hide the quote mark, halve the 12px gap between the portrait baseline and
+   top divider line (6px), and center-align the supporting description. */
+@media (max-width: 639px) {
+  .rp-hero-quote-wrap {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0;
+    margin-top: -6px;
+    padding: 14px 4px 2px;
+  }
+
+  .rp-hero-quote-mark,
+  .rp-hero-quote-mark.rp-hero-quote-mark-block,
+  .rp-hero-quote-mark.rp-hero-quote-mark-inline {
+    display: none;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-hero-quote {
+    flex: 0 1 auto;
+    width: 100%;
+    max-width: 330px;
+    margin: 0 auto;
+    text-align: center;
+    text-wrap: balance;
   }
 }
 
@@ -2819,14 +2849,32 @@ html.sf-redesign-root body.sf-redesign-preview .rp-portfolio-card:focus-visible 
 .rp-portfolio-caption-viewport {
   position: relative;
   width: 100%;
-  max-width: 720px;
-  margin: 14px auto 0;
+  margin: 14px 0 0;
   overflow: hidden;
 }
 
 @media (min-width: 768px) {
   .rp-portfolio-caption-viewport {
     margin-top: var(--rp-gutter-xl);
+  }
+}
+
+@media (min-width: 1600px) {
+  .rp-portfolio-caption-viewport {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      black 48px,
+      black calc(100% - 48px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      black 48px,
+      black calc(100% - 48px),
+      transparent 100%
+    );
   }
 }
 
@@ -2837,6 +2885,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-portfolio-card:focus-visible 
   text-align: center;
   gap: 8px;
   width: 100%;
+  padding: 0 var(--rp-gutter-md);
+  box-sizing: border-box;
   will-change: transform, opacity;
 }
 
@@ -2850,6 +2900,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-portfolio-card:focus-visible 
 @media (min-width: 768px) {
   .rp-portfolio-caption {
     gap: var(--rp-gutter-md);
+    padding: 0 var(--rp-gutter-xl);
   }
 }
 
