@@ -216,9 +216,8 @@ Before adding or styling a component, answer:
 
 ## 16. Homepage Latest Resources cards
 
-- Keep resource titles at the standard text colour while a card is tapped or held on touchscreens. Do not allow a touch-generated sticky hover state to recolour the title.
-- Preserve the existing desktop mouse-hover title treatment and the card's separate arrow-indicator interaction.
-- Scope this rule to the Latest Resources cards; do not alter Trending Resources caption styling, carousel behaviour, navigation or content.
+- Keep resource titles at the standard text colour while a card is tapped or held on touchscreens. Do not allow a touch-generated sticky hover state to recolour the title; gate desktop title hover styling behind `@media (hover: hover) and (pointer: fine)` and guard `@media (hover: none), (pointer: coarse)`.
+- Match Explore Skills inside carousels (`.rp-carousel-slot`): only the centered active card shows the orange arrow indicator (`.rp-blog-arrow-btn`). Left and right side carousel cards remain charcoal during tap, press, hold, and hover so two orange arrows are never shown simultaneously. Center-card hover (`--rp-orange-hover`) and non-carousel grid card hover (`:not(.rp-carousel-slot) > .rp-blog-card:hover .rp-blog-arrow-btn` on author grids) apply strictly under `@media (hover: hover) and (pointer: fine)`.
 
 ## 15. Homepage Trending Resources carousel
 
@@ -226,6 +225,8 @@ Before adding or styling a component, answer:
 
 **Visual & interaction continuity:**
 - Reuse the established showcase carousel geometry, cutout card frame (`.rp-portfolio-card`), corner arrow indicator (`.rp-portfolio-arrow-btn`), progressive image loading, animated two-slide caption (`.rp-portfolio-caption-viewport`) and header `See All` pill to `/resources/`.
+- Match Explore Skills arrow state discipline: only `.rp-carousel-slot.is-center .rp-portfolio-arrow-btn` turns orange (`--rp-orange`), while left and right peeking cards stay charcoal on tap, press, hold, and hover so two cards never show orange arrows simultaneously. Scope `.rp-carousel-slot.is-center .rp-portfolio-card:hover .rp-portfolio-arrow-btn` (`--rp-orange-hover`) and `.rp-portfolio-title-link:hover` inside `@media (hover: hover) and (pointer: fine)`.
+- Let `.rp-carousel-stage` / `.rp-portfolio-viewport` span the full `100%` viewport width across mobile, tablet, and desktop (while `.rp-portfolio-container` keeps the section header, status notice, and caption aligned within `max-width: 1152px`), capping active card width at `desktopMaxCardWidth: 609` (`max-width: 609px` in single-item mode) so left/right peeking cards glide cleanly from both page edges (`48px` outer feather on `>= 1600px` ultrawide screens).
 - Preserve touch swipe, mouse drag, trackpad wheel, keyboard Left/Right navigation and autoplay when 2 or more trending resources are present.
 - When exactly 1 published resource has recent 7-day activity (such as during the initial collection period), render a single centered card (`.rp-portfolio-viewport.is-single-item`) with its caption rather than repeating duplicate copies of the same card across side slots.
 - When 0 published resources have recent 7-day activity or the trending endpoint is unavailable, show a calm, honest status panel (`.rp-portfolio-status`) using existing surface, border and typography tokens. Never substitute lifetime-popular or newest items under the `Trending Resources` heading.
@@ -326,10 +327,10 @@ Use one shared responsive typography scale for these five homepage section headi
 - Keep accordion click/toggle logic, accessible state attributes, text, spacing, and animation unchanged.
 
 
-## 18. Homepage Learner Reviews carousel
+## 18. Homepage Learner Reviews & 3-Card carousels
 
 - Keep the shared homepage section heading scale (`20px` phone, `28px` tablet `640–767px`, `40px` desktop `768px+`), the approved rotated paired curly-quote SVG watermark (`44px` below `768px`, `48px` at `768px+`, white at `15%` opacity), and the global text-selection rule (only `.rp-testimonial-quote` selectable).
-- **Phone (`<= 639px`):** Preserve the original compact phone carousel geometry (`mobileCardRatio: 0.62`, `12px` card gap, `14px` card padding, `10px` top/bottom viewport padding).
-- **Tablet (`640–1023px`):** Keep a balanced centered card with generous side peeks (`tabletCardRatio: 0.56`, `tabletMaxCardWidth: 380px`, `20px` gap) instead of squeezing three narrow cards at `768px`, and scale card padding (`20px` at `640px`, `24px` at `768px`), avatar (`36px` → `40px`), stars (`17px` → `18px`), and footer typography smoothly across the tablet range.
-- **Desktop (`>= 1024px`):** Show 3 visible cards with `28px` gap (`desktopBreakpoint: 1024`) and `22px`/`24px` vertical viewport padding so the scaled center card (`1.04x`) and its drop shadow never clip.
+- **Phone (`<= 639px`):** Preserve the original compact phone carousel geometry (`mobileCardRatio: 0.62`, `12px` card gap, `14px` card padding, `10px` top/bottom viewport padding, `-16px` edge-to-edge bleed) with `44px` closing quote watermark; `Explore Skills` (`0.54`) and `Latest Resources` (`0.56`) keep matching `-16px` edge-to-edge bleed.
+- **Tablet (`640–1023px`):** Extend `-16px` (`640–767px`) and `-32px` (`768–1023px`) viewport bleed so sliding and peeking cards glide directly from tablet page edges across all carousels while keeping each section's existing card counts and proportions unchanged (`Explore Skills`, `Latest Resources`, and Author Channel keep `desktopVisibleCount: 3` at `768px+` sized off `.rp-carousel-stage` via `desktopUseStageWidth: true`; Learner Reviews keeps `tabletCardRatio: 0.56`, `tabletMaxCardWidth: 380px`, `20px` gap across `640–1023px`, scaling card padding `20px` → `24px`, avatar `36px` → `40px`, stars `17px` → `18px`, and `22px`/`24px` vertical viewport clearance).
+- **Desktop (`>= 1024px`):** Keep 3-card carousels (`Explore Skills`, `Latest Resources`, `What Learners Say`, Author Channel) with `28px` gap sized from `.rp-carousel-stage` (`desktopUseStageWidth: true`) while applying `-30px` horizontal bleed and a `30px` edge feather mask so active cards stay crisp and centered without hard mid-air clipping during slide animations.
 - Scope `.rp-testimonials-inline-link:hover` to `@media (hover: hover) and (pointer: fine)` and use the descriptive carousel label `Skill Foundry learner reviews carousel`.

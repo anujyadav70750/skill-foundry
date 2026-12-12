@@ -156,8 +156,29 @@ html.sf-redesign-root body.sf-redesign-preview .rp-blog-heading {
   .rp-blog-viewport {
     padding-top: 24px;
     padding-bottom: 24px;
-    margin-left: 0;
-    margin-right: 0;
+    margin-left: -32px;
+    margin-right: -32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rp-blog-viewport {
+    margin-left: -30px;
+    margin-right: -30px;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      black 30px,
+      black calc(100% - 30px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      black 30px,
+      black calc(100% - 30px),
+      transparent 100%
+    );
   }
 }
 
@@ -252,16 +273,20 @@ html.sf-redesign-root body.sf-redesign-preview .rp-blog-card:focus-visible {
   transition: background-color 500ms ease-in-out;
 }
 
-.rp-blog-card:hover .rp-blog-arrow-btn {
-  background-color: var(--rp-orange);
-}
-
+/* Match Explore Skills inside carousels: side cards stay charcoal on tap, press,
+   hold, and hover so two arrows are never orange simultaneously. */
 .rp-carousel-slot.is-center .rp-blog-arrow-btn {
   background-color: var(--rp-orange);
 }
 
-.rp-carousel-slot.is-center .rp-blog-card:hover .rp-blog-arrow-btn {
-  background-color: var(--rp-orange-hover);
+@media (hover: hover) and (pointer: fine) {
+  .rp-carousel-slot.is-center .rp-blog-card:hover .rp-blog-arrow-btn {
+    background-color: var(--rp-orange-hover);
+  }
+
+  :not(.rp-carousel-slot) > .rp-blog-card:hover .rp-blog-arrow-btn {
+    background-color: var(--rp-orange);
+  }
 }
 
 .rp-blog-arrow-btn .rp-icon {
@@ -312,13 +337,15 @@ html.sf-redesign-root body.sf-redesign-preview .rp-blog-card-title {
   transition: color var(--rp-duration-state) var(--rp-ease-state);
 }
 
-html.sf-redesign-root body.sf-redesign-preview .rp-blog-card:hover .rp-blog-card-title {
-  color: var(--rp-orange);
-}
-
 /* Touchscreens should not retain a hover-only title colour after a tap.
    Keep the desktop pointer hover treatment unchanged. */
-@media (hover: none) {
+@media (hover: hover) and (pointer: fine) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-blog-card:hover .rp-blog-card-title {
+    color: var(--rp-orange);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
   html.sf-redesign-root body.sf-redesign-preview .rp-blog-card:hover .rp-blog-card-title,
   html.sf-redesign-root body.sf-redesign-preview .rp-blog-card:active .rp-blog-card-title {
     color: var(--rp-ink);

@@ -1,3 +1,196 @@
+## 2026-12-12 — Prevent Trending and Latest Resources carousel side cards from turning orange on tap, press, or hover
+
+**Type:** Cross-device carousel interaction fix aligning Trending Resources and Latest Resources card arrows with Explore Skills so only the centered card arrow turns orange.
+
+**Implementation:** `src/styles/homepage.css`, `src/styles/shared-components.css`, `design-system/COMPONENT-STANDARDS.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Trending Resources Arrows (`src/styles/homepage.css`):** Removed the unscoped `.rp-portfolio-card:hover .rp-portfolio-arrow-btn` orange override so left/right side carousel cards stay charcoal on tap, press, hold, and hover (only `.rp-carousel-slot.is-center .rp-portfolio-arrow-btn` is orange, matching Explore Skills). Gated `.rp-carousel-slot.is-center .rp-portfolio-card:hover .rp-portfolio-arrow-btn` and `.rp-portfolio-title-link:hover` behind `@media (hover: hover) and (pointer: fine)` while preserving unconditional `:focus-visible`.
+- **Latest Resources Arrows & Titles (`src/styles/shared-components.css`):** Removed the unscoped `.rp-blog-card:hover .rp-blog-arrow-btn` override inside `.rp-carousel-slot` carousels (both homepage Latest Resources and `AuthorChannelPage` carousels) so side cards never turn orange alongside the active center card. Scoped `.rp-carousel-slot.is-center .rp-blog-card:hover .rp-blog-arrow-btn`, static grid hover (`:not(.rp-carousel-slot) > .rp-blog-card:hover .rp-blog-arrow-btn`), and `.rp-blog-card:hover .rp-blog-card-title` inside `@media (hover: hover) and (pointer: fine)`, with `@media (hover: none), (pointer: coarse)` guarding touchscreens against sticky active/hover title recolouring.
+
+**Scope:** Homepage `#trending` and `#blog` carousels, shared `.rp-blog-card` components across `AuthorChannelPage`.
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, and `restart_dev_server` verified.
+
+---
+
+## 2026-12-12 — Fix carousel edge clipping on Tablet and Desktop (Option 1 Hybrid)
+
+**Type:** Approved Option 1 cross-breakpoint carousel edge-bleed and geometry update eliminating premature vertical side clipping on Tablet (`768–1023px`) and Desktop (`>=1024px`) while preserving exact Mobile (`<=639px`) and Small Tablet (`640–767px`) edge-to-edge behavior.
+
+**Implementation:** `src/lib/redesign-carousel.ts`, `src/components/redesign/RedesignServices.astro`, `src/components/redesign/RedesignPortfolio.astro`, `src/components/redesign/RedesignTestimonials.astro`, `src/components/redesign/RedesignBlog.astro`, `src/components/authors/AuthorChannelPage.astro`, `src/styles/homepage.css`, `src/styles/shared-components.css`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, `design-system/COMPONENT-STANDARDS.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Carousel Stage Sizing Support (`src/lib/redesign-carousel.ts`):** Added `desktopUseStageWidth` option and observed `.rp-carousel-stage` via `ResizeObserver` so 3-card carousels calculate exact original aligned card widths from their `.rp-carousel-stage` parent while allowing `.rp-carousel-viewport` to bleed horizontally beyond the stage borders during slides.
+- **Full-Width Trending Resources Stage (`RedesignPortfolio.astro`, `homepage.css`):** Moved header, status panel, and caption viewport into `.rp-portfolio-container` (`max-width: 1152px`) while letting `#trending .rp-portfolio` and `.rp-carousel-stage` span `100%` page width cleanly (`desktopMaxCardWidth: 609`, `max-width: 609px` in single-item mode, `48px` outer feather on `>= 1600px`), so left and right peeking cards always enter directly from the website edges.
+- **Tablet Full Edge-to-Edge Glide (`768–1023px`):** Extended `.rp-services-viewport`, `.rp-testimonials-viewport`, and `.rp-blog-viewport` with `-32px` side margins to reach exact tablet band/page edges while keeping every section's existing card counts, breakpoints, and sliding behavior untouched (`Explore Skills`, `Latest Resources`, and `AuthorChannelPage` keep their original 3-card sliding layout from `768px+`, sized via `desktopUseStageWidth: true`; `What Learners Say` keeps its balanced center+peek layout through `1023px`).
+- **Desktop 3-Card Stage Alignment & Slide Feathering (`>=1024px`):** Applied `-30px` horizontal bleed paired with a `30px` linear alpha fade mask on `.rp-services-viewport`, `.rp-testimonials-viewport`, and `.rp-blog-viewport` (`desktopUseStageWidth: true`) so all 3 active cards stay crisp and aligned at rest (with duplicate outer slots hidden on 4-item sets) while sliding cards dissolve softly at the outer boundaries.
+
+**Scope:** Homepage carousels (`#services`, `#trending`, `#reviews`, `#blog`) and shared `.rp-blog-viewport` on `AuthorChannelPage`.
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, and `restart_dev_server` verified.
+
+---
+
+## 2026-12-12 — Fix Tablet footer column squeeze (`768–1023px`) and scope footer hover states to pointer-fine devices
+
+**Type:** Approved Tablet (`768–1023px`) Option 1 footer layout refinement and cross-device touch-hover cleanup, keeping Mobile (`<=639px`), Small Tablet (`640–767px`), and Desktop (`>=1024px`) structure unchanged.
+
+**Implementation:** `src/styles/shell.css`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Tablet Footer 4-Column Proportions (`768–1023px`):** Replaced the cramped 12-track `32px`-gap grid at `768–1023px` (which squeezed Brand to `213px` and clipped the `"Email address"` placeholder inside a `152px` `Stay in Touch` track) with direct balanced 4-column tracks: `minmax(244px, 1.35fr) minmax(100px, 0.72fr) minmax(134px, 0.92fr) minmax(188px, 1.08fr)` (`18px` column gap, `44px 24px 28px` padding) at `768–899px`, stepping to `minmax(0, 1.35fr) minmax(0, 0.72fr) minmax(0, 0.95fr) minmax(0, 1.05fr)` (`24px` gap, `52px 28px 30px` padding) at `900–1023px`, and restoring the reference 12-column (`4 / 2 / 3 / 3`, `32px` gap, `56px 32px 32px` padding) layout cleanly at `1024px+`.
+- **Touch-Safe Hover Scoping (All Versions):** Wrapped footer `:hover` rules (`.rp-footer-cta-btn`, `.rp-footer-brand`, `.rp-footer-social-btn`, `.rp-footer-link`, `.rp-footer-send-btn`, `.rp-footer-legal-link`) in `@media (hover: hover) and (pointer: fine)` while keeping `:focus-visible` keyboard focus rings active everywhere.
+
+**Scope:** Shared `RedesignFooter` (`src/styles/shell.css`) across all public Skill Foundry pages.
+
+**Verification:** Build, lint, and local `verify-site-output.mjs` verified; dev server restarted for live preview review.
+
+---
+
+## 2026-12-12 — Frame Desktop Hero left and right blocks symmetrically closer to portrait (`>=1120px`)
+
+**Type:** Approved Desktop-only (`>=1120px`) Hero (`#home`) Option 1 symmetrical framing refinement, keeping Mobile, Small Tablet, Tablet, and the `468px` portrait unchanged.
+
+**Implementation:** `src/styles/homepage.css`, `design-system/DESKTOP-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Symmetrical Desktop Stage Framing (`>=1120px`):** Added `width: 100%; max-width: 1000px; margin: 0 auto;` on `.rp-hero-stage` inside the `1152px` Hero container (`1088px` inner width), bringing both the left block (`3-line staircase` + `02 Live`) and right block (`★★★★★` + `04 Tracks / Categories`) symmetrically inward by `44px` on each side (`88px` closer together around the centered `468px` portrait) while keeping clean clearance next to the staircase headline.
+
+**Scope:** Homepage Hero (`#home`) on Desktop (`>=1120px`) only.
+
+**Verification:** Build, lint, and local `verify-site-output.mjs` verified; dev server restarted for live preview review.
+
+---
+
+## 2026-12-12 — Open comfortable white space between Tablet Hero staircase copy and portrait (`768–1023px`)
+
+**Type:** Approved Tablet-only (`768–1023px`) Hero (`#home`) spacing and proportion refinement opening generous horizontal white clearance between the 3-line descending staircase description and the center portrait without changing Mobile (`<=639px`), Small Tablet (`640–767px`), or Desktop (`>=1024px`).
+
+**Implementation:** `src/styles/homepage.css`, `design-system/TABLET-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Outer Side Gutters & Track Proportions (`768–1023px`):** Reduced outer horizontal padding (`20px` at `768–899px`, `24px` at `900–1023px`) and rebalanced the 3-column grid (`1.2fr | 1.6fr | 1.2fr` with `16px` gap at `768px`; `1.15fr | 1.7fr | 1.15fr` with `18px` gap at `900px`), while restoring Desktop `1024px+` back to `32px` gutters and `1fr | 2fr | 1fr`.
+- **Trimmer Portrait, Compact Tablet CTA & Higher Upper-Air Alignment:** Sized Tablet portrait to `min(272px, 100%)` (`-26px` top offset, `bottom: 15px` CTA anchor, `42px` `14.5px` buttons) at `768–899px` and `min(340px, 100%)` (`-30px` top offset, `bottom: 18px`, `44px` `15.5px` buttons) at `900–1023px`; raised `.rp-hero-left` (`padding-bottom: 34px`/`30px`, `gap: 20px`/`26px`) and tuned quote typography to `13px/19.5px` (`768px`) and `14px/21px` (`900px`) with `-0.015em` tracking (resetting to `0` at `1024px+`), opening ~50–65px+ of clear white air beside the portrait.
+
+**Scope:** Homepage Hero (`#home`) at Tablet (`768–1023px`) only.
+
+**Verification:** Build, lint, and local `verify-site-output.mjs` verified; dev server restarted for live preview review.
+
+---
+
+## 2026-12-12 — Apply 3-line descending staircase Hero description across Small Tablet & Tablet (`640px+`, Mobile untouched)
+
+**Type:** Approved cross-breakpoint Hero (`#home`) description refinement unifying Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`) onto the reference 3-line descending staircase (`38 → 33 → 23` chars) with stacked orange quote mark while keeping Mobile (`<=639px`) untouched.
+
+**Implementation:** `src/styles/homepage.css`, `design-system/TABLET-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Small Tablet (`640–767px`):** Switched `.rp-hero-quote-wrap` inside the `520px` track to stack the `26px` orange quote mark (`6px` gap, `-4px` left optical offset) directly above the non-wrapping 3-line staircase (`16px/24px` `Montserrat` medium `#171717`).
+- **Tablet (`768–1023px`):** Enabled the locked 3-line staircase (`display: block; white-space: nowrap;`) from `640px` upward at `13.5px/20.5px` (`768–899px`) and `14.5px/22px` (`900–1023px`), paired with wider side grid tracks (`1.1fr | 1.8fr | 1.1fr` + `min(320px, 100%)` portrait at `768px`; `1fr | 1.9fr | 1fr` at `900px`) and raised left offset (`padding-bottom: 24px`/`22px`) so all 3 lines clear the portrait cleanly.
+- **Mobile (`<=639px`) & Desktop (`>=1024px`):** Mobile keeps its hairline divider, row-1 `21px` orange quote mark, and hanging-indent natural wrapping; Desktop preserves its existing `38 → 33 → 23` staircase (`15.5px`–`16px`).
+
+**Scope:** Homepage Hero (`#home`) description at `640–1023px`.
+
+**Verification:** Build, lint, and local `verify-site-output.mjs` verified; dev server restarted for live preview review.
+
+---
+
+## 2026-12-12 — Align mobile Hero description lines under the first word beside the orange quote mark (`<=767px`)
+
+**Type:** Approved mobile & small-tablet Hero (`#home`) description hanging-indent alignment keeping the brand-orange quote mark on row 1 while aligning all wrapped text lines to one clean vertical left rail.
+
+**Implementation:** `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Hanging-Indent Quote Row (`<=767px`):** Switched `.rp-hero-quote-wrap` from `column` + inline icon to a crisp `row` layout (`align-items: flex-start`, `gap: 7px` on phones, `8px` at `640–767px`), keeping the `21px` (`22px` at `640–767px`) `#FD5623` curly quote mark optically flush at `-4px` on the left while `.rp-hero-quote` occupies the text column (`flex: 1 1 auto; min-width: 0;`) so lines 2 and 3 align directly beneath the first word instead of wrapping underneath the quote mark.
+
+**Scope:** Homepage Hero (`#home`) description for phone (`<=639px`) and small tablet (`640–767px`); `768px+` tablet and desktop layouts stay unchanged.
+
+**Verification:** Build, lint, and local `verify-site-output.mjs` verified; dev server restarted for live preview inspection.
+
+---
+
+## 2026-12-12 — Fix Hero typography scaling drops and rebalance vertical/horizontal placement across small tablet, tablet, and desktop
+
+**Type:** Approved cross-breakpoint Homepage Hero (`#home`) typography & placement alignment (`640–767px`, `768–1023px`, and `>=1024px`), adding zero new sections and keeping mobile (`<=639px`) untouched.
+
+**Implementation:** `src/styles/homepage.css`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Small Tablet (`640–767px`):** Stepped the `Welcome!` pill to `13px/17px`, CTA capsule buttons to `40px` min-height, quote copy to `16px/24px` inside the aligned `520px` track (`margin: 0 auto`, `22px` inline quote mark), and proof card top accent slots to `20px` height alongside `26px/32px` stats and `13px/18px` labels.
+- **Tablet (`768–1023px`):** Eliminated the reverse size shrink (`12px` copy and `24px` stats) by switching tablet quote copy from forced `nowrap` to clean natural wrapping inside `204px` (`768–899px`, `14.5px/21.5px`) and `240px` (`900–1023px`, `15px/22.5px`) well clear of the portrait, scaling stacked quote marks (`26px` → `28px`), stats (`27px/33px` → `29px/35px`), labels (`13.5px/18px` → `14px/19px`), live dot (`8.5px` → `9px`), stars (`17px` → `18px`), and dark rule (`122px` → `136px`), and rebalancing left/right column offsets (`gap: 22px–28px`, `padding-bottom: 16px–20px` vs `46px–56px` on right).
+- **Desktop (`>=1024px`):** Upgraded desktop scale to match the `66px` headline and `468px` portrait: `14.5px/19px` `Welcome!` pill, `26px` spark/star accents, `30px` quote mark with `8px` gap, 3-line descending staircase copy at `15.5px/23px` (`1024px+`) → `16px/24px` (`1120px+`), `32px/38px` stats, `14.5px/20px` labels, `9.5px` live dot, `20px` stars, `152px` rule, `46px` min-height `16px` CTA buttons, and balanced diagonal framing (`gap: 36px; padding-bottom: 28px` on left vs `padding-bottom: 68px` on right).
+
+**Scope:** Homepage Hero (`#home`) for `640px+`; mobile (`<=639px`) remains unchanged.
+
+**Verification:** Build, lint, and local `verify-site-output.mjs` verified; dev server restarted for live preview review.
+
+---
+
+## 2026-12-12 — Extend Hero description contrast, orange quote accent, smooth live dot, and balanced `02 Live / Resources` across tablet & desktop
+
+**Type:** Cross-breakpoint Homepage Hero polish (`640–767px`, `768–1023px`, and `>=1024px`) preserving each breakpoint's existing section layout and adding zero new sections while bringing the same visual clarity established on mobile.
+
+**Implementation:** `src/components/redesign/RedesignHero.astro`, `src/styles/homepage.css`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Small Tablet (`640–767px`):** Unified the portrait-on-top proof & description band into a cohesive `520px`-aligned track: replaced the pale centered bar with the crisp `1px` `#D0D5DD` top border (`16px 4px 2px` padding), inline `22px` brand-orange `#FD5623` quote icon in row 1 of `15.5px/23.5px` `#171717` copy, and the bordered `#F2F4F7` center-divided `260px × 2` proof card (`[10px live dot]` / **`02 Live`** / **`Resources`** aligned 1-to-1 with `[★★★★★]` / **`04 Tracks`** / **`Categories`**).
+- **Tablet (`768–1023px`) & Desktop (`>=1024px`):** Upgraded the 3-column diagonal stage's supporting copy to full `#171717` ink (`15px/22.5px` on desktop) with the `28px` brand-orange `#FD5623` quote icon, balanced the left interactive metric as **`02 Live`** / **`● Resources`** against **`★★★★★`** / **`04 Tracks`** / **`Categories`** (retaining the desktop/tablet diagonal offset and animated dark-to-orange underline), and applied the seamless `2.4s` continuous `rp-live-beacon-core` + `rp-live-beacon-ring` pulse to `.rp-live-beacon` across all devices (`prefers-reduced-motion` compliant).
+
+**Scope:** Homepage Hero (`#home`) across small tablet (`640–767px`), tablet (`768–1023px`), and desktop (`>=1024px`); mobile (`<=639px`) appearance remains unchanged.
+
+**Verification:** Build, lint, and local `verify-site-output.mjs` verified; awaiting preview approval.
+
+---
+
+## 2026-12-12 — Strengthen mobile Hero description contrast, inline first-row quote mark, and portrait-to-divider spacing (`<=639px`)
+
+**Type:** Approved mobile-only (`<= 639px`) contrast and spacing upgrade for the Hero description band below the portrait, keeping the headline, portrait, CTA capsule, Live/Categories proof card, and all `640px+` layouts untouched.
+
+**Implementation:** `src/components/redesign/RedesignHero.astro`, `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Inline First-Row Quote Mark & Tighter Portrait-to-Divider Rhythm:** Reduced the vertical gap between the portrait semicircle and the `#D0D5DD` hairline divider from `24px` (`16px` row-gap + `8px` top margin) down to a crisp `12px` (`row-gap: 12px`, `margin-top: 0`) while giving balanced `14px` spacing below the divider and before the proof card (`padding: 14px 2px 2px`), placed the `21px` brand-orange (`#FD5623`) curly quote icon inline on the first text row (`vertical-align: -0.22em`, `6px` gap) so subsequent lines wrap flush to the left margin, and upgraded description copy to crisp `15px/22.5px` `#171717` (`var(--rp-ink)`).
+
+**Scope:** Homepage Hero (`#home`) mobile description (`<=639px`) only.
+
+**Verification:** Build, lint, and local `verify-site-output.mjs` verified; ready for preview review.
+
+---
+
+## 2026-12-12 — Refine mobile Hero proof card to crisp left-aligned geometry and silky continuous live dot pulse (`<=639px`)
+
+**Type:** Mobile-only (`<= 639px`) placement and animation refinement improving visual alignment and eliminating loop flicker on the Live beacon, while keeping the headline, portrait, CTA capsule, and all `640px+` layouts untouched.
+
+**Implementation:** `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Left-Aligned Card Geometry:** Restored crisp left-aligned columns inside both halves of the `#F2F4F7` proof card (`16px 14px 16px 18px` on left, `16px` on right) so the live dot (`3px` left offset), `02 Live`, and `Resources` share a clean vertical left rail matching the description copy above and `★★★★★ / 04 Tracks / Categories` beside it.
+- **Smooth Continuous Live Dot Animation:** Upgraded `rp-live-beacon-ring` to fade in smoothly from `opacity: 0` (`0% → 22% → 88%–100%`, `2.4s` sine ease, `scale3d`) with zero abrupt loop reset, paired with a gentle `2.4s` `ease-in-out` core breathe (`rp-live-beacon-core`) on a crisp `10px` dot (`prefers-reduced-motion` compliant).
+
+**Scope:** Homepage Hero (`#home`) mobile proof card (`<=639px`) and live beacon animation curve.
+
+**Verification:** Build, lint, and local `verify-site-output.mjs` verified; awaiting user preview review.
+
+---
+
+## 2026-12-12 — Upgrade mobile Hero proof card sizing, centered placement, and dot-only pulse + `02 Live / Resources` (`<=639px`)
+
+**Type:** Approved mobile-only (`<= 639px`) size, placement, and hierarchy refinement of the Hero proof card, keeping the headline, portrait, CTA capsule, and all `640px+` layouts untouched.
+
+**Implementation:** `src/components/redesign/RedesignHero.astro`, `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Cleaner Non-Repetitive Hierarchy:** Replaced `● Live / 02 Guides / Resources` on mobile with a **dot-only animated live beacon** (`9px` `#FD5623` pulse dot with warm soft halo inside an `18px` top slot) above **`02 Live`** and **`Resources`**, pairing 1-to-1 with **`★★★★★`** / **`04 Tracks`** / **`Categories`** without repeating `"Live"` or `"Guides" / "Resources"`.
+- **Centered Symmetrical Placement & Visual Sizing:** Centered both halves cleanly (`16px 12px` padding, `4px` row gap) inside the bordered `#F2F4F7` proof card so the top beacon sits directly above `02 Live` just as the 5 stars sit above `04 Tracks`; bumped mobile stat sizing to `clamp(22px, 6vw, 25px)/28px`, stars to `15.5px` (`2px` gap), labels to `12.5px/16px`, and stage/quote spacing to `14px`.
+
+**Scope:** Homepage Hero (`#home`) mobile view (`<=639px`) only.
+
+**Verification:** Build, lint, and local `verify-site-output.mjs` verified; ready for preview review before GitHub sync.
+
+---
+
 ## 2026-12-12 — Remove Hero metric arrows and balance mobile Live Resources card 1-to-1 with Categories (`<=639px`)
 
 **Type:** Approved Hero refinement removing visible metric arrows across viewports and balancing the mobile (`<= 639px`) Live Resources half 1-to-1 with Categories, keeping the headline, portrait, CTA capsule, and all `640px+` layouts intact.

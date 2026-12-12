@@ -11,6 +11,7 @@ export interface RedesignCarouselOptions {
   desktopCardRatio?: number;
   maxCardWidth?: number;
   desktopMaxCardWidth?: number;
+  desktopUseStageWidth?: boolean;
   mobileGap?: number;
   desktopGap?: number;
   centerScale?: number;
@@ -95,6 +96,7 @@ export function mountRedesignCarousel(
   rootEl: HTMLElement,
   options: RedesignCarouselOptions,
 ): RedesignCarouselController | null {
+  const stageEl = rootEl.querySelector<HTMLElement>('.rp-carousel-stage');
   const viewportEl = rootEl.querySelector<HTMLElement>('[data-rp-carousel-viewport]');
   const trackEl = rootEl.querySelector<HTMLElement>('[data-rp-carousel-track]');
   if (!viewportEl || !trackEl || options.count <= 0) return null;
@@ -118,6 +120,7 @@ export function mountRedesignCarousel(
   const desktopCardRatio = options.desktopCardRatio;
   const maxCardWidth = options.maxCardWidth;
   const desktopMaxCardWidth = options.desktopMaxCardWidth;
+  const desktopUseStageWidth = options.desktopUseStageWidth ?? false;
   const mobileGap = options.mobileGap ?? 16;
   const desktopGap = options.desktopGap ?? 28;
   const centerScale = options.centerScale ?? 1.04;
@@ -163,13 +166,15 @@ export function mountRedesignCarousel(
     const isTablet =
       !isDesktop && tabletBreakpoint !== undefined && winWidth >= tabletBreakpoint;
     const width = viewportEl.clientWidth || (isDesktop ? 1024 : isTablet ? 700 : 375);
+    const stageWidth = stageEl?.clientWidth || width;
+    const sizingWidth = isDesktop && desktopUseStageWidth ? stageWidth : width;
     const gap = isDesktop ? desktopGap : isTablet ? (tabletGap ?? mobileGap) : mobileGap;
     const rawCardWidth = isDesktop
       ? desktopVisibleCount === 3
-        ? (width - 2 * gap) / 3
+        ? (sizingWidth - 2 * gap) / 3
         : desktopCardRatio
-          ? Math.round(width * desktopCardRatio)
-          : width
+          ? Math.round(sizingWidth * desktopCardRatio)
+          : sizingWidth
       : isTablet
         ? Math.round(width * (tabletCardRatio ?? mobileCardRatio))
         : Math.round(width * mobileCardRatio);
@@ -499,6 +504,9 @@ export function mountRedesignCarousel(
   if (typeof ResizeObserver !== 'undefined') {
     resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(viewportEl);
+    if (stageEl && stageEl !== viewportEl) {
+      resizeObserver.observe(stageEl);
+    }
   }
 
   // Visibility + IntersectionObserver autoplay pause

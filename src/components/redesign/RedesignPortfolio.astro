@@ -7,27 +7,29 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
 
 <section id="trending" class="rp-portfolio" data-rp-trending-section>
   <div class="rp-carousel-root" data-rp-portfolio-carousel>
-    <div class="rp-section-head">
-      <h2 class="rp-portfolio-heading">
-        Trending
-        <br />
-        <span class="rp-accent-text">Resources</span>
-      </h2>
-      <a href="/resources/" class="rp-section-cta-pill">
-        <span>See All</span>
-        <span class="rp-icon material-symbols-outlined" aria-hidden="true">
-          north_east
-        </span>
-      </a>
-    </div>
+    <div class="rp-portfolio-container">
+      <div class="rp-section-head">
+        <h2 class="rp-portfolio-heading">
+          Trending
+          <br />
+          <span class="rp-accent-text">Resources</span>
+        </h2>
+        <a href="/resources/" class="rp-section-cta-pill">
+          <span>See All</span>
+          <span class="rp-icon material-symbols-outlined" aria-hidden="true">
+            north_east
+          </span>
+        </a>
+      </div>
 
-    <div class="rp-portfolio-status" data-rp-trending-status role="status" aria-live="polite">
-      <p class="rp-portfolio-status-title" data-rp-trending-status-title>
-        Checking Recent Activity
-      </p>
-      <p class="rp-portfolio-status-desc" data-rp-trending-status-desc>
-        Loading resources with the strongest activity over the last 7 days.
-      </p>
+      <div class="rp-portfolio-status" data-rp-trending-status role="status" aria-live="polite">
+        <p class="rp-portfolio-status-title" data-rp-trending-status-title>
+          Checking Recent Activity
+        </p>
+        <p class="rp-portfolio-status-desc" data-rp-trending-status-desc>
+          Loading resources with the strongest activity over the last 7 days.
+        </p>
+      </div>
     </div>
 
     <div class="rp-carousel-stage" data-rp-trending-stage hidden>
@@ -45,36 +47,38 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
 
     <div class="rp-carousel-blueprints" data-rp-trending-blueprints hidden aria-hidden="true"></div>
 
-    <div
-      class="rp-portfolio-caption-viewport"
-      aria-live="polite"
-      data-rp-portfolio-caption-viewport
-      hidden
-    >
-      <div class="rp-portfolio-caption rp-portfolio-caption-slide" data-rp-caption-slide="a">
-        <div id="portfolio-tags" class="rp-portfolio-tags" data-rp-slide-tags></div>
-
-        <div class="rp-portfolio-title-row">
-          <h3 id="portfolio-title" class="rp-portfolio-title" data-rp-slide-heading>
-            <a href="/resources/" class="rp-portfolio-title-link" data-rp-slide-link></a>
-          </h3>
-        </div>
-
-        <p id="portfolio-desc" class="rp-portfolio-desc" data-rp-slide-desc></p>
-      </div>
-
+    <div class="rp-portfolio-container">
       <div
-        class="rp-portfolio-caption rp-portfolio-caption-slide is-overlay"
-        data-rp-caption-slide="b"
-        aria-hidden="true"
+        class="rp-portfolio-caption-viewport"
+        aria-live="polite"
+        data-rp-portfolio-caption-viewport
+        hidden
       >
-        <div class="rp-portfolio-tags" data-rp-slide-tags></div>
-        <div class="rp-portfolio-title-row">
-          <h3 class="rp-portfolio-title" data-rp-slide-heading>
-            <a href="/resources/" class="rp-portfolio-title-link" data-rp-slide-link tabindex="-1"></a>
-          </h3>
+        <div class="rp-portfolio-caption rp-portfolio-caption-slide" data-rp-caption-slide="a">
+          <div id="portfolio-tags" class="rp-portfolio-tags" data-rp-slide-tags></div>
+
+          <div class="rp-portfolio-title-row">
+            <h3 id="portfolio-title" class="rp-portfolio-title" data-rp-slide-heading>
+              <a href="/resources/" class="rp-portfolio-title-link" data-rp-slide-link></a>
+            </h3>
+          </div>
+
+          <p id="portfolio-desc" class="rp-portfolio-desc" data-rp-slide-desc></p>
         </div>
-        <p class="rp-portfolio-desc" data-rp-slide-desc></p>
+
+        <div
+          class="rp-portfolio-caption rp-portfolio-caption-slide is-overlay"
+          data-rp-caption-slide="b"
+          aria-hidden="true"
+        >
+          <div class="rp-portfolio-tags" data-rp-slide-tags></div>
+          <div class="rp-portfolio-title-row">
+            <h3 class="rp-portfolio-title" data-rp-slide-heading>
+              <a href="/resources/" class="rp-portfolio-title-link" data-rp-slide-link tabindex="-1"></a>
+            </h3>
+          </div>
+          <p class="rp-portfolio-desc" data-rp-slide-desc></p>
+        </div>
       </div>
     </div>
 
@@ -416,8 +420,10 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
         count: items.length,
         initialIndex: 0,
         mobileCardRatio: 0.62,
+        desktopBreakpoint: 768,
         desktopVisibleCount: 1,
         desktopCardRatio: 0.56,
+        desktopMaxCardWidth: 609,
         mobileGap: 12,
         desktopGap: 28,
         centerScale: 1.03,

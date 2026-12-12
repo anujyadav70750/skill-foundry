@@ -6,7 +6,6 @@ const [publishedStat, categoriesStat] = await getRedesignWhyStats();
 const formatStatCount = (value: number) => String(value).padStart(2, '0');
 const publishedResourcesValue = publishedStat?.value ?? 0;
 const publishedResourcesCount = formatStatCount(publishedResourcesValue);
-const guidesUnit = publishedResourcesValue === 1 ? 'Guide' : 'Guides';
 const categoriesCountValue = categoriesStat?.value ?? 0;
 const categoriesCount = formatStatCount(categoriesCountValue);
 const categoriesUnit = categoriesCountValue === 1 ? 'Track' : 'Tracks';
@@ -45,10 +44,13 @@ const categoriesUnit = categoriesCountValue === 1 ? 'Track' : 'Tracks';
     <!-- Left Supporting Staircase Description & Live Published Resources Metric -->
     <div class="rp-hero-left">
       <div class="rp-hero-quote-wrap">
-        <svg class="rp-hero-quote-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <svg class="rp-hero-quote-mark rp-hero-quote-mark-block" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M9.5 6.5C6.5 8.5 5 11.5 5 14.5C5 16.98 6.79 18.5 8.75 18.5C10.55 18.5 12 17.05 12 15.25C12 13.45 10.55 12 8.75 12C8.34 12 7.95 12.08 7.6 12.22C7.85 10.45 8.85 8.85 10.5 7.75L9.5 6.5ZM18.5 6.5C15.5 8.5 14 11.5 14 14.5C14 16.98 15.79 18.5 17.75 18.5C19.55 18.5 21 17.05 21 15.25C21 13.45 19.55 12 17.75 12C17.34 12 16.95 12.08 16.6 12.22C16.85 10.45 17.85 8.85 19.5 7.75L18.5 6.5Z" />
         </svg>
         <p class="rp-hero-quote">
+          <svg class="rp-hero-quote-mark rp-hero-quote-mark-inline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M9.5 6.5C6.5 8.5 5 11.5 5 14.5C5 16.98 6.79 18.5 8.75 18.5C10.55 18.5 12 17.05 12 15.25C12 13.45 10.55 12 8.75 12C8.34 12 7.95 12.08 7.6 12.22C7.85 10.45 8.85 8.85 10.5 7.75L9.5 6.5ZM18.5 6.5C15.5 8.5 14 11.5 14 14.5C14 16.98 15.79 18.5 17.75 18.5C19.55 18.5 21 17.05 21 15.25C21 13.45 19.55 12 17.75 12C17.34 12 16.95 12.08 16.6 12.22C16.85 10.45 17.85 8.85 19.5 7.75L18.5 6.5Z" />
+          </svg>
           <span class="rp-hero-quote-line">Practical guides to help you learn new</span>{' '}
           <span class="rp-hero-quote-line">skills, create useful things, and</span>{' '}
           <span class="rp-hero-quote-line">put them into practice.</span>
@@ -61,15 +63,14 @@ const categoriesUnit = categoriesCountValue === 1 ? 'Track' : 'Tracks';
         aria-label={`${publishedResourcesValue} Live Resources — Browse all resources`}
       >
         <span class="rp-hero-left-kicker" aria-hidden="true">
-          <span class="rp-live-beacon"></span>
-          <span>Live</span>
+          <span class="rp-live-beacon rp-live-beacon-hero"></span>
         </span>
         <span class="rp-hero-left-stat">
-          <span data-rp-hero-count={publishedResourcesValue}>{publishedResourcesCount}</span><span class="rp-hero-left-unit"> {guidesUnit}</span>
+          <span data-rp-hero-count={publishedResourcesValue}>{publishedResourcesCount}</span><span class="rp-hero-left-unit"> Live</span>
         </span>
         <span class="rp-hero-left-stat-label">
           <span class="rp-live-beacon" aria-hidden="true"></span>
-          <span><span class="rp-hero-live-prefix">Live </span>Resources</span>
+          <span>Resources</span>
         </span>
       </a>
     </div>
