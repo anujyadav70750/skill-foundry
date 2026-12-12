@@ -1,3 +1,21 @@
+## 2026-12-12 — Make mobile author and date capsules full pills
+
+**Type:** Mobile-only resource metadata shape refinement.
+
+**Implementation:** `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/COMPONENT-STANDARDS.md`.
+
+**Changes:**
+- Changed the author capsule and date capsule independently from a 10px corner radius to a full pill radius (`9999px`).
+- Preserved the two separate capsules, their existing surface colour, contents, sizing, left grouping and gap.
+- Kept the approved title → hero image → author/date row → description order.
+- Desktop and tablet metadata styling, page structure, navigation and all other sections remain unchanged.
+
+**Scope:** Phone widths up to 639px only.
+
+**Verification:** Source-level scope checked; build and production deployment pending.
+
+---
+
 ## 2026-12-12 — Widen Guide / Details segmented bar and simplify labels
 
 **Type:** Resource workflow segmented-control layout refinement across screen sizes.

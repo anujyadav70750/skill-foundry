@@ -1851,7 +1851,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
     min-height: 36px;
     padding: 5px 9px 5px 6px;
     border: 1px solid transparent;
-    border-radius: 10px;
+    border-radius: 9999px;
     background-color: var(--rp-surface-subtle);
     color: var(--rp-ink);
     font-size: 14px;
@@ -1886,7 +1886,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
     margin: 0;
     padding: 0 9px;
     border: 1px solid transparent;
-    border-radius: 10px;
+    border-radius: 9999px;
     background-color: var(--rp-surface-subtle);
     box-sizing: border-box;
     white-space: nowrap;
