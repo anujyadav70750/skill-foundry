@@ -1298,7 +1298,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-hero-right-sublabel {
 
 /* Mobile-Only Hero Description Refinement (<= 639px):
    Hide the quote mark, halve the 12px gap between the portrait baseline and
-   top divider line (6px), and center-align the supporting description. */
+   top divider line (6px), and center-align the description using full width naturally. */
 @media (max-width: 639px) {
   .rp-hero-quote-wrap {
     flex-direction: column;
@@ -1307,7 +1307,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-hero-right-sublabel {
     text-align: center;
     gap: 0;
     margin-top: -6px;
-    padding: 14px 4px 2px;
+    padding: 14px 2px 2px;
   }
 
   .rp-hero-quote-mark,
@@ -1319,10 +1319,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-hero-right-sublabel {
   html.sf-redesign-root body.sf-redesign-preview .rp-hero-quote {
     flex: 0 1 auto;
     width: 100%;
-    max-width: 330px;
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
     text-align: center;
-    text-wrap: balance;
+    text-wrap: wrap;
   }
 }
 

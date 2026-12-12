@@ -6,7 +6,7 @@
 
 **Changes:**
 - **Hide Quote Mark on Mobile (`<=639px`):** Added `@media (max-width: 639px)` override hiding `.rp-hero-quote-mark` on phone screens only while preserving the black `#171717` quote mark on `640px+` devices.
-- **Halve Divider-to-Portrait Gap & Center Description (`<=639px`):** Set `margin-top: -6px` on `.rp-hero-quote-wrap` (halving the `12px` gap between the portrait bottom and the top divider line to `6px`) and centered `.rp-hero-quote` (`max-width: 330px`, `text-align: center`, `text-wrap: balance`, `margin: 0 auto`).
+- **Halve Divider-to-Portrait Gap & Natural Centered Description (`<=639px`):** Set `margin-top: -6px` on `.rp-hero-quote-wrap` (halving the `12px` gap between the portrait bottom and the top divider line to `6px`) and centered `.rp-hero-quote` across the full available mobile width (`max-width: none`, `text-align: center`, `text-wrap: wrap`, `margin: 0`).
 
 **Scope:** Homepage Hero (`#home`) on phones (`<=639px`) only.
 
