@@ -94,6 +94,17 @@ For the Guide/Details control inside each workflow step, use a wide, full-width 
 - Keep labels horizontally and vertically centred. Preserve the existing heights, responsive type sizes, inner padding, track gap, hover/focus feedback, smooth colour transition and working tab behaviour.
 - Do not change the tab order, content panels, workflow card or surrounding layout.
 
+## Resource workflow step card hierarchy, prompt header and Details layout
+
+Keep the current soft-grey workflow section and white step card as the outer structure. Refine only the hierarchy inside the card:
+- Centre each step title and its supporting purpose. Keep the purpose line constrained and centred so it reads as one grouped heading.
+- Place one subtle divider beneath the title/purpose group. Do not add another nested card or alter the output media position or aspect-ratio behaviour.
+- In the dark prompt toolbar, show three small decorative red, yellow and green dots at the left beside the **PROMPT** label. Keep the existing PDF-download and Copy controls grouped at the right.
+- The dots are decorative only (aria-hidden="true"): they must not receive click handlers, keyboard focus, or change prompt text, copy behaviour or PDF generation.
+- Present Details as a flat specification list rather than a grid of individually filled tiles. Use one column on phones and two columns at tablet/desktop widths. Each row keeps its current label, icon, value, tool logo and external link when supplied; long values must wrap without horizontal overflow.
+- Do not change step-tab selection, hidden/active panels, Guide/Details tab semantics, prompt content, media previews, download links, or any JavaScript handlers.
+- Apply the same visual hierarchy across responsive sizes while allowing the Details list to change column count for readability.
+
 ## Resource detail author/date byline
 
 At phone widths only, place the byline at the top-left of the resource header, above the title, as one compact, non-wrapping horizontal row. Use two separate subtle surface capsules grouped together on the left with a small consistent gap: the author capsule comes first and contains the 22px portrait, one-line 12.5px semibold name and existing blue verified badge; the date capsule follows immediately and contains the 11.5px muted date and 12px calendar icon. Do not push the date capsule to the far edge of the row. Reuse the existing `--rp-surface-subtle` token and give both separate capsules a full pill radius (9999px), a 30px minimum height and a subtle outline using `--rp-outline`. Keep a restrained 12px gap below the byline before the title. Do not alter the markup or add a divider. Desktop and tablet retain their existing metadata treatment and receive no capsule styling.
