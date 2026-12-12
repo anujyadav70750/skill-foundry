@@ -1,3 +1,22 @@
+## 2026-12-12 — Move mobile author/date metadata above the hero image
+
+**Type:** Mobile-only resource header ordering adjustment.
+
+**Implementation:** `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/COMPONENT-STANDARDS.md`.
+
+**Changes:**
+- Changed the mobile resource header order to title → author/date row → hero image → description.
+- Reused the existing metadata markup and CSS presentation; no HTML was moved or rewritten.
+- Preserved the author photo, verified badge, date, separate full-pill capsules, sizes, colours, spacing and interactions.
+- Kept the desktop and tablet order unchanged.
+- No other page sections, content, navigation or functionality changed.
+
+**Scope:** Phone widths up to 639px only.
+
+**Verification:** Source order and scope checked; build and Cloudflare deployment pending.
+
+---
+
 ## 2026-12-12 — Reduce mobile author/date metadata visual weight
 
 **Type:** Mobile-only resource byline refinement based on the latest phone screenshot.
