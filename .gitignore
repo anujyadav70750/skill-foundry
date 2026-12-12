@@ -7,3 +7,6 @@ node_modules/
 metadata.json
 bun.lock
 tmp/
+.aistudio/
+public/assets/aistudio/
+

@@ -380,6 +380,10 @@ export class ErrorOverlay extends HTMLElement {}
       },
       'astro:build:done': () => {
         const targetDir = path.join(process.cwd(), 'dist');
+        const internalUploadDir = path.join(targetDir, 'assets', 'aistudio');
+        if (fs.existsSync(internalUploadDir)) {
+          fs.rmSync(internalUploadDir, { recursive: true, force: true });
+        }
 
         const walk = (dir) => {
           if (!fs.existsSync(dir)) return;
