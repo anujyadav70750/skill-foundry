@@ -304,6 +304,14 @@ html.sf-redesign-root body.sf-redesign-preview .rp-hero-quote {
   transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.rp-hero-left-kicker {
+  display: none;
+}
+
+.rp-hero-left-unit {
+  display: none;
+}
+
 html.sf-redesign-root body.sf-redesign-preview .rp-hero-left-stat {
   display: block;
   margin: 0;
@@ -314,6 +322,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-hero-left-stat {
   letter-spacing: -0.02em;
   color: var(--rp-ink);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   transition: color 180ms ease-out;
 }
 
@@ -351,18 +360,6 @@ html.sf-redesign-root body.sf-redesign-preview .rp-hero-left-stat-label {
   opacity: 0.55;
   pointer-events: none;
   animation: rp-live-beacon-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-.rp-hero-metric-arrow {
-  display: inline-block;
-  font-size: 13px;
-  line-height: 1;
-  color: var(--rp-ink-subtle);
-  opacity: 0.52;
-  flex-shrink: 0;
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    color 180ms ease-out,
-    opacity 180ms ease-out;
 }
 
 @media (min-width: 640px) {
@@ -971,23 +968,13 @@ html.sf-redesign-root body.sf-redesign-preview .rp-hero-right-sublabel {
     color: var(--rp-ink);
   }
 
-  .rp-hero-metric-link:hover .rp-hero-metric-arrow {
-    color: var(--rp-orange);
-    opacity: 1;
-    transform: translate3d(2px, -2px, 0);
-  }
-
-  .rp-hero-metric-link:hover .rp-hero-metric-arrow.is-down {
-    transform: translate3d(0, 2px, 0);
-  }
-
   .rp-hero-right-link:hover .rp-hero-right-rule::after {
     transform: scaleX(1);
   }
 }
 
 /* Phone & Small-Tablet Hero Balance (<= 767px):
-   Portrait-on-top stack with full-width centered description above a symmetrical
+   Portrait-on-top stack with full-width description above a symmetrical
    2-column interactive metric bar. Tablet (768px+) and desktop use the 3-column stage. */
 @media (max-width: 767px) {
   .rp-hero-stage {
@@ -1079,12 +1066,151 @@ html.sf-redesign-root body.sf-redesign-preview .rp-hero-right-sublabel {
     line-height: 16px;
   }
 
-  .rp-hero-metric-arrow {
+  .rp-hero-right-rule {
     display: none;
+  }
+}
+
+/* Mobile-Only Hero Description & Balanced Rounded Proof Card (<= 639px):
+   Preserves headline and portrait untouched while pairing tightened spacing
+   with a bordered, center-divided soft-grey card, top Live pulse cue, and matched Guides/Resources symmetry. */
+@media (max-width: 639px) {
+  .rp-hero-stage {
+    row-gap: 12px;
+  }
+
+  .rp-hero-quote-wrap {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 8px;
+    margin-top: 2px;
+    padding: 12px 0 0;
+    border-top: 1px solid var(--rp-outline);
+  }
+
+  .rp-hero-quote-wrap::before {
+    display: none;
+  }
+
+  .rp-hero-quote-mark {
+    display: block;
+    width: 24px;
+    height: 24px;
+    margin: 2px 0 0;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-hero-quote {
+    max-width: none;
+    font-size: 13.5px;
+    line-height: 20px;
+    text-align: left;
+    text-wrap: pretty;
+  }
+
+  .rp-hero-left-metric {
+    position: relative;
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+    gap: 3px;
+    padding: 15px 14px 15px 16px;
+    border-top: 1px solid var(--rp-outline);
+    border-bottom: 1px solid var(--rp-outline);
+    border-left: 1px solid var(--rp-outline);
+    border-right: none;
+    border-radius: 20px 0 0 20px;
+    background-color: var(--rp-surface-subtle);
+  }
+
+  .rp-hero-left-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 15px;
+    font-family: var(--rp-font-section);
+    font-size: 11.5px;
+    line-height: 15px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--rp-orange);
+    user-select: none;
+  }
+
+  .rp-hero-left-unit {
+    display: inline;
+  }
+
+  .rp-hero-live-prefix,
+  .rp-hero-left-stat-label .rp-live-beacon {
+    display: none;
+  }
+
+  .rp-hero-right {
+    position: relative;
+    z-index: 1;
+    align-items: stretch;
+    justify-content: center;
+    text-align: left;
+    padding: 0;
+    border-top: 1px solid var(--rp-outline);
+    border-bottom: 1px solid var(--rp-outline);
+    border-right: 1px solid var(--rp-outline);
+    border-left: 1px solid var(--rp-outline);
+    border-radius: 0 20px 20px 0;
+    background-color: var(--rp-surface-subtle);
+  }
+
+  .rp-hero-right-link {
+    position: relative;
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+    gap: 3px;
+    width: 100%;
+    height: 100%;
+    padding: 15px 16px 15px 14px;
+    border-radius: 0 20px 20px 0;
+  }
+
+  .rp-hero-accent-row {
+    justify-content: flex-start;
+    height: 15px;
+    font-size: 15px;
+    gap: 1px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-hero-right-highlight {
+    margin-top: 0;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-hero-left-stat,
+  html.sf-redesign-root body.sf-redesign-preview .rp-hero-right-highlight {
+    font-size: clamp(20px, 5.5vw, 24px);
+    line-height: 28px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-hero-left-stat-label,
+  html.sf-redesign-root body.sf-redesign-preview .rp-hero-right-sublabel {
+    font-size: 12px;
+    line-height: 16px;
   }
 
   .rp-hero-right-rule {
     display: none;
+  }
+
+  .rp-hero-left-metric:focus-visible,
+  .rp-hero-right-link:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+@media (max-width: 639px) and (hover: hover) and (pointer: fine) {
+  .rp-hero-left-metric:hover,
+  .rp-hero-right-link:hover {
+    transform: none;
   }
 }
 
@@ -1191,7 +1317,6 @@ html.sf-redesign-root body.sf-redesign-preview .rp-hero-right-sublabel {
   .rp-hero-cta-capsule,
   .rp-hero-metric-link,
   .rp-hero-right-rule::after,
-  .rp-hero-metric-arrow,
   .rp-btn-hero-primary .rp-icon {
     transition: none !important;
   }

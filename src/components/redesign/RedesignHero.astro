@@ -6,6 +6,7 @@ const [publishedStat, categoriesStat] = await getRedesignWhyStats();
 const formatStatCount = (value: number) => String(value).padStart(2, '0');
 const publishedResourcesValue = publishedStat?.value ?? 0;
 const publishedResourcesCount = formatStatCount(publishedResourcesValue);
+const guidesUnit = publishedResourcesValue === 1 ? 'Guide' : 'Guides';
 const categoriesCountValue = categoriesStat?.value ?? 0;
 const categoriesCount = formatStatCount(categoriesCountValue);
 const categoriesUnit = categoriesCountValue === 1 ? 'Track' : 'Tracks';
@@ -59,13 +60,16 @@ const categoriesUnit = categoriesCountValue === 1 ? 'Track' : 'Tracks';
         class="rp-hero-left-metric rp-hero-metric-link"
         aria-label={`${publishedResourcesValue} Live Resources — Browse all resources`}
       >
+        <span class="rp-hero-left-kicker" aria-hidden="true">
+          <span class="rp-live-beacon"></span>
+          <span>Live</span>
+        </span>
         <span class="rp-hero-left-stat">
-          <span data-rp-hero-count={publishedResourcesValue}>{publishedResourcesCount}</span>
+          <span data-rp-hero-count={publishedResourcesValue}>{publishedResourcesCount}</span><span class="rp-hero-left-unit"> {guidesUnit}</span>
         </span>
         <span class="rp-hero-left-stat-label">
           <span class="rp-live-beacon" aria-hidden="true"></span>
-          <span>Live Resources</span>
-          <span class="rp-hero-metric-arrow material-symbols-outlined" aria-hidden="true">north_east</span>
+          <span><span class="rp-hero-live-prefix">Live </span>Resources</span>
         </span>
       </a>
     </div>
@@ -138,7 +142,6 @@ const categoriesUnit = categoriesCountValue === 1 ? 'Track' : 'Tracks';
         </span>
         <span class="rp-hero-right-sublabel">
           <span>Categories</span>
-          <span class="rp-hero-metric-arrow is-down material-symbols-outlined" aria-hidden="true">south</span>
         </span>
         <span class="rp-hero-right-rule" aria-hidden="true"></span>
       </a>

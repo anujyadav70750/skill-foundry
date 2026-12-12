@@ -1,3 +1,52 @@
+## 2026-12-12 — Remove Hero metric arrows and balance mobile Live Resources card 1-to-1 with Categories (`<=639px`)
+
+**Type:** Approved Hero refinement removing visible metric arrows across viewports and balancing the mobile (`<= 639px`) Live Resources half 1-to-1 with Categories, keeping the headline, portrait, CTA capsule, and all `640px+` layouts intact.
+
+**Implementation:** `src/components/redesign/RedesignHero.astro`, `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, and `design-system/DESKTOP-GUIDELINES.md`.
+
+**Changes:**
+- **Arrow-Free Clickable Hero Metrics:** Removed `.rp-hero-metric-arrow` (`north_east` / `south`) across `RedesignHero.astro` and `homepage.css` so both **Live Resources** (navigating to `/resources/`) and **Categories** (smooth-scrolling to `#services`) work cleanly on click/tap without any visible arrows.
+- **1-to-1 Balanced Mobile Live / Categories Card (`<= 639px`):** Matched the mobile left half (`● Live` breathing orange dot + `Live` / `02 Guides` / `Resources`) line-for-line with the right half (`★★★★★` / `04 Tracks` / `Categories`), aligned both halves to matching `15px` padding inside the `#F2F4F7` center-divided bordered card, kept `clamp(20px, 5.5vw, 24px)/28px` bold stats and `12px/16px` labels, hid the duplicate mobile `Live ` prefix/bottom dot (`>= 640px` continues to display `02` / `● Live Resources`), and kept the Categories underline hidden on phones.
+
+**Scope:** Homepage Hero (`#home`) mobile metric card balance (`<=639px`) and arrow removal across Hero metric links.
+
+**Verification:** Build, lint, and local `verify-site-output.mjs` verified; ready for preview review before GitHub sync.
+
+---
+
+## 2026-12-12 — Balance mobile Hero Live/Categories proof card, add top Live pulse cue and corner arrows, remove Categories underline (`<=639px` only)
+
+**Type:** Approved mobile-only (`<= 639px`) visual refinement of the Hero description and Live/Categories proof card, keeping the headline, portrait, CTA capsule, and all `640px+` layouts untouched.
+
+**Implementation:** `src/components/redesign/RedesignHero.astro`, `src/styles/homepage.css`, and `design-system/MOBILE-GUIDELINES.md`.
+
+**Changes:**
+- **Top-Row Visual Balance:** Added a mobile-only `● Live` breathing brand-orange `#FD5623` eyebrow (`.rp-hero-left-kicker`, `15px` height, `aria-hidden="true"`, hidden at `>= 640px`) above `02` so it aligns on the exact same top row as the 5 orange stars above `04 Tracks`, and hid the duplicate inline dot beside `Live Resources` strictly on `<= 639px`.
+- **Bordered, Center-Divided Soft-Grey Card & Left Alignment:** Framed both left-aligned halves inside the `#F2F4F7` (`20px` radius) container with a `1px` `#E4E7EC` outer border and center vertical divider so all three rows (`● Live` / `★★★★★`, `02` / `04 Tracks`, `Live Resources` / `Categories`) align cleanly.
+- **Removed Categories Underline & Added Corner Arrows:** Hid `.rp-hero-right-rule` beneath `Categories` on phones (`<= 639px`), positioned subtle `14px` directional corner arrows (`north_east` on Live Resources, `south` on Categories) in the top-right corner of each clickable half, and tightened vertical spacing (`12px` stage row-gap, `12px` description top padding, `13.5px/20px` copy, `14px` card padding).
+
+**Scope:** Homepage Hero (`#home`) mobile view (`<=639px`) only.
+
+**Verification:** Build, lint, and local `verify-site-output.mjs` verified; awaiting user preview review.
+
+---
+
+## 2026-12-12 — Align mobile Homepage Hero description and Live/Categories proof card to mobile reference (`<=639px` only)
+
+**Type:** Mobile-only (`<= 639px`) Homepage Hero visual polish below the portrait, keeping the headline, portrait position/size, CTA capsule, and all `640px+` small-tablet/tablet/desktop layouts untouched.
+
+**Implementation:** `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`.
+
+**Changes:**
+- **Mobile Hero Description (`<=639px`):** Updated `.rp-hero-quote-wrap` to match the mobile reference strip with a full-width `1px` `#E4E7EC` top hairline (`padding-top: 16px`, `margin-top: 4px`), the `24px` dark curly quote icon beside left-aligned `14px/21px` `Montserrat` medium `#1D2939` copy (`8px` gap), removing the centered grey accent bar on phones while leaving `640–767px` small tablet and `768px+` unchanged.
+- **Rounded Soft-Grey Live & Categories Proof Card (`<=639px`):** Replaced the thin border dividers on phones with a unified rounded `#F2F4F7` (`20px` outer radius, `16px` padding) two-column proof card: left-aligned **02 / Live Resources** (with the `7px` brand-orange `#FD5623` breathing pulse dot, linking to `/resources/`) and right-aligned **5 stars + 04 Tracks / Categories** (smooth-scrolling to `#services`, `clamp(21px, 6vw, 24px)/30px` bold counts, `12px/16px` semibold labels, and restored `64px × 1px` dark rule beneath `Categories`, with flat combined hover safeguard to prevent any vertical card split on pointer-fine preview).
+
+**Scope:** Homepage Hero (`#home`) description and metric block on mobile (`<=639px`) only.
+
+**Verification:** Build, lint, and local `verify-site-output.mjs` verified; ready to push to GitHub `main` once approved.
+
+---
+
 ## 2026-12-12 — Add live orange breathing beacon, interactive Hero metric shortcuts, small-tablet balance, and choreographed Hero motion
 
 **Type:** Cross-device Homepage Hero polish adding an unmistakable live signal, interactive metric shortcuts, small-tablet (`640–767px`) structural harmony, and GPU-only entrance/hover micro-interactions.
