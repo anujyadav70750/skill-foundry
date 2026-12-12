@@ -1,3 +1,23 @@
+## 2026-12-12 — Refine mobile author/date capsule proportions
+
+**Type:** Mobile-only resource metadata visual refinement based on the live screenshot.
+
+**Implementation:** `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/COMPONENT-STANDARDS.md`.
+
+**Changes:**
+- Reduced both full-pill capsules from a 36px to a 34px minimum height.
+- Reduced the author name from 14px bold to 13px semibold while retaining the existing 24px author photo and blue verified badge.
+- Tightened internal gaps and horizontal/vertical padding.
+- Added a very light `--rp-outline` border so the light-grey capsule surfaces are gently defined against the white page.
+- Kept the date at 12px muted text and reduced its calendar icon to 13px.
+- Preserved the separate left-grouped capsules, the 8px gap between them, and the existing title → hero image → author/date row → description order.
+
+**Scope:** Phone widths up to 639px only. Desktop/tablet, page structure, navigation, content and all other sections remain unchanged.
+
+**Verification:** Source-level scope checked; build and production deployment pending.
+
+---
+
 ## 2026-12-12 — Make mobile author and date capsules full pills
 
 **Type:** Mobile-only resource metadata shape refinement.
