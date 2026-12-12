@@ -779,7 +779,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-btn-hero-secondary:focus-visi
 
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-btn-hero-primary {
-    min-height: 40px;
+    min-height: 42px;
     padding: 8px 20px;
     font-size: 14px;
     line-height: 20px;
@@ -790,7 +790,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-btn-hero-secondary:focus-visi
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-btn-hero-secondary {
-    min-height: 40px;
+    min-height: 42px;
     padding: 8px 24px;
     font-size: 14px;
     line-height: 20px;
@@ -1473,7 +1473,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-hero-right-sublabel {
   .rp-hero-cta-capsule,
   .rp-hero-metric-link,
   .rp-hero-right-rule::after,
-  .rp-btn-hero-primary .rp-icon {
+  .rp-btn-hero-primary .rp-icon,
+  .rp-odo-track {
     transition: none !important;
   }
 }
@@ -1530,9 +1531,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-services {
   padding: 20px 16px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 640px) and (max-width: 767px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-services {
-    padding: 24px 16px;
+    border-radius: 28px;
+    padding: 28px var(--rp-gutter-lg);
   }
 }
 
@@ -1634,8 +1636,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-services-desc {
 
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-services-desc {
-    font-size: 13px;
-    line-height: 19.5px;
+    font-size: 13.5px;
+    line-height: 21px;
     max-width: 330px;
   }
 }
@@ -1653,6 +1655,13 @@ html.sf-redesign-root body.sf-redesign-preview .rp-services-desc {
   padding-bottom: 10px;
   margin-left: -16px;
   margin-right: -16px;
+}
+
+@media (min-width: 640px) and (max-width: 767px) {
+  .rp-services-viewport {
+    margin-left: calc(-1 * var(--rp-gutter-lg));
+    margin-right: calc(-1 * var(--rp-gutter-lg));
+  }
 }
 
 @media (min-width: 768px) {
@@ -1773,7 +1782,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-service-card-title {
   font-family: var(--rp-font-section);
   font-size: 13.5px;
   line-height: 18px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--rp-on-charcoal);
 }
 
@@ -1788,7 +1797,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-service-card-title {
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-service-card-title {
     font-size: 15.5px;
-    line-height: 21px;
+    line-height: 22px;
   }
 }
 
@@ -1992,10 +2001,18 @@ html.sf-redesign-root body.sf-redesign-preview .rp-experience {
   }
 }
 
+@media (min-width: 640px) and (max-width: 767px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-experience {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 36px var(--rp-gutter-lg);
+  }
+}
+
 @media (min-width: 768px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-experience {
-    margin-left: var(--rp-gutter-lg);
-    margin-right: var(--rp-gutter-lg);
+    margin-left: 0;
+    margin-right: 0;
     padding: 72px var(--rp-gutter-xl);
   }
 }
@@ -2018,8 +2035,9 @@ html.sf-redesign-root body.sf-redesign-preview .rp-experience-heading {
 
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-experience-heading {
-    font-size: 26px;
-    line-height: 32px;
+    margin-bottom: 24px;
+    font-size: 28px;
+    line-height: 36px;
   }
 }
 
@@ -2111,8 +2129,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-experience-col-title {
 
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-experience-col-title {
-    font-size: 16px;
-    line-height: 23px;
+    font-size: 15.5px;
+    line-height: 22px;
   }
 }
 
@@ -2159,8 +2177,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-experience-desc {
 
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-experience-desc {
-    font-size: 13px;
-    line-height: 19.5px;
+    font-size: 13.5px;
+    line-height: 21px;
   }
 }
 
@@ -2262,7 +2280,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-why {
 
 @media (min-width: 1024px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-why {
-    padding: 56px 40px;
+    padding: 56px var(--rp-gutter-xl);
   }
 }
 
@@ -2448,7 +2466,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-why-heading {
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-why-heading {
     font-size: 28px;
-    line-height: 35px;
+    line-height: 36px;
   }
 }
 
@@ -2481,7 +2499,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-why-desc {
 
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-why-desc {
-    font-size: 14px;
+    font-size: 13.5px;
     line-height: 21px;
   }
 }
@@ -2556,6 +2574,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-why-highlight-head {
   font-variant-numeric: tabular-nums;
 }
 
+.rp-why-highlight-head .rp-odo {
+  --rp-odo-h: 1.17em;
+}
+
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-why-highlight-head {
     font-size: 28px;
@@ -2621,7 +2643,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-why-cta {
   font-family: var(--rp-font-section);
   font-size: 12.5px;
   line-height: 18px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.01em;
   text-decoration: none;
   box-shadow: 0 6px 16px rgba(253, 86, 35, 0.24);
@@ -2721,6 +2743,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-portfolio {
   max-width: 1152px;
   margin: 0 auto;
   padding: 0 var(--rp-gutter-md);
+}
+
+@media (min-width: 640px) and (max-width: 767px) {
+  .rp-portfolio-container {
+    padding: 0 var(--rp-gutter-lg);
+  }
 }
 
 @media (min-width: 768px) {
@@ -3004,6 +3032,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-portfolio-card:focus-visible 
   pointer-events: none;
 }
 
+@media (min-width: 640px) and (max-width: 767px) {
+  .rp-portfolio-caption {
+    padding: 0 var(--rp-gutter-lg);
+  }
+}
+
 @media (min-width: 768px) {
   .rp-portfolio-caption {
     gap: var(--rp-gutter-md);
@@ -3042,6 +3076,14 @@ html.sf-redesign-root body.sf-redesign-preview .rp-portfolio-card:focus-visible 
   font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+@media (min-width: 640px) and (max-width: 767px) {
+  .rp-portfolio-tag {
+    padding: 3px 12px;
+    font-size: 11.5px;
+    line-height: 16px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -3154,9 +3196,9 @@ html.sf-redesign-root body.sf-redesign-preview .rp-portfolio-desc {
 
 @media (min-width: 768px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-portfolio-desc {
-    font-size: 14.5px;
-    line-height: 22px;
-    height: 44px;
+    font-size: 15px;
+    line-height: 23px;
+    height: 46px;
   }
 }
 
@@ -3175,9 +3217,15 @@ html.sf-redesign-root body.sf-redesign-preview .rp-blog {
   }
 }
 
+@media (min-width: 640px) and (max-width: 767px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-blog {
+    padding: 28px var(--rp-gutter-lg);
+  }
+}
+
 @media (min-width: 768px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-blog {
-    padding: 72px var(--rp-gutter-xl) var(--rp-gutter-xl);
+    padding: 56px var(--rp-gutter-xl) var(--rp-gutter-xl);
   }
 }
 
@@ -3196,6 +3244,13 @@ html.sf-redesign-root body.sf-redesign-preview .rp-testimonials {
   color: var(--rp-on-charcoal);
   border-radius: 22px;
   padding: 24px var(--rp-gutter-md);
+}
+
+@media (min-width: 640px) and (max-width: 767px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-testimonials {
+    border-radius: 28px;
+    padding: 28px var(--rp-gutter-lg);
+  }
 }
 
 @media (min-width: 768px) {
@@ -3300,8 +3355,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-testimonials-subtitle {
 
 @media (min-width: 768px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-testimonials-subtitle {
-    font-size: 14.5px;
-    line-height: 22px;
+    font-size: 15px;
+    line-height: 23px;
   }
 }
 
@@ -3310,6 +3365,15 @@ html.sf-redesign-root body.sf-redesign-preview .rp-testimonials-subtitle {
   padding-bottom: 10px;
   margin-left: -16px;
   margin-right: -16px;
+}
+
+@media (min-width: 640px) and (max-width: 767px) {
+  .rp-testimonials-viewport {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    margin-left: calc(-1 * var(--rp-gutter-lg));
+    margin-right: calc(-1 * var(--rp-gutter-lg));
+  }
 }
 
 @media (min-width: 768px) {
@@ -3488,8 +3552,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-testimonial-quote {
 @media (min-width: 768px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-testimonial-quote {
     margin-bottom: var(--rp-gutter-lg);
-    font-size: 14.5px;
-    line-height: 22px;
+    font-size: 15px;
+    line-height: 23px;
   }
 }
 
@@ -3580,7 +3644,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-testimonial-role {
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-testimonial-role {
     font-size: 11.5px;
-    line-height: 15px;
+    line-height: 16px;
   }
 }
 
@@ -3649,13 +3713,13 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss {
 
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-discuss {
-    padding: 36px var(--rp-gutter-md);
+    padding: 36px var(--rp-gutter-lg) 28px;
   }
 }
 
 @media (min-width: 768px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-discuss {
-    padding: 72px var(--rp-gutter-xl);
+    padding: 72px var(--rp-gutter-xl) 56px;
   }
 }
 
@@ -3680,8 +3744,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss-heading {
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-discuss-heading {
     margin-bottom: 20px;
-    font-size: 26px;
-    line-height: 34px;
+    font-size: 28px;
+    line-height: 36px;
   }
 }
 
@@ -3776,7 +3840,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss-heading {
 
   .rp-discuss-signal {
     font-size: 12px;
-    line-height: 16px;
+    line-height: 17px;
   }
 
   .rp-discuss-signal:first-child,
@@ -3803,6 +3867,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss-heading {
 @media (min-width: 640px) {
   .rp-discuss-form {
     gap: 8px;
+    padding: 5px;
   }
 }
 
@@ -3852,13 +3917,13 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss-heading {
 
 @media (min-width: 640px) {
   .rp-discuss-mail-badge {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
   }
 
   .rp-discuss-mail-icon {
-    width: 18px;
-    height: 18px;
+    width: 19px;
+    height: 19px;
   }
 }
 
@@ -4043,10 +4108,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss-submit:focus-visible 
 
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-discuss-submit {
-    height: 36px;
-    padding: 0 20px;
-    font-size: 13px;
-    line-height: 18px;
+    height: 40px;
+    padding: 0 22px;
+    font-size: 13.5px;
+    line-height: 19px;
   }
 }
 
@@ -4072,9 +4137,15 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss-submit:focus-visible 
   }
 }
 
+@media (min-width: 640px) and (max-width: 767px) {
+  .rp-marquee-banner {
+    padding: 8px 0;
+  }
+}
+
 @media (min-width: 768px) {
   .rp-marquee-banner {
-    padding: var(--rp-gutter-lg) 0;
+    padding: 16px 0;
   }
 }
 
@@ -4172,7 +4243,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq {
 
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-faq {
-    padding: 36px 20px;
+    border-radius: 28px;
+    padding: 36px var(--rp-gutter-lg);
   }
 }
 
@@ -4239,15 +4311,15 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support {
   html.sf-redesign-root body.sf-redesign-preview .rp-faq-support {
     margin-top: 20px;
     font-size: 13.5px;
-    line-height: 20px;
+    line-height: 21px;
   }
 }
 
 @media (min-width: 768px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-faq-support {
     margin-top: 24px;
-    font-size: 14.5px;
-    line-height: 22px;
+    font-size: 15px;
+    line-height: 23px;
   }
 }
 
@@ -4286,23 +4358,160 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link:focus-visibl
   }
 }
 
-/* DESKTOP TYPOGRAPHY PASS — preserve the mobile scale; strengthen reading text on desktop. */
+/* SMALL TABLET HOMEPAGE REFINEMENT (640–767px) — align section CTAs, blog cards, and FAQ hierarchy without altering inner pages or mobile (<=639px). */
+@media (min-width: 640px) and (max-width: 767px) {
+  html.sf-redesign-root body.sf-redesign-preview #trending .rp-section-cta-pill,
+  html.sf-redesign-root body.sf-redesign-preview #blog .rp-section-cta-pill {
+    min-height: 42px;
+    padding: 9px 20px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  #blog .rp-blog-viewport {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    margin-left: calc(-1 * var(--rp-gutter-lg));
+    margin-right: calc(-1 * var(--rp-gutter-lg));
+  }
+
+  #blog .rp-blog-category-pill {
+    padding: 3px 12px;
+    font-size: 11.5px;
+    line-height: 16px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview #blog .rp-blog-card-title {
+    font-size: 15.5px;
+    line-height: 22px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview #blog .rp-blog-meta {
+    font-size: 12px;
+    line-height: 17px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview #faq .rp-faq-trigger {
+    min-height: 54px;
+    padding: 16px 18px 16px 20px;
+    font-size: 15.5px;
+    line-height: 22px;
+  }
+
+  #faq .rp-faq-toggle-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview #faq .rp-faq-answer {
+    font-size: 13.5px;
+    line-height: 21px;
+  }
+}
+
+/* TABLET HOMEPAGE REFINEMENT (768–1023px) — match section pills, category badges, and unified 15px/23px reading copy. */
+@media (min-width: 768px) {
+  #blog .rp-blog-category-pill {
+    padding: 6px 14px;
+    font-size: 12.5px;
+    line-height: 18px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  html.sf-redesign-root body.sf-redesign-preview #trending .rp-section-cta-pill,
+  html.sf-redesign-root body.sf-redesign-preview #blog .rp-section-cta-pill {
+    min-height: 44px;
+    padding: 10px var(--rp-gutter-lg);
+    font-size: 14.5px;
+    line-height: 20px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview #faq .rp-faq-answer {
+    font-size: 15px;
+    line-height: 23px;
+  }
+}
+
+/* DESKTOP ALIGNMENT & TYPOGRAPHY PASS (>=1024px) — unify 1088px editorial column width, button scaling, and 16px reading copy. */
 @media (min-width: 1024px) {
+  .rp-services-inner,
+  .rp-experience-inner,
+  .rp-testimonials-inner,
+  .rp-faq-inner {
+    max-width: 1088px;
+  }
+
   html.sf-redesign-root body.sf-redesign-preview .rp-services-desc,
   html.sf-redesign-root body.sf-redesign-preview .rp-experience-desc,
   html.sf-redesign-root body.sf-redesign-preview .rp-why-desc,
   html.sf-redesign-root body.sf-redesign-preview .rp-testimonials-subtitle,
-  html.sf-redesign-root body.sf-redesign-preview .rp-testimonial-quote {
+  html.sf-redesign-root body.sf-redesign-preview .rp-testimonial-quote,
+  html.sf-redesign-root body.sf-redesign-preview #faq .rp-faq-answer {
     font-size: 16px;
     line-height: 25px;
   }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-portfolio-desc {
+    font-size: 16px;
+    line-height: 25px;
+    height: 50px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-faq-support {
+    font-size: 15px;
+    line-height: 23px;
+  }
+
   html.sf-redesign-root body.sf-redesign-preview .rp-experience-phase,
   html.sf-redesign-root body.sf-redesign-preview .rp-why-highlight-label {
     font-size: 14px;
     line-height: 21px;
   }
+
+  .rp-discuss-signal {
+    font-size: 13.5px;
+    line-height: 19px;
+  }
+
   html.sf-redesign-root body.sf-redesign-preview .rp-service-card-title {
-    font-size: 21px;
-    line-height: 29px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 700;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview #faq .rp-faq-trigger {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview #trending .rp-section-cta-pill,
+  html.sf-redesign-root body.sf-redesign-preview #blog .rp-section-cta-pill {
+    min-height: 44px;
+    padding: 10px 26px;
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-discuss-submit {
+    height: 42px;
+    padding: 0 30px;
+    font-size: 14.5px;
+    line-height: 20px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview #blog .rp-blog-meta {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-testimonial-name {
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-testimonial-role {
+    font-size: 12.5px;
+    line-height: 17px;
   }
 }

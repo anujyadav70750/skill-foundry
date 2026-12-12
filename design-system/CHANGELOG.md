@@ -1,3 +1,36 @@
+## 2026-12-12 — Upgrade 100% stat in Why Learn With Skill Foundry to smooth 000% → 100% GPU rolling odometer
+
+**Type:** Animation smoothness and fixed 3-digit width fix for `#about` (`Tested Workflows`).
+
+**Implementation:** `src/components/redesign/RedesignWhy.astro`, `src/styles/homepage.css`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **000% → 100% GPU Rolling Odometer (`RedesignWhy.astro`, `homepage.css`):** Replaced the discrete `0% → 100%` integer `textContent` counter (whose 1-to-2-to-3 digit transitions shifted `%` horizontally and stepped whole digits discretely) with the shared `.rp-odo` GPU vertical rolling digit odometer starting at **`000%`**. Waits for font readiness plus double `rAF` before smoothly rolling right-to-left (`ones` and `tens` spinning `0..9..0` while `hundreds` glides `0 → 1` via `translate3d` and `cubic-bezier(0.16, 1, 0.3, 1)`), with `--rp-odo-h: 1.17em` preventing vertical shift and full `prefers-reduced-motion` support.
+
+**Scope:** Homepage `#about` (`Tested Workflows` `100%`) across Mobile, Small Tablet, Tablet, and Desktop.
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, and `restart_dev_server` verified.
+
+---
+
+## 2026-12-12 — Harmonize Small Tablet (640–767px), Tablet (768–1023px), and Desktop (>=1024px) homepage alignment, spacing, sizing, and typography
+
+**Type:** Viewport-tailored homepage and footer refinement across Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`), keeping Mobile (`<=639px`), Top Header (`Urbanist`), and all inner pages unchanged.
+
+**Implementation:** `src/styles/homepage.css`, `src/styles/shell.css`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Small Tablet (`640–767px`):** Unified `24px` (`--rp-gutter-lg`) side gutters, `28px` rounded-band corner radius, `-24px` full-bleed carousel edges, and symmetric `36px` marquee transitions across Hero, Explore Skills, How You'll Learn, Why Learn, Trending Resources, Latest Resources, What Learners Say, Subscribe, FAQ, and Footer. Scaled buttons (`42px` Hero CTAs & section pills at `14px`, `40px` form badge/submit/footer actions, `34px` FAQ toggles), headings (`28px/36px` across all 9 sections + footer), titles (`15.5px/22px` `700`), reading copy (`13.5px/21px`), and subordinate tags/meta (`11.5px` / `12px`).
+- **Tablet (`768–1023px`):** Aligned `.rp-experience` horizontal gutters to `32px`, balanced the tilted marquee transition (`72px` above/below), harmonized `#trending`/`#blog` `.rp-section-cta-pill` (`44px`, `14.5px`), matched `#blog .rp-blog-category-pill` (`12.5px/18px`) with `.rp-portfolio-tag`, and standardized reading descriptions, quotes, FAQ answers, and support text at `15px/23px` with bold (`700`) `.rp-service-card-title` and semibold (`600`) `.rp-why-cta` / `.rp-footer-cta-btn`.
+- **Desktop (`>=1024px`):** Aligned `.rp-services-inner`, `.rp-experience-inner`, `.rp-testimonials-inner`, and `.rp-faq-inner` to the `1088px` inner column width (matching Header, Hero, Why Learn `56px 32px`, Trending Resources, and Latest Resources), upgraded reading copy to `16px/25px` (`.rp-portfolio-desc` `50px` height), and tuned `.rp-service-card-title` (`20px/28px`), `#faq .rp-faq-trigger` (`18px/26px`), `.rp-section-cta-pill` (`44px`, `15px`), `.rp-discuss-submit` (`42px`, `14.5px`), `.rp-footer-bio` (`15px/23px`), and subordinate labels.
+- **Inner Page Isolation:** Scoped homepage-specific `.rp-section-cta-pill`, `.rp-blog-*`, and `.rp-faq-*` overrides under `#trending`, `#blog`, and `#faq` in `src/styles/homepage.css` so `/about`, `/faq`, `/resources`, `/guides`, `/contact`, and `/author` remain unchanged.
+
+**Scope:** Homepage and shared footer across `640px+` (`<=639px` mobile, Header, and inner pages preserved).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, and `restart_dev_server` verified.
+
+---
+
 ## 2026-12-12 — Harmonize mobile homepage font weights, card titles, descriptions & metadata hierarchy (`<=639px`)
 
 **Type:** Mobile-only (`<=639px`) typography consistency pass keeping the header (`Urbanist`) and all Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`) rules unchanged.

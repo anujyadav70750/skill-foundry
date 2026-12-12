@@ -68,10 +68,47 @@ import hirePortrait from '../../../redesign-reference/new-homepage/src/assets/im
 </section>
 
 <script>
-  const WHY_COUNT_DURATION_MS = 1350;
+  const WHY_ROLL_BASE_MS = 1100;
+  const WHY_ROLL_STEP_MS = 90;
+  const WHY_FONT_READY_TIMEOUT_MS = 280;
 
-  function easeOutQuart(t: number): number {
-    return 1 - Math.pow(1 - t, 4);
+  function formatWhyCount(value: number, minDigits = 3): string {
+    return String(value).padStart(minDigits, '0');
+  }
+
+  function buildWhyDigitSequence(
+    targetDigit: number,
+    digitIdx: number,
+    totalDigits: number,
+    fullSpin: boolean
+  ): number[] {
+    const isLeadingSlot = digitIdx === 0 && totalDigits > 1;
+    if (isLeadingSlot || !fullSpin) {
+      const seq: number[] = [];
+      for (let d = 0; d <= targetDigit; d += 1) {
+        seq.push(d);
+      }
+      return seq;
+    }
+
+    const seq: number[] = [];
+    for (let d = 0; d <= 9; d += 1) {
+      seq.push(d);
+    }
+    for (let d = 0; d <= targetDigit; d += 1) {
+      seq.push(d);
+    }
+    return seq;
+  }
+
+  function waitForFontsSettled(): Promise<void> {
+    if (!('fonts' in document) || !document.fonts?.ready) {
+      return Promise.resolve();
+    }
+    return Promise.race([
+      document.fonts.ready.then(() => undefined),
+      new Promise<void>((resolve) => window.setTimeout(resolve, WHY_FONT_READY_TIMEOUT_MS)),
+    ]);
   }
 
   const statContainers = document.querySelectorAll<HTMLElement>('[data-rp-why-stats]');
@@ -92,65 +129,120 @@ import hirePortrait from '../../../redesign-reference/new-homepage/src/assets/im
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (typeof IntersectionObserver === 'undefined' || prefersReducedMotion) {
+    if (prefersReducedMotion) {
       valueNodes.forEach((node, idx) => {
         node.textContent = String(targets[idx]);
       });
       return;
     }
 
-    const lastRendered = targets.map(() => 0);
-    valueNodes.forEach((node) => {
-      node.textContent = '0';
+    interface PreparedWhyCounter {
+      node: HTMLElement;
+      finalText: string;
+      tracks: Array<{ track: HTMLElement; steps: number; durationMs: number; delayMs: number }>;
+      totalDurationMs: number;
+    }
+
+    const preparedCounters: PreparedWhyCounter[] = valueNodes.map((node, counterIdx) => {
+      const targetVal = targets[counterIdx];
+      const padDigits = Math.max(3, String(targetVal).length);
+      const paddedTarget = formatWhyCount(targetVal, padDigits);
+      const digits = paddedTarget.split('').map((ch) => Number(ch));
+      const fullSpin = targetVal >= 10;
+
+      const odometer = document.createElement('span');
+      odometer.className = 'rp-odo is-rolling';
+      odometer.setAttribute('aria-hidden', 'true');
+
+      const tracks: PreparedWhyCounter['tracks'] = [];
+      let maxEndMs = 0;
+
+      digits.forEach((digit, digitIdx) => {
+        const slot = document.createElement('span');
+        slot.className = 'rp-odo-slot';
+
+        const track = document.createElement('span');
+        track.className = 'rp-odo-track';
+
+        const isLeadingZero = digitIdx === 0 && digit === 0;
+        const sequence = isLeadingZero
+          ? [0]
+          : buildWhyDigitSequence(digit, digitIdx, digits.length, fullSpin);
+
+        sequence.forEach((num) => {
+          const item = document.createElement('span');
+          item.className = 'rp-odo-digit';
+          item.textContent = String(num);
+          track.appendChild(item);
+        });
+
+        slot.appendChild(track);
+        odometer.appendChild(slot);
+
+        const steps = sequence.length - 1;
+        if (steps > 0) {
+          const rightOrder = digits.length - 1 - digitIdx;
+          const durationMs = steps === 1 ? 1250 : WHY_ROLL_BASE_MS + steps * 50;
+          const delayMs = counterIdx * 100 + rightOrder * WHY_ROLL_STEP_MS;
+          tracks.push({ track, steps, durationMs, delayMs });
+          maxEndMs = Math.max(maxEndMs, delayMs + durationMs);
+        }
+      });
+
+      node.textContent = '';
+      node.appendChild(odometer);
+
+      return {
+        node,
+        finalText: String(targetVal),
+        tracks,
+        totalDurationMs: maxEndMs,
+      };
     });
 
     let hasTriggered = false;
 
-    const startCountAnimation = () => {
+    const triggerRoll = () => {
       if (hasTriggered) return;
       hasTriggered = true;
 
-      requestAnimationFrame(() => {
-        const startTime = performance.now();
-
-        const tick = (now: number) => {
-          const elapsed = now - startTime;
-          const progress = Math.min(1, elapsed / WHY_COUNT_DURATION_MS);
-          const eased = easeOutQuart(progress);
-
-          valueNodes.forEach((node, idx) => {
-            const nextValue = Math.round(targets[idx] * eased);
-            if (nextValue !== lastRendered[idx]) {
-              lastRendered[idx] = nextValue;
-              node.textContent = String(nextValue);
-            }
-          });
-
-          if (progress < 1) {
-            requestAnimationFrame(tick);
-          } else {
-            valueNodes.forEach((node, idx) => {
-              const finalValue = targets[idx];
-              if (lastRendered[idx] !== finalValue) {
-                lastRendered[idx] = finalValue;
-                node.textContent = String(finalValue);
+      waitForFontsSettled().then(() => {
+        // Double rAF guarantees the browser paints the initial 000% resting frame before transitioning
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            preparedCounters.forEach(({ node, finalText, tracks, totalDurationMs }) => {
+              if (!tracks.length) {
+                node.textContent = finalText;
+                return;
               }
-            });
-          }
-        };
 
-        requestAnimationFrame(tick);
+              tracks.forEach(({ track, steps, durationMs, delayMs }) => {
+                track.style.transition = `transform ${durationMs}ms cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms`;
+                track.style.transform = `translate3d(0, calc(-${steps} * var(--rp-odo-h)), 0)`;
+              });
+
+              window.setTimeout(() => {
+                node.textContent = finalText;
+              }, totalDurationMs + 80);
+            });
+          });
+        });
       });
     };
+
+    if (typeof IntersectionObserver === 'undefined') {
+      triggerRoll();
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
           observer.disconnect();
-          startCountAnimation();
+          triggerRoll();
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.2 }
     );
 
     observer.observe(container);

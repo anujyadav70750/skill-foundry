@@ -449,9 +449,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-footer {
   }
 }
 
-@media (min-width: 640px) {
+@media (min-width: 640px) and (max-width: 767px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-footer {
-    padding-top: 36px;
+    border-radius: 28px 28px 0 0;
+    margin-top: 28px;
+    padding: 36px var(--rp-gutter-lg) 28px;
   }
 }
 
@@ -524,8 +526,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-footer-top-heading {
 
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-footer-top-heading {
-    font-size: 26px;
-    line-height: 32px;
+    font-size: 28px;
+    line-height: 36px;
   }
 }
 
@@ -548,7 +550,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-footer-cta-btn {
   font-family: var(--rp-font-section);
   font-size: 12.5px;
   line-height: 18px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.01em;
   text-decoration: none;
   white-space: nowrap;
@@ -588,7 +590,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-footer-cta-btn:focus-visible 
 
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-footer-cta-btn {
-    padding: 10px 24px;
+    min-height: 42px;
+    padding: 10px 22px;
     font-size: 14px;
     line-height: 20px;
   }
@@ -743,8 +746,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-footer-bio {
 
 @media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-footer-bio {
-    font-size: 13px;
-    line-height: 19.5px;
+    font-size: 13.5px;
+    line-height: 20.5px;
   }
 }
 
@@ -752,6 +755,13 @@ html.sf-redesign-root body.sf-redesign-preview .rp-footer-bio {
   html.sf-redesign-root body.sf-redesign-preview .rp-footer-bio {
     font-size: 14.5px;
     line-height: 22px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-footer-bio {
+    font-size: 15px;
+    line-height: 23px;
   }
 }
 
@@ -820,7 +830,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-footer-social-btn:focus-visib
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-footer-social-btn {
     width: 40px;
     height: 40px;
@@ -1045,7 +1055,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-footer-send-btn:focus-visible
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   html.sf-redesign-root body.sf-redesign-preview .rp-footer-send-btn {
     width: 40px;
     height: 40px;
@@ -1074,6 +1084,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-footer-send-btn:focus-visible
   .rp-footer-bottom {
     flex-direction: row;
     gap: var(--rp-gutter-md);
+    font-size: 12px;
+    line-height: 17px;
   }
 }
 
