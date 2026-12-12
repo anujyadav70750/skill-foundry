@@ -1286,7 +1286,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-copy-btn {
   align-items: center;
   gap: 4px;
   padding: 4px;
-  border-radius: 11px;
+  border-radius: 9999px;
   background-color: var(--rp-surface-subtle);
   border: 1px solid var(--rp-outline);
 }
@@ -1299,7 +1299,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-subtab {
   height: 34px;
   padding: 0 18px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 9999px;
   background: transparent;
   color: var(--rp-on-surface-muted);
   font-family: var(--rp-font-section);

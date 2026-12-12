@@ -84,6 +84,14 @@ Use a numbered progress/step pattern rather than ordinary CTA buttons. Clearly d
 
 Do not repeat the same step number in multiple nearby places unless the repetition has a clear instructional purpose.
 
+## Resource workflow Guide / Details segmented switch
+
+For the Guide/Details control inside each workflow step, use a full-pill segmented control at every viewport:
+- The outer track is a full pill with the existing subtle surface background and thin outline.
+- Both inner options (Guide and Details) are full pills, nested inside the outer track.
+- The selected option uses the existing charcoal/black fill with white icon and text; the unselected option remains transparent with muted text and icon.
+- Preserve the existing centered placement, icons, labels, gap, padding, heights, hover/focus feedback, smooth colour transition and working tab behaviour. Do not change the content panels or workflow layout.
+
 ## Resource detail author/date byline
 
 At phone widths only, place the byline immediately below the hero image as one compact, non-wrapping horizontal row. Use two separate subtle surface capsules grouped together on the left with a small consistent gap: the author capsule comes first and contains the 24px portrait, one-line 14px semibold name and existing blue verified badge; the date capsule follows immediately and contains the 12px muted date and smaller calendar icon. Do not push the date capsule to the far edge of the row. Reuse the existing `--rp-surface-subtle` token and 10px radius. Preserve the byline's existing position and outer spacing. Do not alter the markup or add a divider. Desktop and tablet retain their existing metadata treatment and receive no capsule styling.

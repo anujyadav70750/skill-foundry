@@ -1,3 +1,21 @@
+## 2026-12-12 — Make the Guide / Details switch fully pill-shaped
+
+**Type:** Resource workflow segmented-control shape refinement across screen sizes.
+
+**Implementation:** `src/styles/pages/resource-detail.css` and `design-system/COMPONENT-STANDARDS.md`.
+
+**Changes:**
+- Changed the outer Guide/Details track to a full pill radius.
+- Changed both inner options to full pill radii, creating the same nested-pill structure used by the homepage tag capsules.
+- Preserved the existing subtle outer surface, border, black selected state, white selected text/icons, unselected treatment, spacing, dimensions, centered position, hover/focus states, transitions and tab behaviour.
+- No markup, labels, icons, workflow content, panels or surrounding layout changed.
+
+**Scope:** All viewport sizes; geometry and sizing remain as already implemented.
+
+**Verification:** Source-level scope checked; build and production deployment pending.
+
+---
+
 ## 2026-12-12 — Group the mobile author and date capsules together
 
 **Type:** Mobile-only alignment correction based on the live-page screenshot.
