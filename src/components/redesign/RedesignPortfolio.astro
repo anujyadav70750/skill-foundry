@@ -22,13 +22,35 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
         </a>
       </div>
 
-      <div class="rp-portfolio-status" data-rp-trending-status role="status" aria-live="polite">
+      <div class="rp-portfolio-status" data-rp-trending-status role="status" aria-live="polite" hidden>
         <p class="rp-portfolio-status-title" data-rp-trending-status-title>
           Checking Recent Activity
         </p>
         <p class="rp-portfolio-status-desc" data-rp-trending-status-desc>
           Loading resources with the strongest activity over the last 7 days.
         </p>
+      </div>
+    </div>
+
+    <div
+      class="rp-portfolio-skeleton"
+      data-rp-trending-skeleton
+      role="status"
+      aria-label="Loading trending resources"
+    >
+      <div class="rp-portfolio-sk-stage" aria-hidden="true">
+        <div class="rp-portfolio-sk-card is-side rp-skeleton-shimmer"></div>
+        <div class="rp-portfolio-sk-card is-center rp-skeleton-shimmer"></div>
+        <div class="rp-portfolio-sk-card is-side rp-skeleton-shimmer"></div>
+      </div>
+      <div class="rp-portfolio-sk-caption" aria-hidden="true">
+        <div class="rp-portfolio-sk-tags">
+          <span class="rp-portfolio-sk-tag rp-skeleton-shimmer"></span>
+          <span class="rp-portfolio-sk-tag is-short rp-skeleton-shimmer"></span>
+        </div>
+        <span class="rp-portfolio-sk-title rp-skeleton-shimmer"></span>
+        <span class="rp-portfolio-sk-desc rp-skeleton-shimmer"></span>
+        <span class="rp-portfolio-sk-desc is-short rp-skeleton-shimmer"></span>
       </div>
     </div>
 
@@ -170,6 +192,8 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
 
     const img = document.createElement('img');
     img.src = isSafeRelativeOrHttpUrl(item.thumbnail) ? item.thumbnail : '/images/placeholder.webp';
+    img.width = 1280;
+    img.height = 720;
     img.alt = item.alt || item.title;
     img.loading = eager ? 'eager' : 'lazy';
     img.decoding = 'async';
@@ -214,6 +238,7 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
     rootEl.dataset.trendingInitialized = 'true';
 
     const catalogEl = rootEl.querySelector<HTMLScriptElement>('[data-rp-trending-catalog]');
+    const skeletonEl = rootEl.querySelector<HTMLElement>('[data-rp-trending-skeleton]');
     const statusEl = rootEl.querySelector<HTMLElement>('[data-rp-trending-status]');
     const statusTitleEl = rootEl.querySelector<HTMLElement>('[data-rp-trending-status-title]');
     const statusDescEl = rootEl.querySelector<HTMLElement>('[data-rp-trending-status-desc]');
@@ -273,6 +298,7 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
       trackEl.textContent = '';
       blueprintsEl.textContent = '';
       viewportEl.classList.remove('is-single-item');
+      if (skeletonEl) skeletonEl.hidden = true;
       stageEl.hidden = true;
       captionViewportEl.hidden = true;
       if (statusTitleEl) statusTitleEl.textContent = title;
@@ -368,6 +394,7 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
       if (slideA) slideA.renderedIndex = -1;
       if (slideB) slideB.renderedIndex = -1;
 
+      if (skeletonEl) skeletonEl.hidden = true;
       if (statusEl) statusEl.hidden = true;
       stageEl.hidden = false;
       captionViewportEl.hidden = false;

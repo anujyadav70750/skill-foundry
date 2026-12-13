@@ -89,6 +89,23 @@ Test portrait and landscape at representative widths around every approved break
 - Use the unified unboxed two-line editorial block directly below the title (`14px` top gap, `20px` gap before the hero image, `18px` hero-to-description gap): `38px × 38px` circular avatar (`11px` column gap), `14px/20px` semibold author name with `15px` blue verified badge on line 1, and `12.5px/17px` medium muted plain date (no calendar icon, no pill border, no far-right stretching) `2px` below on line 2.
 
 
+## Resource detail Tools Used section (tablet `640–1023px`)
+
+- Render up to **4 unique tools** as a calm static grid (`.rp-detail-tools-grid`) with zero single-tool duplication and direct 1-tap links; activate the gliding carousel (`.rp-detail-tools-carousel`) only when a resource has **5+ tools**.
+- **Small Tablet (`640–767px`):** `1` tool left-aligned (`156px`); `2` tools left-aligned (`repeat(2, 156px)`, `16px` gap — avoiding empty center voids); `3` tools balanced (`repeat(3, minmax(0, 196px))`, `16px` gap); `4` tools equal full-row static (`repeat(4, minmax(0, 1fr))`, `14px` gap); `64px` rounded icon wells and `13.5px/17px` bold labels.
+- **Tablet (`768–1023px`):** `1` tool left-aligned (`184px`); `2` tools left-aligned (`repeat(2, 184px)`, `20px` gap); `3` tools balanced (`repeat(3, minmax(0, 216px))`, `20px` gap); `4` tools equal full-row static (`repeat(4, minmax(0, 1fr))`, `18px` gap); `68px` rounded icon wells and `14px/18px` bold labels.
+- Use CSS-first visibility rules (`4` tools static at `>=640px`, `5` tools animated at `<=1023px`) paired with `matchMedia` carousel mounting and clean `destroy()` teardown on orientation or viewport changes.
+
+
+## Resource detail Create It Step by Step & inline tool links (tablet `640–1023px`)
+
+- Keep the `#workflow` band on the clean `#FFFFFF` canvas and center `.rp-detail-step-nav` horizontally as full-pill capsules (`#FFFFFF` inactive with `1px solid #D0D5DD` border, **Charcoal `#171717`** active, omitted completely when a resource has only 1 step and reserving Brand Orange strictly for action buttons).
+- Present each step in a distinct **Soft-Grey (`#F2F4F7`)** studio card (`.rp-detail-step-card`, `1px solid #DCE2EA`, `28px 24px` at `640–767px`, `34px 38px` at `768–1023px`) with a centered header separated by a crisp `1px solid #D0D5DD` bottom divider, a matching `1px solid #D0D5DD` disclosure divider above a recessed `#E4E7EC` `Guide | Details` track with an elevated **Pure White (`#FFFFFF`)** active pill (`#171717` bold text, stacked in one shared `grid-area: 1 / 1` slot so card height stays stable on toggle), and `#FFFFFF` Details tiles.
+- Enforce matching dark rounded-square (`10px` radius) icon-only media controls with zero duplicates: show **zero** extra buttons on native `<video controls>` or embedded video players (Google Drive, YouTube, Vimeo, TikTok, Instagram); show floating upper-right frosted dark rounded-square `Download` and outward corner-bracket `Expand` buttons (`40px` touch targets, zero text) strictly on Images and PDFs, and the exact same matching dark rounded-square style for both `Download` and inward corner-bracket `Collapse` inside the open Lightbox.
+- Place the bold **`Prompt`** title outside directly above the **Dark Charcoal (`#171717`)** Prompt window (matching the footer `"Stay in Touch"` above-input pattern and harmonized with the bold **`How to Use`** Guide heading), keeping only the **three colored window dots (`#FF5F56`, `#FFBD2E`, `#27C93F`)** on the left of the `#22252A` top bar, the dark-elevated rounded-square `Download PDF` button (`36px–38px`) beside the text-only Brand-Orange pill `Copy` button on the right, and symmetric top/bottom `.rp-detail-prompt-body` padding (`14px`–`18px`) around the scrollable prompt text so lines never clip flush at the bottom edge.
+- Automatically link mentioned resource tool names across reading prose, lists, step descriptions, guides, handoffs, details notes, and tips (`.rp-inline-tool-link`, matching `.rp-testimonials-inline-link`), skipping prompt code blocks, headings, and Tools Used tiles.
+
+
 ## Homepage carousels (tablet `640–1023px`)
 
 - **Edge-to-Edge Tablet Bleed:** Keep carousel viewports full-bleed so peeking and sliding cards enter directly from the viewport/band edges rather than clipping behind side padding: `-24px` margin bleed (`var(--rp-gutter-lg)`) on `Explore Skills`, `Latest Resources`, and `What Learners Say` across `640–767px`, `-32px` margin bleed across `768–1023px`, and full-width `100%` carousel and sliding caption stage on `Trending Resources` (`padding-inline: 0` on `.rp-portfolio`, with `.rp-portfolio-container` keeping heading and status aligned inside `max-width: 1152px`).
@@ -125,3 +142,10 @@ Test portrait and landscape at representative widths around every approved break
   - `768–899px`: `44px 24px 28px` footer padding (`24px` top margin), `32px` top-row/grid vertical rhythm, `minmax(244px, 1.35fr) minmax(100px, 0.72fr) minmax(134px, 0.92fr) minmax(188px, 1.08fr)` grid with `18px` column gaps.
   - `900–1023px`: `52px 28px 30px` footer padding (`28px` top margin), `40px` top-row padding, `minmax(0, 1.35fr) minmax(0, 0.72fr) minmax(0, 0.95fr) minmax(0, 1.05fr)` grid with `24px` gaps (`36px 0` grid padding).
 - Scope all footer `:hover` treatments (`.rp-footer-cta-btn`, `.rp-footer-brand`, `.rp-footer-social-btn`, `.rp-footer-link`, `.rp-footer-send-btn`, `.rp-footer-legal-link`) to `@media (hover: hover) and (pointer: fine)` while keeping `:focus-visible` outlines unconditional.
+
+
+## Layout stability & shimmer loading (tablet `640–1023px`)
+
+- **Instagram embeds & step media:** Reserve `min-height: 640px` on `.rp-detail-ig-shell` with the card-shaped white shimmer skeleton and smooth height settle; reserve a framed `16:9` dark shimmer stage (`max-height: 520px` from `768px`) for `.rp-detail-media-stage:not(.is-instagram):not(.is-pdf)` and `.rp-detail-embed-box` so step images, direct videos, and embeds never collapse to `0px` before loading.
+- **Homepage Trending Resources & carousels:** Match `.rp-portfolio-skeleton` to the exact `min(56%, 609px)` `16:9` card + caption footprint from `768px` upward (`62%` on `640–767px`), and mirror tablet carousel slot widths in CSS (`min(56%, 380px)` Testimonials, `calc((100% - 56px) / 3)` 3-up carousels from `768px`) prior to JS hydration.
+

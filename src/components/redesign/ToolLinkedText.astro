@@ -1,0 +1,24 @@
+---
+import { splitTextWithToolLinks, type LinkableTool } from '../../lib/inline-tool-links';
+
+interface Props {
+  text: string;
+  tools: LinkableTool[];
+}
+
+const { text, tools } = Astro.props;
+const segments = splitTextWithToolLinks(text, tools);
+---
+
+{segments.map((segment) =>
+  segment.url ? (
+    <a
+      class="rp-inline-tool-link"
+      href={segment.url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >{segment.text}</a>
+  ) : (
+    segment.text
+  )
+)}

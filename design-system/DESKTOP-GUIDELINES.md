@@ -220,6 +220,21 @@ Keep each line on one row to preserve the user's chosen line arrangement. Do not
 - Apply the orange hover accent only on pointer-fine hover (`@media (hover: hover) and (pointer: fine)`) and keep a clear `:focus-visible` ring on keyboard focus.
 
 
+## Resource detail Tools Used section (desktop `>=1024px`)
+
+- Render up to **5 unique tools** as a static grid (`.rp-detail-tools-grid`) with zero duplication and direct single-click links; activate the gliding carousel (`.rp-detail-tools-carousel`) only when a resource has **6+ tools**.
+- **Desktop (`>=1024px`, `1088px` inner width):** `1` tool left-aligned (`196px`); `2` tools left-aligned (`repeat(2, 196px)`, `22px` gap); `3` tools left-aligned (`repeat(3, 196px)`, `22px` gap, aligned cleanly under the `760px` lead measure); `4` tools balanced (`repeat(4, minmax(0, 224px))`, `22px` gap); `5` tools equal full-row static (`repeat(5, minmax(0, 1fr))`, `22px` gap, spanning edge-to-edge).
+- Scope tile hover borders (`#FD5623`) and `#2E2E2E` surface lift strictly to `@media (hover: hover) and (pointer: fine)`, with visible `:focus-visible` rings and `prefers-reduced-motion` awareness when the carousel is active.
+
+
+## Resource detail Create It Step by Step & inline tool links (desktop `>=1024px`)
+
+- Keep the `#workflow` band on the clean `#FFFFFF` canvas and center `.rp-detail-step-nav` horizontally as full-pill capsules across multi-step resources (`#FFFFFF` inactive with `1px solid #D0D5DD` border, **Charcoal `#171717`** active, omitting the bar completely for single-step resources and reserving Brand Orange strictly for action buttons).
+- Render each active step inside a distinct **Soft-Grey (`#F2F4F7`)** studio workspace card (`.rp-detail-step-card`, `34px 38px` padding, `1px solid #DCE2EA` border) with a centered header (`26px / 34px` Bold step title, centered `#475467` 1-line description capped at `max-width: 660px`, crisp `1px solid #D0D5DD` bottom divider), a matching `1px solid #D0D5DD` separator above a recessed `#E4E7EC` `Guide | Details` track with an elevated **Pure White (`#FFFFFF`)** active pill (`#171717` bold text, stacked in one shared `grid-area: 1 / 1` slot so card height never jumps on toggle), and pure-white `#FFFFFF` Details tiles.
+- Enforce matching dark rounded-square (`10px` radius) icon-only controls and zero duplicate video controls: native `<video controls>` and embedded players (Google Drive, YouTube, Vimeo, TikTok, Instagram) show **zero** extra buttons; Images and PDFs display floating upper-right frosted-dark rounded-square `Download` and outward corner-bracket `Expand` buttons (`38px × 38px`, zero text, orange pointer-fine hover); open Lightbox uses the exact same matching dark rounded-square treatment for both `Download` and inward corner-bracket `Collapse` (`38px × 38px`); the bold **`Prompt`** title sits outside left-aligned directly above the **Dark Charcoal (`#171717`)** Prompt window (matching the footer `"Stay in Touch"` pattern and harmonized with the bold **`How to Use`** Guide heading), while the `#22252A` top bar holds only the **three colored window dots (`#FF5F56`, `#FFBD2E`, `#27C93F`)** on the left and the dark-elevated rounded-square `Download PDF` button (`36px × 36px`, `10px` radius) beside the text-only Brand-Orange pill `Copy` button on the right, with symmetric `18px` top/bottom `.rp-detail-prompt-body` padding framing the scrollable prompt text so lines never clip flush at the bottom border.
+- Automatically turn mentioned resource tool names in reading prose, lists, step guides, handoffs, details notes, and tips into external `.rp-inline-tool-link` links styled like `.rp-testimonials-inline-link` (`#FD5623`, `600`, pointer-fine hover to `--rp-orange-hover`, `:focus-visible` orange outline), skipping copyable prompt blocks, headings, and Tools Used tiles.
+
+
 ## Homepage carousels (desktop `>=1024px`)
 
 - **3-Card Aligned Carousels (`Explore Skills`, `Latest Resources`, `What Learners Say`, plus Author Channel `Latest Resources`):** Maintain their 3-visible-card layout (`28px` gap — starting at `768px` for `Explore Skills`, `Latest Resources`, and `AuthorChannelPage`, and `desktopBreakpoint: 1024` for `What Learners Say`), sizing card widths off `.rp-carousel-stage` (`desktopUseStageWidth: true`) so the 3 settled cards stay flush with the `1152px` (`1088px` inner) section headers. Extend each carousel viewport horizontally by `-30px` with a matching `30px` linear alpha fade mask at `>= 1024px` so active cards remain 100% opaque and duplicate outer slots stay hidden at rest while sliding cards dissolve smoothly beyond the header grid edges without hard mid-air slicing.
@@ -247,3 +262,10 @@ Keep each line on one row to preserve the user's chosen line arrangement. Do not
 ## Site footer (desktop `>=1024px`)
 
 - Keep the full 12-column (`4 / 2 / 3 / 3`) grid (`32px` gaps, `40px 0` grid padding) inside the `1152px` container (`56px 32px 32px` footer padding, `32px` top radius, `32px` top margin), `40px/48px` `Let's Connect` heading with semibold (`600`) `Contact Us ↗`, `15px/23px` bio, `40px` brand & social circles, and horizontal copyright/legal row, with hover states scoped to `@media (hover: hover) and (pointer: fine)`.
+
+
+## Layout stability & shimmer loading (desktop `>=1024px`)
+
+- **Instagram embeds & step media:** Reserve `min-height: 640px` on `.rp-detail-ig-shell` with early Instagram preconnect hints, card-shaped white shimmer overlay, and smooth height settle once `postMessage` reports exact rendered height; frame `.rp-detail-media-stage:not(.is-instagram):not(.is-pdf)` at `16:9` (`max-height: 520px`) with dark shimmer overlays until images, videos, or Google Drive/YouTube iframes finish loading.
+- **Homepage Trending Resources & 3-card carousels:** Render `.rp-portfolio-skeleton` at the exact `min(56%, 609px)` `16:9` card + peeking side cards + caption height (`28px` gap) while live 7-day data fetches, mirror `calc((100% - 56px) / 3)` (`28px` gap) and `min(21%, 216px)` (Tools Used) slot widths in CSS prior to JS hydration, include explicit `width`/`height` attributes across card images, and lock `.material-symbols-outlined` icons to `1em × 1em`.
+

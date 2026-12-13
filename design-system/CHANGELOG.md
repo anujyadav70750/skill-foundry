@@ -1,3 +1,79 @@
+## 2026-12-13 — Site-wide layout stability and card-shaped shimmer loading skeletons
+
+**Type:** Site-wide Cumulative Layout Shift (CLS) prevention and progressive shimmer loading upgrade across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`).
+
+**Implementation:** `src/styles/shell.css`, `src/styles/shared-components.css`, `src/styles/homepage.css`, `src/styles/pages/resource-detail.css`, `src/layouts/RedesignLayout.astro`, `src/pages/resources/[slug].astro`, `src/components/redesign/RedesignPortfolio.astro`, `src/components/redesign/RedesignServices.astro`, `src/components/redesign/RedesignBlog.astro`, `src/components/authors/AuthorChannelPage.astro`, `src/pages/resources/index.astro`, `src/pages/guides/index.astro`, `design-system/COMPONENT-STANDARDS.md`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Instagram Embed Reserved Footprint & Shimmer Reveal (`[slug].astro`, `resource-detail.css`, `RedesignLayout.astro`):** Added `<slot name="head" />` with early `preconnect`/`dns-prefetch` hints for Instagram, reserved responsive portrait dimensions on `.rp-detail-ig-shell` (`clamp(540px, 148vw, 660px)` mobile, `640px` at `>= 560px`) with a structured white Instagram-card shimmer skeleton overlay (`.rp-detail-ig-skeleton`), wired `MutationObserver` + iframe `load` + `postMessage` exact-height settling (`transition: min-height 240ms ease-out`, smooth opacity fade-in), and added a safe `7s` fallback state (`.is-fallback`) if third-party scripts fail or are blocked.
+- **Step Output Media & Hero Progressive Framing (`[slug].astro`, `resource-detail.css`):** Extended `aspect-ratio: 16 / 9` stage framing (`max-height: 460px` mobile / `520px` tablet+desktop) to tablet and desktop step media stages (`.rp-detail-media-stage:not(.is-instagram):not(.is-pdf)`), added dark shimmer loading overlays on step stages and `.rp-detail-embed-box` (and light shimmer on `.rp-detail-hero-media`), and wired instant cached checks + `load` / `loadedmetadata` / safe fallback reveal handlers.
+- **Homepage Trending Resources Exact-Footprint Shimmer (`RedesignPortfolio.astro`, `homepage.css`):** Replaced the small initial loading box with `.rp-portfolio-skeleton` matching the exact mobile (`62%`) and tablet/desktop (`min(56%, 609px)`) `16:9` 3-card carousel + caption footprint while `/api/trending-resources` loads, cross-fading cleanly into live 7-day ranked cards or preserving the honest `.rp-portfolio-status` panel when recent activity is empty or unavailable.
+- **CSS-First Carousel Slots, Shared Image Shimmer & Icon Box Stability (`shell.css`, `shared-components.css`, `homepage.css`, `resource-detail.css`, card components):** Added shared light/dark shimmer classes (`@keyframes rp-skeleton-sweep`, disabled under `prefers-reduced-motion: reduce`), progressive shimmer on `.rp-img-wrap:not(.is-loaded):not(.is-error)::before`, CSS-first responsive `.rp-carousel-slot` widths across Explore Skills, Testimonials, Latest Resources, Tools Used, and Author carousels, explicit `width="1280" height="720"` attributes across all card thumbnails, and locked `1em × 1em` box dimensions on all `.material-symbols-outlined` icons.
+
+**Scope:** Public Skill Foundry pages across Mobile, Small Tablet, Tablet, and Desktop (existing content, wording, approved palette, typography, navigation, and selection-policy exclusions preserved).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, rendered HTML/CSS checks, and `restart_dev_server` verified.
+
+---
+
+## 2026-12-13 — Refine Create It Step by Step hierarchy: distinct STEP capsules vs Guide/Details switch, outside Prompt title, balanced prompt padding, and stable card height
+
+**Type:** Cross-device visual hierarchy and structural refinement for the Resource Detail `#workflow` workspace across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`).
+
+**Implementation:** `src/pages/resources/[slug].astro`, `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, `design-system/COMPONENT-STANDARDS.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Distinct 3-Tier Control & Surface Hierarchy:** Restyled outer `STEP` tabs as full-pill capsules (`9999px`) with crisp `#FFFFFF` inactive fill (`1px solid #D0D5DD`) and **Charcoal (`#171717`)** selected fill so they stay visibly distinct from the Soft-Grey (`#F2F4F7`, `1px solid #DCE2EA`) step card below; restyled the inner `Guide | Details` segmented switch as a recessed `#E4E7EC` slate track (`1px solid #D5DBE3`) with an elevated **Pure White (`#FFFFFF`)** selected pill (`#171717` bold text) so outer `STEP` selection (Charcoal), inner `Guide | Details` selection (Elevated White), and primary actions (`Copy`, Brand Orange) each carry their own unmistakable visual role.
+- **Crisp Header & Disclosure Dividers:** Strengthened `.rp-detail-step-head` bottom divider to `1px solid #D0D5DD` beneath the centered step title and 1-line description (kept for beginner clarity without removing content) and added a matching `1px solid #D0D5DD` separator above `.rp-detail-disclosure`.
+- **Outside `Prompt` Heading, Harmonized `How to Use` & Balanced Prompt Inset Padding:** Moved the `Prompt` heading outside directly above `.rp-detail-prompt-box` (matching the footer's `"Stay in Touch"` above-input pattern in bold `14px–16px` `#171717`) and harmonized `How to Use` to the same bold title-case scale, leaving the `#22252A` dark prompt chrome bar uncluttered with only the three colored window dots (`#FF5F56`, `#FFBD2E`, `#27C93F`) on the left and `Download PDF` + Brand-Orange `Copy` on the right. Wrapped `<pre class="rp-detail-prompt-pre">` inside `.rp-detail-prompt-body` (`14px` mobile / `16px`–`18px` desktop symmetric top/bottom padding) so scrolled prompt text always maintains equal top and bottom breathing room instead of clipping flush against the bottom border.
+- **Stable Non-Jumping Guide/Details Card Height:** Preserved the shared `grid-area: 1 / 1` subpanel stack with smooth opacity/visibility toggling so switching between `Guide` and `Details` never shifts the step card's height or page scroll position.
+
+**Scope:** Resource Detail `#workflow` section across all `/resources/[slug]/` pages on Mobile, Small Tablet, Tablet, and Desktop (Top Header, Homepage, Hero Author/Date/Share row, Tools Used, Watch the Tutorial, Related Resources, and unrelated pages unchanged).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, rendered HTML checks across published resources, and `restart_dev_server` verified.
+
+---
+
+## 2026-12-13 — Redesign Resource Detail "Create It Step by Step" workspace and add automatic inline tool links
+
+**Type:** Cross-device Resource Detail structural, visual, button-discipline, prompt-window, and automatic inline tool-linking upgrade across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`).
+
+**Implementation:** `src/lib/inline-tool-links.ts`, `src/components/redesign/ToolLinkedText.astro`, `src/pages/resources/[slug].astro`, `src/styles/pages/resource-detail.css`, `src/lib/selection-policy.ts`, `src/styles/shell.css`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, `design-system/COMPONENT-STANDARDS.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **White Section Band + Distinct Soft-Grey Step Card (`resource-detail.css`, `[slug].astro`):** Moved `#workflow` onto the clean `#FFFFFF` canvas (tightening adjacent white-band transitions for `#intro + #workflow` and `#workflow + #tips`) and gave `.rp-detail-step-card` the distinct **Soft-Grey (`#F2F4F7`)** studio surface (`1px solid #E2E7EE` border) with a centered header separated by a crisp bottom hairline divider, pure-white `#FFFFFF` `Guide | Details` switch track, pure-white `#FFFFFF` Details tiles, and white subtle-orange-bordered handoff cards. Reserved **Brand Orange (`#FD5623`)** strictly for the `Copy` pill action and inline tool links, keeping all navigation/view switches (`STEP`, `Guide | Details`) in **Charcoal (`#171717`)**.
+- **Dark Charcoal 3-Dot Prompt Window:** Styled `.rp-detail-prompt-box` as a crisp `#171717` window card (`#22252A` top chrome bar, `#F3F4F6` monospace text, natural height up to `240px` mobile / `340px` desktop) with the restored **three colored window dots (`#FF5F56`, `#FFBD2E`, `#27C93F`)** + `PROMPT` on the left, a clearly visible dark-elevated rounded-square `Download PDF` button (`10px` radius, `rgba(255,255,255,0.10)` fill / `0.24` border) beside the Brand-Orange pill `Copy` button (`Copy` → `Copied`), and full `:focus-visible` rings.
+- **Centered Step Selector & Single-Step Omission:** Centered `.rp-detail-step-nav` horizontally on all viewports using safe horizontal overflow (`:first-child { margin-left: auto; }` / `:last-child { margin-right: auto; }`), scoped 4-across mobile `.is-sliding` stretching strictly to `<=639px`, and omitted the step selector `<nav>` completely when a resource has only 1 step (`workflowSteps.length === 1`).
+- **Unified Rounded-Square Expand/Collapse/Download Icons & Zero Duplicate Video Controls:** Replaced `open_in_full`/`close` with crisp outward and inward 90° corner-bracket SVGs matching the approved icon reference, unified `Download`, `Expand`, and `Collapse` across both the media stage and the expanded Lightbox into matching dark rounded squares (`border-radius: 10px`, turning orange on pointer-fine hover/active), removed `.rp-detail-video-actions` and `.rp-detail-media-hint`, excluded `.is-pdf` from mobile's dark `16:9` media frame, and restricted floating upper-right media controls strictly to Images and PDFs (zero extra buttons on native `<video controls>` or embedded players).
+- **Automatic Inline Tool Links (`inline-tool-links.ts`, `ToolLinkedText.astro`):** Added a build-time longest-name-first, case-insensitive, word-boundary-safe tokenizer that automatically turns mentioned resource tool names inside reading prose, bullet lists, step descriptions, step guides, handoffs, details notes, and tips into external `.rp-inline-tool-link` links matching `.rp-testimonials-inline-link` (`#FD5623`, `600`, subtle underline, fine-pointer hover, `:focus-visible` outline), while intentionally skipping copyable prompt blocks, headings, and Tools Used tiles.
+
+**Scope:** Resource Detail `#workflow` section and reading prose across all `/resources/[slug]/` pages on Mobile, Small Tablet, Tablet, and Desktop (Top Header, Homepage, Hero Author/Date/Share row, Tools Used, Dark Charcoal Watch the Tutorial band, Related Resources, and unrelated pages unchanged).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, rendered HTML verification across published resources, and `restart_dev_server` verified.
+
+---
+
+## 2026-12-13 — Replace always-on Tools Used carousel with responsive static grid and conditional carousel
+
+**Type:** Cross-device Resource Detail refinement across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`) removing unnecessary single-tool duplication and activating sliding carousel animation only when tool count exceeds what fits statically on the current viewport.
+
+**Implementation:** `src/pages/resources/[slug].astro`, `src/styles/pages/resource-detail.css`, `src/lib/selection-policy.ts`, `src/styles/shell.css`, `src/styles/global.css`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, `design-system/COMPONENT-STANDARDS.md`, `design-system/DESIGN-SYSTEM.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Zero Single-Tool Duplication & Lean Static Markup (`[slug].astro`):** Removed the `tools.length === 1` 3-copy duplication hack. Resources with `1–3` tools now render only `.rp-detail-tools-grid` with zero carousel clones or background JS timers; resources with `4–5` tools render both `.rp-detail-tools-grid` and `.rp-detail-tools-carousel` toggled cleanly by CSS media queries and `matchMedia` lifecycle mounting/teardown (`controller.destroy()`); resources with `6+` tools animate across all viewports (respecting `prefers-reduced-motion`).
+- **Responsive Static Alignment Matrix (`resource-detail.css`):**
+  - **Mobile (`<=639px`, animates at `4+`):** `1` tool left-aligned (`clamp(108px, 31vw, 136px)`); `2` tools balanced left/right (`1fr 1fr`, `12px` gap, capped at `max-width: 360px` on `480–639px` phones); `3` tools equal full-row (`1fr 1fr 1fr`, `10px` gap and `52px` icon wells on `<=390px`, `12px` gap and `56px` wells on `391–639px`).
+  - **Small Tablet (`640–767px`, animates at `5+`):** `1` left-aligned (`156px`); `2` left-aligned (`repeat(2, 156px)`, `16px` gap); `3` balanced (`repeat(3, minmax(0, 196px))`, `16px` gap); `4` full-row static (`1fr × 4`, `14px` gap).
+  - **Tablet (`768–1023px`, animates at `5+`):** `1` left-aligned (`184px`); `2` left-aligned (`repeat(2, 184px)`, `20px` gap); `3` balanced (`repeat(3, minmax(0, 216px))`, `20px` gap); `4` full-row static (`1fr × 4`, `18px` gap).
+  - **Desktop (`>=1024px`, animates at `6+`):** `1–3` compact left-aligned (`196px`, `22px` gap under the `760px` lead measure); `4` balanced (`repeat(4, minmax(0, 224px))`, `22px` gap); `5` equal full-row static (`1fr × 5`, `22px` gap across `1088px`).
+- **Interaction & Selection Policy Compliance:** Direct 1-tap links in static mode, shared `.is-pressed` touch feedback across `#tools`, fine-pointer `:hover` scoping (`@media (hover: hover) and (pointer: fine)`), visible `:focus-visible` rings, and `.rp-detail-tools-grid` added to `selection-policy.ts`, `shell.css`, and `global.css`.
+
+**Scope:** Resource Detail `#tools` showcase band across Mobile, Small Tablet, Tablet, and Desktop (Hero Author/Date/Share row, Top Header, Tutorial showcase, Create It Step by Step, Related Resources, and unrelated pages unchanged).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, rendered HTML checks on `car-transition-video-ai` (1 static tile) and `cinematic-medieval-knight-video-google-flow` (3 static tiles), and `restart_dev_server` verified.
+
+---
+
 ## 2026-12-13 — Add clean borderless Author, Date & Share row with single bottom divider below the Resource Detail Hero Image
 
 **Type:** Hero metadata and organic-reach refinement across all Resource Detail pages (`/resources/[slug]/`, including Car and Knight workflows) pairing `Title → Hero Image → Borderless Author, Date & Share Row` cleanly above one single hairline divider separating the header block from the description.

@@ -14,6 +14,7 @@ import {
   resourceThumbnail,
 } from '../../lib/resource';
 import { wrapIndex } from '../../lib/redesign-carousel';
+import ToolLinkedText from '../../components/redesign/ToolLinkedText.astro';
 
 export async function getStaticPaths() {
   const resources = (await getCollection('resources')).filter(
@@ -139,8 +140,15 @@ const tools = rawToolsList
       ) === index
   );
 
-const carouselTools =
-  tools.length === 1 ? [tools[0], tools[0], tools[0]] : tools;
+const toolCount = tools.length;
+const linkableTools = tools
+  .filter((tool) => Boolean(String(tool?.name || '').trim() && String(tool?.url || '').trim()))
+  .map((tool) => ({
+    name: String(tool.name).trim(),
+    url: String(tool.url).trim(),
+  }));
+const hasStaticToolsGrid = toolCount > 0 && toolCount <= 5;
+const hasAnimatedToolsCarousel = toolCount >= 4;
 const toolSlotOffsets = [-3, -2, -1, 0, 1, 2, 3];
 const initialToolSlot = 0;
 
@@ -470,17 +478,25 @@ const schema = {
   section={data.category}
   jsonLd={schema}
 >
+  {hasInstagramEmbed && (
+    <Fragment slot="head">
+      <link rel="preconnect" href="https://www.instagram.com" crossorigin />
+      <link rel="dns-prefetch" href="https://platform.instagram.com" />
+    </Fragment>
+  )}
   <article class="rp-detail" data-rp-resource-detail data-resource-slug={slug}>
     <!-- Band 1 (White Canvas): Title -> Hero Image -> Single Divider + Balanced Author/Date Row -> Description -->
     <header class="rp-detail-header rp-detail-band rp-detail-band-white rp-detail-hero-band">
       <div class="rp-detail-narrow">
         <h1 class="rp-detail-title">{data.title}</h1>
 
-        <div class="rp-detail-hero-media">
+        <div class="rp-detail-hero-media" data-rp-media-surface>
           <img
             src={heroImage}
             srcset={heroImageSrcSet}
             sizes="(max-width: 767px) 94vw, 1088px"
+            width="1280"
+            height="720"
             alt={imageAlt}
             loading="eager"
             fetchpriority="high"
@@ -546,7 +562,7 @@ const schema = {
         </div>
 
         <div class="rp-detail-description">
-          <p>{data.description}</p>
+          <p><ToolLinkedText text={data.description} tools={linkableTools} /></p>
         </div>
       </div>
     </header>
@@ -560,15 +576,21 @@ const schema = {
 
         <ul class="rp-detail-points">
           {includedItems.map((item) => (
-            <li>{item}</li>
+            <li><ToolLinkedText text={item} tools={linkableTools} /></li>
           ))}
         </ul>
       </div>
     </section>
 
-    <!-- Band 2 (Full-Bleed Dark Charcoal Band): Tools Used with Automatic Scroll -->
-    {tools.length > 0 && (
-      <section class="rp-detail-band rp-detail-band-dark" id="tools" aria-labelledby="tools-heading">
+    <!-- Band 2 (Full-Bleed Dark Charcoal Band): Tools Used (Adaptive Static Grid & Conditional Carousel) -->
+    {toolCount > 0 && (
+      <section
+        class="rp-detail-band rp-detail-band-dark"
+        id="tools"
+        aria-labelledby="tools-heading"
+        data-tools-mode-host
+        data-tool-count={toolCount}
+      >
         <div class="rp-detail-narrow">
           <h2 id="tools-heading" class="rp-detail-h2 is-on-dark">
             Tools <span class="rp-accent-text">Used</span>
@@ -577,96 +599,135 @@ const schema = {
           <p class="rp-detail-section-lead is-on-dark">
             These are the tools used to create this resource. You can use alternative tools if they work better for you.
           </p>
+
+          {hasStaticToolsGrid && (
+            <div
+              class="rp-detail-tools-grid"
+              data-rp-tools-grid
+              data-tool-count={toolCount}
+              role="list"
+              aria-label="Tools used in this workflow"
+            >
+              {tools.map((tool) => (
+                <div class="rp-detail-tools-grid-item" role="listitem">
+                  <a
+                    class="rp-detail-tool-tile"
+                    href={tool.url || '#'}
+                    target={tool.url ? '_blank' : undefined}
+                    rel={tool.url ? 'noopener noreferrer' : undefined}
+                    draggable="false"
+                    aria-label={`Open ${tool.name}`}
+                  >
+                    <span class="rp-detail-tool-icon-well">
+                      <img
+                        class="rp-detail-tool-logo"
+                        src={toolLogo(tool)}
+                        alt=""
+                        width="56"
+                        height="56"
+                        loading="eager"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </span>
+                    <span class="rp-detail-tool-label">{tool.name}</span>
+                  </a>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
-        <div
-          class="rp-carousel-root rp-detail-tools-carousel"
-          data-rp-tools-carousel
-          data-rp-count={carouselTools.length}
-        >
-          <div class="rp-carousel-stage">
-            <div
-              class="rp-carousel-viewport rp-detail-tools-viewport"
-              data-rp-carousel-viewport
-              role="region"
-              aria-roledescription="carousel"
-              aria-label="Tools used in this workflow"
-              tabindex="0"
-            >
-              <div class="rp-carousel-track" data-rp-carousel-track>
-                {toolSlotOffsets.map((slotDelta) => {
-                  const vSlot = initialToolSlot + slotDelta;
-                  const itemIndex = wrapIndex(vSlot, carouselTools.length);
-                  const tool = carouselTools[itemIndex];
-                  const isCenter = vSlot === initialToolSlot;
+        {hasAnimatedToolsCarousel && (
+          <div
+            class="rp-carousel-root rp-detail-tools-carousel"
+            data-rp-tools-carousel
+            data-rp-count={toolCount}
+          >
+            <div class="rp-carousel-stage">
+              <div
+                class="rp-carousel-viewport rp-detail-tools-viewport"
+                data-rp-carousel-viewport
+                role="region"
+                aria-roledescription="carousel"
+                aria-label="Tools used in this workflow"
+                tabindex="0"
+              >
+                <div class="rp-carousel-track" data-rp-carousel-track>
+                  {toolSlotOffsets.map((slotDelta) => {
+                    const vSlot = initialToolSlot + slotDelta;
+                    const itemIndex = wrapIndex(vSlot, toolCount);
+                    const tool = tools[itemIndex];
+                    const isCenter = vSlot === initialToolSlot;
 
-                  return (
-                    <div
-                      class={`rp-carousel-slot${isCenter ? ' is-center' : ''}`}
-                      data-vslot={vSlot}
-                      data-item-index={itemIndex}
-                      data-is-center={isCenter ? 'true' : 'false'}
-                    >
-                      <a
-                        class="rp-detail-tool-tile"
-                        href={tool.url || '#'}
-                        target={tool.url ? '_blank' : undefined}
-                        rel={tool.url ? 'noopener noreferrer' : undefined}
-                        data-rp-focus-on-click
-                        draggable="false"
-                        aria-label={`Open ${tool.name}`}
+                    return (
+                      <div
+                        class={`rp-carousel-slot${isCenter ? ' is-center' : ''}`}
+                        data-vslot={vSlot}
+                        data-item-index={itemIndex}
+                        data-is-center={isCenter ? 'true' : 'false'}
                       >
-                        <span class="rp-detail-tool-icon-well">
-                          <img
-                            class="rp-detail-tool-logo"
-                            src={toolLogo(tool)}
-                            alt=""
-                            width="56"
-                            height="56"
-                            loading={isCenter ? 'eager' : 'lazy'}
-                            decoding="async"
-                            draggable="false"
-                          />
-                        </span>
-                        <span class="rp-detail-tool-label">{tool.name}</span>
-                      </a>
-                    </div>
-                  );
-                })}
+                        <a
+                          class="rp-detail-tool-tile"
+                          href={tool.url || '#'}
+                          target={tool.url ? '_blank' : undefined}
+                          rel={tool.url ? 'noopener noreferrer' : undefined}
+                          data-rp-focus-on-click
+                          draggable="false"
+                          aria-label={`Open ${tool.name}`}
+                        >
+                          <span class="rp-detail-tool-icon-well">
+                            <img
+                              class="rp-detail-tool-logo"
+                              src={toolLogo(tool)}
+                              alt=""
+                              width="56"
+                              height="56"
+                              loading={isCenter ? 'eager' : 'lazy'}
+                              decoding="async"
+                              draggable="false"
+                            />
+                          </span>
+                          <span class="rp-detail-tool-label">{tool.name}</span>
+                        </a>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="rp-carousel-blueprints" hidden aria-hidden="true">
-            {carouselTools.map((tool, idx) => (
-              <div data-rp-carousel-item={idx}>
-                <a
-                  class="rp-detail-tool-tile"
-                  href={tool.url || '#'}
-                  target={tool.url ? '_blank' : undefined}
-                  rel={tool.url ? 'noopener noreferrer' : undefined}
-                  data-rp-focus-on-click
-                  draggable="false"
-                  aria-label={`Open ${tool.name}`}
-                >
-                  <span class="rp-detail-tool-icon-well">
-                    <img
-                      class="rp-detail-tool-logo"
-                      src={toolLogo(tool)}
-                      alt=""
-                      width="56"
-                      height="56"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                    />
-                  </span>
-                  <span class="rp-detail-tool-label">{tool.name}</span>
-                </a>
-              </div>
-            ))}
+            <div class="rp-carousel-blueprints" hidden aria-hidden="true">
+              {tools.map((tool, idx) => (
+                <div data-rp-carousel-item={idx}>
+                  <a
+                    class="rp-detail-tool-tile"
+                    href={tool.url || '#'}
+                    target={tool.url ? '_blank' : undefined}
+                    rel={tool.url ? 'noopener noreferrer' : undefined}
+                    data-rp-focus-on-click
+                    draggable="false"
+                    aria-label={`Open ${tool.name}`}
+                  >
+                    <span class="rp-detail-tool-icon-well">
+                      <img
+                        class="rp-detail-tool-logo"
+                        src={toolLogo(tool)}
+                        alt=""
+                        width="56"
+                        height="56"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </span>
+                    <span class="rp-detail-tool-label">{tool.name}</span>
+                  </a>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </section>
     )}
 
@@ -680,16 +741,16 @@ const schema = {
 
           <ul class="rp-detail-points">
             {introPoints.map((point) => (
-              <li>{point}</li>
+              <li><ToolLinkedText text={point} tools={linkableTools} /></li>
             ))}
           </ul>
         </div>
       </section>
     )}
 
-    <!-- Band 4 (Full-Bleed Soft-Grey Band): Create It Step by Step -->
+    <!-- Band 4 (White Canvas with Distinct Soft-Grey Step Card): Create It Step by Step -->
     {workflowSteps.length > 0 && (
-      <section class="rp-detail-band rp-detail-band-soft" id="workflow" aria-labelledby="workflow-heading">
+      <section class="rp-detail-band rp-detail-band-white" id="workflow" aria-labelledby="workflow-heading">
         <div class="rp-detail-narrow">
           <h2 id="workflow-heading" class="rp-detail-h2 is-landmark">
             Create It <span class="rp-accent-text">Step by Step</span>
@@ -699,14 +760,15 @@ const schema = {
             Follow each step in order to complete your project.
           </p>
 
-          <!-- Quiet Rounded-Rectangle Step Switches (NOT Pill CTA Buttons) -->
-          <nav
-            class={`rp-detail-step-nav${workflowSteps.length >= 4 ? ' is-sliding' : ''}`}
-            aria-label="Choose a workflow step"
-            role="tablist"
-            data-workflow-step-nav
-            data-step-count={workflowSteps.length}
-          >
+          {/* Centered Step Selector (Automatically omitted when resource has only 1 step) */}
+          {workflowSteps.length > 1 && (
+            <nav
+              class={`rp-detail-step-nav${workflowSteps.length >= 4 ? ' is-sliding' : ''}`}
+              aria-label="Choose a workflow step"
+              role="tablist"
+              data-workflow-step-nav
+              data-step-count={workflowSteps.length}
+            >
               {workflowSteps.map((step, index) => (
                 <button
                   type="button"
@@ -722,400 +784,449 @@ const schema = {
                 </button>
               ))}
             </nav>
+          )}
 
-            <div class="rp-detail-step-panels" data-workflow-step-panels>
-              {workflowSteps.map((step, index) => {
-                const output = outputVisual(step, index);
-                const actionText = String(step.process || '').trim();
-                const isInstructionStep =
-                  step.actionType === 'instructions' ||
-                  (!step.actionType &&
-                    (step.toolPurpose?.toLowerCase().includes('editing') ||
-                      (!actionText && String(step.description || '').trim())));
-                const instructionLines = isInstructionStep
-                  ? step.instructionItems && step.instructionItems.length > 0
-                    ? step.instructionItems
-                    : (actionText || step.description || '')
-                        .split(/\n+/)
-                        .map((s: string) => s.trim())
-                        .filter(Boolean)
-                  : [];
-                const mediaUrl = output.src || output.previewSrc;
-                const hasMedia = Boolean(mediaUrl);
-                const isInstagramStep = Boolean(mediaUrl && /instagram\.com/i.test(mediaUrl));
-                const isEmbedUrl = Boolean(
-                  mediaUrl &&
-                    !isInstagramStep &&
-                    /youtube\.com|vimeo\.com|tiktok\.com|drive\.google\.com|\/embed/i.test(mediaUrl)
-                );
-                const isPdf = hasMedia && /\.pdf(?:[?#]|$)/i.test(mediaUrl);
-                const isVideoFile = Boolean(mediaUrl && !isInstagramStep && !isEmbedUrl && isRealVideo(mediaUrl));
+          <div
+            class={`rp-detail-step-panels${workflowSteps.length === 1 ? ' is-single-step' : ''}`}
+            data-workflow-step-panels
+          >
+            {workflowSteps.map((step, index) => {
+              const output = outputVisual(step, index);
+              const actionText = String(step.process || '').trim();
+              const isInstructionStep =
+                step.actionType === 'instructions' ||
+                (!step.actionType &&
+                  (step.toolPurpose?.toLowerCase().includes('editing') ||
+                    (!actionText && String(step.description || '').trim())));
+              const instructionLines = isInstructionStep
+                ? step.instructionItems && step.instructionItems.length > 0
+                  ? step.instructionItems
+                  : (actionText || step.description || '')
+                      .split(/\n+/)
+                      .map((s: string) => s.trim())
+                      .filter(Boolean)
+                : [];
+              const mediaUrl = output.src || output.previewSrc;
+              const hasMedia = Boolean(mediaUrl);
+              const isInstagramStep = Boolean(mediaUrl && /instagram\.com/i.test(mediaUrl));
+              const isEmbedUrl = Boolean(
+                mediaUrl &&
+                  !isInstagramStep &&
+                  /youtube\.com|vimeo\.com|tiktok\.com|drive\.google\.com|\/embed/i.test(mediaUrl)
+              );
+              const isPdf = hasMedia && /\.pdf(?:[?#]|$)/i.test(mediaUrl);
+              const isVideoFile = Boolean(mediaUrl && !isInstagramStep && !isEmbedUrl && isRealVideo(mediaUrl));
+              // Show upper-right icon-only Download & Full Preview ONLY on media without built-in controls (Images & PDFs)
+              const needsMediaOverlayActions = Boolean(hasMedia && !isInstagramStep && !isEmbedUrl && !isVideoFile);
 
-                const stepPurpose = step.purpose || step.description || '';
-                const stepToolName = step.tool || (step.toolMeta ? step.toolMeta.name : '');
-                const stepToolMeta = step.toolMeta || findTool(stepToolName);
-                const stepToolUrl = stepToolMeta?.url || defaultToolUrl(stepToolName);
-                const stepToolLogo = toolLogo(
-                  stepToolMeta || { name: stepToolName, url: stepToolUrl }
-                );
-                const compactResultTitle = formatCompactResultTitle(
-                  step.outputLabel || step.output || '',
-                  step.title
-                );
-                const detailRows = [...(step.details || []), ...(step.settings || [])];
-                const guideSteps: string[] = isInstructionStep
-                  ? instructionLines.map((line: string) => line.replace(/^\d+[\.\)]\s*/, '').trim()).filter(Boolean)
-                  : step.guidePoints && step.guidePoints.length > 0
-                    ? step.guidePoints
-                    : [
-                        step.whatToDo ||
-                          'Copy the prompt, open the selected app, and generate the result.',
-                      ];
-                const stepHandoff = String(step.handoff || step.next || '').trim();
+              const stepPurpose = step.purpose || step.description || '';
+              const stepToolName = step.tool || (step.toolMeta ? step.toolMeta.name : '');
+              const stepToolMeta = step.toolMeta || findTool(stepToolName);
+              const stepToolUrl = stepToolMeta?.url || defaultToolUrl(stepToolName);
+              const stepToolLogo = toolLogo(
+                stepToolMeta || { name: stepToolName, url: stepToolUrl }
+              );
+              const compactResultTitle = formatCompactResultTitle(
+                step.outputLabel || step.output || '',
+                step.title
+              );
+              const detailRows = [...(step.details || []), ...(step.settings || [])];
+              const guideSteps: string[] = isInstructionStep
+                ? instructionLines.map((line: string) => line.replace(/^\d+[\.\)]\s*/, '').trim()).filter(Boolean)
+                : step.guidePoints && step.guidePoints.length > 0
+                  ? step.guidePoints
+                  : [
+                      step.whatToDo ||
+                        'Copy the prompt, open the selected app, and generate the result.',
+                    ];
+              const stepHandoff = String(step.handoff || step.next || '').trim();
 
-                return (
-                  <div
-                    class={`rp-detail-step-card${index === 0 ? ' is-active' : ''}`}
-                    id={`step-${index + 1}`}
-                    data-step={index + 1}
-                    data-workflow-step-card
-                    role="tabpanel"
-                    aria-labelledby={`workflow-step-tab-${index + 1}`}
-                    aria-hidden={index === 0 ? 'false' : 'true'}
-                    hidden={index !== 0}
-                  >
-                    <div class="rp-detail-step-head">
-                      <h3 class="rp-detail-step-title">{step.title}</h3>
-                      {stepPurpose && <p class="rp-detail-step-purpose">{stepPurpose}</p>}
-                    </div>
+              return (
+                <div
+                  class={`rp-detail-step-card${index === 0 ? ' is-active' : ''}`}
+                  id={`step-${index + 1}`}
+                  data-step={index + 1}
+                  data-workflow-step-card
+                  role={workflowSteps.length > 1 ? 'tabpanel' : undefined}
+                  aria-labelledby={workflowSteps.length > 1 ? `workflow-step-tab-${index + 1}` : undefined}
+                  aria-hidden={index === 0 ? 'false' : 'true'}
+                  hidden={index !== 0}
+                >
+                  <div class="rp-detail-step-head">
+                    <h3 class="rp-detail-step-title">{step.title}</h3>
+                    {stepPurpose && (
+                      <p class="rp-detail-step-purpose">
+                        <ToolLinkedText text={stepPurpose} tools={linkableTools} />
+                      </p>
+                    )}
+                  </div>
 
-                    {/* Step Output Media */}
-                    {hasMedia && mediaUrl && (
-                      <div class="rp-detail-media-block">
-                        <div
-                          class={`rp-detail-media-stage${isInstagramStep ? ' is-instagram' : ''}${
-                            isVideoFile || isEmbedUrl ? ' is-video' : ''
-                          }${!isInstagramStep && !isEmbedUrl && !isVideoFile ? ' is-interactive' : ''}`}
-                          data-media-trigger={!isInstagramStep && !isEmbedUrl && !isVideoFile ? '' : undefined}
-                          data-media-src={!isInstagramStep && !isEmbedUrl && !isVideoFile ? mediaUrl : undefined}
-                          data-media-type={isPdf ? 'document' : 'image'}
-                          data-media-name={compactResultTitle}
-                          role={!isInstagramStep && !isEmbedUrl && !isVideoFile ? 'button' : undefined}
-                          tabindex={!isInstagramStep && !isEmbedUrl && !isVideoFile ? '0' : undefined}
-                          aria-label={
-                            !isInstagramStep && !isEmbedUrl && !isVideoFile
-                              ? `Preview and download ${compactResultTitle}`
-                              : undefined
-                          }
-                        >
-                          {isPdf ? (
-                            <div class="rp-detail-pdf-box">
-                              <span class="rp-icon material-symbols-outlined" aria-hidden="true">
-                                description
-                              </span>
-                              <div>
-                                <strong>{output.label || 'PDF document'}</strong>
-                                <span>Click to preview and download</span>
+                  {/* Step Output Media */}
+                  {hasMedia && mediaUrl && (
+                    <div class="rp-detail-media-block">
+                      <div
+                        class={`rp-detail-media-stage${isInstagramStep ? ' is-instagram' : ''}${
+                          isPdf ? ' is-pdf' : ''
+                        }${isVideoFile || isEmbedUrl ? ' is-video' : ''}${
+                          needsMediaOverlayActions ? ' is-interactive' : ''
+                        }`}
+                        data-rp-media-surface={!isInstagramStep && !isPdf ? '' : undefined}
+                      >
+                        {isPdf ? (
+                          <div
+                            class="rp-detail-pdf-box"
+                            data-media-preview-surface
+                            data-media-src={mediaUrl}
+                            data-media-type="document"
+                            data-media-name={compactResultTitle}
+                          >
+                            <span class="rp-icon material-symbols-outlined" aria-hidden="true">
+                              description
+                            </span>
+                            <div>
+                              <strong>{output.label || 'PDF document'}</strong>
+                              <span>PDF file</span>
+                            </div>
+                          </div>
+                        ) : isInstagramStep ? (
+                          <div class="rp-detail-ig-shell resource-instagram-embed-shell" data-ig-shell>
+                            <div class="rp-detail-ig-skeleton" aria-hidden="true">
+                              <div class="rp-detail-ig-sk-head">
+                                <span class="rp-detail-ig-sk-avatar rp-skeleton-shimmer"></span>
+                                <span class="rp-detail-ig-sk-meta">
+                                  <span class="rp-detail-ig-sk-line is-name rp-skeleton-shimmer"></span>
+                                  <span class="rp-detail-ig-sk-line is-sub rp-skeleton-shimmer"></span>
+                                </span>
+                                <span class="rp-detail-ig-sk-pill rp-skeleton-shimmer"></span>
+                              </div>
+                              <div class="rp-detail-ig-sk-media rp-skeleton-shimmer"></div>
+                              <div class="rp-detail-ig-sk-foot">
+                                <span class="rp-detail-ig-sk-line is-cap-1 rp-skeleton-shimmer"></span>
+                                <span class="rp-detail-ig-sk-line is-cap-2 rp-skeleton-shimmer"></span>
                               </div>
                             </div>
-                          ) : isInstagramStep ? (
-                            <div class="rp-detail-ig-shell resource-instagram-embed-shell">
-                              <blockquote
-                                class="instagram-media"
-                                data-instgrm-permalink={getInstaPermalink(mediaUrl)}
-                                data-instgrm-version="14"
-                                style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:0 auto; max-width:540px; min-width:326px; padding:0; width:calc(100% - 2px); display:block;"
-                              >
-                                <div style="padding:16px; text-align:center;">
-                                  <a
-                                    href={getInstaPermalink(mediaUrl)}
-                                    style="background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%; color:#000;"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                  >
-                                    View this post on Instagram
-                                  </a>
-                                </div>
-                              </blockquote>
-                            </div>
-                          ) : isEmbedUrl ? (
-                            <div class="rp-detail-embed-box">
-                              <iframe
-                                src={mediaUrl}
-                                title={`${step.title} output`}
-                                loading={index === 0 ? 'eager' : 'lazy'}
-                                allowfullscreen
-                              ></iframe>
-                            </div>
-                          ) : isVideoFile ? (
-                            <video
-                              class="rp-detail-step-video"
-                              src={mediaUrl}
-                              controls
-                              playsinline
-                              preload="metadata"
-                            />
-                          ) : (
-                            <img
-                              class="rp-detail-step-img"
-                              src={resourceDisplayImage(mediaUrl, 1280)}
-                              alt={`${step.title} preview`}
-                              loading={index === 0 ? 'eager' : 'lazy'}
-                              fetchpriority={index === 0 ? 'high' : 'low'}
-                              data-step-preload-image
-                              decoding="async"
-                            />
-                          )}
-
-                          {!isInstagramStep && !isEmbedUrl && !isVideoFile && (
-                            <span class="rp-detail-media-hint" aria-hidden="true" data-copy-ignore>
-                              <span class="rp-icon material-symbols-outlined">open_in_full</span>
-                              <span>Preview &amp; Download</span>
-                            </span>
-                          )}
-                        </div>
-
-                        {isVideoFile && (
-                          <div class="rp-detail-video-actions" data-copy-ignore>
-                            <button
-                              type="button"
-                              class="rp-detail-secondary-pill"
-                              data-media-trigger
-                              data-media-src={mediaUrl}
-                              data-media-type="video"
-                              data-media-name={compactResultTitle}
+                            <blockquote
+                              class="instagram-media"
+                              data-instgrm-permalink={getInstaPermalink(mediaUrl)}
+                              data-instgrm-version="14"
+                              style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:0 auto; max-width:540px; min-width:326px; padding:0; width:calc(100% - 2px); display:block;"
                             >
-                              <span class="rp-icon material-symbols-outlined" aria-hidden="true">
-                                open_in_full
-                              </span>
-                              <span>Full Preview</span>
-                            </button>
+                              <div class="rp-detail-ig-fallback-inner">
+                                <a
+                                  href={getInstaPermalink(mediaUrl)}
+                                  class="rp-detail-ig-fallback-link"
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  View this post on Instagram
+                                </a>
+                              </div>
+                            </blockquote>
+                          </div>
+                        ) : isEmbedUrl ? (
+                          <div class="rp-detail-embed-box" data-rp-media-surface>
+                            <iframe
+                              src={mediaUrl}
+                              title={`${step.title} output`}
+                              loading={index === 0 ? 'eager' : 'lazy'}
+                              allowfullscreen
+                            ></iframe>
+                          </div>
+                        ) : isVideoFile ? (
+                          <video
+                            class="rp-detail-step-video"
+                            src={mediaUrl}
+                            controls
+                            playsinline
+                            preload="metadata"
+                          />
+                        ) : (
+                          <img
+                            class="rp-detail-step-img"
+                            src={resourceDisplayImage(mediaUrl, 1280)}
+                            width="1280"
+                            height="720"
+                            alt={`${step.title} preview`}
+                            loading={index === 0 ? 'eager' : 'lazy'}
+                            fetchpriority={index === 0 ? 'high' : 'low'}
+                            data-step-preload-image
+                            data-media-preview-surface
+                            data-media-src={mediaUrl}
+                            data-media-type="image"
+                            data-media-name={compactResultTitle}
+                            decoding="async"
+                          />
+                        )}
+
+                        {needsMediaOverlayActions && (
+                          <div class="rp-detail-media-actions" data-copy-ignore>
                             <button
                               type="button"
-                              class="rp-detail-primary-pill"
+                              class="rp-detail-media-icon-btn"
                               data-direct-download
                               data-download-src={mediaUrl}
                               data-download-name={compactResultTitle}
+                              aria-label={`Download ${compactResultTitle}`}
+                              title="Download"
                             >
                               <span class="rp-icon material-symbols-outlined" aria-hidden="true">
                                 download
                               </span>
-                              <span>Download Video</span>
+                            </button>
+                            <button
+                              type="button"
+                              class="rp-detail-media-icon-btn"
+                              data-media-trigger
+                              data-media-src={mediaUrl}
+                              data-media-type={isPdf ? 'document' : 'image'}
+                              data-media-name={compactResultTitle}
+                              aria-label={`Full preview ${compactResultTitle}`}
+                              title="Full preview"
+                            >
+                              <svg
+                                class="rp-icon-svg"
+                                viewBox="0 0 24 24"
+                                width="18"
+                                height="18"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.2"
+                                stroke-linecap="square"
+                                stroke-linejoin="miter"
+                                aria-hidden="true"
+                              >
+                                <path d="M4.5 9.5V4.5H9.5" />
+                                <path d="M14.5 4.5H19.5V9.5" />
+                                <path d="M19.5 14.5V19.5H14.5" />
+                                <path d="M9.5 19.5H4.5V14.5" />
+                              </svg>
                             </button>
                           </div>
                         )}
                       </div>
-                    )}
+                    </div>
+                  )}
 
-                    {/* PROMPT Section (Generation Steps Only — Dark Charcoal Surface) */}
-                    {!isInstructionStep && actionText && (
-                      <div class="rp-detail-prompt-wrap">
-                        <div class="rp-detail-prompt-box">
-                          <div class="rp-detail-prompt-bar" data-copy-ignore>
-                            <span class="rp-detail-prompt-heading">PROMPT</span>
+                  {/* Prompt Section (Generation Steps Only — Outside Title + Dark Charcoal 3-Dot Window) */}
+                  {!isInstructionStep && actionText && (
+                    <div class="rp-detail-prompt-wrap">
+                      <div class="rp-detail-prompt-outside-head" data-copy-ignore>
+                        <span class="rp-detail-prompt-label">Prompt</span>
+                      </div>
 
-                            <div class="rp-detail-prompt-actions">
-                              <button
-                                type="button"
-                                class="rp-detail-prompt-pdf-btn"
-                                data-download-prompt
-                                data-prompt-name={`skill-foundry-step-${index + 1}-prompt`}
-                                aria-label="Download prompt as PDF"
-                                title="Download prompt as PDF"
-                              >
-                                <span class="rp-icon material-symbols-outlined" aria-hidden="true">
-                                  download
-                                </span>
-                              </button>
-                              <button
-                                type="button"
-                                class="rp-detail-prompt-copy-btn"
-                                data-copy-prompt
-                                aria-label="Copy prompt to clipboard"
-                              >
-                                <span data-copy-label>Copy</span>
-                              </button>
-                            </div>
+                      <div class="rp-detail-prompt-box">
+                        <div class="rp-detail-prompt-bar" data-copy-ignore>
+                          <span class="rp-detail-prompt-dots" aria-hidden="true">
+                            <span class="rp-detail-prompt-dot is-red"></span>
+                            <span class="rp-detail-prompt-dot is-yellow"></span>
+                            <span class="rp-detail-prompt-dot is-green"></span>
+                          </span>
+
+                          <div class="rp-detail-prompt-actions">
+                            <button
+                              type="button"
+                              class="rp-detail-prompt-pdf-btn"
+                              data-download-prompt
+                              data-prompt-name={`skill-foundry-step-${index + 1}-prompt`}
+                              aria-label="Download prompt as PDF"
+                              title="Download prompt as PDF"
+                            >
+                              <span class="rp-icon material-symbols-outlined" aria-hidden="true">
+                                download
+                              </span>
+                            </button>
+                            <button
+                              type="button"
+                              class="rp-detail-prompt-copy-btn"
+                              data-copy-prompt
+                              aria-label="Copy prompt to clipboard"
+                            >
+                              <span data-copy-label>Copy</span>
+                            </button>
                           </div>
+                        </div>
 
+                        <div class="rp-detail-prompt-body">
                           <pre class="rp-detail-prompt-pre" data-prompt-content>{actionText}</pre>
                         </div>
                       </div>
-                    )}
+                    </div>
+                  )}
 
-                    {/* Guide / Details Segmented Switch (Centered, Quiet Rounded-Rect Switch Track) */}
-                    <div class="rp-detail-disclosure" data-step-disclosure>
-                      <div class="rp-detail-subtabs-wrap" data-copy-ignore>
-                        <div
-                          class="rp-detail-subtabs"
-                          role="tablist"
-                          aria-label={`Step ${index + 1} guide and details`}
+                  {/* Guide / Details Segmented Switch */}
+                  <div class="rp-detail-disclosure" data-step-disclosure>
+                    <div class="rp-detail-subtabs-wrap" data-copy-ignore>
+                      <div
+                        class="rp-detail-subtabs"
+                        role="tablist"
+                        aria-label={`Step ${index + 1} guide and details`}
+                      >
+                        <button
+                          type="button"
+                          role="tab"
+                          class="rp-detail-subtab is-active"
+                          data-step-panel-toggle
+                          data-panel="guide"
+                          aria-selected="true"
+                          tabindex="0"
+                          aria-controls={`step-${index + 1}-guide`}
                         >
-                          <button
-                            type="button"
-                            role="tab"
-                            class="rp-detail-subtab is-active"
-                            data-step-panel-toggle
-                            data-panel="guide"
-                            aria-selected="true"
-                            tabindex="0"
-                            aria-controls={`step-${index + 1}-guide`}
-                          >
+                          <span>Guide</span>
+                        </button>
+                        <button
+                          type="button"
+                          role="tab"
+                          class="rp-detail-subtab"
+                          data-step-panel-toggle
+                          data-panel="details"
+                          aria-selected="false"
+                          tabindex="-1"
+                          aria-controls={`step-${index + 1}-details`}
+                        >
+                          <span>Details</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="rp-detail-subpanels">
+                      <div
+                        class="rp-detail-subpanel is-active"
+                        role="tabpanel"
+                        data-step-panel="guide"
+                        id={`step-${index + 1}-guide`}
+                        aria-hidden="false"
+                      >
+                        <div class="rp-detail-micro-label">How to Use</div>
+
+                        <ul class="rp-detail-points">
+                          {guideSteps.map((point: string) => (
+                            <li><ToolLinkedText text={point} tools={linkableTools} /></li>
+                          ))}
+                        </ul>
+
+                        {stepHandoff && (
+                          <p class="rp-detail-handoff">
                             <span class="rp-icon material-symbols-outlined" aria-hidden="true">
-                              menu_book
+                              arrow_forward
                             </span>
-                            <span>Guide</span>
-                          </button>
-                          <button
-                            type="button"
-                            role="tab"
-                            class="rp-detail-subtab"
-                            data-step-panel-toggle
-                            data-panel="details"
-                            aria-selected="false"
-                            tabindex="-1"
-                            aria-controls={`step-${index + 1}-details`}
-                          >
+                            <span><ToolLinkedText text={stepHandoff} tools={linkableTools} /></span>
+                          </p>
+                        )}
+
+                        {step.downloadUrl && (!hasMedia || isVideoFile) && (
+                          <div class="rp-detail-guide-dl">
+                            <a
+                              class="rp-detail-primary-pill"
+                              href={step.downloadUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <span>{step.downloadLabel || 'Download reference file'}</span>
+                              <span class="rp-icon material-symbols-outlined" aria-hidden="true">
+                                north_east
+                              </span>
+                            </a>
+                          </div>
+                        )}
+                      </div>
+
+                      <div
+                        class="rp-detail-subpanel"
+                        role="tabpanel"
+                        data-step-panel="details"
+                        id={`step-${index + 1}-details`}
+                        aria-hidden="true"
+                      >
+                        {detailRows.length > 0 ? (
+                          <div class="rp-detail-specs">
+                            {detailRows.map((detail: any) => {
+                              const label = String(detail.label || '');
+                              const isTool = label.toUpperCase().includes('TOOL');
+                              const rowToolMeta = isTool ? findTool(String(detail.value || '')) : null;
+                              const rowToolUrl = isTool
+                                ? rowToolMeta?.url || defaultToolUrl(String(detail.value || '')) || stepToolUrl
+                                : '';
+                              const rowToolLogo = isTool
+                                ? toolLogo(rowToolMeta || { name: detail.value, url: rowToolUrl })
+                                : stepToolLogo;
+
+                              return (
+                                <div class="rp-detail-spec">
+                                  <span class="rp-detail-spec-label">
+                                    <span
+                                      class="rp-icon material-symbols-outlined"
+                                      aria-hidden="true"
+                                    >
+                                      {detailIconName(label)}
+                                    </span>
+                                    <span>{label}</span>
+                                  </span>
+                                  {isTool ? (
+                                    rowToolUrl ? (
+                                      <a
+                                        class="rp-detail-spec-val is-tool is-link"
+                                        href={rowToolUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                      >
+                                        <img
+                                          src={rowToolLogo}
+                                          alt=""
+                                          width="20"
+                                          height="20"
+                                          loading="lazy"
+                                          decoding="async"
+                                        />
+                                        <span>{detail.value}</span>
+                                      </a>
+                                    ) : (
+                                      <span class="rp-detail-spec-val is-tool">
+                                        <img
+                                          src={rowToolLogo}
+                                          alt=""
+                                          width="20"
+                                          height="20"
+                                          loading="lazy"
+                                          decoding="async"
+                                        />
+                                        <span>{detail.value}</span>
+                                      </span>
+                                    )
+                                  ) : (
+                                    <span class="rp-detail-spec-val">{detail.value}</span>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        ) : (
+                          <div class="rp-detail-spec-empty-box">
                             <span class="rp-icon material-symbols-outlined" aria-hidden="true">
                               info
                             </span>
-                            <span>Details</span>
-                          </button>
-                        </div>
-                      </div>
-
-                       <div class="rp-detail-subpanels">
-                        <div
-                          class="rp-detail-subpanel is-active"
-                          role="tabpanel"
-                          data-step-panel="guide"
-                          id={`step-${index + 1}-guide`}
-                          aria-hidden="false"
-                        >
-                          <div class="rp-detail-micro-label">HOW TO USE</div>
-
-                          <ul class="rp-detail-points">
-                            {guideSteps.map((point: string) => (
-                              <li>{point}</li>
-                            ))}
-                          </ul>
-
-                          {stepHandoff && (
-                            <p class="rp-detail-handoff">
-                              <span class="rp-icon material-symbols-outlined" aria-hidden="true">
-                                arrow_forward
-                              </span>
-                              <span>{stepHandoff}</span>
+                            <p>
+                              <ToolLinkedText
+                                text={step.detailsNote || 'No additional settings are required for this step.'}
+                                tools={linkableTools}
+                              />
                             </p>
-                          )}
+                          </div>
+                        )}
 
-                          {step.downloadUrl && (!hasMedia || isVideoFile) && (
-                            <div class="rp-detail-guide-dl">
-                              <a
-                                class="rp-detail-primary-pill"
-                                href={step.downloadUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                <span>{step.downloadLabel || 'Download reference file'}</span>
-                                <span class="rp-icon material-symbols-outlined" aria-hidden="true">
-                                  north_east
-                                </span>
-                              </a>
-                            </div>
-                          )}
-                        </div>
-
-                        <div
-                          class="rp-detail-subpanel"
-                          role="tabpanel"
-                          data-step-panel="details"
-                          id={`step-${index + 1}-details`}
-                          aria-hidden="true"
-                        >
-                          {detailRows.length > 0 ? (
-                            <div class="rp-detail-specs">
-                              {detailRows.map((detail: any) => {
-                                const label = String(detail.label || '');
-                                const isTool = label.toUpperCase().includes('TOOL');
-                                const rowToolMeta = isTool ? findTool(String(detail.value || '')) : null;
-                                const rowToolUrl = isTool
-                                  ? rowToolMeta?.url || defaultToolUrl(String(detail.value || '')) || stepToolUrl
-                                  : '';
-                                const rowToolLogo = isTool
-                                  ? toolLogo(rowToolMeta || { name: detail.value, url: rowToolUrl })
-                                  : stepToolLogo;
-
-                                return (
-                                  <div class="rp-detail-spec">
-                                    <span class="rp-detail-spec-label">
-                                      <span
-                                        class="rp-icon material-symbols-outlined"
-                                        aria-hidden="true"
-                                      >
-                                        {detailIconName(label)}
-                                      </span>
-                                      <span>{label}</span>
-                                    </span>
-                                    {isTool ? (
-                                      rowToolUrl ? (
-                                        <a
-                                          class="rp-detail-spec-val is-tool is-link"
-                                          href={rowToolUrl}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                        >
-                                          <img
-                                            src={rowToolLogo}
-                                            alt=""
-                                            width="20"
-                                            height="20"
-                                            loading="lazy"
-                                            decoding="async"
-                                          />
-                                          <span>{detail.value}</span>
-                                        </a>
-                                      ) : (
-                                        <span class="rp-detail-spec-val is-tool">
-                                          <img
-                                            src={rowToolLogo}
-                                            alt=""
-                                            width="20"
-                                            height="20"
-                                            loading="lazy"
-                                            decoding="async"
-                                          />
-                                          <span>{detail.value}</span>
-                                        </span>
-                                      )
-                                    ) : (
-                                      <span class="rp-detail-spec-val">{detail.value}</span>
-                                    )}
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          ) : (
-                            <div class="rp-detail-spec-empty-box">
-                              <span class="rp-icon material-symbols-outlined" aria-hidden="true">
-                                info
-                              </span>
-                              <p>{step.detailsNote || 'No additional settings are required for this step.'}</p>
-                            </div>
-                          )}
-
-                          {step.detailsNote && detailRows.length > 0 && (
-                            <p class="rp-detail-spec-note">{step.detailsNote}</p>
-                          )}
-                        </div>
+                        {step.detailsNote && detailRows.length > 0 && (
+                          <p class="rp-detail-spec-note">
+                            <ToolLinkedText text={step.detailsNote} tools={linkableTools} />
+                          </p>
+                        )}
                       </div>
                     </div>
                   </div>
-                );
-              })}
-            </div>
+                </div>
+              );
+            })}
           </div>
-        </section>
+        </div>
+      </section>
     )}
 
     <!-- Band 5 (White Canvas): Tips for Better Results (Points, Zero Orange Numbers, Zero Dividers) -->
@@ -1128,7 +1239,7 @@ const schema = {
 
           <ul class="rp-detail-points">
             {data.tips.map((tip) => (
-              <li>{tip}</li>
+              <li><ToolLinkedText text={tip} tools={linkableTools} /></li>
             ))}
           </ul>
         </div>
@@ -1148,17 +1259,32 @@ const schema = {
           </p>
 
           {data.videoEmbedUrl.includes('instagram.com') ? (
-            <div class="rp-detail-ig-shell is-tutorial resource-instagram-embed-shell">
+            <div class="rp-detail-ig-shell is-tutorial resource-instagram-embed-shell" data-ig-shell>
+              <div class="rp-detail-ig-skeleton" aria-hidden="true">
+                <div class="rp-detail-ig-sk-head">
+                  <span class="rp-detail-ig-sk-avatar rp-skeleton-shimmer"></span>
+                  <span class="rp-detail-ig-sk-meta">
+                    <span class="rp-detail-ig-sk-line is-name rp-skeleton-shimmer"></span>
+                    <span class="rp-detail-ig-sk-line is-sub rp-skeleton-shimmer"></span>
+                  </span>
+                  <span class="rp-detail-ig-sk-pill rp-skeleton-shimmer"></span>
+                </div>
+                <div class="rp-detail-ig-sk-media rp-skeleton-shimmer"></div>
+                <div class="rp-detail-ig-sk-foot">
+                  <span class="rp-detail-ig-sk-line is-cap-1 rp-skeleton-shimmer"></span>
+                  <span class="rp-detail-ig-sk-line is-cap-2 rp-skeleton-shimmer"></span>
+                </div>
+              </div>
               <blockquote
                 class="instagram-media"
                 data-instgrm-permalink={getInstaPermalink(data.videoEmbedUrl)}
                 data-instgrm-version="14"
                 style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:0 auto; max-width:540px; min-width:326px; padding:0; width:calc(100% - 2px); display:block;"
               >
-                <div style="padding:16px; text-align:center;">
+                <div class="rp-detail-ig-fallback-inner">
                   <a
                     href={getInstaPermalink(data.videoEmbedUrl)}
-                    style="background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%; color:#000;"
+                    class="rp-detail-ig-fallback-link"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -1168,7 +1294,7 @@ const schema = {
               </blockquote>
             </div>
           ) : (
-            <div class="rp-detail-embed-box">
+            <div class="rp-detail-embed-box" data-rp-media-surface>
               <iframe
                 src={data.videoEmbedUrl}
                 title={`Tutorial: ${data.title}`}
@@ -1234,13 +1360,16 @@ const schema = {
                   <div class="rp-blog-card-top">
                     <div class="rp-blog-media-wrap">
                       <div class="rp-blog-card-cutout rp-blog-media-frame">
-                        <div class="rp-img-wrap">
+                        <div class="rp-img-wrap" data-rp-img-wrap>
                           <img
                             src={thumb}
+                            width="1280"
+                            height="720"
                             alt={alt}
                             loading="lazy"
                             decoding="async"
                             referrerpolicy="no-referrer"
+                            data-rp-img
                             class="rp-img"
                           />
                         </div>
@@ -1290,7 +1419,7 @@ const schema = {
           <button
             type="button"
             id="lightbox-download-btn"
-            class="rp-lightbox-icon-btn is-download"
+            class="rp-lightbox-icon-btn"
             aria-label="Download asset"
             title="Download asset"
           >
@@ -1304,7 +1433,23 @@ const schema = {
             title="Close preview"
             data-close-lightbox
           >
-            <span class="rp-icon material-symbols-outlined" aria-hidden="true">close</span>
+            <svg
+              class="rp-icon-svg"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="square"
+              stroke-linejoin="miter"
+              aria-hidden="true"
+            >
+              <path d="M9.5 4.5V9.5H4.5" />
+              <path d="M14.5 4.5V9.5H19.5" />
+              <path d="M19.5 14.5H14.5V19.5" />
+              <path d="M4.5 14.5H9.5V19.5" />
+            </svg>
           </button>
         </div>
       </div>
@@ -1327,7 +1472,10 @@ const schema = {
 </RedesignLayout>
 
 <script>
-  import { mountRedesignCarousel } from '../../lib/redesign-carousel';
+  import {
+    mountRedesignCarousel,
+    type RedesignCarouselController,
+  } from '../../lib/redesign-carousel';
 
   const detailRoot = document.querySelector<HTMLElement>('[data-rp-resource-detail]');
 
@@ -1443,7 +1591,65 @@ const schema = {
       });
     }
 
-    // 1. Instagram embed processing & exact historical height sync
+    // 1. Instagram embed processing, reserved shimmer reveal & smooth height settle
+    const igShells = Array.from(detailRoot.querySelectorAll<HTMLElement>('[data-ig-shell]'));
+
+    const markIgShellLoaded = (shell: HTMLElement | null, exactHeight?: number) => {
+      if (!shell) return;
+      if (exactHeight && Number.isFinite(exactHeight) && exactHeight > 200) {
+        shell.style.setProperty('min-height', `${Math.ceil(exactHeight)}px`, 'important');
+      }
+      shell.classList.remove('is-fallback');
+      shell.classList.add('is-loaded');
+    };
+
+    const watchIgIframe = (shell: HTMLElement, iframe: HTMLIFrameElement) => {
+      if (iframe.dataset.igWatched === 'true') return;
+      iframe.dataset.igWatched = 'true';
+      iframe.addEventListener(
+        'load',
+        () => {
+          const rectHeight = Math.ceil(iframe.getBoundingClientRect().height);
+          markIgShellLoaded(shell, rectHeight > 220 ? rectHeight : undefined);
+        },
+        { once: true }
+      );
+      window.setTimeout(() => {
+        if (!shell.classList.contains('is-loaded')) {
+          const rectHeight = Math.ceil(iframe.getBoundingClientRect().height);
+          markIgShellLoaded(shell, rectHeight > 220 ? rectHeight : undefined);
+        }
+      }, 2800);
+    };
+
+    igShells.forEach((shell) => {
+      const existingIframe = shell.querySelector<HTMLIFrameElement>('iframe');
+      if (existingIframe) {
+        watchIgIframe(shell, existingIframe);
+      } else if (typeof MutationObserver !== 'undefined') {
+        const observer = new MutationObserver(() => {
+          const mountedIframe = shell.querySelector<HTMLIFrameElement>('iframe');
+          if (mountedIframe) {
+            observer.disconnect();
+            watchIgIframe(shell, mountedIframe);
+          }
+        });
+        observer.observe(shell, { childList: true, subtree: true });
+      }
+
+      // Safe fallback if third-party Instagram script is blocked or offline
+      window.setTimeout(() => {
+        if (shell.classList.contains('is-loaded')) return;
+        const mountedIframe = shell.querySelector<HTMLIFrameElement>('iframe');
+        if (mountedIframe) {
+          const rectHeight = Math.ceil(mountedIframe.getBoundingClientRect().height);
+          markIgShellLoaded(shell, rectHeight > 220 ? rectHeight : undefined);
+        } else {
+          shell.classList.add('is-fallback');
+        }
+      }, 7000);
+    });
+
     const processInstagram = () => {
       try {
         const w = window as unknown as { instgrm?: { Embeds?: { process?: () => void } } };
@@ -1458,6 +1664,17 @@ const schema = {
     );
     if (igScript) {
       igScript.addEventListener('load', processInstagram, { once: true });
+      igScript.addEventListener(
+        'error',
+        () => {
+          igShells.forEach((shell) => {
+            if (!shell.classList.contains('is-loaded')) {
+              shell.classList.add('is-fallback');
+            }
+          });
+        },
+        { once: true }
+      );
       processInstagram();
     }
 
@@ -1482,43 +1699,74 @@ const schema = {
           targetIframe.style.setProperty('height', `${targetHeight}px`, 'important');
           targetIframe.style.setProperty('max-height', 'none', 'important');
         }
+        markIgShellLoaded(targetIframe.closest<HTMLElement>('[data-ig-shell]'), targetHeight);
       } catch {
         // Ignore malformed cross-origin messages
       }
     });
 
-    // 1B. Tools Used Carousel — Exact Homepage RedesignCarousel Engine (Step-by-Step Glide, Touch/Drag Snap, Auto-Resume)
-    detailRoot.querySelectorAll<HTMLElement>('[data-rp-tools-carousel]').forEach((rootEl) => {
-      const count = Number(rootEl.dataset.rpCount || '0');
-      if (count <= 0) return;
+    // 1A. Progressive Shimmer Reveal for Hero Media, Step Stages, Embeds & Related Cards
+    detailRoot.querySelectorAll<HTMLElement>('[data-rp-media-surface]').forEach((surface) => {
+      const markReady = () => surface.classList.add('is-loaded');
+      const img = surface.querySelector<HTMLImageElement>('img');
+      const video = surface.querySelector<HTMLVideoElement>('video');
+      const iframe = surface.querySelector<HTMLIFrameElement>('iframe');
 
-      mountRedesignCarousel(rootEl, {
-        count,
-        initialIndex: 0,
-        mobileCardRatio: 0.34,
-        desktopVisibleCount: 1,
-        desktopCardRatio: 0.21,
-        maxCardWidth: 148,
-        desktopMaxCardWidth: 216,
-        mobileGap: 14,
-        desktopGap: 22,
-        centerScale: 1.06,
-        desktopCenterScale: 1.07,
-        sideScale: 0.97,
-        desktopSideScale: 0.98,
-        sideOpacity: 0.96,
-        autoPlay: true,
-        autoPlayIntervalMs: 2600,
-        autoPlayGlideMs: 1100,
-      });
+      if (img) {
+        if (img.complete && img.naturalWidth > 0) {
+          markReady();
+        } else {
+          img.addEventListener('load', markReady, { once: true });
+          img.addEventListener('error', markReady, { once: true });
+        }
+      } else if (video) {
+        if (video.readyState >= 1) {
+          markReady();
+        } else {
+          video.addEventListener('loadedmetadata', markReady, { once: true });
+          video.addEventListener('loadeddata', markReady, { once: true });
+          video.addEventListener('error', markReady, { once: true });
+        }
+      } else if (iframe) {
+        iframe.addEventListener('load', markReady, { once: true });
+        iframe.addEventListener('error', markReady, { once: true });
+        window.setTimeout(markReady, 4000);
+      } else {
+        markReady();
+      }
+    });
 
+    detailRoot.querySelectorAll<HTMLImageElement>('img[data-rp-img]').forEach((img) => {
+      const wrap = img.closest<HTMLElement>('[data-rp-img-wrap]');
+      if (!wrap) return;
+      const markLoaded = () => {
+        img.classList.add('is-loaded');
+        wrap.classList.add('is-loaded');
+      };
+      const markError = () => {
+        img.classList.add('is-error');
+        wrap.classList.add('is-error');
+      };
+      if (img.complete) {
+        if (img.naturalWidth > 0) markLoaded();
+        else markError();
+      } else {
+        img.addEventListener('load', markLoaded, { once: true });
+        img.addEventListener('error', markError, { once: true });
+      }
+    });
+
+    // 1B. Tools Used — Shared Touch-Press Feedback + Responsive Conditional Carousel Engine
+    // Thresholds: Mobile (<=639px) animates at 4+ tools, Tablet (640-1023px) at 5+, Desktop (>=1024px) at 6+.
+    const toolsHost = detailRoot.querySelector<HTMLElement>('[data-tools-mode-host]');
+    if (toolsHost) {
       const clearPressedTiles = () => {
-        rootEl.querySelectorAll<HTMLElement>('.rp-detail-tool-tile.is-pressed').forEach((tile) => {
+        toolsHost.querySelectorAll<HTMLElement>('.rp-detail-tool-tile.is-pressed').forEach((tile) => {
           tile.classList.remove('is-pressed');
         });
       };
 
-      rootEl.addEventListener('pointerdown', (event) => {
+      toolsHost.addEventListener('pointerdown', (event) => {
         const tile = (event.target as HTMLElement | null)?.closest<HTMLElement>('.rp-detail-tool-tile');
         if (!tile) return;
         clearPressedTiles();
@@ -1527,7 +1775,76 @@ const schema = {
 
       window.addEventListener('pointerup', clearPressedTiles);
       window.addEventListener('pointercancel', clearPressedTiles);
-      rootEl.addEventListener('touchmove', clearPressedTiles, { passive: true });
+      window.addEventListener('pageshow', clearPressedTiles);
+      toolsHost.addEventListener('touchmove', clearPressedTiles, { passive: true });
+    }
+
+    detailRoot.querySelectorAll<HTMLElement>('[data-rp-tools-carousel]').forEach((rootEl) => {
+      const count = Number(rootEl.dataset.rpCount || '0');
+      if (count < 4) return;
+
+      const carouselQuery =
+        count === 4
+          ? window.matchMedia('(max-width: 639px)')
+          : count === 5
+            ? window.matchMedia('(max-width: 1023px)')
+            : null;
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let controller: RedesignCarouselController | null = null;
+      let mountedReducedMotion = reducedMotionQuery.matches;
+
+      const mountToolsCarousel = () => {
+        mountedReducedMotion = reducedMotionQuery.matches;
+        controller = mountRedesignCarousel(rootEl, {
+          count,
+          initialIndex: 0,
+          mobileCardRatio: 0.34,
+          desktopVisibleCount: 1,
+          desktopCardRatio: 0.21,
+          maxCardWidth: 148,
+          desktopMaxCardWidth: 216,
+          mobileGap: 14,
+          desktopGap: 22,
+          centerScale: 1.06,
+          desktopCenterScale: 1.07,
+          sideScale: 0.97,
+          desktopSideScale: 0.98,
+          sideOpacity: 0.96,
+          autoPlay: !mountedReducedMotion,
+          autoPlayIntervalMs: 2600,
+          autoPlayGlideMs: 1100,
+        });
+      };
+
+      const syncCarouselMode = () => {
+        const shouldAnimate = count >= 6 || Boolean(carouselQuery?.matches);
+        if (shouldAnimate) {
+          if (!controller) {
+            mountToolsCarousel();
+          } else if (mountedReducedMotion !== reducedMotionQuery.matches) {
+            controller.destroy();
+            controller = null;
+            mountToolsCarousel();
+          }
+        } else if (controller) {
+          controller.destroy();
+          controller = null;
+        }
+      };
+
+      syncCarouselMode();
+
+      const bindMediaChange = (mql: MediaQueryList | null, handler: () => void) => {
+        if (!mql) return;
+        if (typeof mql.addEventListener === 'function') {
+          mql.addEventListener('change', handler);
+        } else if (typeof mql.addListener === 'function') {
+          mql.addListener(handler);
+        }
+      };
+
+      bindMediaChange(carouselQuery, syncCarouselMode);
+      bindMediaChange(reducedMotionQuery, syncCarouselMode);
     });
 
     // 1C. Related Resources Card Touch-Press Feedback (Immediate Orange Arrow on Tap, Cleared on Scroll/Cancel)
@@ -1587,9 +1904,10 @@ const schema = {
     };
 
     detailRoot.querySelectorAll<HTMLButtonElement>('[data-direct-download]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (event) => {
+        event.stopPropagation();
         const src = btn.dataset.downloadSrc || '';
-        const name = btn.dataset.downloadName || 'skill-foundry-video';
+        const name = btn.dataset.downloadName || 'skill-foundry-asset';
         triggerFileDownload(src, name);
       });
     });
@@ -1845,8 +2163,8 @@ const schema = {
         processInstagram();
       }
 
-      // Keep a four-step moving window and stop at the final four capsules.
-      if (stepNav && stepButtons.length > 4) {
+      // Scroll the step bar only when tabs genuinely overflow horizontally.
+      if (stepNav && stepButtons.length > 4 && stepNav.scrollWidth > stepNav.clientWidth + 2) {
         const visibleStepCount = Math.min(4, stepButtons.length);
         const lastWindowStart = Math.max(0, stepButtons.length - visibleStepCount);
         const firstVisibleIndex = Math.min(index, lastWindowStart);
@@ -1918,12 +2236,16 @@ const schema = {
     const lightboxVideo = document.getElementById('lightbox-video') as HTMLVideoElement | null;
     const lightboxPdf = document.getElementById('lightbox-pdf') as HTMLIFrameElement | null;
     const lightboxDl = document.getElementById('lightbox-download-btn') as HTMLButtonElement | null;
+    const lightboxClose = document.getElementById('lightbox-close-btn') as HTMLButtonElement | null;
 
     let currentMediaSrc = '';
     let currentMediaName = 'skill-foundry-asset';
+    let lastLightboxTrigger: HTMLElement | null = null;
 
-    const openLightbox = (src: string, type: string, name: string) => {
+    const openLightbox = (src: string, type: string, name: string, opener?: HTMLElement | null) => {
       if (!lightbox || !src) return;
+      lastLightboxTrigger = opener || (document.activeElement as HTMLElement | null);
+
       if (lightboxImg) {
         lightboxImg.src = '';
         lightboxImg.hidden = true;
@@ -1962,6 +2284,7 @@ const schema = {
       lightbox.classList.add('is-open');
       lightbox.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      lightboxClose?.focus();
     };
 
     const closeLightbox = () => {
@@ -1983,28 +2306,35 @@ const schema = {
         lightboxImg.hidden = true;
       }
       document.body.style.overflow = '';
+      if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
+        lastLightboxTrigger.focus();
+      }
+      lastLightboxTrigger = null;
     };
 
     lightboxDl?.addEventListener('click', () => {
       if (currentMediaSrc) triggerFileDownload(currentMediaSrc, currentMediaName);
     });
 
-    detailRoot.querySelectorAll<HTMLElement>('[data-media-trigger]').forEach((trigger) => {
-      const handleOpen = (event: Event) => {
-        if ((event.target as HTMLElement | null)?.closest('video')) return;
-        const src = trigger.dataset.mediaSrc || '';
-        const type = trigger.dataset.mediaType || 'image';
-        const name = trigger.dataset.mediaName || 'Preview';
-        if (src) openLightbox(src, type, name);
-      };
-      trigger.addEventListener('click', handleOpen);
-      trigger.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          handleOpen(event);
-        }
+    detailRoot
+      .querySelectorAll<HTMLElement>('[data-media-trigger], [data-media-preview-surface]')
+      .forEach((trigger) => {
+        const handleOpen = (event: Event) => {
+          const target = event.target as HTMLElement | null;
+          if (target?.closest('video')) return;
+          if (
+            trigger.hasAttribute('data-media-preview-surface') &&
+            target?.closest('.rp-detail-media-actions')
+          ) {
+            return;
+          }
+          const src = trigger.dataset.mediaSrc || '';
+          const type = trigger.dataset.mediaType || 'image';
+          const name = trigger.dataset.mediaName || 'Preview';
+          if (src) openLightbox(src, type, name, trigger);
+        };
+        trigger.addEventListener('click', handleOpen);
       });
-    });
 
     document.querySelectorAll<HTMLElement>('[data-close-lightbox]').forEach((el) => {
       el.addEventListener('click', closeLightbox);

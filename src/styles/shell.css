@@ -31,7 +31,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-shell {
   }
 }
 
-/* Material Symbols Outlined Alignment (src/index.css lines 161–188) */
+/* Material Symbols Outlined Alignment & Fixed-Box Anti-Flicker */
+.material-symbols-outlined,
 .rp-icon.material-symbols-outlined {
   display: inline-block;
   width: 1em;
@@ -42,6 +43,67 @@ html.sf-redesign-root body.sf-redesign-preview .rp-shell {
   white-space: nowrap;
   direction: ltr;
   vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* Shared Card-Shaped Shimmer Loading Surfaces (Light & Dark Bands) */
+@keyframes rp-skeleton-sweep {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.rp-skeleton-shimmer,
+.rp-skeleton-shimmer-dark {
+  position: relative;
+  overflow: hidden;
+}
+
+.rp-skeleton-shimmer {
+  background-color: var(--rp-surface-subtle);
+}
+
+.rp-skeleton-shimmer-dark {
+  background-color: #202329;
+}
+
+.rp-skeleton-shimmer::after,
+.rp-skeleton-shimmer-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-100%, 0, 0);
+  animation: rp-skeleton-sweep 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+.rp-skeleton-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.68) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.rp-skeleton-shimmer-dark::after {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-skeleton-shimmer::after,
+  .rp-skeleton-shimmer-dark::after {
+    animation: none;
+    display: none;
+  }
 }
 
 .rp-icon-filled {
@@ -1235,8 +1297,6 @@ a[class*="pill"] *,
 .rp-detail-primary-pill *,
 .rp-detail-secondary-pill,
 .rp-detail-secondary-pill *,
-.rp-detail-video-actions,
-.rp-detail-video-actions *,
 .rp-detail-guide-dl,
 .rp-detail-guide-dl *,
 .author-back-link,
@@ -1297,6 +1357,8 @@ a[class*="pill"] *,
 .rp-contactpage-shortcuts *,
 .rp-contact-menu,
 .rp-contact-menu *,
+.rp-detail-tools-grid,
+.rp-detail-tools-grid *,
 .rp-detail-tools-carousel,
 .rp-detail-tools-carousel *,
 .rp-detail-tool-tile,
@@ -1436,8 +1498,9 @@ embed,
 .rp-detail-media-block *,
 .rp-detail-media-stage,
 .rp-detail-media-stage *,
-.rp-detail-media-hint,
-.rp-detail-media-hint *,
+.rp-detail-media-actions,
+.rp-detail-media-actions *,
+.rp-detail-media-icon-btn,
 .rp-detail-ig-shell,
 .rp-detail-embed-box,
 .rp-detail-pdf-box,
@@ -1489,6 +1552,10 @@ embed,
 .rp-contact-label-row *,
 .rp-contact-charcount,
 .rp-contact-req,
+.rp-detail-ig-skeleton,
+.rp-detail-ig-skeleton *,
+.rp-portfolio-skeleton,
+.rp-portfolio-skeleton *,
 [data-copy-ignore],
 [data-copy-ignore] *,
 [hidden],

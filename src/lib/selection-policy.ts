@@ -61,7 +61,6 @@ export const EXCLUDED_SELECTION_SELECTOR = [
   '.rp-guides-example-arrow',
   '.rp-detail-primary-pill',
   '.rp-detail-secondary-pill',
-  '.rp-detail-video-actions',
   '.rp-detail-guide-dl',
   '.author-back-link',
   '.rp-lib-see-all',
@@ -104,6 +103,7 @@ export const EXCLUDED_SELECTION_SELECTOR = [
   '.rp-contact-menu',
 
   /* 5. App Icons, Tool Logos & Visible Tool Names (Complete App/Tool Tiles) */
+  '.rp-detail-tools-grid',
   '.rp-detail-tools-carousel',
   '.rp-detail-tool-tile',
   '.rp-detail-tool-icon-well',
@@ -197,7 +197,8 @@ export const EXCLUDED_SELECTION_SELECTOR = [
   '.rp-detail-hero-media',
   '.rp-detail-media-block',
   '.rp-detail-media-stage',
-  '.rp-detail-media-hint',
+  '.rp-detail-media-actions',
+  '.rp-detail-media-icon-btn',
   '.rp-detail-ig-shell',
   '.rp-detail-embed-box',
   '.rp-detail-pdf-box',

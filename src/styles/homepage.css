@@ -1657,6 +1657,14 @@ html.sf-redesign-root body.sf-redesign-preview .rp-services-desc {
   margin-right: -16px;
 }
 
+.rp-services-viewport .rp-carousel-track {
+  gap: 12px;
+}
+
+.rp-services-viewport .rp-carousel-slot {
+  width: 54%;
+}
+
 @media (min-width: 640px) and (max-width: 767px) {
   .rp-services-viewport {
     margin-left: calc(-1 * var(--rp-gutter-lg));
@@ -1670,6 +1678,14 @@ html.sf-redesign-root body.sf-redesign-preview .rp-services-desc {
     padding-bottom: 14px;
     margin-left: -32px;
     margin-right: -32px;
+  }
+
+  .rp-services-viewport .rp-carousel-track {
+    gap: 28px;
+  }
+
+  .rp-services-viewport .rp-carousel-slot {
+    width: calc((100% - 56px) / 3);
   }
 }
 
@@ -2835,6 +2851,128 @@ html.sf-redesign-root body.sf-redesign-preview .rp-portfolio-heading {
   }
 }
 
+.rp-portfolio-skeleton[hidden] {
+  display: none;
+}
+
+.rp-portfolio-sk-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  overflow: hidden;
+}
+
+.rp-portfolio-sk-card {
+  flex: 0 0 62%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  border: 1px solid var(--rp-outline);
+}
+
+.rp-portfolio-sk-card.is-side {
+  transform: scale(0.9);
+  opacity: 0.72;
+}
+
+.rp-portfolio-sk-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 0 var(--rp-gutter-md);
+}
+
+.rp-portfolio-sk-tags {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 24px;
+}
+
+.rp-portfolio-sk-tag {
+  width: 78px;
+  height: 22px;
+  border-radius: 9999px;
+}
+
+.rp-portfolio-sk-tag.is-short {
+  width: 62px;
+}
+
+.rp-portfolio-sk-title {
+  width: min(74%, 340px);
+  height: 22px;
+  border-radius: 9999px;
+}
+
+.rp-portfolio-sk-desc {
+  width: min(86%, 460px);
+  height: 13px;
+  border-radius: 9999px;
+}
+
+.rp-portfolio-sk-desc.is-short {
+  width: min(60%, 310px);
+}
+
+@media (min-width: 768px) {
+  .rp-portfolio-sk-stage {
+    gap: 28px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .rp-portfolio-sk-card {
+    flex: 0 0 min(56%, 609px);
+    border-radius: 32px;
+  }
+
+  .rp-portfolio-sk-card.is-side {
+    transform: scale(0.91);
+  }
+
+  .rp-portfolio-sk-caption {
+    gap: var(--rp-gutter-md);
+    margin-top: var(--rp-gutter-xl);
+    padding: 0 var(--rp-gutter-xl);
+  }
+
+  .rp-portfolio-sk-tags {
+    gap: var(--rp-gutter-sm);
+    height: 30px;
+  }
+
+  .rp-portfolio-sk-tag {
+    width: 94px;
+    height: 28px;
+  }
+
+  .rp-portfolio-sk-tag.is-short {
+    width: 74px;
+  }
+
+  .rp-portfolio-sk-title {
+    width: min(64%, 460px);
+    height: 32px;
+  }
+
+  .rp-portfolio-sk-desc {
+    width: min(72%, 560px);
+    height: 15px;
+  }
+
+  .rp-portfolio-sk-desc.is-short {
+    width: min(48%, 360px);
+  }
+}
+
 .rp-portfolio-status {
   display: flex;
   flex-direction: column;
@@ -3367,12 +3505,28 @@ html.sf-redesign-root body.sf-redesign-preview .rp-testimonials-subtitle {
   margin-right: -16px;
 }
 
+.rp-testimonials-viewport .rp-carousel-track {
+  gap: 12px;
+}
+
+.rp-testimonials-viewport .rp-carousel-slot {
+  width: 62%;
+}
+
 @media (min-width: 640px) and (max-width: 767px) {
   .rp-testimonials-viewport {
     padding-top: 14px;
     padding-bottom: 14px;
     margin-left: calc(-1 * var(--rp-gutter-lg));
     margin-right: calc(-1 * var(--rp-gutter-lg));
+  }
+
+  .rp-testimonials-viewport .rp-carousel-track {
+    gap: 20px;
+  }
+
+  .rp-testimonials-viewport .rp-carousel-slot {
+    width: min(56%, 380px);
   }
 }
 
@@ -3382,6 +3536,14 @@ html.sf-redesign-root body.sf-redesign-preview .rp-testimonials-subtitle {
     padding-bottom: 24px;
     margin-left: -32px;
     margin-right: -32px;
+  }
+
+  .rp-testimonials-viewport .rp-carousel-track {
+    gap: 20px;
+  }
+
+  .rp-testimonials-viewport .rp-carousel-slot {
+    width: min(56%, 380px);
   }
 }
 
@@ -3403,6 +3565,14 @@ html.sf-redesign-root body.sf-redesign-preview .rp-testimonials-subtitle {
       black calc(100% - 30px),
       transparent 100%
     );
+  }
+
+  .rp-testimonials-viewport .rp-carousel-track {
+    gap: 28px;
+  }
+
+  .rp-testimonials-viewport .rp-carousel-slot {
+    width: calc((100% - 56px) / 3);
   }
 }
 
