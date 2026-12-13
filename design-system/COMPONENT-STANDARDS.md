@@ -104,14 +104,11 @@ Keep balanced wrapping (`text-wrap: balance`) and the existing section-heading s
 
 ## Resource detail author/date byline
 
-Use one unified, unboxed editorial byline directly beneath the resource `<h1>` title and above the 16:9 hero image across phone, tablet and desktop (`Title → Author & Date → Hero Image → Description`). Arrange it as a left-aligned two-line block with the circular author portrait on the left (`1px` subtle `--rp-outline` ring):
-- **Line 1 (Interactive author link):** Author name in primary ink (`--rp-ink`, semibold `600`) paired with the existing blue verified checkmark badge (`#1D9BF0`), linking to `/author/`. The circular avatar also opens `/author/` while keeping a single keyboard Tab stop and visible orange `:focus-visible` ring on the author link. Apply the orange hover accent only on pointer-fine devices (`@media (hover: hover) and (pointer: fine)`).
-- **Line 2 (Static publish date):** Plain date text only (`<time datetime="...">`) in muted ink (`--rp-ink-muted`, medium `500`, `tabular-nums`) with no calendar icon, no pill border, no background capsule and no stretched far-right alignment.
-- **Responsive scale:**
-  - Phone (`<= 639px`): `12px` top gap, `16px` gap before hero image, `36px` avatar, `10px` column gap, `13.5px/18px` author (`15px` verified icon), `2px` stack gap, `12px/16px` date.
-  - Tablet (`640–767px`): `14px` top gap, `20px` gap before hero image, `38px` avatar, `11px` column gap, `14px/20px` author (`15px` verified icon), `2px` stack gap, `12.5px/17px` date.
-  - Desktop (`>= 768px`): `16px` top gap, `24px` gap before hero image, `40px` avatar, `12px` column gap, `14.5px/20px` author (`16px` verified icon), `2px` stack gap, `13px/18px` date.
-- Preserve existing author wording, avatar source, verified badge meaning, date formatting and global text-selection metadata exclusion.
+Directly beneath the 16:9 hero image and above the description across phone, tablet, and desktop (`Title → Hero Image → Single Divider + Balanced Author/Date Row → Description`), render `.rp-detail-meta` directly on the plain white canvas with one single top hairline divider (`border-top: 1px solid var(--rp-outline)`, no background box or second divider, flush left/right with the hero image):
+- **Balanced matched typography:** Both the Author name and Publish Date share identical size, weight, line height, and dark ink (`13.5px` phone / `14px` small tablet / `14.5px` tablet+, `20px` line height, `600`, `--rp-ink`) so neither side reads heavier or duller than the other.
+- **Left — Author link (`<a href="/author/">`):** Pairs the circular author portrait (`26px` phone / `28px` small tablet / `30px` tablet+, `1px solid var(--rp-outline)`) with the author name and classic **blue (`#1D9BF0`)** verified checkmark (`15.5px`–`16.5px`). Keep a single keyboard Tab stop, expanded vertical tap padding (`>=42px–46px` reach), visible orange `:focus-visible` ring, and pointer-fine orange hover accent (`@media (hover: hover) and (pointer: fine)`).
+- **Right — Publish date (`<time datetime="...">`):** Pairs a crisp outline `calendar_today` icon (`15.5px`–`16.5px`, `--rp-ink-muted`) with the `tabular-nums` publish date.
+- Preserve global text-selection metadata exclusion across `.rp-detail-meta`.
 
 ## Resource Guide instruction points
 

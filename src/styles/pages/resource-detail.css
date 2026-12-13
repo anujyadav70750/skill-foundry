@@ -104,7 +104,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail {
   }
 }
 
-/* 1. Upper Resource Header: Title -> Author/Date Byline -> Hero Image -> Description */
+/* 1. Upper Resource Header: Title -> Hero Image -> Single-Line Author/Date Strip -> Description */
 .rp-detail-header {
   padding-bottom: 0;
 }
@@ -147,7 +147,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-title {
   }
 }
 
-/* Clean White Hero: Title -> Hero Image -> Description -> Divider + Balanced Author/Date Bar */
+/* Clean White Hero: Title -> Hero Image -> Single-Line Author/Date Strip -> Description */
 .rp-detail-hero-band {
   padding-top: 22px;
   padding-bottom: 0;
@@ -217,11 +217,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-title {
   object-fit: cover;
 }
 
-/* Balanced Editorial Author (Left) & Date (Right) Footer Bar */
+/* Clean Single-Divider Author & Date Row on White Canvas: [DP] Author [Blue ✓] ... [Calendar] Date */
 .rp-detail-meta {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid #E4E7EC;
+  margin-top: 14px;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--rp-outline);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -229,80 +229,60 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-title {
   gap: 8px 12px;
 }
 
-.rp-detail-byline {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-  max-width: 100%;
-}
-
-.rp-detail-avatar-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  padding: 7px;
-  margin: -7px;
-  border-radius: var(--rp-radius-pill);
-  text-decoration: none;
-}
-
-.rp-detail-avatar {
-  display: block;
-  width: 30px;
-  height: 30px;
-  border-radius: var(--rp-radius-pill);
-  object-fit: cover;
-  border: 1px solid var(--rp-outline);
-  background-color: var(--rp-surface);
-  transition: border-color var(--rp-duration-state) var(--rp-ease-state);
-}
-
-.rp-detail-byline-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 2px;
-  min-width: 0;
-}
-
 html.sf-redesign-root body.sf-redesign-preview .rp-detail-author {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 8px;
   max-width: 100%;
+  padding: 8px 6px 8px 0;
+  margin: -8px 0;
+  border-radius: 8px;
   text-decoration: none;
   color: var(--rp-ink);
   font-family: var(--rp-font-section);
   font-size: 13.5px;
-  line-height: 18px;
+  line-height: 20px;
   font-weight: 600;
-  transition: color var(--rp-duration-state) var(--rp-ease-state);
-}
-
-.rp-detail-author-name {
-  min-width: 0;
-  overflow-wrap: anywhere;
   transition: color var(--rp-duration-state) var(--rp-ease-state);
 }
 
 .rp-detail-author:focus-visible {
   outline: 2px solid var(--rp-orange);
-  outline-offset: 3px;
-  border-radius: 6px;
+  outline-offset: 2px;
+}
+
+.rp-detail-avatar {
+  display: block;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: var(--rp-radius-pill);
+  object-fit: cover;
+  border: 1px solid var(--rp-outline);
+  background-color: var(--rp-surface-subtle);
+  transition: border-color var(--rp-duration-state) var(--rp-ease-state);
+}
+
+.rp-detail-author-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rp-detail-author-name {
+  min-width: 0;
+  white-space: nowrap;
+  transition: color var(--rp-duration-state) var(--rp-ease-state);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .rp-detail-author:hover .rp-detail-author-name,
-  .rp-detail-byline:has(.rp-detail-avatar-link:hover) .rp-detail-author-name {
+  .rp-detail-author:hover .rp-detail-author-name {
     color: var(--rp-orange);
   }
 
-  .rp-detail-avatar-link:hover .rp-detail-avatar,
-  .rp-detail-byline:has(.rp-detail-author:hover) .rp-detail-avatar {
-    border-color: rgba(253, 133, 58, 0.55);
+  .rp-detail-author:hover .rp-detail-avatar {
+    border-color: rgba(253, 86, 35, 0.55);
   }
 }
 
@@ -314,22 +294,30 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-author {
 }
 
 .rp-detail-verified .rp-icon {
-  font-size: 15px;
+  font-size: 15.5px;
   line-height: 1;
   font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 20;
 }
 
 .rp-detail-date {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin: 0;
-  margin-left: auto;
   font-family: var(--rp-font-section);
-  font-size: 12.5px;
-  line-height: 18px;
-  font-weight: 500;
+  font-size: 13.5px;
+  line-height: 20px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  color: var(--rp-on-surface-muted);
+  color: var(--rp-ink);
+}
+
+.rp-detail-date-icon {
+  font-size: 15.5px;
+  line-height: 1;
+  color: var(--rp-ink-muted);
+  font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 20;
 }
 
 /* Descriptions — Clean Unadorned Prose */
@@ -358,36 +346,37 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead.is-on-dar
 
 @media (min-width: 640px) {
   .rp-detail-meta {
-    margin-top: 18px;
-    padding-top: 16px;
-  }
-
-  .rp-detail-byline {
-    gap: 10px;
-  }
-
-  .rp-detail-avatar-link {
-    padding: 6px;
-    margin: -6px;
+    margin-top: 16px;
+    padding: 14px 0 0;
   }
 
   .rp-detail-avatar {
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-author {
+    gap: 8px;
     font-size: 14px;
     line-height: 20px;
   }
 
+  .rp-detail-verified .rp-icon {
+    font-size: 16px;
+  }
+
   .rp-detail-date {
-    font-size: 13px;
-    line-height: 18px;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .rp-detail-date-icon {
+    font-size: 16px;
   }
 
   .rp-detail-description {
-    margin-top: 18px;
+    margin-top: 16px;
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-description p,
@@ -399,36 +388,33 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead.is-on-dar
 
 @media (min-width: 768px) {
   .rp-detail-meta {
-    margin-top: 22px;
-    padding-top: 18px;
-  }
-
-  .rp-detail-byline {
-    gap: 10px;
-  }
-
-  .rp-detail-avatar-link {
-    padding: 5px;
-    margin: -5px;
+    margin-top: 18px;
+    padding: 14px 0 0;
   }
 
   .rp-detail-avatar {
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-author {
+    gap: 9px;
     font-size: 14.5px;
     line-height: 20px;
   }
 
   .rp-detail-verified .rp-icon {
-    font-size: 16px;
+    font-size: 16.5px;
   }
 
   .rp-detail-date {
-    font-size: 13.5px;
+    gap: 7px;
+    font-size: 14.5px;
     line-height: 20px;
+  }
+
+  .rp-detail-date-icon {
+    font-size: 16.5px;
   }
 
   .rp-detail-description {

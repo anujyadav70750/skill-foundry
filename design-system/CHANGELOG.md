@@ -1,12 +1,11 @@
-## 2026-12-12 — Refine Resource Detail Hero structure on plain White canvas (Title → Hero Image → Description → Divider + Author/Date bar)
+## 2026-12-13 — Place Resource Detail Author & Date on the plain white canvas below one hairline divider after the Hero Image with balanced typography
 
-**Type:** Hero layout and editorial reading-order refinement across all Resource Detail pages (`/resources/[slug]/`, including Car and Knight workflows) keeping the plain white opening canvas while placing the Hero Image directly below the Title and closing the hero with a hairline-separated balanced Author/Date bar.
+**Type:** Hero metadata refinement across all Resource Detail pages (`/resources/[slug]/`, including Car and Knight workflows) pairing `Title → Hero Image` at the top with a plain-canvas Author & Published Date row separated by one single subtle hairline divider below the hero image and unified typography on both sides.
 
-**Implementation:** `src/pages/resources/[slug].astro`, `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+**Implementation:** `src/pages/resources/[slug].astro`, `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, `design-system/COMPONENT-STANDARDS.md`, and `design-system/CHANGELOG.md`.
 
 **Changes:**
-- **Clean Editorial Hero Order on Plain White (`.rp-detail-band-white.rp-detail-hero-band`):** Ordered the hero cleanly as **Title → 16:9 Hero Image → Description → Balanced Author/Date Bar** on the plain white canvas (`18px`/`24px`/`32px` top padding, `0` bottom padding flowing cleanly into `24px`/`28px`/`36px` top padding on `#what-you-get`).
-- **Balanced Hairline-Separated Author & Date Bar (`.rp-detail-meta`):** Added a crisp `1px solid #E4E7EC` divider between the description and the metadata row, aligning the compact circular author portrait (`30px`–`34px` with `44px` transparent touch hit area) + semibold author name + verified badge on the left and the publish date on the right.
+- **Plain-Canvas Single-Divider Author & Date Row (`.rp-detail-meta`):** Removed the grey background box/border and added one clean `1px solid var(--rp-outline)` top hairline divider directly below the 16:9 hero image (`Title → Hero Image → Single Divider + Balanced Author/Date Row → Description`), aligned edge-to-edge with the hero image. Matched Author and Publish Date to identical typography (`13.5px` phone / `14px` small tablet / `14.5px` tablet+, `20px` line height, `600` weight, `--rp-ink`) with balanced `15.5px`–`16.5px` icons (classic blue `#1D9BF0` verified checkmark on the left, crisp `--rp-ink-muted` outline `calendar_today` icon on the right).
 
 **Scope:** Resource Detail pages (`/resources/[slug]/`) across Mobile, Tablet, and Desktop (Top Header, Tools Used, Create It Step by Step, Watch the Tutorial, Related Resources, and unrelated pages unchanged).
 
