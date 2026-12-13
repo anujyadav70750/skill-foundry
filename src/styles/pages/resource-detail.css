@@ -80,10 +80,6 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail {
   padding: 24px 0;
 }
 
-.rp-detail-band-soft#tutorial {
-  padding: 20px 0;
-}
-
 .rp-detail-band-dark {
   width: 100%;
   background-color: var(--rp-charcoal);
@@ -92,14 +88,14 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail {
   padding: 24px 0;
 }
 
+.rp-detail-band-dark#tutorial .rp-detail-ig-shell {
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.36) !important;
+}
+
 @media (min-width: 768px) {
   .rp-detail-band-soft {
     border-radius: var(--rp-radius-band-xl);
     padding: 44px 0;
-  }
-
-  .rp-detail-band-soft#tutorial {
-    padding: 32px 0;
   }
 
   .rp-detail-band-dark {
@@ -151,26 +147,78 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-title {
   }
 }
 
+/* Full-Width Soft-Grey Hero Band (Homepage Band Size): Author/Date + Hero Image + Description */
+.rp-detail-hero-title-band {
+  width: 100%;
+  background-color: var(--rp-surface);
+  padding: 22px 0 14px;
+}
+
+.rp-detail-hero-band {
+  padding-top: 20px;
+  padding-bottom: 22px;
+}
+
+.rp-detail-hero-band .rp-detail-meta {
+  margin-top: 0;
+}
+
+.rp-detail-hero-band .rp-detail-avatar {
+  background-color: var(--rp-surface);
+}
+
 .rp-detail-hero-media {
-  margin-top: 16px;
+  margin-top: 14px;
   width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: 18px;
   overflow: hidden;
-  background-color: var(--rp-surface-subtle);
+  background-color: #E4E7EC;
+}
+
+.rp-detail-hero-band .rp-detail-description {
+  margin-top: 14px;
 }
 
 @media (min-width: 640px) {
+  .rp-detail-hero-title-band {
+    padding: 24px 0 16px;
+  }
+
+  .rp-detail-hero-band {
+    border-radius: var(--rp-radius-band-lg);
+    padding-top: 24px;
+    padding-bottom: 26px;
+  }
+
   .rp-detail-hero-media {
-    margin-top: 20px;
+    margin-top: 18px;
     border-radius: 20px;
+  }
+
+  .rp-detail-hero-band .rp-detail-description {
+    margin-top: 16px;
   }
 }
 
 @media (min-width: 768px) {
+  .rp-detail-hero-title-band {
+    padding: 32px 0 20px;
+  }
+
+  .rp-detail-hero-band {
+    border-radius: var(--rp-radius-band-xl);
+    padding-top: 28px;
+    padding-bottom: 32px;
+  }
+
   .rp-detail-hero-media {
-    margin-top: 24px;
+    margin-top: 20px;
     border-radius: 28px;
+  }
+
+  .rp-detail-hero-band .rp-detail-description {
+    margin-top: 20px;
   }
 }
 
@@ -724,9 +772,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-nav.is-sliding .r
   }
 }
 
-html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-tab:hover:not(.is-active) {
-  border-color: var(--rp-ink-placeholder);
-  color: var(--rp-ink);
+@media (hover: hover) and (pointer: fine) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-tab:hover:not(.is-active) {
+    border-color: var(--rp-ink-placeholder);
+    color: var(--rp-ink);
+  }
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-tab:focus-visible {
@@ -1064,10 +1114,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-primary-pill {
     border-color var(--rp-duration-state) var(--rp-ease-state);
 }
 
-html.sf-redesign-root body.sf-redesign-preview .rp-detail-primary-pill:hover {
-  background-color: var(--rp-orange-hover);
-  border-color: var(--rp-orange-hover);
-  color: var(--rp-on-charcoal);
+@media (hover: hover) and (pointer: fine) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-primary-pill:hover {
+    background-color: var(--rp-orange-hover);
+    border-color: var(--rp-orange-hover);
+    color: var(--rp-on-charcoal);
+  }
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-detail-secondary-pill {
@@ -1091,9 +1143,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-secondary-pill {
     border-color var(--rp-duration-state) var(--rp-ease-state);
 }
 
-html.sf-redesign-root body.sf-redesign-preview .rp-detail-secondary-pill:hover {
-  background-color: var(--rp-surface-subtle);
-  border-color: var(--rp-charcoal);
+@media (hover: hover) and (pointer: fine) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-secondary-pill:hover {
+    background-color: var(--rp-surface-subtle);
+    border-color: var(--rp-charcoal);
+  }
 }
 
 .rp-detail-primary-pill .rp-icon,
@@ -1178,9 +1232,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-pdf-btn {
   font-size: 16px;
 }
 
-.rp-detail-prompt-pdf-btn:hover {
-  background-color: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.36);
+@media (hover: hover) and (pointer: fine) {
+  .rp-detail-prompt-pdf-btn:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.36);
+  }
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-copy-btn {
@@ -1209,9 +1265,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-copy-btn {
   font-size: 15px;
 }
 
-.rp-detail-prompt-copy-btn:hover {
-  background-color: var(--rp-orange-hover);
-  border-color: var(--rp-orange-hover);
+@media (hover: hover) and (pointer: fine) {
+  .rp-detail-prompt-copy-btn:hover {
+    background-color: var(--rp-orange-hover);
+    border-color: var(--rp-orange-hover);
+  }
 }
 
 .rp-detail-prompt-copy-btn.is-copied {
@@ -1392,9 +1450,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-subtab {
   display: none;
 }
 
-html.sf-redesign-root body.sf-redesign-preview .rp-detail-subtab:hover:not(.is-active) {
-  color: var(--rp-ink);
-  background-color: rgba(23, 23, 23, 0.05);
+@media (hover: hover) and (pointer: fine) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-subtab:hover:not(.is-active) {
+    color: var(--rp-ink);
+    background-color: rgba(23, 23, 23, 0.05);
+  }
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-detail-subtab.is-active {
@@ -1512,8 +1572,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-subtab.is-active {
   color: var(--rp-ink);
 }
 
-.rp-detail-spec-val.is-tool.is-link:hover {
-  color: var(--rp-orange);
+@media (hover: hover) and (pointer: fine) {
+  .rp-detail-spec-val.is-tool.is-link:hover {
+    color: var(--rp-orange);
+  }
 }
 
 .rp-detail-spec-val.is-tool img {
@@ -1557,6 +1619,45 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-subtab.is-active {
   line-height: 20px;
   font-weight: 500;
   color: var(--rp-on-surface-muted);
+}
+
+.rp-detail-handoff {
+  margin: 14px 0 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: var(--rp-surface-subtle);
+  border: 1px solid var(--rp-outline-subtle);
+  font-family: var(--rp-font-section);
+  font-size: 13.5px;
+  line-height: 21px;
+  font-weight: 600;
+  color: var(--rp-ink);
+  text-wrap: pretty;
+}
+
+.rp-detail-handoff .rp-icon {
+  font-size: 17px;
+  line-height: 21px;
+  color: var(--rp-orange);
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .rp-detail-handoff {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    font-size: 15px;
+    line-height: 23px;
+  }
+
+  .rp-detail-handoff .rp-icon {
+    font-size: 18px;
+    line-height: 23px;
+  }
 }
 
 .rp-detail-guide-dl {
@@ -1604,9 +1705,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
   }
 }
 
-.rp-detail-tag:hover {
-  background-color: var(--rp-charcoal);
-  color: var(--rp-on-charcoal);
+@media (hover: hover) and (pointer: fine) {
+  .rp-detail-tag:hover {
+    background-color: var(--rp-charcoal);
+    color: var(--rp-on-charcoal);
+  }
 }
 
 /* 8. Related Resources — Exact Homepage Latest Resources Compact Proportions & Cutout Cards */
@@ -1655,6 +1758,22 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
   .rp-detail-related-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px;
+  }
+}
+
+.rp-detail-related-grid .rp-blog-arrow-btn {
+  transition: background-color 160ms ease-out;
+}
+
+.rp-detail-related-grid .rp-blog-card:active .rp-blog-arrow-btn,
+.rp-detail-related-grid .rp-blog-card.is-pressed .rp-blog-arrow-btn,
+.rp-detail-related-grid .rp-blog-card:focus-visible .rp-blog-arrow-btn {
+  background-color: var(--rp-orange);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rp-detail-related-grid .rp-blog-card:hover .rp-blog-arrow-btn {
+    background-color: var(--rp-orange);
   }
 }
 
@@ -1732,8 +1851,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
     border-color var(--rp-duration-state) var(--rp-ease-state);
 }
 
-.rp-lightbox-icon-btn:hover {
-  background-color: rgba(255, 255, 255, 0.12);
+@media (hover: hover) and (pointer: fine) {
+  .rp-lightbox-icon-btn:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+  }
 }
 
 .rp-lightbox-icon-btn.is-download {
@@ -1741,9 +1862,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
   border-color: var(--rp-orange);
 }
 
-.rp-lightbox-icon-btn.is-download:hover {
-  background-color: var(--rp-orange-hover);
-  border-color: var(--rp-orange-hover);
+@media (hover: hover) and (pointer: fine) {
+  .rp-lightbox-icon-btn.is-download:hover {
+    background-color: var(--rp-orange-hover);
+    border-color: var(--rp-orange-hover);
+  }
 }
 
 .rp-lightbox-icon-btn .rp-icon {
@@ -1838,89 +1961,44 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
 
 }
 
-/* MOBILE REFINEMENT — improve reading comfort and step navigation touch targets. */
+/* APPROVED MOBILE RESOURCE DETAIL HARMONIZATION (<=639px)
+   Aligns section rhythm, heading & reading typography, touch targets, 2-column details grid,
+   and compact horizontal Related Resources peek rail with the approved mobile homepage system. */
 @media (max-width: 639px) {
-  html.sf-redesign-root body.sf-redesign-preview .rp-detail-description p,
-  html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead {
-    font-size: 14px;
-    line-height: 22px;
-  }
-
-  .rp-detail-points li {
-    font-size: 14px;
-    line-height: 23px;
-  }
-
-  html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-tab {
-    min-height: 44px;
-  }
-}
-
-/* Mobile-only resource header typography and spacing refinements (shared Title -> Byline -> Hero -> Description order). */
-@media (max-width: 639px) {
-  html.sf-redesign-root body.sf-redesign-preview .rp-detail-band-hero {
-    padding-top: 18px;
-    padding-bottom: 26px;
-  }
-
-  html.sf-redesign-root body.sf-redesign-preview .rp-detail-description p {
-    font-size: 14px;
-    line-height: 22.5px;
-  }
-
-  html.sf-redesign-root body.sf-redesign-preview #what-you-get {
-    margin-top: 18px;
-  }
-
-  html.sf-redesign-root body.sf-redesign-preview #what-you-get .rp-detail-h2 {
-    font-size: 22px;
-    line-height: 29px;
-  }
-
-  html.sf-redesign-root body.sf-redesign-preview #what-you-get .rp-detail-points {
-    margin-top: 13px;
-    gap: 10px;
-  }
-
-  html.sf-redesign-root body.sf-redesign-preview #what-you-get .rp-detail-points li {
-    padding-left: 17px;
-    font-size: 14px;
-    line-height: 22px;
-  }
-
-  html.sf-redesign-root body.sf-redesign-preview #what-you-get .rp-detail-points li::before {
-    top: 8px;
-    width: 5px;
-    height: 5px;
-  }
-}
-
-/* APPROVED MOBILE RESOURCE SPACING PASS — tighten repeated section rhythm only.
-   Keep desktop, navigation, content, component sizes and interactions unchanged. */
-@media (max-width: 639px) {
+  /* 1. Section Band Rhythm & Transitions */
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-band-white,
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-band-soft,
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-band-dark {
-    padding-top: 18px;
-    padding-bottom: 18px;
+    padding-top: 24px;
+    padding-bottom: 24px;
   }
 
-  html.sf-redesign-root body.sf-redesign-preview .rp-detail-band-soft#tutorial {
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-hero-title-band {
     padding-top: 18px;
-    padding-bottom: 18px;
+    padding-bottom: 14px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-hero-band {
+    padding-top: 20px;
+    padding-bottom: 22px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview #what-you-get {
+    margin-top: 0;
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-tags-band {
-    padding-top: 18px;
-    padding-bottom: 12px;
+    padding-top: 22px;
+    padding-bottom: 8px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-related {
+    padding-top: 24px;
+    padding-bottom: 0;
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-tools-carousel {
     margin-top: 16px;
-  }
-
-  html.sf-redesign-root body.sf-redesign-preview .rp-detail-points {
-    margin-top: 13px;
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-nav {
@@ -1936,9 +2014,168 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
     margin-top: 12px;
   }
 
-  html.sf-redesign-root body.sf-redesign-preview .rp-detail-related {
-    padding-top: 24px;
-    padding-bottom: 24px;
+  /* 2. Unified Mobile Typography Hierarchy (Matches Mobile Homepage Scale) */
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-title {
+    font-size: clamp(21px, 5.4vw, 23px);
+    line-height: 1.28;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-h2,
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-h2.is-landmark,
+  html.sf-redesign-root body.sf-redesign-preview #what-you-get .rp-detail-h2 {
+    font-size: 20px;
+    line-height: 27px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-title {
+    font-size: 17px;
+    line-height: 23px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-description p,
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead,
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose,
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-points li,
+  html.sf-redesign-root body.sf-redesign-preview #what-you-get .rp-detail-points li,
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-spec-empty-box p,
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-spec-note,
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-handoff {
+    font-size: 13.5px;
+    line-height: 21px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-points,
+  html.sf-redesign-root body.sf-redesign-preview #what-you-get .rp-detail-points {
+    margin-top: 13px;
+    gap: 10px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-points li,
+  html.sf-redesign-root body.sf-redesign-preview #what-you-get .rp-detail-points li {
+    padding-left: 16px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-points li::before,
+  html.sf-redesign-root body.sf-redesign-preview #what-you-get .rp-detail-points li::before {
+    top: 8px;
+    width: 5px;
+    height: 5px;
+  }
+
+  /* 3. Step Card Sizing, Touch Targets, Details 2-Column Grid & Compact Related Peek Rail */
+  .rp-detail-step-card {
+    padding: 20px 16px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-tab {
+    min-height: 44px;
+  }
+
+  .rp-detail-video-actions {
+    gap: 8px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-primary-pill,
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-secondary-pill {
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: 12.5px;
+    line-height: 18px;
+    font-weight: 600;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-bar {
+    flex: 0 0 50px;
+    min-height: 50px;
+    max-height: 50px;
+    padding: 6px 10px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-pdf-btn {
+    width: 40px;
+    min-width: 40px;
+    height: 38px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-copy-btn {
+    width: 76px;
+    min-width: 76px;
+    height: 38px;
+    font-size: 12.5px;
+    line-height: 18px;
+    font-weight: 600;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-subtab {
+    height: 38px;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 600;
+  }
+
+  .rp-detail-specs {
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 10px;
+  }
+
+  .rp-detail-spec {
+    padding: 11px 12px;
+    gap: 5px;
+  }
+
+  .rp-detail-spec-val {
+    font-size: 13.5px;
+    line-height: 19px;
+    overflow-wrap: break-word;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
+    min-height: 38px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    line-height: 18px;
+    font-weight: 600;
+  }
+
+  .rp-detail-related-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(264px, 72vw);
+    gap: 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    scroll-snap-type: x proximity;
+    scroll-padding-left: var(--rp-gutter-md);
+    margin: -4px calc(-1 * var(--rp-gutter-md)) 0;
+    padding: 4px var(--rp-gutter-md) 6px;
+    scrollbar-width: none;
+  }
+
+  .rp-detail-related-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rp-detail-related-grid > .rp-blog-card {
+    scroll-snap-align: start;
+  }
+
+  .rp-lightbox-icon-btn {
+    width: 40px;
+    height: 40px;
   }
 }
+
+@media (max-width: 390px) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-nav.is-sliding .rp-detail-step-tab {
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+  }
+
+  .rp-detail-video-actions .rp-detail-primary-pill,
+  .rp-detail-video-actions .rp-detail-secondary-pill {
+    flex: 1 1 auto;
+  }
+}
+
 

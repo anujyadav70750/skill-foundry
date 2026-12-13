@@ -2,9 +2,7 @@
 
 ## Resource detail byline (unified across devices)
 
-On resource detail pages at phone widths (up to 639px), follow the shared reading sequence: **title → author/date byline → hero image → description** (matching tablet and desktop with no CSS reordering). Keep the main `<h1>` title spanning the full content row with natural whole-word wrapping (`text-wrap: wrap`, `max-width: none`, `clamp(18.5px, 4.9vw, 21px)`, `1.3` line height, `-0.025em` letter spacing; keep balanced wrapping on section headings only). Render the byline as an unboxed, left-aligned two-line editorial block directly below the title (`12px` top gap, `16px` gap before the hero image, `16px` hero-to-description gap):
-- Left: `36px × 36px` circular author portrait with a subtle `1px` `--rp-outline` border and an expanded `44px` transparent touch hit area (`4px` padding / `-4px` margin).
-- Right (`10px` column gap, `2px` line gap): Line 1 shows the semibold `13.5px/18px` author name (`--rp-ink`) and `15px` blue verified badge linking to `/author/`; Line 2 shows the plain static publish date (`12px/16px`, medium `500`, `--rp-ink-muted`, `tabular-nums`) with no calendar icon and no pill borders or background capsules.
+On resource detail pages at phone widths (up to 639px), follow the shared reading sequence: **title (on white) → full-width soft-grey hero band (author/date row → hero image → description)** (matching tablet and desktop with no CSS reordering). Keep the main `<h1>` title spanning the full content row on the white canvas (`18px` top / `14px` bottom padding on phones, `24px/16px` at `640px+`, `32px/20px` at `768px+`) with natural whole-word wrapping (`text-wrap: wrap`, `max-width: none`, `clamp(21px, 5.4vw, 23px)`, `1.28` line height, `-0.025em` letter spacing). Directly below the title, render `.rp-detail-hero-band` using the **same full-width rounded soft-grey band geometry as the homepage** (`#F2F4F7`, `width: 100%`, `22px` radius on phones, `28px` at `640px+`, `32px` at `768px+`; `20px/22px` vertical padding on phones, `24px/26px` at `640px+`, `28px/32px` at `768px+`) so the author/date row, 16:9 hero image (`18px` / `20px` / `28px` radius), and resource description stay aligned to the full content width with zero extra side inset, cleanly separated from the standalone white **What’s Included** band below.
 
 
 
@@ -96,23 +94,14 @@ Check:
 
 **PENDING APPROVAL:** the exact smallest supported viewport and the final mobile test-width matrix.
 
-## 8. Approved Resource page spacing reference (mobile)
+## 8. Approved Resource detail page standards (mobile `<=639px`)
 
-The following values were approved for the Resource detail page at phone widths (up to 639px). Apply these only to the matching Resource page components; do not treat them as global values for other pages until separately reviewed.
+The following values are approved for Resource detail pages (`/resources/[slug]/`) at phone widths (`<=639px`), harmonized with the mobile homepage system while preserving the Top Header (`Urbanist`):
 
-- White, soft-grey and dark section bands: 18px top and bottom padding.
-- Tutorial soft-grey band: 18px top and bottom padding.
-- Tags band: 18px top, 12px bottom.
-- Tools carousel top gap: 16px.
-- Standard points-list top gap: 13px.
-- Step selector: 16px top gap and 10px bottom gap before the step card.
-- Step media block top gap: 16px.
-- Tags list top gap: 12px.
-- Related Resources section: 24px top and bottom padding.
-
-The approved resource header spacing is: title-to-byline 12px, byline-to-hero 16px, and hero-to-description 16px.
-
-These values are mobile-only. Desktop, navigation, typography, card dimensions, touch targets, content and interactions are unchanged by this spacing pass.
+- **Alternating band rhythm & Dark Charcoal Tutorial showcase:** `White (Title)` → `Soft Grey full-width band (Author/Date + Hero Image + Description)` → `White (What's Included)` → `Dark Charcoal (Tools Used)` → `White (Before You Start)` → `Soft Grey (Create It Step by Step)` → `White (Tips for Better Results)` → `Dark Charcoal showcase (Watch the Tutorial, with elevated Instagram embed card)` → `White (Resource Tags + Related Resources)` → `Dark Charcoal (Site Footer)`. White, soft-grey, and dark bands use `24px` top/bottom padding (`18px/14px` title band, `20px/22px` hero soft band, `22px/8px` tags band, `24px/0` Related Resources so `.rp-footer`'s `24px` top margin creates one clean `24px` transition).
+- **Unified typography hierarchy:** Main `<h1>` title at `clamp(21px, 5.4vw, 23px)` (`1.28` line height); all section `<h2>` headings (`#what-you-get .rp-detail-h2`, `.rp-detail-h2`, and `.rp-blog-heading`) unified at **`20px / 27px` Bold (`700`)** matching the mobile homepage; step titles at `17px / 23px` Bold; all reading prose, section leads, step purposes, bullet points, spec notes, and empty spec notices unified at **`13.5px / 21px` Medium (`500`)** with consistent `5px` bullet dots (`16px` inset, `10px` gap); action pills and resource tags unified at **`12.5px / 18px` Semibold (`600`)**; `.rp-detail-handoff` next-step callouts styled as quiet soft-grey bordered cards (`13.5px / 21px` Semibold with orange `arrow_forward` icon).
+- **Step-by-Step workspace & touch targets:** `.rp-detail-step-card` uses `20px 16px` padding; 4-across `.is-sliding` step tabs tighten to `11.5px` / `0.02em` at `<=390px`; prompt bar is `50px` tall with `38px`-tall PDF/Copy buttons; Guide/Details subtabs and resource tags are `38px` tall; Details tiles render in a 2-column grid (`repeat(auto-fill, minmax(132px, 1fr))`, `11px 12px` padding, `13.5px/19px` values); video action pills (`flex: 1 1 auto` at `<=390px`) and lightbox buttons are `40px` tall.
+- **Related Resources & touch-safe interactions:** Related Resources uses a compact horizontal snap-scroll rail (`grid-auto-flow: column`, `grid-auto-columns: min(264px, 72vw)`, `14px` gap, edge-to-edge scroll snap) so cards remain smaller than the hero image and naturally peek the next card from the right edge, paired with immediate `160ms` brand-orange arrow feedback on tap/press/focus/hover cleared cleanly on release, scroll, or cancel. All `:hover` rules on Resource detail controls and shared `.rp-section-cta-pill` buttons are scoped to `@media (hover: hover) and (pointer: fine)`.
 
 ## 9. Mobile homepage hero structure (phone widths up to 639px)
 

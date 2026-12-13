@@ -1,3 +1,50 @@
+## 2026-12-12 — Frame Resource Detail Author/Date, Hero Image, and Description in a full-width Homepage-sized Soft-Grey band
+
+**Type:** Hero background grouping refinement across all Resource Detail pages (`/resources/[slug]/`, including Car and Knight workflows) giving Author/Date, Hero Image, and Description the exact full-width rounded soft-grey band geometry used on the homepage while keeping the main title on the open white top canvas and promoting **What’s Included** to its own white band below.
+
+**Implementation:** `src/pages/resources/[slug].astro`, `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Full-Width Homepage-Sized Soft-Grey Hero Band (`.rp-detail-hero-band`):** Kept the main `<h1>` title on the white canvas (`.rp-detail-hero-title-band`) and placed `.rp-detail-meta` (author & date), `.rp-detail-hero-media` (16:9 hero visual at full content width), and `.rp-detail-description` inside a full-width `.rp-detail-band-soft.rp-detail-hero-band` (`width: 100%`, `#F2F4F7`, `22px` phone / `28px` small-tablet / `32px` tablet & desktop radius matching the homepage `Why Learn With Skill Foundry?` band, zero extra side inset), followed by a standalone white `.rp-detail-band-white#what-you-get` section.
+
+**Scope:** Resource Detail pages (`/resources/[slug]/`) across Mobile, Tablet, and Desktop (Top Header, Tools Used, Create It Step by Step, Watch the Tutorial, Related Resources, and unrelated pages unchanged).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, and `restart_dev_server` verified.
+
+---
+
+## 2026-12-12 — Upgrade Resource Detail "Watch the Tutorial" band to Dark Charcoal showcase
+
+**Type:** Section background rhythm refinement across all Resource Detail pages (`/resources/[slug]/`, including Car and Knight workflows) giving **Watch the Tutorial** (`#tutorial`) a dedicated Dark Charcoal showcase surface while keeping all other sections in their approved layout.
+
+**Implementation:** `src/pages/resources/[slug].astro`, `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Dark Charcoal Showcase Band (`#tutorial`):** Switched **Watch the Tutorial** from `.rp-detail-band-soft` to `.rp-detail-band-dark` with `.is-on-dark` heading and lead contrast (`White Hero → Dark Tools → White Prep → Soft Grey Steps → White Tips → Dark Tutorial → White Tags/Related → Dark Footer`), and added crisp elevation shadow (`0 16px 36px rgba(0, 0, 0, 0.36)`) to `.rp-detail-ig-shell` on the dark background.
+
+**Scope:** Resource Detail pages (`/resources/[slug]/`) across Mobile, Tablet, and Desktop (Author/Date row, Tools Used, Create It Step by Step, Resource Tags, Related Resources, Top Header, and unrelated pages unchanged).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, and `restart_dev_server` verified.
+
+---
+
+## 2026-12-12 — Harmonize mobile Resource Detail pages (`<=639px`) with mobile homepage typography, sizing, touch targets, and section rhythm
+
+**Type:** Mobile-only (`<=639px`) Resource Detail refinement across all `/resources/[slug]/` pages (including Car and Knight workflows) plus base `.rp-detail-handoff` callout styling and touch-safe hover scoping, keeping Top Header (`Urbanist`), Small Tablet (`640–767px`), Tablet (`768–1023px`), Desktop (`>=1024px`), and unrelated pages unchanged.
+
+**Implementation:** `src/styles/pages/resource-detail.css`, `src/pages/resources/[slug].astro`, `src/styles/shared-components.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Unified Mobile Typography Hierarchy (`<=639px`):** Raised `.rp-detail-title` (`<h1>`) to `clamp(21px, 5.4vw, 23px)` (`1.28` line height), unified all section `<h2>` headings (`#what-you-get .rp-detail-h2`, `.rp-detail-h2`, and `.rp-blog-heading`) to **`20px / 27px` Bold** matching the mobile homepage, set `.rp-detail-step-title` to `17px / 23px`, unified all reading prose, section leads, step purposes, bullet items, spec notes, and empty spec notices to **`13.5px / 21px` Medium** with uniform `5px` bullet dots (`16px` inset, `10px` gap), aligned action pills and resource tags to **`12.5px / 18px` Semibold (`600`)**, and styled the previously unstyled `.rp-detail-handoff` callout (Knight Step 04) as a clean soft-grey bordered card with an aligned orange `arrow_forward` icon.
+- **Responsive Grids & Touch Targets (`<=639px`):** Kept `.rp-detail-related-grid` at a compact card size (`min(264px, 72vw)`, `14px` gap) in an edge-to-edge horizontal snap-scroll rail (`grid-auto-flow: column`) so cards stay clearly subordinate to the hero image and naturally peek the next card from the right edge whenever multiple related resources exist; switched `.rp-detail-specs` to `repeat(auto-fill, minmax(132px, 1fr))` (`11px 12px` padding, `13.5px/19px` values) so Details tiles render in 2 compact columns on `360px+` phones and stop inflating the paired Guide tab height; updated `.rp-detail-step-card` padding to `20px 16px`; increased prompt bar to `50px` with `38px`-tall PDF/Copy buttons, Guide/Details subtabs to `38px`, resource tags to `38px`, video action pills to `40px` (`flex: 1 1 auto` at `<=390px`), and lightbox buttons to `40px`; tightened `.is-sliding` 4-across step tab typography (`11.5px`, `0.02em`) at `<=390px`.
+- **Section Rhythm & Touch-Safe Hover/Press Feedback (`<=639px` & pointer-fine):** Fixed the `.rp-detail-band-white` override of `.rp-detail-band-hero`, aligned mobile white/soft/dark/`#tutorial` bands to `24px` (`18px` hero top, `22px` `#what-you-get` margin, `22px/8px` tags band, `24px/0` Related Resources so `.rp-footer`'s `24px` top margin creates a single `24px` gap above the footer), wrapped all interactive `:hover` rules in `resource-detail.css` and `.rp-section-cta-pill:hover` in `shared-components.css` inside `@media (hover: hover) and (pointer: fine)`, and added crisp `160ms` orange arrow feedback on Related Resources card tap/press/focus/hover (`.is-pressed`, `:active`, `:focus-visible`, pointer-fine `:hover`) cleared cleanly on release, scroll, or cancel.
+
+**Scope:** Resource Detail template (`/resources/[slug]/`) mobile layout (`<=639px`), base `.rp-detail-handoff` styling, and pointer-fine hover scoping.
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, and `restart_dev_server` verified.
+
+---
+
 ## 2026-12-12 — Fix pre-scrolled opening position on first load and page refresh
 
 **Type:** Cross-page scroll-position and URL-hash hygiene fix ensuring all redesigned pages open cleanly at the very top (`y = 0`) on first load and refresh without breaking intentional section anchors or back/forward navigation.

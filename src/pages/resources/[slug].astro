@@ -471,12 +471,16 @@ const schema = {
   jsonLd={schema}
 >
   <article class="rp-detail" data-rp-resource-detail data-resource-slug={slug}>
-    <!-- Band 1 (White Canvas): Resource Header + What's Included -->
-    <section class="rp-detail-band rp-detail-band-white rp-detail-band-hero">
-      <div class="rp-detail-narrow">
-        <header class="rp-detail-header">
+    <!-- Band 1: Title (White Canvas) + Full-Width Soft-Grey Hero Band (Homepage Band Size) -->
+    <header class="rp-detail-header">
+      <div class="rp-detail-hero-title-band">
+        <div class="rp-detail-narrow">
           <h1 class="rp-detail-title">{data.title}</h1>
+        </div>
+      </div>
 
+      <div class="rp-detail-band rp-detail-band-soft rp-detail-hero-band">
+        <div class="rp-detail-narrow">
           <div class="rp-detail-meta" aria-label="Resource metadata">
             <div class="rp-detail-byline">
               <a
@@ -525,20 +529,22 @@ const schema = {
           <div class="rp-detail-description">
             <p>{data.description}</p>
           </div>
-        </header>
-
-        <!-- 2. What's Included (Unboxed Points — Zero Divider Lines, Quiet Charcoal Markers) -->
-        <div class="rp-detail-subblock" id="what-you-get" aria-labelledby="what-you-get-heading">
-          <h2 id="what-you-get-heading" class="rp-detail-h2">
-            What’s <span class="rp-accent-text">Included</span>
-          </h2>
-
-          <ul class="rp-detail-points">
-            {includedItems.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
         </div>
+      </div>
+    </header>
+
+    <!-- 2. What's Included (White Canvas — Unboxed Points, Quiet Charcoal Markers) -->
+    <section class="rp-detail-band rp-detail-band-white" id="what-you-get" aria-labelledby="what-you-get-heading">
+      <div class="rp-detail-narrow">
+        <h2 id="what-you-get-heading" class="rp-detail-h2">
+          What’s <span class="rp-accent-text">Included</span>
+        </h2>
+
+        <ul class="rp-detail-points">
+          {includedItems.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
       </div>
     </section>
 
@@ -1111,15 +1117,15 @@ const schema = {
       </section>
     )}
 
-    <!-- Band 6 (Full-Bleed Soft-Grey Band — Matching Homepage Soft-Grey Rounded Surface): Watch the Tutorial -->
+    <!-- Band 6 (Full-Bleed Dark Charcoal Showcase Band — Alternating Homepage Rhythm): Watch the Tutorial -->
     {data.videoEmbedUrl && (
-      <section class="rp-detail-band rp-detail-band-soft" id="tutorial" aria-labelledby="tutorial-heading">
+      <section class="rp-detail-band rp-detail-band-dark" id="tutorial" aria-labelledby="tutorial-heading">
         <div class="rp-detail-narrow">
-          <h2 id="tutorial-heading" class="rp-detail-h2 is-landmark">
+          <h2 id="tutorial-heading" class="rp-detail-h2 is-landmark is-on-dark">
             Watch the <span class="rp-accent-text">Tutorial</span>
           </h2>
 
-          <p class="rp-detail-section-lead">
+          <p class="rp-detail-section-lead is-on-dark">
             Watch the full walkthrough to see the workflow in action, then follow along with the steps above.
           </p>
 
@@ -1434,6 +1440,28 @@ const schema = {
       window.addEventListener('pointercancel', clearPressedTiles);
       rootEl.addEventListener('touchmove', clearPressedTiles, { passive: true });
     });
+
+    // 1C. Related Resources Card Touch-Press Feedback (Immediate Orange Arrow on Tap, Cleared on Scroll/Cancel)
+    const relatedGrid = detailRoot.querySelector<HTMLElement>('.rp-detail-related-grid');
+    if (relatedGrid) {
+      const clearPressedRelated = () => {
+        relatedGrid.querySelectorAll<HTMLElement>('.rp-blog-card.is-pressed').forEach((card) => {
+          card.classList.remove('is-pressed');
+        });
+      };
+
+      relatedGrid.addEventListener('pointerdown', (event) => {
+        const card = (event.target as HTMLElement | null)?.closest<HTMLElement>('.rp-blog-card');
+        if (!card) return;
+        clearPressedRelated();
+        card.classList.add('is-pressed');
+      });
+
+      window.addEventListener('pointerup', clearPressedRelated);
+      window.addEventListener('pointercancel', clearPressedRelated);
+      window.addEventListener('pageshow', clearPressedRelated);
+      relatedGrid.addEventListener('touchmove', clearPressedRelated, { passive: true });
+    }
 
     // 2. Direct asset blob download helper
     const triggerFileDownload = async (src: string, name: string) => {

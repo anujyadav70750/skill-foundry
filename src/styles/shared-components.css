@@ -93,9 +93,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-section-cta-pill {
   transition: background-color var(--rp-duration-state) var(--rp-ease-state);
 }
 
-html.sf-redesign-root body.sf-redesign-preview .rp-section-cta-pill:hover {
-  background-color: var(--rp-orange-hover);
-  color: var(--rp-on-charcoal);
+@media (hover: hover) and (pointer: fine) {
+  html.sf-redesign-root body.sf-redesign-preview .rp-section-cta-pill:hover {
+    background-color: var(--rp-orange-hover);
+    color: var(--rp-on-charcoal);
+  }
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-section-cta-pill:focus-visible {
