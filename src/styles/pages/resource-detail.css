@@ -147,24 +147,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-title {
   }
 }
 
-/* Full-Width Soft-Grey Hero Band (Homepage Band Size): Author/Date + Hero Image + Description */
-.rp-detail-hero-title-band {
-  width: 100%;
-  background-color: var(--rp-surface);
-  padding: 22px 0 14px;
-}
-
+/* Clean White Hero: Title -> Hero Image -> Description -> Divider + Balanced Author/Date Bar */
 .rp-detail-hero-band {
-  padding-top: 20px;
-  padding-bottom: 22px;
-}
-
-.rp-detail-hero-band .rp-detail-meta {
-  margin-top: 0;
-}
-
-.rp-detail-hero-band .rp-detail-avatar {
-  background-color: var(--rp-surface);
+  padding-top: 22px;
+  padding-bottom: 0;
 }
 
 .rp-detail-hero-media {
@@ -173,22 +159,21 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-title {
   aspect-ratio: 16 / 9;
   border-radius: 18px;
   overflow: hidden;
-  background-color: #E4E7EC;
+  background-color: var(--rp-surface-subtle);
 }
 
 .rp-detail-hero-band .rp-detail-description {
   margin-top: 14px;
 }
 
-@media (min-width: 640px) {
-  .rp-detail-hero-title-band {
-    padding: 24px 0 16px;
-  }
+#what-you-get {
+  padding-top: 24px;
+}
 
+@media (min-width: 640px) {
   .rp-detail-hero-band {
-    border-radius: var(--rp-radius-band-lg);
     padding-top: 24px;
-    padding-bottom: 26px;
+    padding-bottom: 0;
   }
 
   .rp-detail-hero-media {
@@ -197,28 +182,31 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-title {
   }
 
   .rp-detail-hero-band .rp-detail-description {
-    margin-top: 16px;
+    margin-top: 18px;
+  }
+
+  #what-you-get {
+    padding-top: 28px;
   }
 }
 
 @media (min-width: 768px) {
-  .rp-detail-hero-title-band {
-    padding: 32px 0 20px;
-  }
-
   .rp-detail-hero-band {
-    border-radius: var(--rp-radius-band-xl);
-    padding-top: 28px;
-    padding-bottom: 32px;
+    padding-top: 32px;
+    padding-bottom: 0;
   }
 
   .rp-detail-hero-media {
-    margin-top: 20px;
+    margin-top: 22px;
     border-radius: 28px;
   }
 
   .rp-detail-hero-band .rp-detail-description {
     margin-top: 20px;
+  }
+
+  #what-you-get {
+    padding-top: 36px;
   }
 }
 
@@ -229,16 +217,23 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-title {
   object-fit: cover;
 }
 
-/* Unified Editorial Author & Date Byline (Phone, Tablet & Desktop) */
+/* Balanced Editorial Author (Left) & Date (Right) Footer Bar */
 .rp-detail-meta {
-  margin-top: 12px;
-  display: block;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #E4E7EC;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
 }
 
 .rp-detail-byline {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
+  min-width: 0;
   max-width: 100%;
 }
 
@@ -247,20 +242,20 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-title {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  padding: 4px;
-  margin: -4px;
+  padding: 7px;
+  margin: -7px;
   border-radius: var(--rp-radius-pill);
   text-decoration: none;
 }
 
 .rp-detail-avatar {
   display: block;
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   border-radius: var(--rp-radius-pill);
   object-fit: cover;
   border: 1px solid var(--rp-outline);
-  background-color: var(--rp-surface-subtle);
+  background-color: var(--rp-surface);
   transition: border-color var(--rp-duration-state) var(--rp-ease-state);
 }
 
@@ -327,17 +322,19 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-author {
 .rp-detail-date {
   display: block;
   margin: 0;
+  margin-left: auto;
   font-family: var(--rp-font-section);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 12.5px;
+  line-height: 18px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: var(--rp-ink-muted);
+  white-space: nowrap;
+  color: var(--rp-on-surface-muted);
 }
 
 /* Descriptions — Clean Unadorned Prose */
 .rp-detail-description {
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-detail-description p,
@@ -361,16 +358,22 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead.is-on-dar
 
 @media (min-width: 640px) {
   .rp-detail-meta {
-    margin-top: 14px;
+    margin-top: 18px;
+    padding-top: 16px;
   }
 
   .rp-detail-byline {
-    gap: 11px;
+    gap: 10px;
+  }
+
+  .rp-detail-avatar-link {
+    padding: 6px;
+    margin: -6px;
   }
 
   .rp-detail-avatar {
-    width: 38px;
-    height: 38px;
+    width: 32px;
+    height: 32px;
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-author {
@@ -379,8 +382,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead.is-on-dar
   }
 
   .rp-detail-date {
-    font-size: 12.5px;
-    line-height: 17px;
+    font-size: 13px;
+    line-height: 18px;
   }
 
   .rp-detail-description {
@@ -396,16 +399,22 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead.is-on-dar
 
 @media (min-width: 768px) {
   .rp-detail-meta {
-    margin-top: 16px;
+    margin-top: 22px;
+    padding-top: 18px;
   }
 
   .rp-detail-byline {
-    gap: 12px;
+    gap: 10px;
+  }
+
+  .rp-detail-avatar-link {
+    padding: 5px;
+    margin: -5px;
   }
 
   .rp-detail-avatar {
-    width: 40px;
-    height: 40px;
+    width: 34px;
+    height: 34px;
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-author {
@@ -418,8 +427,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead.is-on-dar
   }
 
   .rp-detail-date {
-    font-size: 13px;
-    line-height: 18px;
+    font-size: 13.5px;
+    line-height: 20px;
   }
 
   .rp-detail-description {
@@ -1973,18 +1982,15 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tag {
     padding-bottom: 24px;
   }
 
-  html.sf-redesign-root body.sf-redesign-preview .rp-detail-hero-title-band {
-    padding-top: 18px;
-    padding-bottom: 14px;
-  }
-
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-hero-band {
-    padding-top: 20px;
-    padding-bottom: 22px;
+    padding-top: 18px;
+    padding-bottom: 0;
   }
 
   html.sf-redesign-root body.sf-redesign-preview #what-you-get {
     margin-top: 0;
+    padding-top: 24px;
+    padding-bottom: 24px;
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-detail-tags-band {

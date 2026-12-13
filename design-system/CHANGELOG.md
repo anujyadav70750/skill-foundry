@@ -1,11 +1,12 @@
-## 2026-12-12 — Frame Resource Detail Author/Date, Hero Image, and Description in a full-width Homepage-sized Soft-Grey band
+## 2026-12-12 — Refine Resource Detail Hero structure on plain White canvas (Title → Hero Image → Description → Divider + Author/Date bar)
 
-**Type:** Hero background grouping refinement across all Resource Detail pages (`/resources/[slug]/`, including Car and Knight workflows) giving Author/Date, Hero Image, and Description the exact full-width rounded soft-grey band geometry used on the homepage while keeping the main title on the open white top canvas and promoting **What’s Included** to its own white band below.
+**Type:** Hero layout and editorial reading-order refinement across all Resource Detail pages (`/resources/[slug]/`, including Car and Knight workflows) keeping the plain white opening canvas while placing the Hero Image directly below the Title and closing the hero with a hairline-separated balanced Author/Date bar.
 
 **Implementation:** `src/pages/resources/[slug].astro`, `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
 
 **Changes:**
-- **Full-Width Homepage-Sized Soft-Grey Hero Band (`.rp-detail-hero-band`):** Kept the main `<h1>` title on the white canvas (`.rp-detail-hero-title-band`) and placed `.rp-detail-meta` (author & date), `.rp-detail-hero-media` (16:9 hero visual at full content width), and `.rp-detail-description` inside a full-width `.rp-detail-band-soft.rp-detail-hero-band` (`width: 100%`, `#F2F4F7`, `22px` phone / `28px` small-tablet / `32px` tablet & desktop radius matching the homepage `Why Learn With Skill Foundry?` band, zero extra side inset), followed by a standalone white `.rp-detail-band-white#what-you-get` section.
+- **Clean Editorial Hero Order on Plain White (`.rp-detail-band-white.rp-detail-hero-band`):** Ordered the hero cleanly as **Title → 16:9 Hero Image → Description → Balanced Author/Date Bar** on the plain white canvas (`18px`/`24px`/`32px` top padding, `0` bottom padding flowing cleanly into `24px`/`28px`/`36px` top padding on `#what-you-get`).
+- **Balanced Hairline-Separated Author & Date Bar (`.rp-detail-meta`):** Added a crisp `1px solid #E4E7EC` divider between the description and the metadata row, aligning the compact circular author portrait (`30px`–`34px` with `44px` transparent touch hit area) + semibold author name + verified badge on the left and the publish date on the right.
 
 **Scope:** Resource Detail pages (`/resources/[slug]/`) across Mobile, Tablet, and Desktop (Top Header, Tools Used, Create It Step by Step, Watch the Tutorial, Related Resources, and unrelated pages unchanged).
 
