@@ -513,10 +513,36 @@ const schema = {
             </span>
           </a>
 
-          <time class="rp-detail-date" datetime={displayDate.toISOString()}>
-            <span class="rp-icon rp-detail-date-icon material-symbols-outlined" aria-hidden="true">calendar_today</span>
-            <span>{formatResourceDate(displayDate)}</span>
-          </time>
+          <div class="rp-detail-meta-right">
+            <time class="rp-detail-date" datetime={displayDate.toISOString()}>
+              <svg class="rp-detail-date-svg" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                <rect x="2.25" y="3.75" width="15.5" height="14" rx="3" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1.35" />
+                <path d="M2.25 6.75C2.25 5.09315 3.59315 3.75 5.25 3.75H14.75C16.4069 3.75 17.75 5.09315 17.75 6.75V8.25H2.25V6.75Z" fill="#FD5623" />
+                <path d="M6.5 2.25V4.75M13.5 2.25V4.75" stroke="#171717" stroke-width="1.6" stroke-linecap="round" />
+                <rect x="5.25" y="10.25" width="2.5" height="2.25" rx="0.6" fill="#FD5623" />
+                <rect x="8.75" y="10.25" width="2.5" height="2.25" rx="0.6" fill="#D0D5DD" />
+                <rect x="12.25" y="10.25" width="2.5" height="2.25" rx="0.6" fill="#D0D5DD" />
+                <rect x="5.25" y="13.5" width="2.5" height="2.25" rx="0.6" fill="#D0D5DD" />
+                <rect x="8.75" y="13.5" width="2.5" height="2.25" rx="0.6" fill="#D0D5DD" />
+              </svg>
+              <span>{formatResourceDate(displayDate)}</span>
+            </time>
+
+            <span class="rp-detail-meta-divider" aria-hidden="true"></span>
+
+            <button
+              type="button"
+              class="rp-detail-share-btn"
+              data-rp-share-resource
+              data-share-title={data.title}
+              data-share-url={canonicalUrl}
+              aria-label="Share this resource"
+              title="Share"
+            >
+              <span class="rp-icon rp-detail-share-icon material-symbols-outlined" aria-hidden="true" data-share-icon>share</span>
+              <span class="rp-detail-share-label" data-share-label>Share</span>
+            </button>
+          </div>
         </div>
 
         <div class="rp-detail-description">
@@ -1344,6 +1370,77 @@ const schema = {
             }
           });
       }
+    }
+
+    // 0b. Native Share + Copy Link fallback on Resource Detail hero metadata row
+    const shareButton = detailRoot.querySelector<HTMLButtonElement>('[data-rp-share-resource]');
+    if (shareButton) {
+      const shareIcon = shareButton.querySelector<HTMLElement>('[data-share-icon]');
+      const shareLabel = shareButton.querySelector<HTMLElement>('[data-share-label]');
+      let shareResetTimer = 0;
+
+      const showCopiedState = () => {
+        window.clearTimeout(shareResetTimer);
+        shareButton.classList.add('is-copied');
+        shareButton.setAttribute('aria-label', 'Link copied');
+        if (shareIcon) shareIcon.textContent = 'check';
+        if (shareLabel) shareLabel.textContent = 'Copied';
+
+        shareResetTimer = window.setTimeout(() => {
+          shareButton.classList.remove('is-copied');
+          shareButton.setAttribute('aria-label', 'Share this resource');
+          if (shareIcon) shareIcon.textContent = 'share';
+          if (shareLabel) shareLabel.textContent = 'Share';
+        }, 2200);
+      };
+
+      const copyShareLink = async (url: string) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(url);
+          return true;
+        }
+        const tempInput = document.createElement('textarea');
+        tempInput.value = url;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.top = '-9999px';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        return copied;
+      };
+
+      shareButton.addEventListener('click', async () => {
+        const title = shareButton.dataset.shareTitle || document.title;
+        let url = shareButton.dataset.shareUrl || window.location.href;
+        try {
+          const current = new URL(window.location.href);
+          current.hash = '';
+          url = current.toString();
+        } catch {
+          // Keep fallback canonical URL
+        }
+
+        if (typeof navigator.share === 'function') {
+          try {
+            await navigator.share({ title, url });
+            return;
+          } catch (err: unknown) {
+            if ((err as { name?: string } | null)?.name === 'AbortError') {
+              return;
+            }
+          }
+        }
+
+        try {
+          const copied = await copyShareLink(url);
+          if (copied) showCopiedState();
+        } catch {
+          // Ignore clipboard permission errors
+        }
+      });
     }
 
     // 1. Instagram embed processing & exact historical height sync

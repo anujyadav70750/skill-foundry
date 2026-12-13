@@ -299,6 +299,13 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-author {
   font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 20;
 }
 
+.rp-detail-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
 .rp-detail-date {
   display: inline-flex;
   align-items: center;
@@ -313,11 +320,85 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-author {
   color: var(--rp-ink);
 }
 
-.rp-detail-date-icon {
-  font-size: 15.5px;
+.rp-detail-date-svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.rp-detail-meta-divider {
+  width: 1px;
+  height: 14px;
+  flex-shrink: 0;
+  background-color: var(--rp-outline);
+}
+
+html.sf-redesign-root body.sf-redesign-preview .rp-detail-share-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 2px;
+  margin: -8px -2px;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--rp-ink);
+  font-family: var(--rp-font-section);
+  font-size: 13.5px;
+  line-height: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: color var(--rp-duration-state) var(--rp-ease-state);
+}
+
+.rp-detail-share-btn::after {
+  content: '';
+  position: absolute;
+  inset: -4px -8px;
+}
+
+.rp-detail-share-icon {
+  font-size: 17.5px;
   line-height: 1;
-  color: var(--rp-ink-muted);
   font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 20;
+}
+
+.rp-detail-share-label {
+  display: none;
+}
+
+html.sf-redesign-root body.sf-redesign-preview .rp-detail-share-btn.is-copied {
+  color: var(--rp-orange);
+}
+
+.rp-detail-share-btn.is-copied .rp-detail-share-label {
+  display: inline;
+}
+
+.rp-detail-share-btn:focus-visible {
+  outline: 2px solid var(--rp-orange);
+  outline-offset: 2px;
+}
+
+.rp-detail-share-btn:active {
+  color: var(--rp-orange);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rp-detail-share-btn:hover {
+    color: var(--rp-orange);
+  }
+}
+
+@media (min-width: 480px) {
+  .rp-detail-share-label {
+    display: inline;
+  }
 }
 
 /* Descriptions — Clean Unadorned Prose */
@@ -350,6 +431,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead.is-on-dar
     padding: 14px 0 0;
   }
 
+  .rp-detail-meta-right {
+    gap: 12px;
+  }
+
   .rp-detail-avatar {
     width: 28px;
     height: 28px;
@@ -371,8 +456,22 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead.is-on-dar
     line-height: 20px;
   }
 
-  .rp-detail-date-icon {
-    font-size: 16px;
+  .rp-detail-date-svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .rp-detail-meta-divider {
+    height: 15px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-share-btn {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .rp-detail-share-icon {
+    font-size: 18px;
   }
 
   .rp-detail-description {
@@ -390,6 +489,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead.is-on-dar
   .rp-detail-meta {
     margin-top: 18px;
     padding: 14px 0 0;
+  }
+
+  .rp-detail-meta-right {
+    gap: 14px;
   }
 
   .rp-detail-avatar {
@@ -413,8 +516,22 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead.is-on-dar
     line-height: 20px;
   }
 
-  .rp-detail-date-icon {
-    font-size: 16.5px;
+  .rp-detail-date-svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .rp-detail-meta-divider {
+    height: 16px;
+  }
+
+  html.sf-redesign-root body.sf-redesign-preview .rp-detail-share-btn {
+    font-size: 14.5px;
+    line-height: 20px;
+  }
+
+  .rp-detail-share-icon {
+    font-size: 18.5px;
   }
 
   .rp-detail-description {

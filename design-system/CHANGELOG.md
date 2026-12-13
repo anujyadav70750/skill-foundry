@@ -1,11 +1,11 @@
-## 2026-12-13 — Place Resource Detail Author & Date on the plain white canvas below one hairline divider after the Hero Image with balanced typography
+## 2026-12-13 — Add clean borderless Author, Date & Share row below the Resource Detail Hero Image
 
-**Type:** Hero metadata refinement across all Resource Detail pages (`/resources/[slug]/`, including Car and Knight workflows) pairing `Title → Hero Image` at the top with a plain-canvas Author & Published Date row separated by one single subtle hairline divider below the hero image and unified typography on both sides.
+**Type:** Hero metadata and organic-reach refinement across all Resource Detail pages (`/resources/[slug]/`, including Car and Knight workflows) pairing `Title → Hero Image` with one unified, borderless Author, Publish Date, and native Share row below a single clean hairline divider.
 
 **Implementation:** `src/pages/resources/[slug].astro`, `src/styles/pages/resource-detail.css`, `design-system/MOBILE-GUIDELINES.md`, `design-system/COMPONENT-STANDARDS.md`, and `design-system/CHANGELOG.md`.
 
 **Changes:**
-- **Plain-Canvas Single-Divider Author & Date Row (`.rp-detail-meta`):** Removed the grey background box/border and added one clean `1px solid var(--rp-outline)` top hairline divider directly below the 16:9 hero image (`Title → Hero Image → Single Divider + Balanced Author/Date Row → Description`), aligned edge-to-edge with the hero image. Matched Author and Publish Date to identical typography (`13.5px` phone / `14px` small tablet / `14.5px` tablet+, `20px` line height, `600` weight, `--rp-ink`) with balanced `15.5px`–`16.5px` icons (classic blue `#1D9BF0` verified checkmark on the left, crisp `--rp-ink-muted` outline `calendar_today` icon on the right).
+- **Unified Borderless Author, Date & Share Row (`.rp-detail-meta`):** Positioned directly beneath the 16:9 hero image below one `1px solid var(--rp-outline)` top hairline divider on the plain white canvas with zero mixed borders or boxes. Matches Author, Publish Date, and Share to identical typography (`13.5px` phone / `14px` small tablet / `14.5px` tablet+, `20px` line height, `600` weight, `--rp-ink`), pairing the circular portrait + classic blue `#1D9BF0` verified checkmark on the left with a flat brand-orange two-tone SVG calendar icon (`17px–19px`), quiet `1px` vertical hairline divider, and borderless native Share + Copy Link control (`Copied` confirmation state) on the right.
 
 **Scope:** Resource Detail pages (`/resources/[slug]/`) across Mobile, Tablet, and Desktop (Top Header, Tools Used, Create It Step by Step, Watch the Tutorial, Related Resources, and unrelated pages unchanged).
 
