@@ -94,14 +94,16 @@ const requestedSubject = Astro.url.searchParams.get('subject') || '';
 const selectedSubject = subjectOptions.includes(requestedSubject) ? requestedSubject : '';
 
 const contactUrl = 'https://hub.skillfoundry-web.workers.dev/contact/';
+const contactSeoTitle = 'Contact Skill Foundry — Questions & Topic Requests';
+const contactSeoDesc =
+  'Have a question about a workflow, spotted a broken step, or want to suggest a tutorial topic? Send a message directly to the Skill Foundry team.';
 const contactSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'ContactPage',
-      name: 'Contact | Skill Foundry',
-      description:
-        'Have a question about a workflow, found an issue, or want to suggest a topic? Send a message directly to Skill Foundry.',
+      name: contactSeoTitle,
+      description: contactSeoDesc,
       url: contactUrl,
     },
     {
@@ -116,8 +118,8 @@ const contactSchema = {
 ---
 
 <RedesignLayout
-  title="Contact | Skill Foundry"
-  description="Have a question about a workflow, found an issue, or want to suggest a topic? Send a message directly to Skill Foundry."
+  title={contactSeoTitle}
+  description={contactSeoDesc}
   canonical={contactUrl}
   jsonLd={contactSchema}
 >

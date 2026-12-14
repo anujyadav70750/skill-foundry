@@ -86,9 +86,9 @@ const CATEGORY_DESCRIPTIONS: Record<string, string> = {
 };
 
 const aboutUrl = 'https://hub.skillfoundry-web.workers.dev/about/';
-const aboutTitle = 'About Skill Foundry | Practical Creative & AI Learning Hub';
+const aboutTitle = 'About Skill Foundry — Hands-On AI & Creative Learning';
 const aboutDescription =
-  'Skill Foundry is a free creative and AI learning hub built around hands-on workflows, plain-language breakdowns, and tested techniques you can apply right away.';
+  'Skill Foundry is a free creative and AI learning hub built around hands-on workflows, plain-language guides, and tested techniques you can apply fast.';
 const aboutSchema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -97,16 +97,18 @@ const aboutSchema = {
       name: aboutTitle,
       description: aboutDescription,
       url: aboutUrl,
+      inLanguage: 'en-US',
       mainEntity: {
         '@type': 'Organization',
         '@id': 'https://hub.skillfoundry-web.workers.dev/#organization',
         name: 'Skill Foundry',
         url: 'https://hub.skillfoundry-web.workers.dev/',
+        sameAs: ['https://www.instagram.com/skillfoundary/'],
         logo: {
           '@type': 'ImageObject',
-          url: 'https://hub.skillfoundry-web.workers.dev/favicon-96x96.png',
-          width: 96,
-          height: 96,
+          url: 'https://hub.skillfoundry-web.workers.dev/icon-512x512.png',
+          width: 512,
+          height: 512,
         },
         description: aboutDescription,
       },

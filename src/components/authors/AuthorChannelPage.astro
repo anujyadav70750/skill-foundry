@@ -75,14 +75,21 @@ const splitTwoLineHeading = (label: string): { line1: string; line2: string } =>
   };
 };
 
+const metaDescription = isBrandAuthor
+  ? 'Explore tested AI video, image, and automation tutorials by Skill Foundry with step-by-step instructions, copyable prompts, and exact tool settings.'
+  : profile.description;
+
+const schemaResources = view === 'category' ? categoryResources : resources;
+
 const authorSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'ProfilePage',
       name: pageTitle,
-      description: profile.description,
+      description: metaDescription,
       url: pageUrl,
+      inLanguage: 'en-US',
       mainEntity: {
         '@type': 'Person',
         name: profile.name,
@@ -90,7 +97,27 @@ const authorSchema = {
         description: profile.description,
         url: authorProfileUrl,
         image: new URL(profile.image, siteOrigin).href,
+        ...(profile.instagramUrl ? { sameAs: [profile.instagramUrl] } : {}),
+        worksFor: {
+          '@type': 'Organization',
+          '@id': siteOrigin + '/#organization',
+          name: 'Skill Foundry',
+        },
       },
+      ...(schemaResources.length > 0
+        ? {
+            hasPart: {
+              '@type': 'ItemList',
+              numberOfItems: schemaResources.length,
+              itemListElement: schemaResources.map((item: any, idx: number) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: item.data.title,
+                url: `${siteOrigin}/resources/${resourceSlug(item)}/`,
+              })),
+            },
+          }
+        : {}),
     },
     {
       '@type': 'BreadcrumbList',
@@ -115,13 +142,15 @@ const authorSchema = {
 
 <RedesignLayout
   title={pageTitle}
-  description={profile.description}
+  description={metaDescription}
   canonical={pageUrl}
+  robots={view === 'home' ? 'index, follow' : 'noindex, follow'}
   image={authorOgImage}
   imageAlt={authorOgAlt}
   imageWidth={OG_IMAGE_WIDTH}
   imageHeight={OG_IMAGE_HEIGHT}
   type={view === 'home' || view === 'about' ? 'profile' : 'website'}
+  author={profile.name}
   jsonLd={authorSchema}
 >
   <div

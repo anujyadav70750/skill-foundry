@@ -168,14 +168,16 @@ const clientPayload = {
 
 const serializedPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
 const resourcesUrl = 'https://hub.skillfoundry-web.workers.dev/resources/';
+const resourcesSeoTitle = 'AI Workflows, Prompts & Tutorials | Skill Foundry';
+const resourcesSeoDesc =
+  'Browse and search free tested AI video, image, automation, and editing workflows with step-by-step guides, copyable prompts, and exact tool settings.';
 const resourcesSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'CollectionPage',
-      name: 'Resources Library | Skill Foundry',
-      description:
-        'Browse and search tested AI video, image, automation, and creative workflows organized by category.',
+      name: resourcesSeoTitle,
+      description: resourcesSeoDesc,
       url: resourcesUrl,
       mainEntity: {
         '@type': 'ItemList',
@@ -200,8 +202,8 @@ const resourcesSchema = {
 ---
 
 <RedesignLayout
-  title="Resources Library | Skill Foundry"
-  description="Browse and search tested AI video, image, automation, and creative workflows organized by category."
+  title={resourcesSeoTitle}
+  description={resourcesSeoDesc}
   canonical={resourcesUrl}
   jsonLd={resourcesSchema}
 >

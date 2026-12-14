@@ -22,7 +22,7 @@ function routeFile(route) {
   if (!relative) candidates.push(path.join(dist, 'index.html'));
   else {
     candidates.push(path.join(dist, relative, 'index.html'));
-    if (/\.[a-z0-9]{1,8}$/i.test(relative)) candidates.push(path.join(dist, relative));
+    if (/\.[a-z0-9]{1,16}$/i.test(relative)) candidates.push(path.join(dist, relative));
     else candidates.push(path.join(dist, relative + '.html'));
   }
   return candidates.find((candidate) =>
@@ -47,11 +47,32 @@ if (!fs.existsSync(dist)) {
 }
 
 const sitemapPath = path.join(dist, 'sitemap.xml');
+const duplicateSitemapPath = path.join(dist, 'sitemap-index.xml');
 const robotsPath = path.join(dist, 'robots.txt');
 const llmsPath = path.join(dist, 'llms.txt');
+const llmsFullPath = path.join(dist, 'llms-full.txt');
+const rssPath = path.join(dist, 'rss.xml');
 if (!fs.existsSync(sitemapPath)) fail('sitemap.xml was not generated.');
+if (fs.existsSync(duplicateSitemapPath)) fail('Duplicate sitemap-index.xml should not be generated.');
 if (!fs.existsSync(robotsPath)) fail('robots.txt was not generated.');
 if (!fs.existsSync(llmsPath)) fail('llms.txt was not generated.');
+if (!fs.existsSync(llmsFullPath)) fail('llms-full.txt was not generated.');
+if (!fs.existsSync(rssPath)) fail('rss.xml was not generated.');
+for (const brandAsset of [
+  'favicon.ico',
+  'favicon.svg',
+  'favicon-48x48.png',
+  'favicon-96x96.png',
+  'favicon-144x144.png',
+  'icon-192x192.png',
+  'icon-512x512.png',
+  'apple-touch-icon.png',
+  'site.webmanifest',
+]) {
+  if (!fs.existsSync(path.join(dist, brandAsset))) {
+    fail(`Required brand icon/manifest asset missing in dist: /${brandAsset}`);
+  }
+}
 if (fs.existsSync(path.join(dist, 'assets', 'aistudio'))) {
   fail('Internal reference directory dist/assets/aistudio should not be published.');
 }
@@ -92,11 +113,30 @@ if (fs.existsSync(robotsPath)) {
   if (!/Sitemap:\s*https:\/\/hub\.skillfoundry-web\.workers\.dev\/sitemap\.xml/i.test(robots)) {
     fail('robots.txt does not point to the canonical sitemap.');
   }
+  for (const aiAgent of ['OAI-SearchBot', 'GPTBot', 'Claude-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) {
+    if (!robots.includes(`User-agent: ${aiAgent}`)) {
+      fail(`robots.txt is missing explicit discovery rule for ${aiAgent}.`);
+    }
+  }
 }
 
 if (fs.existsSync(llmsPath)) {
   const llms = fs.readFileSync(llmsPath, 'utf8');
   if (!llms.includes(siteOrigin)) fail('llms.txt does not reference the canonical site origin.');
+  if (!llms.includes('/llms-full.txt')) fail('llms.txt does not link to llms-full.txt.');
+}
+
+if (fs.existsSync(llmsFullPath)) {
+  const llmsFull = fs.readFileSync(llmsFullPath, 'utf8');
+  if (!llmsFull.includes(siteOrigin)) fail('llms-full.txt does not reference the canonical site origin.');
+  if (!llmsFull.includes('## ')) fail('llms-full.txt is missing full resource workflow sections.');
+}
+
+if (fs.existsSync(rssPath)) {
+  const rss = fs.readFileSync(rssPath, 'utf8');
+  if (!rss.includes('<rss version="2.0"') || !rss.includes('<item>')) {
+    fail('rss.xml is missing valid RSS 2.0 channel or item entries.');
+  }
 }
 
 const htmlFiles = [];

@@ -25,6 +25,8 @@ export interface Props {
   publishedTime?: string;
   modifiedTime?: string;
   section?: string;
+  author?: string;
+  keywords?: string;
   jsonLd?: string | Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
@@ -41,6 +43,8 @@ const {
   publishedTime,
   modifiedTime,
   section,
+  author,
+  keywords,
   jsonLd,
 } = Astro.props;
 ---
@@ -68,6 +72,8 @@ const {
       publishedTime={publishedTime}
       modifiedTime={modifiedTime}
       section={section}
+      author={author}
+      keywords={keywords}
       jsonLd={jsonLd}
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

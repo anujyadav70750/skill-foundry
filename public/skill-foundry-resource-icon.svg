@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Skill Foundry">
-  <rect width="128" height="128" rx="32" fill="#14263b"/>
-  <path d="M28 28h72" stroke="#7c8cff" stroke-width="7" stroke-linecap="round" opacity=".9"/>
-  <text x="64" y="83" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="53" font-weight="800" letter-spacing="-3" fill="#3dd6d0">SF</text>
+  <circle cx="64" cy="64" r="64" fill="#FD5623"/>
+  <text x="64" y="85" text-anchor="middle" font-family="Montserrat, Urbanist, 'Noto Sans', 'Liberation Sans', Arial, sans-serif" font-size="58" font-weight="800" letter-spacing="-1.6" fill="#FFFFFF">SF</text>
 </svg>

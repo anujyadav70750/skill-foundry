@@ -337,10 +337,25 @@ const getRelatedThumbnail = (item: any) => {
   return '/images/knight-poppies-thumbnail.png';
 };
 
+const clampText = (value: string, maxLen: number) => {
+  const clean = String(value || '').trim().replace(/\s+/g, ' ');
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return (lastSpace > Math.floor(maxLen * 0.6) ? sliced.slice(0, lastSpace) : sliced).replace(/[\s,;:-]+$/, '') + '…';
+};
+
 const site = Astro.site ?? new URL('https://hub.skillfoundry-web.workers.dev');
 const canonicalUrl = new URL(`/resources/${slug}/`, site).href;
-const seoTitle = data.seoTitle ?? `${data.title} | Skill Foundry`;
-const seoDescription = data.seoDescription ?? data.description;
+const defaultTitleWithBrand = `${data.title} | Skill Foundry`;
+const seoTitle =
+  data.seoTitle?.trim() ||
+  (defaultTitleWithBrand.length <= 60
+    ? defaultTitleWithBrand
+    : data.title.length <= 60
+      ? data.title
+      : clampText(data.title, 60));
+const seoDescription = data.seoDescription?.trim() || clampText(data.description, 160);
 const rawHeroImage = resourceHeroImage(resource);
 const heroImage = resourceDisplayImage(rawHeroImage, 1280);
 const heroImageSrcSet = resourceDisplaySrcSet(rawHeroImage, [960, 1280]);
@@ -436,16 +451,47 @@ const detailIconName = (label: string) => {
   return 'info';
 };
 
+const howToSteps = workflowSteps.map((step: any, idx: number) => {
+  const isInstructions = step.actionType === 'instructions';
+  const stepGuide = isInstructions
+    ? (step.instructionItems || [])
+    : step.guidePoints && step.guidePoints.length > 0
+      ? step.guidePoints
+      : [step.whatToDo || step.purpose || step.description].filter(Boolean);
+  const stepSummary = [step.purpose || step.description, ...stepGuide]
+    .filter(Boolean)
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const out = outputVisual(step, idx);
+  const candidateImg = out.type === 'image' ? out.src || out.previewSrc : '';
+  const hasStaticStepImg =
+    Boolean(candidateImg) &&
+    candidateImg.startsWith('/images/') &&
+    !/\.svg(?:[?#]|$)/i.test(candidateImg);
+
+  return {
+    '@type': 'HowToStep',
+    position: idx + 1,
+    name: step.title,
+    text: stepSummary || step.title,
+    url: `${canonicalUrl}#step-${idx + 1}`,
+    ...(hasStaticStepImg ? { image: new URL(candidateImg, site).href } : {}),
+  };
+});
+
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'Article',
       headline: data.title,
-      description: data.description,
+      description: seoDescription,
       datePublished: data.date.toISOString(),
       dateModified: displayDate.toISOString(),
       articleSection: data.category,
+      inLanguage: 'en-US',
+      isAccessibleForFree: true,
       url: canonicalUrl,
       mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
       image: [absoluteImage],
@@ -453,6 +499,7 @@ const schema = {
         '@type': 'Person',
         name: authorName,
         url: new URL('/author/', site).href,
+        sameAs: ['https://www.instagram.com/skillfoundary/'],
         image: new URL(authorAvatar, site).href,
       },
       publisher: {
@@ -460,15 +507,36 @@ const schema = {
         '@id': `${site.origin}/#organization`,
         name: 'Skill Foundry',
         url: new URL('/', site).href,
+        sameAs: ['https://www.instagram.com/skillfoundary/'],
         logo: {
           '@type': 'ImageObject',
-          url: new URL('/favicon-96x96.png', site).href,
-          width: 96,
-          height: 96,
+          url: new URL('/icon-512x512.png', site).href,
+          width: 512,
+          height: 512,
         },
       },
       keywords: data.tags.join(', '),
     },
+    ...(howToSteps.length > 0
+      ? [
+          {
+            '@type': 'HowTo',
+            name: data.title,
+            description: data.whatItDoes || seoDescription,
+            inLanguage: 'en-US',
+            image: [absoluteImage],
+            ...(tools.length > 0
+              ? {
+                  tool: tools.map((tool: any) => ({
+                    '@type': 'HowToTool',
+                    name: tool.name,
+                  })),
+                }
+              : {}),
+            step: howToSteps,
+          },
+        ]
+      : []),
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -493,6 +561,8 @@ const schema = {
   publishedTime={data.date.toISOString()}
   modifiedTime={displayDate.toISOString()}
   section={data.category}
+  author={authorName}
+  keywords={[data.category, data.tool, ...(data.tags || [])].filter(Boolean).join(', ')}
   jsonLd={schema}
 >
   {hasInstagramEmbed && (

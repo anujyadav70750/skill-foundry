@@ -1,8 +1,10 @@
 ---
 title: "Create a Viral Car Transition Video with Your Own Car Using AI"
+seoTitle: "AI Car Transition Video With Your Own Car | Skill Foundry"
 slug: "car-transition-video-ai"
 authorId: "skill-foundry"
 description: "Create your own version of this trending car video. Use a photo of your vehicle as the reference, bring it into the original driving scene, and create a video that puts your car in the spotlight."
+seoDescription: "Replace the car in trending AI driving reels with your own vehicle using Google Flow. Includes reference video, step-by-step guide, and full prompt."
 category: "AI Video"
 tool: "Google Flow"
 toolUrl: "https://labs.google/fx/tools/flow"
@@ -133,6 +135,4 @@ tags:
   - "reference-video"
   - "prompt-engineering"
 featured: false
-seoTitle: "Create a Car Transition Video with Your Own Car Using AI | Skill Foundry"
-seoDescription: "Learn how to replace the car in a reference video with your own vehicle using a guided AI video workflow, a complete master prompt, and the demonstrated generation settings."
 ---

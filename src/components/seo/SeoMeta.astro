@@ -12,6 +12,8 @@ export interface Props {
   publishedTime?: string;
   modifiedTime?: string;
   section?: string;
+  author?: string;
+  keywords?: string;
   jsonLd?: string | Record<string, unknown> | Array<Record<string, unknown>>;
   includeVerification?: boolean;
 }
@@ -23,12 +25,14 @@ export const DEFAULT_OG_IMAGE_ALT =
   'Skill Foundry — Build practical digital skills with step-by-step guides, tested workflows, and creative tools';
 export const DEFAULT_OG_WIDTH = 1200;
 export const DEFAULT_OG_HEIGHT = 630;
+export const DEFAULT_ROBOTS =
+  'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
 const {
   title,
   description,
   canonical,
-  robots = 'index, follow',
+  robots = DEFAULT_ROBOTS,
   image = DEFAULT_OG_IMAGE,
   imageAlt = DEFAULT_OG_IMAGE_ALT,
   imageWidth,
@@ -37,9 +41,14 @@ const {
   publishedTime,
   modifiedTime,
   section,
+  author,
+  keywords,
   jsonLd,
   includeVerification = true,
 } = Astro.props;
+
+const normalizedRobots =
+  robots === 'index, follow' ? DEFAULT_ROBOTS : robots;
 
 const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, SITE_URL).href;
@@ -95,7 +104,9 @@ if (typeof jsonLd === 'string' && jsonLd.trim()) {
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<meta name="robots" content={robots} />
+{keywords && <meta name="keywords" content={keywords} />}
+{author && <meta name="author" content={author} />}
+<meta name="robots" content={normalizedRobots} />
 {includeVerification && (
   <>
     <meta
@@ -107,12 +118,27 @@ if (typeof jsonLd === 'string' && jsonLd.trim()) {
 )}
 <link rel="canonical" href={canonicalUrl} />
 <link rel="sitemap" href="/sitemap.xml" />
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title="Skill Foundry — AI Workflows & Tutorials"
+  href="/rss.xml"
+/>
+<link rel="alternate" type="text/plain" title="Skill Foundry AI Index" href="/llms.txt" />
+<meta name="application-name" content={SITE_NAME} />
+<meta name="apple-mobile-web-app-title" content={SITE_NAME} />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+<link rel="icon" type="image/png" sizes="144x144" href="/favicon-144x144.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192x192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
 
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={SITE_NAME} />
-<meta property="og:locale" content="en_IN" />
+<meta property="og:locale" content="en_US" />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
@@ -130,6 +156,9 @@ if (typeof jsonLd === 'string' && jsonLd.trim()) {
 )}
 {type === 'article' && section && (
   <meta property="article:section" content={section} />
+)}
+{type === 'article' && author && (
+  <meta property="article:author" content={author} />
 )}
 
 <meta name="twitter:card" content="summary_large_image" />

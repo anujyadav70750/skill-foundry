@@ -3,13 +3,16 @@ import RedesignLayout from '../layouts/RedesignLayout.astro';
 import '../styles/pages/legal-and-404.css';
 
 const termsUrl = 'https://hub.skillfoundry-web.workers.dev/terms/';
+const termsSeoTitle = 'Terms of Use — Content & Licensing | Skill Foundry';
+const termsSeoDesc =
+  'Read the Skill Foundry Terms of Use covering free educational access, personal workflow adaptation, prompt usage limits, and third-party AI tools.';
 const termsSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'WebPage',
-      name: 'Terms of Use | Skill Foundry',
-      description: 'Read the terms for using Skill Foundry, its educational resources, and original materials.',
+      name: termsSeoTitle,
+      description: termsSeoDesc,
       url: termsUrl,
     },
     {
@@ -24,8 +27,8 @@ const termsSchema = {
 ---
 
 <RedesignLayout
-  title="Terms of Use | Skill Foundry"
-  description="Read the terms for using Skill Foundry, its educational resources, and original materials."
+  title={termsSeoTitle}
+  description={termsSeoDesc}
   canonical={termsUrl}
   jsonLd={termsSchema}
 >

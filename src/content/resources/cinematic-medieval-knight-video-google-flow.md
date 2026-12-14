@@ -1,8 +1,10 @@
 ---
 title: "Create a Trending Cinematic Medieval Knight Video"
+seoTitle: "Cinematic Medieval Knight AI Video Guide | Skill Foundry"
 slug: "cinematic-medieval-knight-video-google-flow"
 authorId: "skill-foundry"
 description: "Create your own cinematic medieval character video in this trending AI-generated style. Use your own character, build the world around them, and turn the idea into a cinematic video you can make your own."
+seoDescription: "Create a cinematic medieval knight AI video with your own character using ChatGPT and Google Flow. Includes reference images, steps, and prompts."
 category: "AI Video"
 tool: "Google Flow"
 toolUrl: "https://labs.google/fx/tools/flow"
@@ -860,8 +862,6 @@ tags:
   - "cinematic-video"
   - "workflow"
 featured: true
-seoTitle: "Create a Cinematic Medieval Knight Video with Google Flow | Skill Foundry"
-seoDescription: "Follow a five-step Skill Foundry workflow to create a consistent medieval knight reference, matching props, misty poppy-field location, cinematic 10-second Google Flow video, and final Instagram edit."
 ---
 
 ## Workflow

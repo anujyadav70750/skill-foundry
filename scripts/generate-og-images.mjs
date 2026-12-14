@@ -310,9 +310,9 @@ async function generateAuthorShareCard(author, publicDir, destPath) {
       <path d="M726 168 L733 187 L752 194 L733 201 L726 220 L719 201 L700 194 L719 187 Z" fill="none" stroke="#FF5A1F" stroke-width="2.5" stroke-linejoin="round"/>
 
       <!-- Top-left Skill Foundry Brand Badge -->
-      <rect x="72" y="66" width="54" height="54" rx="14" fill="#FF5A1F"/>
+      <circle cx="99" cy="93" r="27" fill="#FD5623"/>
       <text x="99" y="102" text-anchor="middle" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="25" font-weight="800" fill="#FFFFFF">SF</text>
-      <text x="144" y="103" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#171717">Skill Foundry</text>
+      <text x="142" y="103" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#171717">Skill Foundry</text>
 
       <!-- Eyebrow -->
       <text x="72" y="206" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" letter-spacing="2.2" fill="#FF5A1F">${escapeXml(eyebrow)}</text>

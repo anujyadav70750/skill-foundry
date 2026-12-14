@@ -3,14 +3,16 @@ import RedesignLayout from '../layouts/RedesignLayout.astro';
 import '../styles/pages/legal-and-404.css';
 
 const privacyUrl = 'https://hub.skillfoundry-web.workers.dev/privacy/';
+const privacySeoTitle = 'Privacy Policy — Data & Security | Skill Foundry';
+const privacySeoDesc =
+  'Learn what information Skill Foundry receives when you browse tutorials or submit forms, how Cloudflare handles data, and your privacy choices.';
 const privacySchema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'WebPage',
-      name: 'Privacy Policy | Skill Foundry',
-      description:
-        'Learn what information Skill Foundry receives, how it is used, and the choices available when you use the website.',
+      name: privacySeoTitle,
+      description: privacySeoDesc,
       url: privacyUrl,
     },
     {
@@ -25,8 +27,8 @@ const privacySchema = {
 ---
 
 <RedesignLayout
-  title="Privacy Policy | Skill Foundry"
-  description="Learn what information Skill Foundry receives, how it is used, and the choices available when you use the website."
+  title={privacySeoTitle}
+  description={privacySeoDesc}
   canonical={privacyUrl}
   jsonLd={privacySchema}
 >

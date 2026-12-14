@@ -1,5 +1,4 @@
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -438,12 +437,6 @@ const allowedPreviewHosts = [
 export default defineConfig({
   site: 'https://hub.skillfoundry-web.workers.dev',
   integrations: [
-    sitemap({
-      filter: (page) =>
-        !page.includes('/admin') &&
-        !page.includes('/search') &&
-        !page.includes('/404')
-    }),
     generateSocialShareCards(),
     fixDynamicRouteFilenames(),
     injectFooterStyles()
