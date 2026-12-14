@@ -280,7 +280,7 @@ The homepage hero supporting statement is platform description copy, not a testi
 
 ## Layout stability & shimmer loading (mobile `<=639px`)
 
-- **Instagram embeds (`.rp-detail-ig-shell`):** Reserve `min-height: clamp(540px, 148vw, 660px)` immediately with the structured white card shimmer skeleton (`.rp-detail-ig-skeleton`) and smoothly settle to Instagram's exact reported height upon render (`7s` fallback card if blocked).
+- **Instagram embeds (`.rp-detail-ig-frame` + `.rp-detail-ig-shell`):** Reserve exact container-proportional Reel card dimensions immediately (`calc(100cqi * 1.28 + 218px)` driven by `.rp-detail-ig-frame`'s `container-type: inline-size` and pre-paint cached measurements) with a full-bleed white Instagram-card shimmer skeleton matching real header, edge-to-edge video, watch bar, actions, likes, and comment footer anatomy; ignore premature `LOADING` / `MOUNTED` heights and reveal only once `MEASURE` settles (`7.5s` fallback card if blocked).
 - **Homepage Trending Resources (`.rp-portfolio-skeleton`):** Reserve the exact `62%` center `16:9` card + peeking side cards + caption skeleton footprint (`12px` gap) while live 7-day rankings load so lower homepage sections never jump.
 - **CSS-first carousels & progressive images:** Apply initial phone slot widths (`54%` Explore Skills, `62%` Testimonials, `56%` Latest Resources/Author, `min(34%, 148px)` Tools Used) in CSS prior to JS hydration, render subtle shimmer overlays inside fixed aspect-ratio image frames until loaded, and lock `.material-symbols-outlined` glyphs to `1em × 1em`.
 

@@ -1,3 +1,20 @@
+## 2026-12-13 — Fix Instagram embed loading footprint, full-bleed card anatomy, and MEASURE-only reveal
+
+**Type:** Cross-device Instagram embed layout-stability and loading-screen size/crop correction across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`).
+
+**Implementation:** `src/styles/pages/resource-detail.css`, `src/pages/resources/[slug].astro`, `design-system/COMPONENT-STANDARDS.md`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Container-Proportional Height & Breadth (`resource-detail.css`, `[slug].astro`):** Replaced the short fixed `640px` (`>=560px`) / `148vw` viewport reservation with `.rp-detail-ig-frame` (`width: 100%; max-width: 540px; container-type: inline-size`) driving `--rp-ig-height` (`calc(100cqi * 1.28 + 218px)` — `~635–676px` on phones and `~907px` at `538px` tablet/desktop breadth), and removed the `width: calc(100% - 2px)` / `min-width: 326px` inline `<blockquote>` mismatch so both loading skeleton and rendered iframe occupy the exact same full `100%` breadth.
+- **Full-Bleed Instagram Reel Skeleton Anatomy (`resource-detail.css`, `[slug].astro`):** Rebuilt `.rp-detail-ig-skeleton` to match the real uncaptioned Instagram v14 Reel card 1-to-1: `54px` bordered header, edge-to-edge full-bleed media stage (zero horizontal padding or inner rounding), `44px` "Watch more on Instagram" strip, `44px` action icons row, `24px` likes bar, and `52px` bordered comment footer.
+- **MEASURE-Only Reveal, Deferred Hidden Step Activation & Pre-Paint Height Cache (`[slug].astro`):** Positioned the loading `<iframe>` out of flow (`position: absolute; inset: 0 0 auto 0; opacity: 0`) and ignored premature `iframe.load`, `LOADING`, and `MOUNTED` (`220px` splash/blockquote) heights so the Watch the Tutorial section never shrinks or double-jumps before Instagram sends its real `MEASURE` height (with a `140ms` settle debounce); deferred inactive step-card Instagram embeds (`data-deferred-ig-permalink`) so hidden `0px`-wide steps never initialize prematurely; added synchronous pre-paint restoration of per-post measured heights (`sf_ig_h_v2`) plus `ResizeObserver` support.
+
+**Scope:** Instagram embeds inside `#tutorial` ("Watch the Tutorial") and `#workflow` ("Create It Step by Step") on `/resources/[slug]/` pages across Mobile, Small Tablet, Tablet, and Desktop (unrelated sections and copy unchanged).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, rendered HTML/CSS inspection, and `restart_dev_server` verified.
+
+---
+
 ## 2026-12-13 — Automatic WhatsApp-safe social share cards and Open Graph / Twitter metadata upgrade
 
 **Type:** Site-wide Open Graph & Twitter Card link preview correction and automated `1200×630` `< 300 KB` share-card generation pipeline.

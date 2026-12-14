@@ -279,15 +279,23 @@ const hasDownloadableResources = workflowSteps.some((step, index) => {
   return Boolean((url && !isEmbed) || step.downloadUrl);
 });
 
+const isVideoResource =
+  /video/i.test(String(data.category || '')) ||
+  Boolean(data.videoEmbedUrl || data.instagramReelUrl);
+
 const includedItems =
   data.whatYouGet && data.whatYouGet.length > 0
     ? data.whatYouGet
     : [
-        'A beginner-friendly workflow with step-by-step instructions.',
+        isVideoResource
+          ? 'Easy to follow guidance to help you make your own video.'
+          : 'Easy to follow guidance to help you make your own project.',
         'Click any app icon to open that app directly.',
-        'Copy or download the prompts provided to use throughout the process.',
+        isVideoResource
+          ? 'Download (or copy) the prompts to help you through making your video.'
+          : 'Download (or copy) the prompts to help you through making your project.',
         ...(hasDownloadableResources
-          ? ['Click on any asset (image, video, PDF, etc.) to preview and download it.']
+          ? ['Click on any item (for example images, videos and PDFs) to see and download them.']
           : []),
       ];
 
@@ -344,6 +352,12 @@ const getInstaPermalink = (url: string) => {
   if (!url || typeof url !== 'string') return '';
   const clean = url.split('?')[0].replace(/\/embed\/?.*$/, '').replace(/\/+$/, '') + '/';
   return `${clean}?utm_source=ig_embed&utm_campaign=loading`;
+};
+
+const getInstaShortcode = (url: string) => {
+  if (!url || typeof url !== 'string') return '';
+  const match = url.match(/\/(?:reel|p|tv)\/([A-Za-z0-9_-]+)/i);
+  return match ? match[1] : '';
 };
 
 const tutorialExternalUrl = String(data.originalVideoUrl || data.instagramReelUrl || '').trim();
@@ -570,11 +584,11 @@ const schema = {
       </div>
     </header>
 
-    <!-- 2. What's Included (White Canvas — Unboxed Points, Quiet Charcoal Markers) -->
+    <!-- 2. What's Provided (White Canvas — Unboxed Points, Quiet Charcoal Markers) -->
     <section class="rp-detail-band rp-detail-band-white" id="what-you-get" aria-labelledby="what-you-get-heading">
       <div class="rp-detail-narrow">
         <h2 id="what-you-get-heading" class="rp-detail-h2">
-          What’s <span class="rp-accent-text">Included</span>
+          What’s <span class="rp-accent-text">Provided</span>
         </h2>
 
         <ul class="rp-detail-points">
@@ -760,7 +774,9 @@ const schema = {
           </h2>
 
           <p class="rp-detail-section-lead">
-            Follow each step in order to complete your project.
+            {isVideoResource
+              ? 'Follow the steps below in order to produce your own video.'
+              : 'Follow the steps below in order to produce your own project.'}
           </p>
 
           {/* Centered Step Selector (Automatically omitted when resource has only 1 step) */}
@@ -892,39 +908,61 @@ const schema = {
                             </div>
                           </div>
                         ) : isInstagramStep ? (
-                          <div class="rp-detail-ig-shell resource-instagram-embed-shell" data-ig-shell>
-                            <div class="rp-detail-ig-skeleton" aria-hidden="true">
-                              <div class="rp-detail-ig-sk-head">
-                                <span class="rp-detail-ig-sk-avatar rp-skeleton-shimmer"></span>
-                                <span class="rp-detail-ig-sk-meta">
-                                  <span class="rp-detail-ig-sk-line is-name rp-skeleton-shimmer"></span>
-                                  <span class="rp-detail-ig-sk-line is-sub rp-skeleton-shimmer"></span>
-                                </span>
-                                <span class="rp-detail-ig-sk-pill rp-skeleton-shimmer"></span>
-                              </div>
-                              <div class="rp-detail-ig-sk-media rp-skeleton-shimmer"></div>
-                              <div class="rp-detail-ig-sk-foot">
-                                <span class="rp-detail-ig-sk-line is-cap-1 rp-skeleton-shimmer"></span>
-                                <span class="rp-detail-ig-sk-line is-cap-2 rp-skeleton-shimmer"></span>
-                              </div>
-                            </div>
-                            <blockquote
-                              class="instagram-media"
-                              data-instgrm-permalink={getInstaPermalink(mediaUrl)}
-                              data-instgrm-version="14"
-                              style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:0 auto; max-width:540px; min-width:326px; padding:0; width:calc(100% - 2px); display:block;"
+                          <div class="rp-detail-ig-frame is-step">
+                            <div
+                              class="rp-detail-ig-shell resource-instagram-embed-shell"
+                              data-ig-shell
+                              data-ig-key={getInstaShortcode(mediaUrl)}
+                              data-ig-deferred={index > 0 ? 'true' : undefined}
                             >
-                              <div class="rp-detail-ig-fallback-inner">
-                                <a
-                                  href={getInstaPermalink(mediaUrl)}
-                                  class="rp-detail-ig-fallback-link"
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                >
-                                  View this post on Instagram
-                                </a>
+                              <div class="rp-detail-ig-skeleton" aria-hidden="true">
+                                <div class="rp-detail-ig-sk-head">
+                                  <span class="rp-detail-ig-sk-avatar rp-skeleton-shimmer"></span>
+                                  <span class="rp-detail-ig-sk-meta">
+                                    <span class="rp-detail-ig-sk-line is-name rp-skeleton-shimmer"></span>
+                                    <span class="rp-detail-ig-sk-line is-sub rp-skeleton-shimmer"></span>
+                                  </span>
+                                  <span class="rp-detail-ig-sk-pill rp-skeleton-shimmer"></span>
+                                </div>
+                                <div class="rp-detail-ig-sk-media rp-skeleton-shimmer"></div>
+                                <div class="rp-detail-ig-sk-watch">
+                                  <span class="rp-detail-ig-sk-line is-watch rp-skeleton-shimmer"></span>
+                                </div>
+                                <div class="rp-detail-ig-sk-actions">
+                                  <div class="rp-detail-ig-sk-icons-left">
+                                    <span class="rp-detail-ig-sk-icon rp-skeleton-shimmer"></span>
+                                    <span class="rp-detail-ig-sk-icon rp-skeleton-shimmer"></span>
+                                    <span class="rp-detail-ig-sk-icon rp-skeleton-shimmer"></span>
+                                  </div>
+                                  <span class="rp-detail-ig-sk-icon rp-skeleton-shimmer"></span>
+                                </div>
+                                <div class="rp-detail-ig-sk-likes">
+                                  <span class="rp-detail-ig-sk-line is-likes rp-skeleton-shimmer"></span>
+                                </div>
+                                <div class="rp-detail-ig-sk-foot">
+                                  <span class="rp-detail-ig-sk-line is-comment rp-skeleton-shimmer"></span>
+                                  <span class="rp-detail-ig-sk-brand rp-skeleton-shimmer"></span>
+                                </div>
                               </div>
-                            </blockquote>
+                              <blockquote
+                                class={index > 0 ? 'rp-detail-ig-deferred' : 'instagram-media'}
+                                data-instgrm-permalink={index > 0 ? undefined : getInstaPermalink(mediaUrl)}
+                                data-deferred-ig-permalink={index > 0 ? getInstaPermalink(mediaUrl) : undefined}
+                                data-instgrm-version="14"
+                                style="background:#FFF; border:0; border-radius:0; box-shadow:none; margin:0; max-width:540px; min-width:0; padding:0; width:100%; display:block;"
+                              >
+                                <div class="rp-detail-ig-fallback-inner">
+                                  <a
+                                    href={getInstaPermalink(mediaUrl)}
+                                    class="rp-detail-ig-fallback-link"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                  >
+                                    View this post on Instagram
+                                  </a>
+                                </div>
+                              </blockquote>
+                            </div>
                           </div>
                         ) : isEmbedUrl ? (
                           <div class="rp-detail-embed-box" data-rp-media-surface>
@@ -1262,39 +1300,59 @@ const schema = {
           </p>
 
           {data.videoEmbedUrl.includes('instagram.com') ? (
-            <div class="rp-detail-ig-shell is-tutorial resource-instagram-embed-shell" data-ig-shell>
-              <div class="rp-detail-ig-skeleton" aria-hidden="true">
-                <div class="rp-detail-ig-sk-head">
-                  <span class="rp-detail-ig-sk-avatar rp-skeleton-shimmer"></span>
-                  <span class="rp-detail-ig-sk-meta">
-                    <span class="rp-detail-ig-sk-line is-name rp-skeleton-shimmer"></span>
-                    <span class="rp-detail-ig-sk-line is-sub rp-skeleton-shimmer"></span>
-                  </span>
-                  <span class="rp-detail-ig-sk-pill rp-skeleton-shimmer"></span>
-                </div>
-                <div class="rp-detail-ig-sk-media rp-skeleton-shimmer"></div>
-                <div class="rp-detail-ig-sk-foot">
-                  <span class="rp-detail-ig-sk-line is-cap-1 rp-skeleton-shimmer"></span>
-                  <span class="rp-detail-ig-sk-line is-cap-2 rp-skeleton-shimmer"></span>
-                </div>
-              </div>
-              <blockquote
-                class="instagram-media"
-                data-instgrm-permalink={getInstaPermalink(data.videoEmbedUrl)}
-                data-instgrm-version="14"
-                style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:0 auto; max-width:540px; min-width:326px; padding:0; width:calc(100% - 2px); display:block;"
+            <div class="rp-detail-ig-frame is-tutorial">
+              <div
+                class="rp-detail-ig-shell is-tutorial resource-instagram-embed-shell"
+                data-ig-shell
+                data-ig-key={getInstaShortcode(data.videoEmbedUrl)}
               >
-                <div class="rp-detail-ig-fallback-inner">
-                  <a
-                    href={getInstaPermalink(data.videoEmbedUrl)}
-                    class="rp-detail-ig-fallback-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    View this post on Instagram
-                  </a>
+                <div class="rp-detail-ig-skeleton" aria-hidden="true">
+                  <div class="rp-detail-ig-sk-head">
+                    <span class="rp-detail-ig-sk-avatar rp-skeleton-shimmer"></span>
+                    <span class="rp-detail-ig-sk-meta">
+                      <span class="rp-detail-ig-sk-line is-name rp-skeleton-shimmer"></span>
+                      <span class="rp-detail-ig-sk-line is-sub rp-skeleton-shimmer"></span>
+                    </span>
+                    <span class="rp-detail-ig-sk-pill rp-skeleton-shimmer"></span>
+                  </div>
+                  <div class="rp-detail-ig-sk-media rp-skeleton-shimmer"></div>
+                  <div class="rp-detail-ig-sk-watch">
+                    <span class="rp-detail-ig-sk-line is-watch rp-skeleton-shimmer"></span>
+                  </div>
+                  <div class="rp-detail-ig-sk-actions">
+                    <div class="rp-detail-ig-sk-icons-left">
+                      <span class="rp-detail-ig-sk-icon rp-skeleton-shimmer"></span>
+                      <span class="rp-detail-ig-sk-icon rp-skeleton-shimmer"></span>
+                      <span class="rp-detail-ig-sk-icon rp-skeleton-shimmer"></span>
+                    </div>
+                    <span class="rp-detail-ig-sk-icon rp-skeleton-shimmer"></span>
+                  </div>
+                  <div class="rp-detail-ig-sk-likes">
+                    <span class="rp-detail-ig-sk-line is-likes rp-skeleton-shimmer"></span>
+                  </div>
+                  <div class="rp-detail-ig-sk-foot">
+                    <span class="rp-detail-ig-sk-line is-comment rp-skeleton-shimmer"></span>
+                    <span class="rp-detail-ig-sk-brand rp-skeleton-shimmer"></span>
+                  </div>
                 </div>
-              </blockquote>
+                <blockquote
+                  class="instagram-media"
+                  data-instgrm-permalink={getInstaPermalink(data.videoEmbedUrl)}
+                  data-instgrm-version="14"
+                  style="background:#FFF; border:0; border-radius:0; box-shadow:none; margin:0; max-width:540px; min-width:0; padding:0; width:100%; display:block;"
+                >
+                  <div class="rp-detail-ig-fallback-inner">
+                    <a
+                      href={getInstaPermalink(data.videoEmbedUrl)}
+                      class="rp-detail-ig-fallback-link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View this post on Instagram
+                    </a>
+                  </div>
+                </blockquote>
+              </div>
             </div>
           ) : (
             <div class="rp-detail-embed-box" data-rp-media-surface>
@@ -1471,6 +1529,35 @@ const schema = {
     </div>
   </div>
 
+  {hasInstagramEmbed && (
+    <script is:inline>
+      (function () {
+        try {
+          var shells = document.querySelectorAll('[data-ig-shell][data-ig-key]');
+          for (var i = 0; i < shells.length; i++) {
+            var shell = shells[i];
+            if (shell.getAttribute('data-ig-deferred') === 'true') continue;
+            var key = shell.getAttribute('data-ig-key');
+            var w = Math.round(shell.getBoundingClientRect().width || shell.clientWidth || 0);
+            if (!key || w < 180) continue;
+            var raw = window.localStorage.getItem('sf_ig_h_v2:' + key);
+            if (!raw) continue;
+            var data = JSON.parse(raw);
+            if (!data || typeof data !== 'object') continue;
+            var exact = data.byWidth && data.byWidth[String(Math.round(w / 4) * 4)];
+            var h = Number.isFinite(exact) && exact >= 320 && exact <= 2200
+              ? Math.ceil(exact)
+              : (Number.isFinite(data.ratio) && data.ratio >= 0.45 && data.ratio <= 2.1
+                  ? Math.ceil(w * data.ratio + (Number.isFinite(data.chrome) ? data.chrome : 218))
+                  : 0);
+            if (h >= 320 && h <= 2200) {
+              shell.style.setProperty('--rp-ig-height', h + 'px');
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+  )}
   {hasInstagramEmbed && <script async src="https://www.instagram.com/embed.js"></script>}
 </RedesignLayout>
 
@@ -1594,63 +1681,143 @@ const schema = {
       });
     }
 
-    // 1. Instagram embed processing, reserved shimmer reveal & smooth height settle
+    // 1. Instagram embed processing, exact cached/container height sync & MEASURE-only reveal
+    const IG_CHROME_HEIGHT = 218;
+    const IG_CACHE_PREFIX = 'sf_ig_h_v2:';
     const igShells = Array.from(detailRoot.querySelectorAll<HTMLElement>('[data-ig-shell]'));
+    const igRevealTimers = new WeakMap<HTMLElement, number>();
+    const igFallbackTimers = new WeakMap<HTMLElement, number>();
 
-    const markIgShellLoaded = (shell: HTMLElement | null, exactHeight?: number) => {
-      if (!shell) return;
-      if (exactHeight && Number.isFinite(exactHeight) && exactHeight > 200) {
-        shell.style.setProperty('min-height', `${Math.ceil(exactHeight)}px`, 'important');
-      }
-      shell.classList.remove('is-fallback');
-      shell.classList.add('is-loaded');
-    };
-
-    const watchIgIframe = (shell: HTMLElement, iframe: HTMLIFrameElement) => {
-      if (iframe.dataset.igWatched === 'true') return;
-      iframe.dataset.igWatched = 'true';
-      iframe.addEventListener(
-        'load',
-        () => {
-          const rectHeight = Math.ceil(iframe.getBoundingClientRect().height);
-          markIgShellLoaded(shell, rectHeight > 220 ? rectHeight : undefined);
-        },
-        { once: true }
-      );
-      window.setTimeout(() => {
-        if (!shell.classList.contains('is-loaded')) {
-          const rectHeight = Math.ceil(iframe.getBoundingClientRect().height);
-          markIgShellLoaded(shell, rectHeight > 220 ? rectHeight : undefined);
+    const readCachedIgHeight = (shell: HTMLElement): number | null => {
+      const key = shell.dataset.igKey || '';
+      const width = Math.round(shell.getBoundingClientRect().width || shell.clientWidth || 0);
+      if (!key || width < 180) return null;
+      try {
+        const raw = window.localStorage.getItem(IG_CACHE_PREFIX + key);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return null;
+        const exact = parsed.byWidth?.[String(Math.round(width / 4) * 4)];
+        if (Number.isFinite(exact) && exact >= 320 && exact <= 2200) {
+          return Math.ceil(exact);
         }
-      }, 2800);
+        if (Number.isFinite(parsed.ratio) && parsed.ratio >= 0.45 && parsed.ratio <= 2.1) {
+          const chrome = Number.isFinite(parsed.chrome) ? parsed.chrome : IG_CHROME_HEIGHT;
+          const computed = Math.ceil(width * parsed.ratio + chrome);
+          if (computed >= 320 && computed <= 2200) return computed;
+        }
+      } catch {
+        // Ignore storage restrictions
+      }
+      return null;
     };
 
-    igShells.forEach((shell) => {
-      const existingIframe = shell.querySelector<HTMLIFrameElement>('iframe');
-      if (existingIframe) {
-        watchIgIframe(shell, existingIframe);
-      } else if (typeof MutationObserver !== 'undefined') {
-        const observer = new MutationObserver(() => {
-          const mountedIframe = shell.querySelector<HTMLIFrameElement>('iframe');
-          if (mountedIframe) {
-            observer.disconnect();
-            watchIgIframe(shell, mountedIframe);
-          }
-        });
-        observer.observe(shell, { childList: true, subtree: true });
+    const writeCachedIgHeight = (shell: HTMLElement, measuredHeight: number) => {
+      const key = shell.dataset.igKey || '';
+      const width = Math.round(shell.getBoundingClientRect().width || shell.clientWidth || 0);
+      if (!key || width < 180 || !Number.isFinite(measuredHeight) || measuredHeight < 320 || measuredHeight > 2200) {
+        return;
       }
+      try {
+        const storageKey = IG_CACHE_PREFIX + key;
+        let data: { byWidth?: Record<string, number>; ratio?: number; chrome?: number } = {};
+        try {
+          const prev = window.localStorage.getItem(storageKey);
+          if (prev) data = JSON.parse(prev) || {};
+        } catch {
+          data = {};
+        }
+        const bucket = String(Math.round(width / 4) * 4);
+        data.byWidth = { ...(data.byWidth || {}), [bucket]: Math.ceil(measuredHeight) };
+        const mediaHeight = measuredHeight - IG_CHROME_HEIGHT;
+        if (mediaHeight > 120) {
+          data.ratio = Number((mediaHeight / width).toFixed(4));
+          data.chrome = IG_CHROME_HEIGHT;
+        }
+        window.localStorage.setItem(storageKey, JSON.stringify(data));
+      } catch {
+        // Ignore storage quota or private mode restrictions
+      }
+    };
 
-      // Safe fallback if third-party Instagram script is blocked or offline
-      window.setTimeout(() => {
+    const applyCachedHeightToShell = (shell: HTMLElement) => {
+      if (shell.classList.contains('is-loaded') || shell.classList.contains('is-fallback')) return;
+      const cached = readCachedIgHeight(shell);
+      if (cached) {
+        shell.style.setProperty('--rp-ig-height', `${cached}px`);
+      } else {
+        shell.style.removeProperty('--rp-ig-height');
+      }
+    };
+
+    const clearIgFallbackTimer = (shell: HTMLElement) => {
+      const existing = igFallbackTimers.get(shell);
+      if (existing) {
+        window.clearTimeout(existing);
+        igFallbackTimers.delete(shell);
+      }
+    };
+
+    const revealIgShell = (shell: HTMLElement | null, exactHeight?: number, immediate = false) => {
+      if (!shell) return;
+      clearIgFallbackTimer(shell);
+      if (exactHeight && Number.isFinite(exactHeight) && exactHeight >= 320 && exactHeight <= 2200) {
+        const h = Math.ceil(exactHeight);
+        shell.style.setProperty('--rp-ig-height', `${h}px`);
+        writeCachedIgHeight(shell, h);
+      }
+      const finishReveal = () => {
+        shell.classList.remove('is-fallback');
+        shell.classList.add('is-loaded');
+      };
+      const pending = igRevealTimers.get(shell);
+      if (pending) window.clearTimeout(pending);
+      if (immediate || shell.classList.contains('is-loaded')) {
+        finishReveal();
+      } else {
+        // Short settle window so rapid back-to-back Instagram MEASURE events resolve before fade-in
+        const timer = window.setTimeout(finishReveal, 140);
+        igRevealTimers.set(shell, timer);
+      }
+    };
+
+    const armIgFallbackTimer = (shell: HTMLElement) => {
+      if (shell.classList.contains('is-loaded') || shell.dataset.igDeferred === 'true') return;
+      clearIgFallbackTimer(shell);
+      const timer = window.setTimeout(() => {
         if (shell.classList.contains('is-loaded')) return;
         const mountedIframe = shell.querySelector<HTMLIFrameElement>('iframe');
         if (mountedIframe) {
+          const attrHeight = Number.parseFloat(mountedIframe.getAttribute('height') || '');
           const rectHeight = Math.ceil(mountedIframe.getBoundingClientRect().height);
-          markIgShellLoaded(shell, rectHeight > 220 ? rectHeight : undefined);
-        } else {
-          shell.classList.add('is-fallback');
+          const bestHeight = Math.max(Number.isFinite(attrHeight) ? attrHeight : 0, rectHeight);
+          if (bestHeight >= 320) {
+            revealIgShell(shell, bestHeight, true);
+            return;
+          }
         }
-      }, 7000);
+        shell.classList.add('is-fallback');
+      }, 7500);
+      igFallbackTimers.set(shell, timer);
+    };
+
+    igShells.forEach((shell) => {
+      applyCachedHeightToShell(shell);
+      armIgFallbackTimer(shell);
+
+      const frame = shell.closest<HTMLElement>('.rp-detail-ig-frame') || shell;
+      if (typeof ResizeObserver !== 'undefined') {
+        let lastWidth = Math.round(frame.getBoundingClientRect().width || 0);
+        const ro = new ResizeObserver((entries) => {
+          const nextWidth = Math.round(entries[0]?.contentRect?.width || 0);
+          if (nextWidth < 180 || Math.abs(nextWidth - lastWidth) <= 6) return;
+          lastWidth = nextWidth;
+          if (!shell.classList.contains('is-loaded')) {
+            applyCachedHeightToShell(shell);
+          }
+        });
+        ro.observe(frame);
+      }
     });
 
     const processInstagram = () => {
@@ -1671,7 +1838,7 @@ const schema = {
         'error',
         () => {
           igShells.forEach((shell) => {
-            if (!shell.classList.contains('is-loaded')) {
+            if (!shell.classList.contains('is-loaded') && shell.dataset.igDeferred !== 'true') {
               shell.classList.add('is-fallback');
             }
           });
@@ -1685,11 +1852,16 @@ const schema = {
       if (!event.origin || !event.origin.includes('instagram.com')) return;
       try {
         const payload = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-        if (!payload) return;
+        if (!payload || typeof payload !== 'object') return;
+
+        // Ignore premature LOADING / MOUNTED messages (which carry the 220px blockquote or splash height)
+        const msgType = typeof payload.type === 'string' ? payload.type.toUpperCase() : '';
+        if (msgType === 'LOADING' || msgType === 'MOUNTED') return;
+
         const detailsHeight = payload?.details?.height;
         const rawHeight = detailsHeight ?? payload?.height;
         const reportedHeight = Number(rawHeight);
-        if (!Number.isFinite(reportedHeight) || reportedHeight <= 200 || reportedHeight > 3000) {
+        if (!Number.isFinite(reportedHeight) || reportedHeight < 300 || reportedHeight > 2500) {
           return;
         }
         const targetIframe = Array.from(
@@ -1702,7 +1874,8 @@ const schema = {
           targetIframe.style.setProperty('height', `${targetHeight}px`, 'important');
           targetIframe.style.setProperty('max-height', 'none', 'important');
         }
-        markIgShellLoaded(targetIframe.closest<HTMLElement>('[data-ig-shell]'), targetHeight);
+        const parentShell = targetIframe.closest<HTMLElement>('[data-ig-shell]');
+        revealIgShell(parentShell, targetHeight, false);
       } catch {
         // Ignore malformed cross-origin messages
       }
@@ -2160,6 +2333,12 @@ const schema = {
         el.setAttribute('data-instgrm-permalink', permalink);
         el.classList.remove('rp-detail-ig-deferred');
         el.classList.add('instagram-media');
+        const parentShell = el.closest<HTMLElement>('[data-ig-shell]');
+        if (parentShell) {
+          parentShell.removeAttribute('data-ig-deferred');
+          applyCachedHeightToShell(parentShell);
+          armIgFallbackTimer(parentShell);
+        }
         activatedDeferredEmbed = true;
       });
       if (activatedDeferredEmbed) {

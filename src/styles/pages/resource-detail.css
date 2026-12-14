@@ -1462,7 +1462,19 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
   }
 }
 
-/* Shared Instagram embed portrait crop with reserved loading footprint & smooth height settle */
+/* Shared Instagram embed frame (exact container-relative breadth, length & full-bleed Reel crop) */
+.rp-detail-ig-frame {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  margin: 14px auto 0;
+  container-type: inline-size;
+}
+
+.rp-detail-media-stage.is-instagram .rp-detail-ig-frame {
+  margin-top: 0;
+}
+
 .rp-detail-ig-shell,
 .rp-detail-ig-shell.is-tutorial,
 .rp-detail .resource-instagram-embed-shell {
@@ -1471,10 +1483,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
   width: 100% !important;
   max-width: 540px !important;
   min-width: 0 !important;
-  height: auto !important;
-  min-height: clamp(540px, 148vw, 660px) !important;
+  height: var(--rp-ig-height, calc(min(100vw - 32px, 540px) * 1.28 + 218px)) !important;
+  min-height: var(--rp-ig-height, calc(min(100vw - 32px, 540px) * 1.28 + 218px)) !important;
   max-height: none !important;
-  margin: 14px auto 0 !important;
+  margin: 0 !important;
   padding: 0 !important;
   box-sizing: border-box !important;
   border: 1px solid rgba(23, 23, 23, 0.08) !important;
@@ -1483,36 +1495,34 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
   background: #FFFFFF !important;
   box-shadow: none !important;
   aspect-ratio: auto !important;
-  transition: min-height 240ms ease-out !important;
+  transition: height 220ms ease-out, min-height 220ms ease-out !important;
   overflow-anchor: none;
 }
 
-@media (min-width: 560px) {
+@supports (width: 1cqi) {
   .rp-detail-ig-shell,
   .rp-detail-ig-shell.is-tutorial,
   .rp-detail .resource-instagram-embed-shell {
-    min-height: 640px !important;
+    height: var(--rp-ig-height, calc(100cqi * 1.28 + 218px)) !important;
+    min-height: var(--rp-ig-height, calc(100cqi * 1.28 + 218px)) !important;
   }
 }
 
 .rp-detail-ig-shell.is-fallback,
 .rp-detail-ig-shell.is-tutorial.is-fallback {
+  height: auto !important;
   min-height: 220px !important;
 }
 
-.rp-detail-media-stage.is-instagram .rp-detail-ig-shell {
-  margin-top: 0 !important;
-}
-
-/* Card-shaped Instagram loading skeleton overlay */
+/* Full-bleed Instagram Reel card shimmer skeleton matching real embed anatomy */
 .rp-detail-ig-skeleton {
   position: absolute;
   inset: 0;
   z-index: 3;
   display: flex;
   flex-direction: column;
-  padding: 14px 16px 16px;
-  gap: 12px;
+  padding: 0;
+  gap: 0;
   background-color: #FFFFFF;
   opacity: 1;
   transition: opacity 220ms ease-out, visibility 220ms ease-out;
@@ -1526,14 +1536,19 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
 }
 
 .rp-detail-ig-sk-head {
+  flex: 0 0 54px;
+  height: 54px;
+  padding: 0 14px;
   display: flex;
   align-items: center;
   gap: 10px;
+  border-bottom: 1px solid #EFEFEF;
+  box-sizing: border-box;
 }
 
 .rp-detail-ig-sk-avatar {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 9999px;
   flex-shrink: 0;
 }
@@ -1541,7 +1556,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
 .rp-detail-ig-sk-meta {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   flex: 1 1 auto;
   min-width: 0;
 }
@@ -1553,17 +1568,17 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
 }
 
 .rp-detail-ig-sk-line.is-name {
-  width: 38%;
+  width: 34%;
   height: 11px;
 }
 
 .rp-detail-ig-sk-line.is-sub {
-  width: 24%;
+  width: 22%;
   height: 9px;
 }
 
 .rp-detail-ig-sk-pill {
-  width: 72px;
+  width: 84px;
   height: 28px;
   border-radius: 8px;
   flex-shrink: 0;
@@ -1572,33 +1587,94 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
 .rp-detail-ig-sk-media {
   flex: 1 1 auto;
   width: 100%;
-  min-height: 360px;
-  border-radius: 10px;
+  min-height: 240px;
+  border-radius: 0;
 }
 
-.rp-detail-ig-sk-foot {
+.rp-detail-ig-sk-watch {
+  flex: 0 0 44px;
+  height: 44px;
+  padding: 0 14px;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 4px;
+  align-items: center;
+  border-top: 1px solid #EFEFEF;
+  border-bottom: 1px solid #EFEFEF;
+  box-sizing: border-box;
 }
 
-.rp-detail-ig-sk-line.is-cap-1 {
-  width: 78%;
+.rp-detail-ig-sk-line.is-watch {
+  width: 44%;
   height: 11px;
 }
 
-.rp-detail-ig-sk-line.is-cap-2 {
-  width: 52%;
+.rp-detail-ig-sk-actions {
+  flex: 0 0 44px;
+  height: 44px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.rp-detail-ig-sk-icons-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rp-detail-ig-sk-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.rp-detail-ig-sk-likes {
+  flex: 0 0 24px;
+  height: 24px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.rp-detail-ig-sk-line.is-likes {
+  width: 24%;
   height: 10px;
 }
 
+.rp-detail-ig-sk-foot {
+  flex: 0 0 52px;
+  height: 52px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #EFEFEF;
+  box-sizing: border-box;
+}
+
+.rp-detail-ig-sk-line.is-comment {
+  width: 36%;
+  height: 11px;
+}
+
+.rp-detail-ig-sk-brand {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
 .rp-detail-ig-shell > blockquote.instagram-media,
-.rp-detail .resource-instagram-embed-shell > blockquote.instagram-media {
+.rp-detail-ig-shell > blockquote.rp-detail-ig-deferred,
+.rp-detail .resource-instagram-embed-shell > blockquote.instagram-media,
+.rp-detail .resource-instagram-embed-shell > blockquote.rp-detail-ig-deferred {
   display: block !important;
   width: 100% !important;
-  max-width: 540px !important;
-  min-width: min(326px, 100%) !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
   height: auto !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -1612,7 +1688,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
   transition: opacity 220ms ease-out;
 }
 
-.rp-detail-ig-shell.is-fallback > blockquote.instagram-media {
+.rp-detail-ig-shell.is-fallback > blockquote.instagram-media,
+.rp-detail-ig-shell.is-fallback > blockquote.rp-detail-ig-deferred {
   opacity: 1 !important;
 }
 
@@ -1644,12 +1721,13 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
 .rp-detail-ig-shell iframe.instagram-media-rendered,
 .rp-detail .resource-instagram-embed-shell iframe,
 .rp-detail .resource-instagram-embed-shell iframe.instagram-media-rendered {
-  position: relative !important;
+  position: absolute !important;
+  inset: 0 0 auto 0 !important;
   z-index: 2 !important;
   display: block !important;
   width: 100% !important;
-  max-width: 540px !important;
-  min-width: min(326px, 100%) !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
   margin: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
@@ -1658,15 +1736,18 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
   overflow: hidden !important;
   vertical-align: top !important;
   opacity: 0;
+  pointer-events: none;
   transition: opacity 240ms ease-out !important;
 }
 
 .rp-detail-ig-shell.is-loaded iframe,
 .rp-detail-ig-shell.is-loaded iframe.instagram-media-rendered {
   opacity: 1 !important;
+  pointer-events: auto !important;
 }
 
 @media (max-width: 360px) {
+  .rp-detail-ig-frame,
   .rp-detail-ig-shell,
   .rp-detail-ig-shell.is-tutorial,
   .rp-detail .resource-instagram-embed-shell {

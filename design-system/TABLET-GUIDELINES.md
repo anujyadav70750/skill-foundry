@@ -146,6 +146,6 @@ Test portrait and landscape at representative widths around every approved break
 
 ## Layout stability & shimmer loading (tablet `640–1023px`)
 
-- **Instagram embeds & step media:** Reserve `min-height: 640px` on `.rp-detail-ig-shell` with the card-shaped white shimmer skeleton and smooth height settle; reserve a framed `16:9` dark shimmer stage (`max-height: 520px` from `768px`) for `.rp-detail-media-stage:not(.is-instagram):not(.is-pdf)` and `.rp-detail-embed-box` so step images, direct videos, and embeds never collapse to `0px` before loading.
+- **Instagram embeds & step media:** Wrap `.rp-detail-ig-shell` in `.rp-detail-ig-frame` (`max-width: 540px; container-type: inline-size`) reserving `calc(100cqi * 1.28 + 218px)` (`~907px` at `538px` breadth) plus pre-paint cached per-post heights with the full-bleed white Instagram-card shimmer skeleton and `MEASURE`-only reveal; reserve a framed `16:9` dark shimmer stage (`max-height: 520px` from `768px`) for `.rp-detail-media-stage:not(.is-instagram):not(.is-pdf)` and `.rp-detail-embed-box` so step images, direct videos, and embeds never collapse to `0px` before loading.
 - **Homepage Trending Resources & carousels:** Match `.rp-portfolio-skeleton` to the exact `min(56%, 609px)` `16:9` card + caption footprint from `768px` upward (`62%` on `640–767px`), and mirror tablet carousel slot widths in CSS (`min(56%, 380px)` Testimonials, `calc((100% - 56px) / 3)` 3-up carousels from `768px`) prior to JS hydration.
 

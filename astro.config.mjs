@@ -421,6 +421,20 @@ export class ErrorOverlay extends HTMLElement {}
   };
 }
 
+const envPreviewHosts = [process.env.APP_URL, process.env.SHARED_APP_URL]
+  .map((value) => {
+    try {
+      return value ? new URL(value).hostname : null;
+    } catch {
+      return null;
+    }
+  })
+  .filter(Boolean);
+
+const allowedPreviewHosts = [
+  ...new Set(['.run.app', '.workers.dev', '.googleusercontent.com', '.google.com', ...envPreviewHosts])
+];
+
 export default defineConfig({
   site: 'https://hub.skillfoundry-web.workers.dev',
   integrations: [
@@ -439,17 +453,18 @@ export default defineConfig({
   },
   server: {
     host: true,
-    port: 3000
+    port: 3000,
+    allowedHosts: allowedPreviewHosts
   },
   vite: {
     server: {
       host: true,
-      allowedHosts: true,
+      allowedHosts: allowedPreviewHosts,
       hmr: false
     },
     preview: {
       host: true,
-      allowedHosts: true
+      allowedHosts: allowedPreviewHosts
     }
   }
 });
