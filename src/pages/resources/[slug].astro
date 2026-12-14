@@ -15,6 +15,7 @@ import {
 } from '../../lib/resource';
 import { wrapIndex } from '../../lib/redesign-carousel';
 import ToolLinkedText from '../../components/redesign/ToolLinkedText.astro';
+import { getResourceSocialImage, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '../../lib/social-og';
 
 export async function getStaticPaths() {
   const resources = (await getCollection('resources')).filter(
@@ -332,10 +333,12 @@ const site = Astro.site ?? new URL('https://hub.skillfoundry-web.workers.dev');
 const canonicalUrl = new URL(`/resources/${slug}/`, site).href;
 const seoTitle = data.seoTitle ?? `${data.title} | Skill Foundry`;
 const seoDescription = data.seoDescription ?? data.description;
-const heroImage = resourceDisplayImage(resourceHeroImage(resource), 1280);
-const heroImageSrcSet = resourceDisplaySrcSet(resourceHeroImage(resource), [960, 1280]);
+const rawHeroImage = resourceHeroImage(resource);
+const heroImage = resourceDisplayImage(rawHeroImage, 1280);
+const heroImageSrcSet = resourceDisplaySrcSet(rawHeroImage, [960, 1280]);
 const imageAlt = resourceImageAlt(resource);
-const absoluteImage = new URL(heroImage, site).href;
+const socialShareImage = getResourceSocialImage(slug, rawHeroImage);
+const absoluteImage = new URL(socialShareImage, site).href;
 
 const getInstaPermalink = (url: string) => {
   if (!url || typeof url !== 'string') return '';
@@ -468,10 +471,10 @@ const schema = {
   title={seoTitle}
   description={seoDescription}
   canonical={canonicalUrl}
-  image={heroImage}
+  image={socialShareImage}
   imageAlt={imageAlt}
-  imageWidth={1280}
-  imageHeight={720}
+  imageWidth={OG_IMAGE_WIDTH}
+  imageHeight={OG_IMAGE_HEIGHT}
   type="article"
   publishedTime={data.date.toISOString()}
   modifiedTime={displayDate.toISOString()}

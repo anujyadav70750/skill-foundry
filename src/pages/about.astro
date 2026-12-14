@@ -6,6 +6,7 @@ import { getRedesignSkillCategories, getRedesignWhyStats } from '../lib/redesign
 import aboutMissionStudio from '../assets/images/about_mission_studio_1796655293677.jpg';
 import aboutCraftDark from '../assets/images/about_craft_dark_1796655296614.jpg';
 import aboutTestingBench from '../assets/images/about_testing_bench_1796655296554.jpg';
+import { getAboutSocialImage, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '../lib/social-og';
 
 const [liveStats, skillCategories] = await Promise.all([
   getRedesignWhyStats(),
@@ -125,10 +126,10 @@ const aboutSchema = {
   title={aboutTitle}
   description={aboutDescription}
   canonical={aboutUrl}
-  image={aboutMissionStudio.src}
+  image={getAboutSocialImage()}
   imageAlt="Minimalist creative studio workspace representing Skill Foundry's hands-on learning approach"
-  imageWidth={aboutMissionStudio.width}
-  imageHeight={aboutMissionStudio.height}
+  imageWidth={OG_IMAGE_WIDTH}
+  imageHeight={OG_IMAGE_HEIGHT}
   jsonLd={aboutSchema}
 >
   <div class="rp-about-page">

@@ -1,3 +1,21 @@
+## 2026-12-13 — Automatic WhatsApp-safe social share cards and Open Graph / Twitter metadata upgrade
+
+**Type:** Site-wide Open Graph & Twitter Card link preview correction and automated `1200×630` `< 300 KB` share-card generation pipeline.
+
+**Implementation:** `scripts/generate-og-images.mjs`, `src/lib/social-og.ts`, `astro.config.mjs`, `src/components/seo/SeoMeta.astro`, `src/pages/resources/[slug].astro`, `src/pages/about.astro`, `src/components/authors/AuthorChannelPage.astro`, `scripts/verify-site-output.mjs`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Automatic Resource Hero Share Cards (`generate-og-images.mjs`, `astro.config.mjs`, `social-og.ts`, `[slug].astro`):** Added an Astro build/dev lifecycle integration that automatically generates clean `1200×630` baseline JPEG share cards (`/og/resources/<slug>.jpg`) strictly under `260 KB` (safely beneath WhatsApp's `~300 KB` preview cap) from every published resource's hero image—working automatically for Mustang Car, Medieval Knight, and all future resources with safe fallback handling.
+- **Tailored About & Author Share Cards + Duplicate Title Fix (`about.astro`, `AuthorChannelPage.astro`, `generate-og-images.mjs`):** Replaced About's build-hashed `4:3` OG image with a stable `1200×630` studio card (`/og/about.jpg`), generated tailored editorial `1200×630` Author channel cards (`/og/authors/<authorId>.jpg`), and fixed the duplicate `"Skill Foundry | Skill Foundry"` title on the main `/author/` channel pages.
+- **Complete WhatsApp & Social Metadata (`SeoMeta.astro`):** Added `og:image:secure_url`, ensured exact `1200×630` dimensions and matching `og:image:type` across all pages, kept the branded `/og-image.png` (`97.6 KB`) for core site pages, and aligned `twitter:image` / `twitter:image:alt` and JSON-LD `Article.image`.
+- **Automated Share-Card Verification (`scripts/verify-site-output.mjs`):** Extended build output verification to enforce `og:image:secure_url`, `og:image:type`, `1200×630` dimensions, clean static non-SVG URLs without query strings or `/media/` proxies, `< 300 KB` file sizes on every local `og:image`, and zero duplicate `Skill Foundry | Skill Foundry` titles across all generated pages.
+
+**Scope:** Social & messaging link preview metadata and generated static OG assets across all public Skill Foundry pages (no visual page layout, copy, or component changes).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, visual inspection of all generated `1200×630` OG images, and `restart_dev_server` verified.
+
+---
+
 ## 2026-12-13 — Site-wide layout stability and card-shaped shimmer loading skeletons
 
 **Type:** Site-wide Cumulative Layout Shift (CLS) prevention and progressive shimmer loading upgrade across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`).

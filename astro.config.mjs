@@ -10,6 +10,18 @@ import {
   getTrendingDateWindows,
   rankTrendingEntries,
 } from './src/lib/trending-ranking.js';
+import { generateOgImages } from './scripts/generate-og-images.mjs';
+
+function generateSocialShareCards() {
+  return {
+    name: 'generate-social-share-cards',
+    hooks: {
+      'astro:config:done': async () => {
+        await generateOgImages({ rootDir: process.cwd() });
+      },
+    },
+  };
+}
 
 function fixDynamicRouteFilenames() {
   return {
@@ -418,6 +430,7 @@ export default defineConfig({
         !page.includes('/search') &&
         !page.includes('/404')
     }),
+    generateSocialShareCards(),
     fixDynamicRouteFilenames(),
     injectFooterStyles()
   ],

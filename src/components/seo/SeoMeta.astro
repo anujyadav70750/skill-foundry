@@ -58,12 +58,15 @@ const socialImage = new URL(resolvedImagePath, SITE_URL).href;
 const resolvedImageAlt =
   (isSvgOrEmpty ? DEFAULT_OG_IMAGE_ALT : imageAlt?.trim()) || DEFAULT_OG_IMAGE_ALT;
 
+const isStandardOgCard =
+  resolvedImagePath === DEFAULT_OG_IMAGE || resolvedImagePath.startsWith('/og/');
+
 const resolvedWidth = isSvgOrEmpty
   ? DEFAULT_OG_WIDTH
-  : (imageWidth ?? (resolvedImagePath === DEFAULT_OG_IMAGE ? DEFAULT_OG_WIDTH : undefined));
+  : (imageWidth ?? (isStandardOgCard ? DEFAULT_OG_WIDTH : undefined));
 const resolvedHeight = isSvgOrEmpty
   ? DEFAULT_OG_HEIGHT
-  : (imageHeight ?? (resolvedImagePath === DEFAULT_OG_IMAGE ? DEFAULT_OG_HEIGHT : undefined));
+  : (imageHeight ?? (isStandardOgCard ? DEFAULT_OG_HEIGHT : undefined));
 
 const inferImageType = (urlStr: string): string | undefined => {
   const pathname = urlStr.split(/[?#]/, 1)[0].toLowerCase();
@@ -74,6 +77,7 @@ const inferImageType = (urlStr: string): string | undefined => {
 };
 
 const socialImageType = inferImageType(socialImage);
+const isHttpsSocialImage = socialImage.startsWith('https://');
 
 const jsonLdBlocks: string[] = [];
 if (typeof jsonLd === 'string' && jsonLd.trim()) {
@@ -113,6 +117,7 @@ if (typeof jsonLd === 'string' && jsonLd.trim()) {
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={socialImage} />
+{isHttpsSocialImage && <meta property="og:image:secure_url" content={socialImage} />}
 <meta property="og:image:alt" content={resolvedImageAlt} />
 {resolvedWidth && <meta property="og:image:width" content={String(resolvedWidth)} />}
 {resolvedHeight && <meta property="og:image:height" content={String(resolvedHeight)} />}

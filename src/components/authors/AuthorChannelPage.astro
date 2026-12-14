@@ -12,6 +12,7 @@ import {
 } from '../../lib/resource';
 import { authorCategorySlug } from '../../lib/author';
 import { wrapIndex } from '../../lib/redesign-carousel';
+import { getAuthorSocialImage, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '../../lib/social-og';
 
 const { profile, resources, basePath, view = 'home', categoryName = '' } = Astro.props;
 const latestResources = resources.slice(0, 8);
@@ -25,14 +26,27 @@ const pagePath =
     : view === 'category'
       ? basePath + 'category/' + authorCategorySlug(categoryName) + '/'
       : basePath + view + '/';
+const isBrandAuthor = profile.name.trim().toLowerCase() === 'skill foundry';
 const pageTitle =
   view === 'home'
-    ? profile.name + ' | Skill Foundry'
+    ? isBrandAuthor
+      ? 'Skill Foundry — Author & Creator Channel'
+      : profile.name + ' | Skill Foundry'
     : view === 'about'
-      ? 'About ' + profile.name + ' | Skill Foundry'
+      ? isBrandAuthor
+        ? 'About the Skill Foundry Author Channel'
+        : 'About ' + profile.name + ' | Skill Foundry'
       : view === 'category'
-        ? categoryName + ' Resources by ' + profile.name + ' | Skill Foundry'
-        : 'Resources by ' + profile.name + ' | Skill Foundry';
+        ? isBrandAuthor
+          ? categoryName + ' Resources by Skill Foundry'
+          : categoryName + ' Resources by ' + profile.name + ' | Skill Foundry'
+        : isBrandAuthor
+          ? 'All Resources by Skill Foundry'
+          : 'Resources by ' + profile.name + ' | Skill Foundry';
+const authorOgImage = getAuthorSocialImage(profile.id);
+const authorOgAlt = isBrandAuthor
+  ? 'Skill Foundry — Official Author & Creator Channel'
+  : profile.name + ' — Author on Skill Foundry';
 const categoryResources =
   view === 'category' ? resources.filter((resource) => resource.data.category?.trim() === categoryName) : [];
 const pageUrl = 'https://hub.skillfoundry-web.workers.dev' + pagePath;
@@ -103,10 +117,10 @@ const authorSchema = {
   title={pageTitle}
   description={profile.description}
   canonical={pageUrl}
-  image="/og-image.png"
-  imageAlt={profile.name + ' — Skill Foundry'}
-  imageWidth={1200}
-  imageHeight={630}
+  image={authorOgImage}
+  imageAlt={authorOgAlt}
+  imageWidth={OG_IMAGE_WIDTH}
+  imageHeight={OG_IMAGE_HEIGHT}
   type={view === 'home' || view === 'about' ? 'profile' : 'website'}
   jsonLd={authorSchema}
 >

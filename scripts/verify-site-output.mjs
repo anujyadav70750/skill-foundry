@@ -125,6 +125,9 @@ for (const file of htmlFiles) {
   const robotsTags = metaTags.filter((tag) => attr(tag, 'name').toLowerCase() === 'robots');
 
   if (!title) fail(relative + ': missing page title.');
+  if (/Skill Foundry\s*\|\s*Skill Foundry/i.test(title)) {
+    fail(relative + ': duplicate Skill Foundry brand name in <title> (' + title + ').');
+  }
   if (descriptions.length !== 1 || !attr(descriptions[0] || '', 'content').trim()) {
     fail(relative + ': expected exactly one non-empty meta description.');
   }
@@ -142,25 +145,65 @@ for (const file of htmlFiles) {
     fail('Admin page must include a noindex robots instruction.');
   }
 
-  for (const key of ['og:type', 'og:site_name', 'og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt', 'og:image:width', 'og:image:height']) {
+  for (const key of ['og:type', 'og:site_name', 'og:title', 'og:description', 'og:url', 'og:image', 'og:image:secure_url', 'og:image:type', 'og:image:alt', 'og:image:width', 'og:image:height']) {
     const found = metaTags.some((tag) => attr(tag, 'property') === key && !!attr(tag, 'content').trim());
     if (!found) fail(relative + ': missing Open Graph ' + key + ' metadata.');
   }
 
+  const ogTitleVal = attr(metaTags.find((tag) => attr(tag, 'property') === 'og:title') || '', 'content').trim();
+  if (/Skill Foundry\s*\|\s*Skill Foundry/i.test(ogTitleVal)) {
+    fail(relative + ': duplicate Skill Foundry brand name in og:title (' + ogTitleVal + ').');
+  }
+
   const ogImageTag = metaTags.find((tag) => attr(tag, 'property') === 'og:image');
   const ogImageVal = attr(ogImageTag || '', 'content').trim();
+  const ogSecureVal = attr(metaTags.find((tag) => attr(tag, 'property') === 'og:image:secure_url') || '', 'content').trim();
+  const ogWidthVal = attr(metaTags.find((tag) => attr(tag, 'property') === 'og:image:width') || '', 'content').trim();
+  const ogHeightVal = attr(metaTags.find((tag) => attr(tag, 'property') === 'og:image:height') || '', 'content').trim();
   if (ogImageVal) {
     if (!ogImageVal.startsWith('https://')) fail(relative + ': og:image must be absolute HTTPS (' + ogImageVal + ').');
     if (/\.svg(?:[?#]|$)/i.test(ogImageVal)) fail(relative + ': og:image must not be an SVG (' + ogImageVal + ').');
+    if (ogSecureVal && ogSecureVal !== ogImageVal) {
+      fail(relative + ': og:image:secure_url must match og:image.');
+    }
+    if (ogWidthVal !== '1200' || ogHeightVal !== '630') {
+      fail(relative + ': expected 1200x630 OG image dimensions (got ' + ogWidthVal + 'x' + ogHeightVal + ').');
+    }
+    try {
+      const parsedOg = new URL(ogImageVal);
+      if (parsedOg.origin === siteOrigin) {
+        if (parsedOg.search) {
+          fail(relative + ': local og:image must be a clean static URL without query strings (' + ogImageVal + ').');
+        }
+        if (parsedOg.pathname.startsWith('/media/')) {
+          fail(relative + ': og:image must not use /media/ proxy path (' + ogImageVal + ').');
+        }
+        const ogDiskPath = routeFile(parsedOg.pathname);
+        if (!ogDiskPath) {
+          fail(relative + ': local og:image file does not exist in dist (' + parsedOg.pathname + ').');
+        } else {
+          const ogBytes = fs.statSync(ogDiskPath).size;
+          if (ogBytes > 300 * 1024) {
+            fail(relative + ': og:image exceeds WhatsApp 300 KB limit (' + Math.round(ogBytes / 1024) + ' KB at ' + parsedOg.pathname + ').');
+          }
+        }
+      }
+    } catch {
+      fail(relative + ': og:image is not a valid URL (' + ogImageVal + ').');
+    }
   }
 
   if (!metaTags.some((tag) => attr(tag, 'name').toLowerCase() === 'twitter:card' &&
       attr(tag, 'content') === 'summary_large_image')) {
     fail(relative + ': expected twitter:card="summary_large_image".');
   }
-  for (const key of ['twitter:title', 'twitter:description', 'twitter:image']) {
+  for (const key of ['twitter:title', 'twitter:description', 'twitter:image', 'twitter:image:alt']) {
     const found = metaTags.some((tag) => attr(tag, 'name').toLowerCase() === key && !!attr(tag, 'content').trim());
     if (!found) fail(relative + ': missing Twitter ' + key + ' metadata.');
+  }
+  const twitterImageVal = attr(metaTags.find((tag) => attr(tag, 'name').toLowerCase() === 'twitter:image') || '', 'content').trim();
+  if (ogImageVal && twitterImageVal && twitterImageVal !== ogImageVal) {
+    fail(relative + ': twitter:image must match og:image.');
   }
 
   const jsonLdScripts = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
