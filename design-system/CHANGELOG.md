@@ -1,19 +1,3 @@
-## 2026-12-13 — Replace monochrome Share icon with matching flat illustrated SVG icon
-
-**Type:** Cross-device Resource Detail byline icon upgrade across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`).
-
-**Implementation:** `src/pages/resources/[slug].astro`, `src/styles/pages/resource-detail.css`, `design-system/COMPONENT-STANDARDS.md`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
-
-**Changes:**
-- **Matching Flat Illustrated Share SVG (`[slug].astro`, `resource-detail.css`):** Replaced the monochrome Material `share` glyph inside `.rp-detail-share-btn` with a custom `20×20` flat illustrated card-and-curved-arrow SVG icon (`.rp-detail-share-svg`: rounded `#FFFFFF` card with `#D0D5DD` border, `#171717`/`#D0D5DD` card preview bars, white knockout halo, and bold `#1D9BF0` curved Share arrow matching the left Author verified badge blue to distinguish Share cleanly from the adjacent orange calendar icon) at matched responsive sizing (`17px` phone, `18px` small tablet, `19px` tablet+) of `.rp-detail-date-svg`.
-- **State-Safe Copied Checkmark (`[slug].astro`, `resource-detail.css`):** Added a crisp inline `.rp-detail-share-check-svg` toggled purely via `.rp-detail-share-btn.is-copied` CSS state and pointer-fine hover/active orange accent transitions on the card border and inner bar without altering Web Share API or clipboard fallback behavior.
-
-**Scope:** Share button in the `.rp-detail-meta` byline row on `/resources/[slug]/` pages across all breakpoints (unrelated sections, wording, and functionality unchanged).
-
-**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, built HTML/CSS inspection, and `restart_dev_server` verified.
-
----
-
 ## 2026-12-13 — Recalibrate Instagram embed loading height and eliminate slow-load collapse
 
 **Type:** Cross-device Instagram embed height calibration and slow-network stability fix across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`).

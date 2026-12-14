@@ -408,24 +408,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-share-btn {
   inset: -4px -8px;
 }
 
-.rp-detail-share-svg,
-.rp-detail-share-check-svg {
-  display: block;
-  width: 17px;
-  height: 17px;
-  flex-shrink: 0;
-}
-
-.rp-detail-share-check-svg {
-  display: none;
-}
-
-.rp-detail-share-card {
-  transition: stroke var(--rp-duration-state) var(--rp-ease-state);
-}
-
-.rp-detail-share-accent {
-  transition: fill var(--rp-duration-state) var(--rp-ease-state);
+.rp-detail-share-icon {
+  font-size: 17.5px;
+  line-height: 1;
+  font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 20;
 }
 
 .rp-detail-share-label {
@@ -434,14 +420,6 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-share-btn {
 
 html.sf-redesign-root body.sf-redesign-preview .rp-detail-share-btn.is-copied {
   color: var(--rp-orange);
-}
-
-.rp-detail-share-btn.is-copied .rp-detail-share-svg {
-  display: none;
-}
-
-.rp-detail-share-btn.is-copied .rp-detail-share-check-svg {
-  display: block;
 }
 
 .rp-detail-share-btn.is-copied .rp-detail-share-label {
@@ -457,25 +435,9 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-share-btn.is-copied {
   color: var(--rp-orange);
 }
 
-.rp-detail-share-btn:active .rp-detail-share-card {
-  stroke: rgba(253, 86, 35, 0.55);
-}
-
-.rp-detail-share-btn:active .rp-detail-share-accent {
-  fill: var(--rp-orange);
-}
-
 @media (hover: hover) and (pointer: fine) {
   .rp-detail-share-btn:hover {
     color: var(--rp-orange);
-  }
-
-  .rp-detail-share-btn:hover .rp-detail-share-card {
-    stroke: rgba(253, 86, 35, 0.55);
-  }
-
-  .rp-detail-share-btn:hover .rp-detail-share-accent {
-    fill: var(--rp-orange);
   }
 }
 
@@ -554,10 +516,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead.is-on-dar
     line-height: 20px;
   }
 
-  .rp-detail-share-svg,
-  .rp-detail-share-check-svg {
-    width: 18px;
-    height: 18px;
+  .rp-detail-share-icon {
+    font-size: 18px;
   }
 
   .rp-detail-description {
@@ -616,10 +576,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead.is-on-dar
     line-height: 20px;
   }
 
-  .rp-detail-share-svg,
-  .rp-detail-share-check-svg {
-    width: 19px;
-    height: 19px;
+  .rp-detail-share-icon {
+    font-size: 18.5px;
   }
 
   .rp-detail-description {
