@@ -408,10 +408,24 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-share-btn {
   inset: -4px -8px;
 }
 
-.rp-detail-share-icon {
-  font-size: 17.5px;
-  line-height: 1;
-  font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 20;
+.rp-detail-share-svg,
+.rp-detail-share-check-svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.rp-detail-share-check-svg {
+  display: none;
+}
+
+.rp-detail-share-card {
+  transition: stroke var(--rp-duration-state) var(--rp-ease-state);
+}
+
+.rp-detail-share-accent {
+  transition: fill var(--rp-duration-state) var(--rp-ease-state);
 }
 
 .rp-detail-share-label {
@@ -420,6 +434,14 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-share-btn {
 
 html.sf-redesign-root body.sf-redesign-preview .rp-detail-share-btn.is-copied {
   color: var(--rp-orange);
+}
+
+.rp-detail-share-btn.is-copied .rp-detail-share-svg {
+  display: none;
+}
+
+.rp-detail-share-btn.is-copied .rp-detail-share-check-svg {
+  display: block;
 }
 
 .rp-detail-share-btn.is-copied .rp-detail-share-label {
@@ -435,9 +457,25 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-share-btn.is-copied {
   color: var(--rp-orange);
 }
 
+.rp-detail-share-btn:active .rp-detail-share-card {
+  stroke: rgba(253, 86, 35, 0.55);
+}
+
+.rp-detail-share-btn:active .rp-detail-share-accent {
+  fill: var(--rp-orange);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .rp-detail-share-btn:hover {
     color: var(--rp-orange);
+  }
+
+  .rp-detail-share-btn:hover .rp-detail-share-card {
+    stroke: rgba(253, 86, 35, 0.55);
+  }
+
+  .rp-detail-share-btn:hover .rp-detail-share-accent {
+    fill: var(--rp-orange);
   }
 }
 
@@ -516,8 +554,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead.is-on-dar
     line-height: 20px;
   }
 
-  .rp-detail-share-icon {
-    font-size: 18px;
+  .rp-detail-share-svg,
+  .rp-detail-share-check-svg {
+    width: 18px;
+    height: 18px;
   }
 
   .rp-detail-description {
@@ -576,8 +616,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-section-lead.is-on-dar
     line-height: 20px;
   }
 
-  .rp-detail-share-icon {
-    font-size: 18.5px;
+  .rp-detail-share-svg,
+  .rp-detail-share-check-svg {
+    width: 19px;
+    height: 19px;
   }
 
   .rp-detail-description {
@@ -1483,8 +1525,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
   width: 100% !important;
   max-width: 540px !important;
   min-width: 0 !important;
-  height: var(--rp-ig-height, calc(min(100vw - 32px, 540px) * 1.28 + 218px)) !important;
-  min-height: var(--rp-ig-height, calc(min(100vw - 32px, 540px) * 1.28 + 218px)) !important;
+  height: var(--rp-ig-height, calc(min(100vw - 32px, 540px) + 210px)) !important;
+  min-height: var(--rp-ig-height, calc(min(100vw - 32px, 540px) + 210px)) !important;
   max-height: none !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -1503,18 +1545,27 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
   .rp-detail-ig-shell,
   .rp-detail-ig-shell.is-tutorial,
   .rp-detail .resource-instagram-embed-shell {
-    height: var(--rp-ig-height, calc(100cqi * 1.28 + 218px)) !important;
-    min-height: var(--rp-ig-height, calc(100cqi * 1.28 + 218px)) !important;
+    height: var(--rp-ig-height, calc(100cqi + 210px)) !important;
+    min-height: var(--rp-ig-height, calc(100cqi + 210px)) !important;
   }
 }
 
+/* Keep full reserved height even on script error so the section never collapses */
 .rp-detail-ig-shell.is-fallback,
 .rp-detail-ig-shell.is-tutorial.is-fallback {
-  height: auto !important;
-  min-height: 220px !important;
+  height: var(--rp-ig-height, calc(min(100vw - 32px, 540px) + 210px)) !important;
+  min-height: var(--rp-ig-height, calc(min(100vw - 32px, 540px) + 210px)) !important;
 }
 
-/* Full-bleed Instagram Reel card shimmer skeleton matching real embed anatomy */
+@supports (width: 1cqi) {
+  .rp-detail-ig-shell.is-fallback,
+  .rp-detail-ig-shell.is-tutorial.is-fallback {
+    height: var(--rp-ig-height, calc(100cqi + 210px)) !important;
+    min-height: var(--rp-ig-height, calc(100cqi + 210px)) !important;
+  }
+}
+
+/* Full-bleed Instagram Reel card shimmer skeleton matching real embed anatomy (210px chrome + 1:1 media) */
 .rp-detail-ig-skeleton {
   position: absolute;
   inset: 0;
@@ -1533,6 +1584,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
 .rp-detail-ig-shell.is-fallback .rp-detail-ig-skeleton {
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
 }
 
 .rp-detail-ig-sk-head {
@@ -1585,15 +1637,68 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
 }
 
 .rp-detail-ig-sk-media {
+  position: relative;
   flex: 1 1 auto;
   width: 100%;
-  min-height: 240px;
+  min-height: 220px;
   border-radius: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.rp-detail-ig-slow-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: var(--rp-radius-pill);
+  border: 1px solid rgba(23, 23, 23, 0.12);
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--rp-charcoal) !important;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.1);
+  font-family: var(--rp-font-section);
+  font-size: 12.5px;
+  line-height: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 220ms ease-out, transform 220ms ease-out, visibility 220ms ease-out, background-color 160ms ease;
+}
+
+.rp-detail-ig-slow-link .rp-icon {
+  font-size: 15px;
+}
+
+.rp-detail-ig-shell.is-slow:not(.is-loaded):not(.is-fallback) .rp-detail-ig-slow-link {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rp-detail-ig-shell.is-slow:not(.is-loaded):not(.is-fallback) .rp-detail-ig-slow-link:hover {
+    background-color: #FFFFFF;
+    border-color: rgba(23, 23, 23, 0.24);
+  }
+}
+
+.rp-detail-ig-slow-link:focus-visible {
+  outline: 2px solid var(--rp-orange);
+  outline-offset: 2px;
 }
 
 .rp-detail-ig-sk-watch {
-  flex: 0 0 44px;
-  height: 44px;
+  flex: 0 0 42px;
+  height: 42px;
   padding: 0 14px;
   display: flex;
   align-items: center;
@@ -1608,8 +1713,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
 }
 
 .rp-detail-ig-sk-actions {
-  flex: 0 0 44px;
-  height: 44px;
+  flex: 0 0 42px;
+  height: 42px;
   padding: 0 14px;
   display: flex;
   align-items: center;
@@ -1631,8 +1736,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
 }
 
 .rp-detail-ig-sk-likes {
-  flex: 0 0 24px;
-  height: 24px;
+  flex: 0 0 22px;
+  height: 22px;
   padding: 0 14px;
   display: flex;
   align-items: center;
@@ -1645,8 +1750,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
 }
 
 .rp-detail-ig-sk-foot {
-  flex: 0 0 52px;
-  height: 52px;
+  flex: 0 0 50px;
+  height: 50px;
   padding: 0 14px;
   display: flex;
   align-items: center;
@@ -1675,7 +1780,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
-  height: auto !important;
+  height: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
   box-sizing: border-box !important;
@@ -1697,8 +1802,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-step-purpose {
   display: flex;
   align-items: center;
   justify-content: center;
+  height: 100%;
   min-height: 220px;
   padding: 24px 16px;
+  box-sizing: border-box;
   text-align: center;
 }
 

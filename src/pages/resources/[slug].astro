@@ -572,7 +572,25 @@ const schema = {
               aria-label="Share this resource"
               title="Share"
             >
-              <span class="rp-icon rp-detail-share-icon material-symbols-outlined" aria-hidden="true" data-share-icon>share</span>
+              <svg class="rp-detail-share-svg" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                <rect class="rp-detail-share-card" x="2.25" y="5.25" width="12.75" height="12.5" rx="3" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1.35" />
+                <rect class="rp-detail-share-accent" x="4.6" y="12.4" width="6.2" height="1.6" rx="0.8" fill="#171717" />
+                <rect x="4.6" y="14.9" width="4.1" height="1.6" rx="0.8" fill="#D0D5DD" />
+                <path
+                  d="M18.6 6.15L13.65 2.05V4.45C9.25 4.45 6.75 6.7 6.35 10.55C8.2 8.35 10.55 7.75 13.65 7.75V10.25L18.6 6.15Z"
+                  fill="#FFFFFF"
+                  stroke="#FFFFFF"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M18.6 6.15L13.65 2.05V4.45C9.25 4.45 6.75 6.7 6.35 10.55C8.2 8.35 10.55 7.75 13.65 7.75V10.25L18.6 6.15Z"
+                  fill="#FD5623"
+                />
+              </svg>
+              <svg class="rp-detail-share-check-svg" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M4.25 10.5L8 14.25L15.75 6.25" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
               <span class="rp-detail-share-label" data-share-label>Share</span>
             </button>
           </div>
@@ -915,8 +933,8 @@ const schema = {
                               data-ig-key={getInstaShortcode(mediaUrl)}
                               data-ig-deferred={index > 0 ? 'true' : undefined}
                             >
-                              <div class="rp-detail-ig-skeleton" aria-hidden="true">
-                                <div class="rp-detail-ig-sk-head">
+                              <div class="rp-detail-ig-skeleton">
+                                <div class="rp-detail-ig-sk-head" aria-hidden="true">
                                   <span class="rp-detail-ig-sk-avatar rp-skeleton-shimmer"></span>
                                   <span class="rp-detail-ig-sk-meta">
                                     <span class="rp-detail-ig-sk-line is-name rp-skeleton-shimmer"></span>
@@ -924,11 +942,24 @@ const schema = {
                                   </span>
                                   <span class="rp-detail-ig-sk-pill rp-skeleton-shimmer"></span>
                                 </div>
-                                <div class="rp-detail-ig-sk-media rp-skeleton-shimmer"></div>
-                                <div class="rp-detail-ig-sk-watch">
+                                <div class="rp-detail-ig-sk-media rp-skeleton-shimmer">
+                                  <a
+                                    href={getInstaPermalink(mediaUrl)}
+                                    class="rp-detail-ig-slow-link"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    tabindex="-1"
+                                    aria-hidden="true"
+                                    data-ig-slow-link
+                                  >
+                                    <span>Still loading… Open on Instagram</span>
+                                    <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span>
+                                  </a>
+                                </div>
+                                <div class="rp-detail-ig-sk-watch" aria-hidden="true">
                                   <span class="rp-detail-ig-sk-line is-watch rp-skeleton-shimmer"></span>
                                 </div>
-                                <div class="rp-detail-ig-sk-actions">
+                                <div class="rp-detail-ig-sk-actions" aria-hidden="true">
                                   <div class="rp-detail-ig-sk-icons-left">
                                     <span class="rp-detail-ig-sk-icon rp-skeleton-shimmer"></span>
                                     <span class="rp-detail-ig-sk-icon rp-skeleton-shimmer"></span>
@@ -936,10 +967,10 @@ const schema = {
                                   </div>
                                   <span class="rp-detail-ig-sk-icon rp-skeleton-shimmer"></span>
                                 </div>
-                                <div class="rp-detail-ig-sk-likes">
+                                <div class="rp-detail-ig-sk-likes" aria-hidden="true">
                                   <span class="rp-detail-ig-sk-line is-likes rp-skeleton-shimmer"></span>
                                 </div>
-                                <div class="rp-detail-ig-sk-foot">
+                                <div class="rp-detail-ig-sk-foot" aria-hidden="true">
                                   <span class="rp-detail-ig-sk-line is-comment rp-skeleton-shimmer"></span>
                                   <span class="rp-detail-ig-sk-brand rp-skeleton-shimmer"></span>
                                 </div>
@@ -1306,8 +1337,8 @@ const schema = {
                 data-ig-shell
                 data-ig-key={getInstaShortcode(data.videoEmbedUrl)}
               >
-                <div class="rp-detail-ig-skeleton" aria-hidden="true">
-                  <div class="rp-detail-ig-sk-head">
+                <div class="rp-detail-ig-skeleton">
+                  <div class="rp-detail-ig-sk-head" aria-hidden="true">
                     <span class="rp-detail-ig-sk-avatar rp-skeleton-shimmer"></span>
                     <span class="rp-detail-ig-sk-meta">
                       <span class="rp-detail-ig-sk-line is-name rp-skeleton-shimmer"></span>
@@ -1315,11 +1346,24 @@ const schema = {
                     </span>
                     <span class="rp-detail-ig-sk-pill rp-skeleton-shimmer"></span>
                   </div>
-                  <div class="rp-detail-ig-sk-media rp-skeleton-shimmer"></div>
-                  <div class="rp-detail-ig-sk-watch">
+                  <div class="rp-detail-ig-sk-media rp-skeleton-shimmer">
+                    <a
+                      href={getInstaPermalink(data.videoEmbedUrl)}
+                      class="rp-detail-ig-slow-link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      tabindex="-1"
+                      aria-hidden="true"
+                      data-ig-slow-link
+                    >
+                      <span>Still loading… Open on Instagram</span>
+                      <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span>
+                    </a>
+                  </div>
+                  <div class="rp-detail-ig-sk-watch" aria-hidden="true">
                     <span class="rp-detail-ig-sk-line is-watch rp-skeleton-shimmer"></span>
                   </div>
-                  <div class="rp-detail-ig-sk-actions">
+                  <div class="rp-detail-ig-sk-actions" aria-hidden="true">
                     <div class="rp-detail-ig-sk-icons-left">
                       <span class="rp-detail-ig-sk-icon rp-skeleton-shimmer"></span>
                       <span class="rp-detail-ig-sk-icon rp-skeleton-shimmer"></span>
@@ -1327,10 +1371,10 @@ const schema = {
                     </div>
                     <span class="rp-detail-ig-sk-icon rp-skeleton-shimmer"></span>
                   </div>
-                  <div class="rp-detail-ig-sk-likes">
+                  <div class="rp-detail-ig-sk-likes" aria-hidden="true">
                     <span class="rp-detail-ig-sk-line is-likes rp-skeleton-shimmer"></span>
                   </div>
-                  <div class="rp-detail-ig-sk-foot">
+                  <div class="rp-detail-ig-sk-foot" aria-hidden="true">
                     <span class="rp-detail-ig-sk-line is-comment rp-skeleton-shimmer"></span>
                     <span class="rp-detail-ig-sk-brand rp-skeleton-shimmer"></span>
                   </div>
@@ -1540,7 +1584,7 @@ const schema = {
             var key = shell.getAttribute('data-ig-key');
             var w = Math.round(shell.getBoundingClientRect().width || shell.clientWidth || 0);
             if (!key || w < 180) continue;
-            var raw = window.localStorage.getItem('sf_ig_h_v2:' + key);
+            var raw = window.localStorage.getItem('sf_ig_h_v3:' + key);
             if (!raw) continue;
             var data = JSON.parse(raw);
             if (!data || typeof data !== 'object') continue;
@@ -1548,7 +1592,7 @@ const schema = {
             var h = Number.isFinite(exact) && exact >= 320 && exact <= 2200
               ? Math.ceil(exact)
               : (Number.isFinite(data.ratio) && data.ratio >= 0.45 && data.ratio <= 2.1
-                  ? Math.ceil(w * data.ratio + (Number.isFinite(data.chrome) ? data.chrome : 218))
+                  ? Math.ceil(w * data.ratio + (Number.isFinite(data.chrome) ? data.chrome : 210))
                   : 0);
             if (h >= 320 && h <= 2200) {
               shell.style.setProperty('--rp-ig-height', h + 'px');
@@ -1613,7 +1657,6 @@ const schema = {
     // 0b. Native Share + Copy Link fallback on Resource Detail hero metadata row
     const shareButton = detailRoot.querySelector<HTMLButtonElement>('[data-rp-share-resource]');
     if (shareButton) {
-      const shareIcon = shareButton.querySelector<HTMLElement>('[data-share-icon]');
       const shareLabel = shareButton.querySelector<HTMLElement>('[data-share-label]');
       let shareResetTimer = 0;
 
@@ -1621,13 +1664,11 @@ const schema = {
         window.clearTimeout(shareResetTimer);
         shareButton.classList.add('is-copied');
         shareButton.setAttribute('aria-label', 'Link copied');
-        if (shareIcon) shareIcon.textContent = 'check';
         if (shareLabel) shareLabel.textContent = 'Copied';
 
         shareResetTimer = window.setTimeout(() => {
           shareButton.classList.remove('is-copied');
           shareButton.setAttribute('aria-label', 'Share this resource');
-          if (shareIcon) shareIcon.textContent = 'share';
           if (shareLabel) shareLabel.textContent = 'Share';
         }, 2200);
       };
@@ -1682,11 +1723,18 @@ const schema = {
     }
 
     // 1. Instagram embed processing, exact cached/container height sync & MEASURE-only reveal
-    const IG_CHROME_HEIGHT = 218;
-    const IG_CACHE_PREFIX = 'sf_ig_h_v2:';
+    const IG_CHROME_HEIGHT = 210;
+    const IG_CACHE_PREFIX = 'sf_ig_h_v3:';
     const igShells = Array.from(detailRoot.querySelectorAll<HTMLElement>('[data-ig-shell]'));
     const igRevealTimers = new WeakMap<HTMLElement, number>();
-    const igFallbackTimers = new WeakMap<HTMLElement, number>();
+    const igSlowTimers = new WeakMap<HTMLElement, number>();
+
+    const setIgSlowLinkState = (shell: HTMLElement, visible: boolean) => {
+      const slowLink = shell.querySelector<HTMLAnchorElement>('[data-ig-slow-link]');
+      if (!slowLink) return;
+      slowLink.setAttribute('tabindex', visible ? '0' : '-1');
+      slowLink.setAttribute('aria-hidden', visible ? 'false' : 'true');
+    };
 
     const readCachedIgHeight = (shell: HTMLElement): number | null => {
       const key = shell.dataset.igKey || '';
@@ -1750,24 +1798,25 @@ const schema = {
       }
     };
 
-    const clearIgFallbackTimer = (shell: HTMLElement) => {
-      const existing = igFallbackTimers.get(shell);
+    const clearIgSlowTimer = (shell: HTMLElement) => {
+      const existing = igSlowTimers.get(shell);
       if (existing) {
         window.clearTimeout(existing);
-        igFallbackTimers.delete(shell);
+        igSlowTimers.delete(shell);
       }
     };
 
     const revealIgShell = (shell: HTMLElement | null, exactHeight?: number, immediate = false) => {
       if (!shell) return;
-      clearIgFallbackTimer(shell);
+      clearIgSlowTimer(shell);
       if (exactHeight && Number.isFinite(exactHeight) && exactHeight >= 320 && exactHeight <= 2200) {
         const h = Math.ceil(exactHeight);
         shell.style.setProperty('--rp-ig-height', `${h}px`);
         writeCachedIgHeight(shell, h);
       }
       const finishReveal = () => {
-        shell.classList.remove('is-fallback');
+        shell.classList.remove('is-slow', 'is-fallback');
+        setIgSlowLinkState(shell, false);
         shell.classList.add('is-loaded');
       };
       const pending = igRevealTimers.get(shell);
@@ -1776,16 +1825,16 @@ const schema = {
         finishReveal();
       } else {
         // Short settle window so rapid back-to-back Instagram MEASURE events resolve before fade-in
-        const timer = window.setTimeout(finishReveal, 140);
+        const timer = window.setTimeout(finishReveal, 150);
         igRevealTimers.set(shell, timer);
       }
     };
 
-    const armIgFallbackTimer = (shell: HTMLElement) => {
+    const armIgSlowTimer = (shell: HTMLElement) => {
       if (shell.classList.contains('is-loaded') || shell.dataset.igDeferred === 'true') return;
-      clearIgFallbackTimer(shell);
+      clearIgSlowTimer(shell);
       const timer = window.setTimeout(() => {
-        if (shell.classList.contains('is-loaded')) return;
+        if (shell.classList.contains('is-loaded') || shell.classList.contains('is-fallback')) return;
         const mountedIframe = shell.querySelector<HTMLIFrameElement>('iframe');
         if (mountedIframe) {
           const attrHeight = Number.parseFloat(mountedIframe.getAttribute('height') || '');
@@ -1796,14 +1845,16 @@ const schema = {
             return;
           }
         }
-        shell.classList.add('is-fallback');
-      }, 7500);
-      igFallbackTimers.set(shell, timer);
+        // Never collapse the skeleton on slow networks; fade in a subtle clickable Instagram link instead
+        shell.classList.add('is-slow');
+        setIgSlowLinkState(shell, true);
+      }, 6000);
+      igSlowTimers.set(shell, timer);
     };
 
     igShells.forEach((shell) => {
       applyCachedHeightToShell(shell);
-      armIgFallbackTimer(shell);
+      armIgSlowTimer(shell);
 
       const frame = shell.closest<HTMLElement>('.rp-detail-ig-frame') || shell;
       if (typeof ResizeObserver !== 'undefined') {
@@ -1839,6 +1890,9 @@ const schema = {
         () => {
           igShells.forEach((shell) => {
             if (!shell.classList.contains('is-loaded') && shell.dataset.igDeferred !== 'true') {
+              clearIgSlowTimer(shell);
+              shell.classList.remove('is-slow');
+              setIgSlowLinkState(shell, false);
               shell.classList.add('is-fallback');
             }
           });
@@ -2337,7 +2391,7 @@ const schema = {
         if (parentShell) {
           parentShell.removeAttribute('data-ig-deferred');
           applyCachedHeightToShell(parentShell);
-          armIgFallbackTimer(parentShell);
+          armIgSlowTimer(parentShell);
         }
         activatedDeferredEmbed = true;
       });

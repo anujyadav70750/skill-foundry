@@ -1,3 +1,36 @@
+## 2026-12-13 — Replace monochrome Share icon with matching flat illustrated SVG icon
+
+**Type:** Cross-device Resource Detail byline icon upgrade across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`).
+
+**Implementation:** `src/pages/resources/[slug].astro`, `src/styles/pages/resource-detail.css`, `design-system/COMPONENT-STANDARDS.md`, `design-system/MOBILE-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Matching Flat Illustrated Share SVG (`[slug].astro`, `resource-detail.css`):** Replaced the monochrome Material `share` glyph inside `.rp-detail-share-btn` with a custom `20×20` flat illustrated card-and-curved-arrow SVG icon (`.rp-detail-share-svg`: rounded `#FFFFFF` card with `#D0D5DD` border, `#171717`/`#D0D5DD` card preview bars, white knockout halo, and bold `#FD5623` curved Share arrow) using the exact Skill Foundry palette and matched responsive sizing (`17px` phone, `18px` small tablet, `19px` tablet+) of the adjacent `.rp-detail-date-svg` calendar icon.
+- **State-Safe Copied Checkmark (`[slug].astro`, `resource-detail.css`):** Added a crisp inline `.rp-detail-share-check-svg` toggled purely via `.rp-detail-share-btn.is-copied` CSS state and pointer-fine hover/active orange accent transitions on the card border and inner bar without altering Web Share API or clipboard fallback behavior.
+
+**Scope:** Share button in the `.rp-detail-meta` byline row on `/resources/[slug]/` pages across all breakpoints (unrelated sections, wording, and functionality unchanged).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, built HTML/CSS inspection, and `restart_dev_server` verified.
+
+---
+
+## 2026-12-13 — Recalibrate Instagram embed loading height and eliminate slow-load collapse
+
+**Type:** Cross-device Instagram embed height calibration and slow-network stability fix across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`).
+
+**Implementation:** `src/styles/pages/resource-detail.css`, `src/pages/resources/[slug].astro`, `design-system/COMPONENT-STANDARDS.md`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Calibrated Default Card Height (`resource-detail.css`, `[slug].astro`):** Reduced `.rp-detail-ig-shell` default container-proportional reservation from oversized `calc(100cqi * 1.28 + 218px)` (`~907px` desktop / `~676px` phone) to `calc(100cqi + 210px)` (`~748px` tablet/desktop, `~568px` 390px phone tutorial, `~540px` mobile step card) with `210px` skeleton chrome (`54px` header + `42px` watch + `42px` actions + `22px` likes + `50px` footer) so Watch the Tutorial and Steps no longer oversize and shrink once Instagram renders.
+- **Zero Slow-Load Collapse (`resource-detail.css`, `[slug].astro`):** Removed the fixed `7.5s` timer that hid the skeleton and collapsed `.rp-detail-ig-shell.is-fallback` to `220px`; `.rp-detail-ig-shell` now holds its full reserved height until Instagram reports its real `MEASURE` height (including on script error), and after `6s` adds `.is-slow` to gently fade in a clickable `"Still loading… Open on Instagram"` helper pill inside `.rp-detail-ig-sk-media` without changing container height.
+- **Exact Repeat-Visit Height Cache (`[slug].astro`):** Versioned the synchronous pre-paint `localStorage` height cache to `sf_ig_h_v3` (keyed by post shortcode and rounded container breadth with `210px` chrome ratio fallback) and set `MEASURE` reveal settle debounce to `150ms`.
+
+**Scope:** Instagram embeds inside `#tutorial` ("Watch the Tutorial") and `#workflow` ("Create It Step by Step") on `/resources/[slug]/` pages across Mobile, Small Tablet, Tablet, and Desktop (unrelated sections and copy unchanged).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, built HTML/CSS inspection, and `restart_dev_server` verified.
+
+---
+
 ## 2026-12-13 — Fix Instagram embed loading footprint, full-bleed card anatomy, and MEASURE-only reveal
 
 **Type:** Cross-device Instagram embed layout-stability and loading-screen size/crop correction across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`).
