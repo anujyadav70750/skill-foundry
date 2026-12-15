@@ -1,3 +1,105 @@
+## 2026-12-14 — Site-wide filter & ranking accuracy (`Trending` / `Popular` / `Category` / `Tool` / `Search`) and unified whole-card loading states
+
+**Type:** Approved site-wide filter accuracy, live analytics ranking, and cohesive whole-card loading implementation across Homepage, `/resources/`, `/search/`, `/resources/[slug]/`, Author Channel, and `/guides/` across Mobile (`<=639px`), Tablet (`640–1023px`), and Desktop (`>=1024px`).
+
+**Implementation:** `src/lib/trending-ranking.js`, `src/worker.js`, `astro.config.mjs`, `src/lib/resource-analytics-client.ts`, `src/lib/unified-card-loading.ts`, `src/lib/redesign-carousel.ts`, `src/lib/selection-policy.ts`, `src/layouts/RedesignLayout.astro`, `src/pages/index.astro`, `src/styles/shell.css`, `src/styles/shared-components.css`, `src/styles/homepage.css`, `src/styles/pages/resources-library.css`, `src/styles/pages/author.css`, `src/styles/pages/guides.css`, `src/pages/search.astro`, `src/pages/resources/index.astro`, `src/pages/resources/[slug].astro`, `src/pages/guides/index.astro`, `src/components/redesign/RedesignPortfolio.astro`, `src/components/redesign/RedesignBlog.astro`, `src/components/authors/AuthorChannelPage.astro`, and `/design-system/` guides.
+
+**Changes:**
+- **Strict 7-Day Trending & Composable All-Time Popular Ranking (`trending-ranking.js`, `worker.js`, `astro.config.mjs`, `resource-analytics-client.ts`):** Added `?slugs=` subset support (up to 100 valid slugs per request) to `GET /api/trending-resources` (D1 `resource_view_daily` rolling 7-day `HAVING recent_views > 0`) and `Cache-Control: no-store` to `GET /api/resource-views`; introduced chunked client analytics helpers (`<=80` slugs/chunk) scaling cleanly past 100 resources and refreshing on `pageshow` / `visibilitychange`.
+- **Site-Wide Filter & Metadata Fixes (`resources/index.astro`, `AuthorChannelPage.astro`, `search.astro`, `resources/[slug].astro`):** Added `Trending` sort to `/resources/` (balanced `2×2` Sort grid) and Author Channel tabs with honest empty states (never substituting lifetime Popular or Latest for 7-day Trending) and retryable errors; composed Popular and Trending strictly within active Category, Tool, Search, and Author filters; forwarded `tool` in `/search/`; added tool names to Author search index; fixed `authorId` resolution on `/resources/` and Related Resources.
+- **Unified Whole-Card Loading & Simultaneous Reveal (`unified-card-loading.ts`, `RedesignLayout.astro`, `shared-components.css`, page templates):** Added synchronous `sf-js` head class and `data-rp-card` + `.rp-card-sk-overlay` across every resource card (`Latest Resources`, `Trending Resources`, `/resources/` horizontal rows, Related Resources, Author Channel carousels/grids, and `/guides/` skill area cards) plus matched `#lib-skeleton-list` and `.author-loading-grid` analytics skeletons and coordinated Trending lead-image preloading (`preloadImageWithCap`) so thumbnail, corner arrow, category pill, title, summary, and author/date load and reveal together as one single element with zero text flash, zero layout shift, and zero Brand Orange in loading states.
+
+**Scope:** Filter/ranking APIs, card loading states, and design-system documentation across Homepage, `/resources/`, `/search/`, `/resources/[slug]/`, Author Channel, and `/guides/` (shared navigation bar, footer, copy, and unrelated sections unchanged).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, Worker/ranking automated test suite, built `dist/` HTML inspection, and live dev server endpoint checks verified.
+
+---
+
+## 2026-12-14 — Remove row divider lines and vertically compress right-side resource info on `/resources/`
+
+**Type:** Approved visual separation and vertical rhythm refinement on `/resources/` across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`).
+
+**Implementation:** `src/styles/pages/resources-library.css`, `design-system/COMPONENT-STANDARDS.md`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Divider-Free Whitespace Separation (`resources-library.css`):** Removed `border-top` from `.rp-lib-list` and `border-bottom` from `.rp-lib-row`, separating resource rows cleanly through responsive whitespace gaps (`20px` phone, `24px` small tablet, `28px` tablet, `32px` desktop) and balanced search-bar bottom clearance (`24px`/`28px`/`32px`/`36px`).
+- **Vertically Centered & Compressed Right-Column Info Stack (`resources-library.css`):** Switched `.rp-lib-row` from `align-items: stretch` to `align-items: center`, removed `margin-top: auto` on `.rp-blog-meta`, bumped mobile thumbnail width gently to `clamp(136px, 38vw, 160px)`, and tightened vertical line heights and element spacing across Category, Title, Summary, and Author/Date so the right-side info block sits noticeably shorter than its `16:9` left thumbnail at every breakpoint—giving each row unmistakable visual separation without needing horizontal lines.
+
+**Scope:** Resources & Search page (`/resources/`) and design-system documentation (shared navigation bar, footer, homepage, and all other pages unchanged).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, and `restart_dev_server` verified.
+
+---
+
+## 2026-12-14 — Refine `/resources/` search bar proportions, functional right Search button, and honest default vs. custom filter states
+
+**Type:** Approved search-bar ergonomics, submit-button functionality, and default/active filter state polish on `/resources/` across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`).
+
+**Implementation:** `src/pages/resources/index.astro`, `src/styles/pages/resources-library.css`, `design-system/COMPONENT-STANDARDS.md`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Slimmer Search Bar Proportions (`resources-library.css`):** Tightened `.rp-lib-bar` height to `46px` (`12px` radius) on phones, `48px` (`13px` radius) on tablet, and `50px` (`14px` radius) on desktop while widening `.rp-lib-controls` cleanly to `max-width: 760px` above the `960px` results list, keeping exact nested corner radii (`8px` phone / `9px` tablet+) on both inner end buttons.
+- **Functional Right-Side Search Submit Button (`index.astro`, `resources-library.css`):** Converted `.rp-lib-bar` into a native `<form id="lib-search-form">` (`enterkeyhint="search"`) and moved the `search` icon to the right edge as a symmetrical `38px`/`40px` rounded-square submit button (`#171717` Charcoal at rest, transitioning to `#FD5623` Brand Orange on hover, press, or when a query is active `.has-query`). Clicking focuses the input when empty or submits the query (closing the popover and dropping the touch keyboard on mobile), while the quiet Clear (`×`) button appears neatly beside it only while typing.
+- **Honest Default vs. Custom Filter Visual States (`resources-library.css`):** Kept the left Filter icon calm Soft Grey (`#F2F4F7`) with zero orange glow at default (`Latest`, `All Categories`, `All Tools`), lighting up in Brand Orange (`#FD5623`) only when opened or when a non-default filter/sort is active; inside the popover, updated selected defaults (`Latest`, `All Categories`, `All Tools`) to calm Charcoal/Soft Grey so Brand Orange highlights strictly custom active selections (`Popular`, `Oldest`, or a chosen Category/Tool).
+
+**Scope:** Resources & Search page (`/resources/`) and design-system documentation (shared navigation bar, footer, homepage, and all other pages unchanged).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, built `dist/resources/index.html` inspection, and `restart_dev_server` verified.
+
+---
+
+## 2026-12-14 — Update Resources & Search page (`/resources/`) with rounded-rectangle blank search bar, hidden visible heading, and all-device horizontal cutout rows
+
+**Type:** Approved layout, search-bar geometry, mobile horizontal-row adaptation, and button/colour polish on `/resources/` across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`).
+
+**Implementation:** `src/pages/resources/index.astro`, `src/styles/pages/resources-library.css`, `design-system/COMPONENT-STANDARDS.md`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Zero Visible Top Heading & Rounded-Rectangle Blank Search Bar (`index.astro`, `resources-library.css`):** Removed the visible page title and subtitle above the search bar (retaining an accessible visually hidden `.rp-lib-sr-only` `<h1>` for SEO and screen readers), replaced the pill search bar with a curved-corner rectangle (`14px` radius, `max-width: 680px`) to contrast cleanly with the pill-shaped top navigation bar, and removed all placeholder text inside the search input (`aria-label="Search resources"` preserved).
+- **Unified Rounded-Square / Rounded-Rectangle Button System & Colour Discipline (`resources-library.css`):** Styled the inside-left icon-only `tune` Filter button as a nested `10px` rounded square (`#F2F4F7` Soft Grey resting with `#171717` icon, solid Brand Orange `#FD5623` with `#FFFFFF` icon when open or active, plus `#171717` white-ringed confirmation dot when filtered), matched the trailing Clear button (`9px` radius), updated the left-aligned popover (`16px` radius) with `10px` rounded-rectangle Sort buttons (Brand Orange selected), `10px` Category/Tool rows, Brand Orange `Reset`, and Charcoal `#171717` `Done` button, and aligned `Load More` / Empty-State recovery buttons to `12px` rounded rectangles.
+- **Horizontal Left-Media / Right-Information Rows Across Every Version (`index.astro`, `resources-library.css`):** Extended horizontal left-image / right-info rows down to Mobile phones (`<=639px`, `grid-template-columns: clamp(128px, 36vw, 152px) minmax(0, 1fr)` with `align-self: start` on the `16:9` thumbnail, proportionally scaled `28px` Charcoal→Orange corner arrow inside a `19px` radial cutout scoop, and right-column **Category, 2-line Title, Author & Date**), while preserving full `244px`/`288px`/`344px` horizontal split rows with 2-line summaries and `38px`/`42px`/`46px` cutout arrows across Small Tablet, Tablet, and Desktop.
+
+**Scope:** Resources & Search page (`/resources/`) and design-system documentation (shared navigation bar, footer, homepage, and all other pages unchanged).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, built `dist/resources/index.html` inspection, and `restart_dev_server` verified.
+
+---
+
+## 2026-12-14 — Refine Resources & Search page (`/resources/`) to all-white canvas, neutral-to-orange filter, horizontal cutout rows & hover/tap orange arrows
+
+**Type:** Approved visual color harmony, horizontal search-result architecture, and corner-arrow interaction upgrade on `/resources/` across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`).
+
+**Implementation:** `src/pages/resources/index.astro`, `src/styles/pages/resources-library.css`, `design-system/COMPONENT-STANDARDS.md`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **All-White Canvas & Navbar-Harmonized Neutral-to-Orange Filter Trigger (`index.astro`, `resources-library.css`):** Removed the boxed soft-grey hero slab beneath the floating Charcoal navbar so `/resources/` flows cleanly on a continuous Pure White (`#FFFFFF`) canvas. Restyled the left-side icon-only `tune` filter trigger to a calm neutral fill (`#F2F4F7` with `#171717` icon) at rest that shifts to solid **Brand Orange (`#FD5623`)** with white icon (`#FFFFFF`) when open or when any filter/sort is active (plus a crisp `#171717` white-ringed dot when non-default filters/sort are applied), and aligned active sort pills inside the popover to Brand Orange (`#FD5623`).
+- **Horizontal Left-Media / Right-Information Cut-Out Result Rows (`index.astro`, `resources-library.css`):** Replaced the 3-column vertical grid with a centered `960px` single-column search-results list separated by subtle `1px solid #EAECF0` hairlines: left `16:9` radial corner-cutout thumbnail (`244px` at `640–767px`, `288px` at `768–1023px`, `344px` at `>=1024px`) paired with a clean 4-layer right column (**Category**, 2-line bold **Title**, 2-line muted **Short Summary** `.rp-lib-card-desc` with `<mark>` query highlighting on both Title and Summary, and bottom-aligned orange-dot **Author & Date**), adapting smoothly to stacked cards on phones (`<=639px`).
+- **Hover & Touch-Tap Orange Corner Arrow Parity (`index.astro`, `resources-library.css`):** Kept `.rp-blog-arrow-btn` Charcoal (`#171717`) at rest and added crisp `180ms` transitions to **Brand Orange (`#FD5623`)** with a subtle diagonal arrow nudge across desktop hover (`@media (hover: hover) and (pointer: fine)`), keyboard `:focus-visible`, and immediate touch press (`.is-pressed` / `:active`, cleared cleanly on scroll, cancel, visibility change, and bfcache `pageshow`).
+
+**Scope:** Resources & Search page (`/resources/`) and design-system documentation (shared navigation bar, footer, homepage, and all other pages unchanged).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, built `dist/resources/index.html` inspection, and `restart_dev_server` verified.
+
+---
+
+## 2026-12-14 — Redesign Resources & Search page (`/resources/`) with Homepage cutout cards & left-side filter bar
+
+**Type:** Full visual, structural, and functional redesign of `/resources/` across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`).
+
+**Implementation:** `src/pages/resources/index.astro`, `src/styles/pages/resources-library.css`, `src/lib/selection-policy.ts`, `src/styles/shell.css`, `design-system/COMPONENT-STANDARDS.md`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Homepage-Aligned Section Rhythm & Brand Palette (`index.astro`, `resources-library.css`):** Replaced the flat top utility bar with Skill Foundry's signature alternating band rhythm — a rounded Soft-Grey (`#F2F4F7`) Search Hero band (`Explore Resources` + 1-line subtitle + elevated Pure White `#FFFFFF` pill search bar) flowing cleanly into a Pure White (`#FFFFFF`) Resource Grid and Dark Charcoal rounded footer.
+- **Left-Side Icon-Only Filter Trigger & Contained Popover (`index.astro`, `resources-library.css`):** Placed a circular icon-only `tune` trigger (`#FFEDE8`/`#FD5623` resting, Charcoal `#171717` + `#FD5623` active indicator dot when filtered or open, zero visible `"Filter"` label) on the **left side** of the search bar opening a left-aligned popover with **Sort by** (`Latest`, `Popular`, `Oldest`), **Category**, **Tool**, and `Reset` / `Done` footer — keeping all active filter selections strictly inside the Filter button with zero chips or tabs repeated beneath the search bar and zero total counts anywhere on the page.
+- **Exact Homepage Cut-Out Resource Cards (`index.astro`, `resources-library.css`):** Replaced cramped multi-row boxed cards and duplicated horizontal shelves with one unified SSR-rendered responsive grid (`1 col` phone, `2 cols` tablet, `3 cols` desktop) using the exact Homepage `.rp-blog-card` radial corner cutout silhouette (`.rp-blog-card-cutout`, circular Charcoal→Orange `.rp-blog-arrow-btn`, `.rp-img-wrap` shimmer skeleton, soft-grey `.rp-blog-category-pill`, clean 2-line bold title with search `<mark>` highlighting, and orange-dot author/date `.rp-blog-meta` row).
+- **Search UX, Selection & Hover Discipline (`index.astro`, `resources-library.css`):** Fixed `/search/?q=...` → `/resources/?focus=search` auto-focus handoff, kept silent desktop `/` shortcut and `Escape` dismissal, prevented iOS auto-zoom (`16px` phone input), preserved global text-selection boundaries, and gated all `:hover` styles behind `@media (hover: hover) and (pointer: fine)`.
+
+**Scope:** Resources & Search page (`/resources/`) and design-system documentation (shared header, footer, homepage, and all other pages unchanged).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, built `dist/resources/index.html` inspection, and `restart_dev_server` verified.
+
+---
+
 ## 2026-12-13 — Recalibrate Instagram embed loading height and eliminate slow-load collapse
 
 **Type:** Cross-device Instagram embed height calibration and slow-network stability fix across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`).

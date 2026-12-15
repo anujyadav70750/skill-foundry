@@ -3119,6 +3119,27 @@ html.sf-redesign-root body.sf-redesign-preview .rp-portfolio-card:focus-visible 
   }
 }
 
+html.sf-js .rp-portfolio-card[data-rp-card] > .rp-portfolio-sk-overlay {
+  display: block;
+}
+
+.rp-portfolio-sk-arrow {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background-color: #E9EDF2;
+}
+
+@media (min-width: 768px) {
+  .rp-portfolio-sk-arrow {
+    width: 64px;
+    height: 64px;
+  }
+}
+
 .rp-portfolio-caption-viewport {
   position: relative;
   width: 100%;

@@ -517,3 +517,89 @@ html.sf-redesign-root body.sf-redesign-preview .rp-guides-step-desc {
     min-height: 44px;
   }
 }
+
+/* Unified Whole-Card Loading Skeleton for Guide Skill Area Cards */
+html.sf-js .rp-guides-area[data-rp-card] > .rp-guides-sk-overlay {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background-color: var(--rp-surface);
+  border-radius: inherit;
+}
+
+.rp-guides-sk-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+}
+
+.rp-guides-sk-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 20px;
+}
+
+.rp-guides-sk-title {
+  width: 52%;
+  height: 24px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.rp-guides-sk-desc {
+  height: 14px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.rp-guides-sk-desc.is-line-1 {
+  width: 94%;
+}
+
+.rp-guides-sk-desc.is-line-2 {
+  width: 76%;
+  margin-bottom: 20px;
+}
+
+.rp-guides-sk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rp-outline-subtle);
+  margin-bottom: 20px;
+}
+
+.rp-guides-sk-item {
+  width: 100%;
+  height: 40px;
+  border-radius: 12px;
+}
+
+.rp-guides-sk-cta {
+  width: 152px;
+  height: 40px;
+  border-radius: var(--rp-radius-pill);
+  margin-top: auto;
+}
+
+@media (min-width: 768px) {
+  .rp-guides-sk-body {
+    padding: 26px 28px;
+  }
+}
+
+@media (min-width: 960px) {
+  html.sf-js .rp-guides-area.is-featured[data-rp-card] > .rp-guides-sk-overlay {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  }
+
+  .rp-guides-area.is-featured .rp-guides-sk-media {
+    aspect-ratio: auto;
+    min-height: 320px;
+    height: 100%;
+  }
+}
+

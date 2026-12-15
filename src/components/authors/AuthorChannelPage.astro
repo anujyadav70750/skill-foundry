@@ -279,7 +279,7 @@ const authorSchema = {
                   const displayDate = resourceDisplayDate(resource);
                   const dateLabel = formatResourceDate(displayDate);
                   return (
-                    <a class="rp-blog-card" href={'/resources/' + resourceSlug(resource) + '/'}>
+                    <a class="rp-blog-card" href={'/resources/' + resourceSlug(resource) + '/'} data-rp-card>
                       <div class="rp-blog-card-top">
                         <div class="rp-blog-media-wrap">
                           <div class="rp-blog-card-cutout rp-blog-media-frame">
@@ -320,6 +320,21 @@ const authorSchema = {
                         <span class="rp-blog-dot rp-blog-dot-second" aria-hidden="true"></span>
                         <time class="rp-blog-date" datetime={displayDate.toISOString()}>{dateLabel}</time>
                       </p>
+
+                      <div class="rp-card-sk-overlay" aria-hidden="true">
+                        <div class="rp-card-sk-top">
+                          <div class="rp-card-sk-media-wrap">
+                            <div class="rp-blog-card-cutout rp-card-sk-media rp-sk-block"></div>
+                            <span class="rp-card-sk-arrow"></span>
+                          </div>
+                          <div class="rp-card-sk-pill rp-sk-block"></div>
+                          <div class="rp-card-sk-lines">
+                            <div class="rp-card-sk-title is-line-1 rp-sk-block"></div>
+                            <div class="rp-card-sk-title is-line-2 rp-sk-block"></div>
+                          </div>
+                        </div>
+                        <div class="rp-card-sk-meta rp-sk-block"></div>
+                      </div>
                     </a>
                   );
                 })}
@@ -400,6 +415,7 @@ const authorSchema = {
                                   data-rp-focus-on-click
                                   draggable="false"
                                   class="rp-blog-card"
+                                  data-rp-card
                                 >
                                   <div class="rp-blog-card-top">
                                     <div class="rp-blog-media-wrap">
@@ -440,6 +456,21 @@ const authorSchema = {
                                     <span class="rp-blog-dot rp-blog-dot-second" aria-hidden="true"></span>
                                     <time class="rp-blog-date" datetime={displayDate.toISOString()}>{dateLabel}</time>
                                   </p>
+
+                                  <div class="rp-card-sk-overlay" aria-hidden="true">
+                                    <div class="rp-card-sk-top">
+                                      <div class="rp-card-sk-media-wrap">
+                                        <div class="rp-blog-card-cutout rp-card-sk-media rp-sk-block"></div>
+                                        <span class="rp-card-sk-arrow"></span>
+                                      </div>
+                                      <div class="rp-card-sk-pill rp-sk-block"></div>
+                                      <div class="rp-card-sk-lines">
+                                        <div class="rp-card-sk-title is-line-1 rp-sk-block"></div>
+                                        <div class="rp-card-sk-title is-line-2 rp-sk-block"></div>
+                                      </div>
+                                    </div>
+                                    <div class="rp-card-sk-meta rp-sk-block"></div>
+                                  </div>
                                 </a>
                               </div>
                             );
@@ -465,6 +496,7 @@ const authorSchema = {
                               data-rp-focus-on-click
                               draggable="false"
                               class="rp-blog-card"
+                              data-rp-card
                             >
                               <div class="rp-blog-card-top">
                                 <div class="rp-blog-media-wrap">
@@ -505,6 +537,21 @@ const authorSchema = {
                                 <span class="rp-blog-dot rp-blog-dot-second" aria-hidden="true"></span>
                                 <time class="rp-blog-date" datetime={displayDate.toISOString()}>{dateLabel}</time>
                               </p>
+
+                              <div class="rp-card-sk-overlay" aria-hidden="true">
+                                <div class="rp-card-sk-top">
+                                  <div class="rp-card-sk-media-wrap">
+                                    <div class="rp-blog-card-cutout rp-card-sk-media rp-sk-block"></div>
+                                    <span class="rp-card-sk-arrow"></span>
+                                  </div>
+                                  <div class="rp-card-sk-pill rp-sk-block"></div>
+                                  <div class="rp-card-sk-lines">
+                                    <div class="rp-card-sk-title is-line-1 rp-sk-block"></div>
+                                    <div class="rp-card-sk-title is-line-2 rp-sk-block"></div>
+                                  </div>
+                                </div>
+                                <div class="rp-card-sk-meta rp-sk-block"></div>
+                              </div>
                             </a>
                           </div>
                         );
@@ -590,6 +637,7 @@ const authorSchema = {
                                     data-rp-focus-on-click
                                     draggable="false"
                                     class="rp-blog-card"
+                                    data-rp-card
                                   >
                                     <div class="rp-blog-card-top">
                                       <div class="rp-blog-media-wrap">
@@ -630,6 +678,21 @@ const authorSchema = {
                                       <span class="rp-blog-dot rp-blog-dot-second" aria-hidden="true"></span>
                                       <time class="rp-blog-date" datetime={displayDate.toISOString()}>{dateLabel}</time>
                                     </p>
+
+                                    <div class="rp-card-sk-overlay" aria-hidden="true">
+                                      <div class="rp-card-sk-top">
+                                        <div class="rp-card-sk-media-wrap">
+                                          <div class="rp-blog-card-cutout rp-card-sk-media rp-sk-block"></div>
+                                          <span class="rp-card-sk-arrow"></span>
+                                        </div>
+                                        <div class="rp-card-sk-pill rp-sk-block"></div>
+                                        <div class="rp-card-sk-lines">
+                                          <div class="rp-card-sk-title is-line-1 rp-sk-block"></div>
+                                          <div class="rp-card-sk-title is-line-2 rp-sk-block"></div>
+                                        </div>
+                                      </div>
+                                      <div class="rp-card-sk-meta rp-sk-block"></div>
+                                    </div>
                                   </a>
                                 </div>
                               );
@@ -655,6 +718,7 @@ const authorSchema = {
                                 data-rp-focus-on-click
                                 draggable="false"
                                 class="rp-blog-card"
+                                data-rp-card
                               >
                                 <div class="rp-blog-card-top">
                                   <div class="rp-blog-media-wrap">
@@ -695,6 +759,21 @@ const authorSchema = {
                                   <span class="rp-blog-dot rp-blog-dot-second" aria-hidden="true"></span>
                                   <time class="rp-blog-date" datetime={displayDate.toISOString()}>{dateLabel}</time>
                                 </p>
+
+                                <div class="rp-card-sk-overlay" aria-hidden="true">
+                                  <div class="rp-card-sk-top">
+                                    <div class="rp-card-sk-media-wrap">
+                                      <div class="rp-blog-card-cutout rp-card-sk-media rp-sk-block"></div>
+                                      <span class="rp-card-sk-arrow"></span>
+                                    </div>
+                                    <div class="rp-card-sk-pill rp-sk-block"></div>
+                                    <div class="rp-card-sk-lines">
+                                      <div class="rp-card-sk-title is-line-1 rp-sk-block"></div>
+                                      <div class="rp-card-sk-title is-line-2 rp-sk-block"></div>
+                                    </div>
+                                  </div>
+                                  <div class="rp-card-sk-meta rp-sk-block"></div>
+                                </div>
                               </a>
                             </div>
                           );
@@ -763,6 +842,14 @@ const authorSchema = {
                         <button
                           class="author-resource-filter-tab"
                           type="button"
+                          data-author-sort="trending"
+                          aria-pressed="false"
+                        >
+                          Trending
+                        </button>
+                        <button
+                          class="author-resource-filter-tab"
+                          type="button"
                           data-author-sort="popular"
                           aria-pressed="false"
                         >
@@ -803,15 +890,44 @@ const authorSchema = {
                     </div>
                   </div>
 
+                  <div
+                    class="author-resource-grid author-loading-grid"
+                    data-author-loading-grid
+                    role="status"
+                    aria-label="Loading resources"
+                    hidden
+                  >
+                    {[0, 1, 2].map(() => (
+                      <div class="author-loading-card" aria-hidden="true">
+                        <div class="rp-card-sk-top">
+                          <div class="rp-card-sk-media-wrap">
+                            <div class="rp-blog-card-cutout rp-card-sk-media rp-sk-block"></div>
+                            <span class="rp-card-sk-arrow"></span>
+                          </div>
+                          <div class="rp-card-sk-pill rp-sk-block"></div>
+                          <div class="rp-card-sk-lines">
+                            <div class="rp-card-sk-title is-line-1 rp-sk-block"></div>
+                            <div class="rp-card-sk-title is-line-2 rp-sk-block"></div>
+                          </div>
+                        </div>
+                        <div class="rp-card-sk-meta rp-sk-block"></div>
+                      </div>
+                    ))}
+                  </div>
+
                   <div class="author-resource-list author-resource-grid" data-author-resource-list>
                     {resources.map((resource) => {
                       const displayDate = resourceDisplayDate(resource);
                       const dateLabel = formatResourceDate(displayDate);
+                      const toolNames = Array.isArray(resource.data.toolsUsed)
+                        ? resource.data.toolsUsed.map((tool: { name?: string }) => tool?.name).filter(Boolean)
+                        : [];
                       const searchBlob = [
                         resource.data.title,
                         resource.data.description,
                         resource.data.category,
                         resource.data.tool,
+                        ...toolNames,
                         ...(resource.data.tags ?? []),
                       ]
                         .filter(Boolean)
@@ -822,6 +938,7 @@ const authorSchema = {
                         <a
                           class="rp-blog-card"
                           href={'/resources/' + resourceSlug(resource) + '/'}
+                          data-rp-card
                           data-author-resource-card
                           data-category={resource.data.category}
                           data-date={displayDate.toISOString()}
@@ -868,6 +985,21 @@ const authorSchema = {
                             <span class="rp-blog-dot rp-blog-dot-second" aria-hidden="true"></span>
                             <time class="rp-blog-date" datetime={displayDate.toISOString()}>{dateLabel}</time>
                           </p>
+
+                          <div class="rp-card-sk-overlay" aria-hidden="true">
+                            <div class="rp-card-sk-top">
+                              <div class="rp-card-sk-media-wrap">
+                                <div class="rp-blog-card-cutout rp-card-sk-media rp-sk-block"></div>
+                                <span class="rp-card-sk-arrow"></span>
+                              </div>
+                              <div class="rp-card-sk-pill rp-sk-block"></div>
+                              <div class="rp-card-sk-lines">
+                                <div class="rp-card-sk-title is-line-1 rp-sk-block"></div>
+                                <div class="rp-card-sk-title is-line-2 rp-sk-block"></div>
+                              </div>
+                            </div>
+                            <div class="rp-card-sk-meta rp-sk-block"></div>
+                          </div>
                         </a>
                       );
                     })}
@@ -935,6 +1067,12 @@ const authorSchema = {
 
   <script>
     import { mountRedesignCarousel } from '../../lib/redesign-carousel';
+    import {
+      fetchAllTimeViews,
+      fetchTrendingScores,
+      type TrendingScoreEntry,
+    } from '../../lib/resource-analytics-client';
+    import { wireUnifiedCardLoading } from '../../lib/unified-card-loading';
 
     const initAuthorRoleNotifications = () => {
       const group = document.querySelector<HTMLElement>('[data-author-role-group]');
@@ -1025,42 +1163,89 @@ const authorSchema = {
       list.dataset.filtersInitialized = 'true';
 
       const cards = Array.from(list.querySelectorAll<HTMLElement>('[data-author-resource-card]'));
+      const loadingGrid = document.querySelector<HTMLElement>('[data-author-loading-grid]');
       const sortTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-author-sort]'));
       const categoryTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-author-category]'));
       const searchInput = document.querySelector<HTMLInputElement>('[data-author-search]');
       const searchClearBtn = document.querySelector<HTMLButtonElement>('[data-author-search-clear]');
       const empty = document.querySelector<HTMLElement>('[data-author-no-results]');
 
-      let activeSort = 'newest';
+      const allSlugs = cards.map((card) => card.dataset.slug || '').filter(Boolean);
+
+      let activeSort: 'newest' | 'trending' | 'popular' | 'oldest' = 'newest';
       let activeCategory = '';
       let activeQuery = '';
+
       let viewCounts: Record<string, number> = {};
       let popularityLoaded = false;
+      let popularityError = false;
 
-      const loadPopularity = async () => {
-        if (popularityLoaded) return;
-        const slugs = cards.map((card) => card.dataset.slug || '').filter(Boolean);
-        if (!slugs.length) {
-          popularityLoaded = true;
-          return;
-        }
-        try {
-          const response = await fetch('/api/resource-views?slugs=' + encodeURIComponent(slugs.join(',')), {
-            headers: { Accept: 'application/json' },
-          });
-          if (!response.ok) throw new Error('Popularity request failed.');
-          const payload = await response.json();
-          viewCounts = payload && payload.views && typeof payload.views === 'object' ? payload.views : {};
-          popularityLoaded = true;
-        } catch {
-          viewCounts = {};
+      let trendingBySlug: Record<string, TrendingScoreEntry> = {};
+      let trendingLoaded = false;
+      let trendingError = false;
+
+      let isLoadingAnalytics = false;
+      let analyticsReqSeq = 0;
+
+      const setLoading = (loading: boolean) => {
+        isLoadingAnalytics = loading;
+        if (loadingGrid) loadingGrid.hidden = !loading;
+        if (loading) {
+          list.hidden = true;
+          if (empty) empty.hidden = true;
         }
       };
 
-      // Preload popularity counts in the background so switching to Popular is instant
-      loadPopularity();
+      const ensureAnalytics = async (
+        sortMode: 'newest' | 'trending' | 'popular' | 'oldest',
+        opts: { force?: boolean; showSkeleton?: boolean } = {}
+      ): Promise<boolean> => {
+        if (sortMode !== 'popular' && sortMode !== 'trending') {
+          setLoading(false);
+          return true;
+        }
+        const needsFetch =
+          opts.force ||
+          (sortMode === 'popular' ? !popularityLoaded || popularityError : !trendingLoaded || trendingError);
+        if (!needsFetch) {
+          setLoading(false);
+          return true;
+        }
+
+        const reqId = ++analyticsReqSeq;
+        if (opts.showSkeleton !== false) setLoading(true);
+
+        if (sortMode === 'popular') {
+          const result = await fetchAllTimeViews(allSlugs);
+          if (reqId !== analyticsReqSeq) return false;
+          if (result.ok) {
+            viewCounts = result.views;
+            popularityLoaded = true;
+            popularityError = false;
+          } else {
+            popularityError = true;
+          }
+          setLoading(false);
+          return true;
+        }
+
+        const result = await fetchTrendingScores(allSlugs);
+        if (reqId !== analyticsReqSeq) return false;
+        if (result.ok) {
+          trendingBySlug = result.bySlug;
+          trendingLoaded = true;
+          trendingError = false;
+        } else {
+          trendingError = true;
+        }
+        setLoading(false);
+        return true;
+      };
 
       const update = () => {
+        if (isLoadingAnalytics) return;
+        if (loadingGrid) loadingGrid.hidden = true;
+
         const terms = activeQuery
           .trim()
           .toLowerCase()
@@ -1071,23 +1256,66 @@ const authorSchema = {
           searchClearBtn.hidden = activeQuery.length === 0;
         }
 
-        const matches = cards.filter((card) => {
+        if (activeSort === 'trending' && trendingError && !trendingLoaded) {
+          list.hidden = true;
+          if (empty) {
+            empty.textContent =
+              'Recent 7-day activity could not be loaded right now. Switch to Latest or try again in a moment.';
+            empty.hidden = false;
+          }
+          return;
+        }
+
+        if (activeSort === 'popular' && popularityError && !popularityLoaded) {
+          list.hidden = true;
+          if (empty) {
+            empty.textContent =
+              'All-time popularity counts could not be loaded right now. Switch to Latest or try again in a moment.';
+            empty.hidden = false;
+          }
+          return;
+        }
+
+        const baseMatches = cards.filter((card) => {
           const catOk = !activeCategory || card.dataset.category === activeCategory;
           const searchBlob = (card.dataset.search || '').toLowerCase();
           const queryOk = !terms.length || terms.every((term) => searchBlob.includes(term));
           return catOk && queryOk;
         });
 
-        matches.sort((a, b) => {
-          if (activeSort === 'popular') {
-            const leftViews = Number(viewCounts[a.dataset.slug || ''] || 0);
-            const rightViews = Number(viewCounts[b.dataset.slug || ''] || 0);
-            if (rightViews !== leftViews) return rightViews - leftViews;
-          }
-          const left = new Date(a.dataset.date || '').getTime();
-          const right = new Date(b.dataset.date || '').getTime();
-          return activeSort === 'oldest' ? left - right : right - left;
-        });
+        let matches: HTMLElement[];
+
+        if (activeSort === 'trending') {
+          matches = baseMatches
+            .filter((card) => {
+              const score = trendingBySlug[card.dataset.slug || ''];
+              return Boolean(score && score.recentViews > 0);
+            })
+            .sort((a, b) => {
+              const scoreA = trendingBySlug[a.dataset.slug || ''];
+              const scoreB = trendingBySlug[b.dataset.slug || ''];
+              if ((scoreB?.recentViews || 0) !== (scoreA?.recentViews || 0)) {
+                return (scoreB?.recentViews || 0) - (scoreA?.recentViews || 0);
+              }
+              if ((scoreB?.change || 0) !== (scoreA?.change || 0)) {
+                return (scoreB?.change || 0) - (scoreA?.change || 0);
+              }
+              const left = new Date(a.dataset.date || '').getTime();
+              const right = new Date(b.dataset.date || '').getTime();
+              return right - left;
+            });
+        } else {
+          matches = [...baseMatches].sort((a, b) => {
+            if (activeSort === 'popular') {
+              const leftViews = Number(viewCounts[a.dataset.slug || ''] || 0);
+              const rightViews = Number(viewCounts[b.dataset.slug || ''] || 0);
+              if (rightViews !== leftViews) return rightViews - leftViews;
+            }
+            const left = new Date(a.dataset.date || '').getTime();
+            const right = new Date(b.dataset.date || '').getTime();
+            return activeSort === 'oldest' ? left - right : right - left;
+          });
+        }
 
         cards.forEach((card) => {
           card.hidden = true;
@@ -1096,12 +1324,20 @@ const authorSchema = {
           card.hidden = false;
           list.appendChild(card);
         });
+        list.hidden = matches.length === 0;
+        wireUnifiedCardLoading(list);
 
         if (empty) {
-          empty.textContent =
-            terms.length > 0
-              ? 'No workflows match your search. Try another word or category.'
-              : 'No resources are currently published in this category.';
+          if (matches.length === 0 && activeSort === 'trending' && baseMatches.length > 0) {
+            empty.textContent = activeCategory
+              ? `No trending ${activeCategory} resources in the last 7 days. Switch to Latest to browse all guides in this category.`
+              : 'No trending resources in the last 7 days yet. Switch to Latest to browse all published guides.';
+          } else {
+            empty.textContent =
+              terms.length > 0
+                ? 'No workflows match your search. Try another word or category.'
+                : 'No resources are currently published in this category.';
+          }
           empty.hidden = matches.length > 0;
         }
       };
@@ -1134,14 +1370,16 @@ const authorSchema = {
 
       sortTabs.forEach((tab) => {
         tab.addEventListener('click', async () => {
-          activeSort = tab.dataset.authorSort || 'newest';
+          const next = tab.dataset.authorSort;
+          activeSort =
+            next === 'trending' || next === 'popular' || next === 'oldest' ? next : 'newest';
           sortTabs.forEach((btn) => {
             const isCurrent = btn === tab;
             btn.classList.toggle('is-active', isCurrent);
             btn.setAttribute('aria-pressed', String(isCurrent));
           });
-          if (activeSort === 'popular') await loadPopularity();
-          update();
+          const applied = await ensureAnalytics(activeSort, { showSkeleton: true });
+          if (applied) update();
         });
       });
 
@@ -1155,6 +1393,19 @@ const authorSchema = {
           });
           update();
         });
+      });
+
+      const refreshActiveAnalytics = async () => {
+        if (activeSort !== 'popular' && activeSort !== 'trending') return;
+        const applied = await ensureAnalytics(activeSort, { force: true, showSkeleton: false });
+        if (applied) update();
+      };
+
+      window.addEventListener('pageshow', () => {
+        if (!document.hidden) refreshActiveAnalytics();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) refreshActiveAnalytics();
       });
     };
 
@@ -1190,6 +1441,8 @@ const authorSchema = {
           window.requestAnimationFrame(() => {
             window.dispatchEvent(new Event('resize'));
           });
+        } else if (tabName === 'resources') {
+          wireUnifiedCardLoading(root);
         }
 
         const nextPath =
@@ -1256,9 +1509,14 @@ const authorSchema = {
       initAuthorCarousels();
       initializeAuthorResourceFilters();
       initAuthorTabs();
+      const channelRoot = document.querySelector<HTMLElement>('[data-author-channel]');
+      if (channelRoot) {
+        wireUnifiedCardLoading(channelRoot);
+      }
     };
 
     bootAuthorPage();
     document.addEventListener('astro:page-load', bootAuthorPage);
   </script>
 </RedesignLayout>
+

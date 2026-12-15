@@ -2,11 +2,14 @@ import { defineConfig } from 'astro/config';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  MAX_TRENDING_LIMIT,
+  MAX_TRENDING_SLUGS_LIMIT,
   TRENDING_SLUG_RE,
   TRENDING_WINDOW_DAYS,
   clampTrendingLimit,
   formatUtcDate,
   getTrendingDateWindows,
+  parseValidSlugsParam,
   rankTrendingEntries,
 } from './src/lib/trending-ranking.js';
 import { generateOgImages } from './scripts/generate-og-images.mjs';
@@ -163,21 +166,23 @@ export class ErrorOverlay extends HTMLElement {}
           if (url.startsWith('/api/resource-views') && req.method === 'GET') {
             const parsedUrl = new URL(url, 'http://localhost:3000');
             const rawSlugs = parsedUrl.searchParams.get('slugs') || '';
-            const slugs = [...new Set(rawSlugs.split(',').map((s) => s.trim()).filter(Boolean))];
+            const slugs = parseValidSlugsParam(rawSlugs, MAX_TRENDING_SLUGS_LIMIT, 6000);
             let remoteViews = {};
-            try {
-              const upstream = await fetch(
-                `https://hub.skillfoundry-web.workers.dev/api/resource-views?slugs=${encodeURIComponent(slugs.join(','))}`,
-                { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(4000) }
-              );
-              if (upstream.ok) {
-                const data = await upstream.json();
-                if (data && data.views && typeof data.views === 'object') {
-                  remoteViews = data.views;
+            if (slugs.length > 0) {
+              try {
+                const upstream = await fetch(
+                  `https://hub.skillfoundry-web.workers.dev/api/resource-views?slugs=${encodeURIComponent(slugs.join(','))}`,
+                  { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(4000) }
+                );
+                if (upstream.ok) {
+                  const data = await upstream.json();
+                  if (data && data.views && typeof data.views === 'object') {
+                    remoteViews = data.views;
+                  }
                 }
+              } catch {
+                // Fallback to local dev view counts if offline
               }
-            } catch {
-              // Fallback to local dev view counts if offline
             }
             const views = {};
             for (const slug of slugs) {
@@ -192,50 +197,65 @@ export class ErrorOverlay extends HTMLElement {}
 
           if (url.startsWith('/api/trending-resources') && req.method === 'GET') {
             const parsedUrl = new URL(url, 'http://localhost:3000');
-            const limit = clampTrendingLimit(parsedUrl.searchParams.get('limit'));
+            const rawSlugsParam = parsedUrl.searchParams.get('slugs');
+            const hasSlugsFilter = rawSlugsParam !== null;
+            const filteredSlugs = hasSlugsFilter
+              ? parseValidSlugsParam(rawSlugsParam, MAX_TRENDING_SLUGS_LIMIT, 6000)
+              : [];
+            const filteredSet = hasSlugsFilter ? new Set(filteredSlugs) : null;
+            const maxLimit = hasSlugsFilter ? MAX_TRENDING_SLUGS_LIMIT : MAX_TRENDING_LIMIT;
+            const fallbackLimit = hasSlugsFilter ? Math.max(1, filteredSlugs.length || 1) : undefined;
+            const limit = clampTrendingLimit(parsedUrl.searchParams.get('limit'), fallbackLimit, maxLimit);
             const now = new Date();
             const period = getTrendingDateWindows(now, TRENDING_WINDOW_DAYS);
             const merged = new Map();
 
-            try {
-              const upstream = await fetch(
-                `https://hub.skillfoundry-web.workers.dev/api/trending-resources?limit=${limit}`,
-                { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(4000) }
-              );
-              if (upstream.ok) {
-                const data = await upstream.json();
-                if (Array.isArray(data?.items)) {
-                  for (const item of data.items) {
-                    const slug = String(item?.slug || '').trim();
-                    if (!TRENDING_SLUG_RE.test(slug)) continue;
-                    merged.set(slug, {
-                      slug,
-                      recentViews: Math.max(0, Math.floor(Number(item?.recentViews) || 0)),
-                      previousViews: Math.max(0, Math.floor(Number(item?.previousViews) || 0)),
-                    });
+            if (!hasSlugsFilter || filteredSlugs.length > 0) {
+              try {
+                const upstreamUrl = hasSlugsFilter
+                  ? `https://hub.skillfoundry-web.workers.dev/api/trending-resources?limit=${Math.min(MAX_TRENDING_SLUGS_LIMIT, Math.max(limit, MAX_TRENDING_LIMIT))}&slugs=${encodeURIComponent(filteredSlugs.join(','))}`
+                  : `https://hub.skillfoundry-web.workers.dev/api/trending-resources?limit=${limit}`;
+                const upstream = await fetch(upstreamUrl, {
+                  headers: { Accept: 'application/json' },
+                  signal: AbortSignal.timeout(4000),
+                });
+                if (upstream.ok) {
+                  const data = await upstream.json();
+                  if (Array.isArray(data?.items)) {
+                    for (const item of data.items) {
+                      const slug = String(item?.slug || '').trim();
+                      if (!TRENDING_SLUG_RE.test(slug)) continue;
+                      if (filteredSet && !filteredSet.has(slug)) continue;
+                      merged.set(slug, {
+                        slug,
+                        recentViews: Math.max(0, Math.floor(Number(item?.recentViews) || 0)),
+                        previousViews: Math.max(0, Math.floor(Number(item?.previousViews) || 0)),
+                      });
+                    }
+                  }
+                }
+              } catch {
+                // Use local dev daily counts if upstream is not yet deployed or offline
+              }
+
+              for (const [slug, dateMap] of devDailyViews.entries()) {
+                if (filteredSet && !filteredSet.has(slug)) continue;
+                let entry = merged.get(slug);
+                if (!entry) {
+                  entry = { slug, recentViews: 0, previousViews: 0 };
+                  merged.set(slug, entry);
+                }
+                for (const [viewDate, count] of dateMap.entries()) {
+                  if (viewDate >= period.recentStart && viewDate <= period.recentEnd) {
+                    entry.recentViews += count;
+                  } else if (viewDate >= period.previousStart && viewDate <= period.previousEnd) {
+                    entry.previousViews += count;
                   }
                 }
               }
-            } catch {
-              // Use local dev daily counts if upstream is not yet deployed or offline
             }
 
-            for (const [slug, dateMap] of devDailyViews.entries()) {
-              let entry = merged.get(slug);
-              if (!entry) {
-                entry = { slug, recentViews: 0, previousViews: 0 };
-                merged.set(slug, entry);
-              }
-              for (const [viewDate, count] of dateMap.entries()) {
-                if (viewDate >= period.recentStart && viewDate <= period.recentEnd) {
-                  entry.recentViews += count;
-                } else if (viewDate >= period.previousStart && viewDate <= period.previousEnd) {
-                  entry.previousViews += count;
-                }
-              }
-            }
-
-            const items = rankTrendingEntries(Array.from(merged.values()), limit);
+            const items = rankTrendingEntries(Array.from(merged.values()), limit, maxLimit);
             res.statusCode = 200;
             res.setHeader('Content-Type', 'application/json; charset=utf-8');
             res.setHeader('Cache-Control', 'no-store');

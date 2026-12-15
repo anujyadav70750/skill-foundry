@@ -19,7 +19,7 @@ import SeoMeta from '../components/seo/SeoMeta.astro';
         const incoming = new URLSearchParams(window.location.search);
         const target = new URL('/resources/', window.location.origin);
 
-        for (const key of ['q', 'category', 'sort']) {
+        for (const key of ['q', 'category', 'tool', 'sort']) {
           const value = incoming.get(key);
           if (value) target.searchParams.set(key, value);
         }

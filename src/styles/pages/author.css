@@ -886,6 +886,17 @@ html.sf-redesign-root body.sf-redesign-preview .author-channel-page .author-conn
   flex-shrink: 0;
 }
 
+/* Async loading skeleton grid for Trending / Popular ranking on Author Resources */
+.author-channel-page .author-loading-grid[hidden] {
+  display: none !important;
+}
+
+.author-channel-page .author-loading-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
 /* Focus states */
 .author-channel-page .author-resource-filter-tab:focus-visible,
 .author-channel-page .author-resource-category-tab:focus-visible,
@@ -894,3 +905,4 @@ html.sf-redesign-root body.sf-redesign-preview .author-channel-page .author-conn
   outline: 2px solid var(--rp-orange);
   outline-offset: 2px;
 }
+

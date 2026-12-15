@@ -1,7 +1,9 @@
 ---
 import RedesignLayout from '../../layouts/RedesignLayout.astro';
+import '../../styles/shared-components.css';
 import '../../styles/pages/resources-library.css';
 import { getPublishedResources } from '../../lib/redesign-data';
+import { SKILL_FOUNDRY_AUTHOR_ID } from '../../lib/author';
 import {
   formatResourceDate,
   resourceDisplayDate,
@@ -43,12 +45,35 @@ function normalizeCategory(raw: string | undefined): { key: string; label: strin
   return { key: slugKey, label: cleaned || 'Other' };
 }
 
+function normalizeToolKey(raw: string): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function formatAuthorDisplayName(authorId: string | undefined): string {
+  const normalized = authorId?.trim().toLowerCase() ?? '';
+  if (!normalized || normalized === SKILL_FOUNDRY_AUTHOR_ID) {
+    return 'Skill Foundry';
+  }
+  return normalized
+    .split('-')
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
+}
+
 interface CatalogItem {
   slug: string;
   href: string;
   title: string;
+  description: string;
+  author: string;
   categoryKey: string;
   categoryLabel: string;
+  toolKeys: string[];
   dateLabel: string;
   dateIso: string;
   timestamp: number;
@@ -62,6 +87,8 @@ const catalogItems: CatalogItem[] = publishedResources.map((resource) => {
   const slug = resourceSlug(resource);
   const displayDate = resourceDisplayDate(resource);
   const normalizedCat = normalizeCategory(resource.data.category);
+  const author = formatAuthorDisplayName(resource.data.authorId);
+  const description = (resource.data.description ?? '').trim();
   const toolNames = Array.from(
     new Set(
       [
@@ -74,12 +101,14 @@ const catalogItems: CatalogItem[] = publishedResources.map((resource) => {
         .filter((name): name is string => Boolean(name))
     )
   );
+  const toolKeys = toolNames.map(normalizeToolKey).filter(Boolean);
 
   const searchBlob = [
     resource.data.title,
-    resource.data.description,
+    description,
     resource.data.category,
     normalizedCat.label,
+    author,
     ...toolNames,
     ...(resource.data.tags ?? []),
   ]
@@ -91,8 +120,11 @@ const catalogItems: CatalogItem[] = publishedResources.map((resource) => {
     slug,
     href: `/resources/${slug}/`,
     title: resource.data.title,
+    description,
+    author,
     categoryKey: normalizedCat.key,
     categoryLabel: normalizedCat.label,
+    toolKeys,
     dateLabel: formatResourceDate(displayDate),
     dateIso: displayDate.toISOString(),
     timestamp: displayDate.getTime(),
@@ -110,37 +142,34 @@ interface PopulatedCategory {
   key: string;
   label: string;
   aliases: string[];
-  items: CatalogItem[];
   count: number;
 }
 
-const groupedByCategory = new Map<string, { label: string; items: CatalogItem[] }>();
+const groupedByCategory = new Map<string, { label: string; count: number }>();
 
 for (const item of catalogItems) {
   const existing = groupedByCategory.get(item.categoryKey);
   if (existing) {
-    existing.items.push(item);
+    existing.count += 1;
   } else {
     groupedByCategory.set(item.categoryKey, {
       label: item.categoryLabel,
-      items: [item],
+      count: 1,
     });
   }
 }
 
 const knownOrder = new Map(KNOWN_CATEGORIES.map((cat, idx) => [cat.key, idx]));
 
-// Only include categories with at least 1 published resource
 const populatedCategories: PopulatedCategory[] = Array.from(groupedByCategory.entries())
-  .filter(([, group]) => group.items.length > 0)
+  .filter(([, group]) => group.count > 0)
   .map(([key, group]) => {
     const known = KNOWN_CATEGORIES.find((cat) => cat.key === key);
     return {
       key,
       label: known ? known.label : group.label,
       aliases: known ? known.aliases : [group.label.toLowerCase()],
-      items: group.items,
-      count: group.items.length,
+      count: group.count,
     };
   })
   .sort((a, b) => {
@@ -151,17 +180,57 @@ const populatedCategories: PopulatedCategory[] = Array.from(groupedByCategory.en
     return a.label.localeCompare(b.label);
   });
 
-const SHELF_LIMIT = 8;
-const recentItems = catalogItems.slice(0, SHELF_LIMIT);
-const totalCount = catalogItems.length;
+interface AvailableTool {
+  key: string;
+  label: string;
+  count: number;
+}
+
+const toolMap = new Map<string, AvailableTool>();
+for (const resource of publishedResources) {
+  const toolNames = Array.from(
+    new Set(
+      [
+        resource.data.tool,
+        ...(Array.isArray(resource.data.toolsUsed)
+          ? resource.data.toolsUsed.map((tool) => tool.name)
+          : []),
+      ]
+        .map((name) => name?.trim())
+        .filter((name): name is string => Boolean(name))
+    )
+  );
+  toolNames.forEach((toolLabel) => {
+    const key = normalizeToolKey(toolLabel);
+    if (!key) return;
+    const existing = toolMap.get(key);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      toolMap.set(key, { key, label: toolLabel, count: 1 });
+    }
+  });
+}
+
+const availableTools: AvailableTool[] = Array.from(toolMap.values()).sort((a, b) => {
+  if (b.count !== a.count) return b.count - a.count;
+  return a.label.localeCompare(b.label);
+});
+
+const PAGE_SIZE = 12;
+const initialItems = catalogItems.slice(0, PAGE_SIZE);
+const hasInitialLoadMore = catalogItems.length > PAGE_SIZE;
 
 const clientPayload = {
   items: catalogItems,
-  categories: populatedCategories.map(({ key, label, aliases, count }) => ({
+  categories: populatedCategories.map(({ key, label, aliases }) => ({
     key,
     label,
     aliases,
-    count,
+  })),
+  tools: availableTools.map(({ key, label }) => ({
+    key,
+    label,
   })),
   knownCategories: KNOWN_CATEGORIES,
 };
@@ -193,7 +262,12 @@ const resourcesSchema = {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hub.skillfoundry-web.workers.dev/' },
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: 'https://hub.skillfoundry-web.workers.dev/',
+        },
         { '@type': 'ListItem', position: 2, name: 'Resources', item: resourcesUrl },
       ],
     },
@@ -208,33 +282,30 @@ const resourcesSchema = {
   jsonLd={resourcesSchema}
 >
   <div class="rp-lib" data-rp-library>
-    <div class="rp-lib-inner">
-      <!-- Compact Top Utility Bar (White Canvas — Immediate Content Focus) -->
-      <header class="rp-lib-header" aria-label="Resources controls">
-        <div class="rp-lib-heading-group">
-          <h1 class="rp-lib-title">Resources</h1>
-          <span class="rp-lib-total" aria-label={`${totalCount} published resources`}>
-            {totalCount} {totalCount === 1 ? 'workflow' : 'workflows'}
-          </span>
-        </div>
+    <!-- 1. Clean All-White Rounded-Rectangle Search Bar (Accessible Hidden Page Heading) -->
+    <section class="rp-lib-top" aria-labelledby="lib-page-heading">
+      <div class="rp-lib-top-inner">
+        <h1 id="lib-page-heading" class="rp-lib-sr-only">Explore Resources</h1>
 
         <div class="rp-lib-controls">
-          <div class="rp-lib-bar" role="search" aria-label="Search and filter resources">
+          <form id="lib-search-form" class="rp-lib-bar" role="search" aria-label="Search and filter resources">
+            <!-- Left-Side Icon-Only Filter & Sort Trigger (Neutral at Rest, Brand Orange When Open/Active) -->
             <div class="rp-lib-filter-anchor">
               <button
                 type="button"
                 id="lib-filter-toggle"
                 class="rp-lib-filter-btn"
+                aria-label="Filter and sort resources"
+                title="Filter & Sort"
                 aria-haspopup="dialog"
                 aria-expanded="false"
                 aria-controls="lib-filter-popover"
               >
                 <span class="rp-icon material-symbols-outlined" aria-hidden="true">tune</span>
-                <span class="rp-lib-filter-label">Filter</span>
                 <span class="rp-lib-filter-dot" id="lib-filter-dot" hidden aria-hidden="true"></span>
               </button>
 
-              <!-- Anchored Filter & Sort Popover (Scales cleanly to 15+ categories) -->
+              <!-- Anchored Filter & Sort Popover (All Selections Live Strictly Inside Here) -->
               <div
                 id="lib-filter-popover"
                 class="rp-lib-popover"
@@ -243,43 +314,6 @@ const resourcesSchema = {
                 hidden
               >
                 <div class="rp-lib-popover-section">
-                  <div class="rp-lib-popover-label">Categories</div>
-                  <div class="rp-lib-popover-list" role="radiogroup" aria-label="Filter by category">
-                    <button
-                      type="button"
-                      role="radio"
-                      aria-checked="true"
-                      class="rp-lib-cat-option is-selected"
-                      data-lib-cat="all"
-                      data-lib-cat-label="All Resources"
-                    >
-                      <span class="rp-lib-cat-left">
-                        <span class="rp-lib-cat-radio" aria-hidden="true"></span>
-                        <span class="rp-lib-cat-name">All Resources</span>
-                      </span>
-                      <span class="rp-lib-cat-count">{totalCount}</span>
-                    </button>
-
-                    {populatedCategories.map((cat) => (
-                      <button
-                        type="button"
-                        role="radio"
-                        aria-checked="false"
-                        class="rp-lib-cat-option"
-                        data-lib-cat={cat.key}
-                        data-lib-cat-label={cat.label}
-                      >
-                        <span class="rp-lib-cat-left">
-                          <span class="rp-lib-cat-radio" aria-hidden="true"></span>
-                          <span class="rp-lib-cat-name">{cat.label}</span>
-                        </span>
-                        <span class="rp-lib-cat-count">{cat.count}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div class="rp-lib-popover-section rp-lib-popover-sort-sec">
                   <div class="rp-lib-popover-label">Sort by</div>
                   <div class="rp-lib-sort-group" role="radiogroup" aria-label="Sort resources">
                     <button
@@ -290,6 +324,15 @@ const resourcesSchema = {
                       data-lib-sort="newest"
                     >
                       Latest
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="false"
+                      class="rp-lib-sort-pill"
+                      data-lib-sort="trending"
+                    >
+                      Trending
                     </button>
                     <button
                       type="button"
@@ -312,6 +355,72 @@ const resourcesSchema = {
                   </div>
                 </div>
 
+                {populatedCategories.length > 0 && (
+                  <div class="rp-lib-popover-section">
+                    <div class="rp-lib-popover-label">Category</div>
+                    <div class="rp-lib-popover-list" role="radiogroup" aria-label="Filter by category">
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked="true"
+                        class="rp-lib-option is-selected"
+                        data-lib-cat="all"
+                        data-lib-cat-label="All"
+                      >
+                        <span class="rp-lib-option-radio" aria-hidden="true"></span>
+                        <span class="rp-lib-option-name">All Categories</span>
+                      </button>
+
+                      {populatedCategories.map((cat) => (
+                        <button
+                          type="button"
+                          role="radio"
+                          aria-checked="false"
+                          class="rp-lib-option"
+                          data-lib-cat={cat.key}
+                          data-lib-cat-label={cat.label}
+                        >
+                          <span class="rp-lib-option-radio" aria-hidden="true"></span>
+                          <span class="rp-lib-option-name">{cat.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {availableTools.length > 0 && (
+                  <div class="rp-lib-popover-section">
+                    <div class="rp-lib-popover-label">Tool</div>
+                    <div class="rp-lib-popover-list" role="radiogroup" aria-label="Filter by tool">
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked="true"
+                        class="rp-lib-option is-selected"
+                        data-lib-tool="all"
+                        data-lib-tool-label="All Tools"
+                      >
+                        <span class="rp-lib-option-radio" aria-hidden="true"></span>
+                        <span class="rp-lib-option-name">All Tools</span>
+                      </button>
+
+                      {availableTools.map((tool) => (
+                        <button
+                          type="button"
+                          role="radio"
+                          aria-checked="false"
+                          class="rp-lib-option"
+                          data-lib-tool={tool.key}
+                          data-lib-tool-label={tool.label}
+                        >
+                          <span class="rp-lib-option-radio" aria-hidden="true"></span>
+                          <span class="rp-lib-option-name">{tool.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 <div class="rp-lib-popover-foot">
                   <button type="button" id="lib-popover-reset" class="rp-lib-popover-reset" disabled>
                     Reset
@@ -325,272 +434,180 @@ const resourcesSchema = {
 
             <span class="rp-lib-bar-divider" aria-hidden="true"></span>
 
-            <div class="rp-lib-search-field">
-              <span class="rp-lib-search-icon" aria-hidden="true">
-                <span class="rp-icon material-symbols-outlined">search</span>
-              </span>
-              <input
-                id="lib-search-input"
-                class="rp-lib-search-input"
-                type="text"
-                inputmode="search"
-                placeholder="Search workflows, tools, or topics..."
-                autocomplete="off"
-                spellcheck="false"
-                aria-label="Search workflows, tools, or topics"
-              />
-              <button
-                type="button"
-                id="lib-search-clear"
-                class="rp-lib-search-clear"
-                aria-label="Clear search"
-                hidden
-              >
-                <span class="rp-icon material-symbols-outlined" aria-hidden="true">close</span>
-              </button>
-            </div>
-          </div>
+            <input
+              id="lib-search-input"
+              class="rp-lib-search-input"
+              type="text"
+              inputmode="search"
+              enterkeyhint="search"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Search resources"
+            />
+
+            <button
+              type="button"
+              id="lib-search-clear"
+              class="rp-lib-search-clear"
+              aria-label="Clear search"
+              title="Clear search"
+              hidden
+            >
+              <span class="rp-icon material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+
+            <button
+              type="submit"
+              id="lib-search-submit"
+              class="rp-lib-search-btn"
+              aria-label="Search resources"
+              title="Search"
+            >
+              <span class="rp-icon material-symbols-outlined" aria-hidden="true">search</span>
+            </button>
+          </form>
         </div>
-      </header>
-
-      <!-- Active Filter Chips Strip (Visible ONLY when filtered or sorted) -->
-      <div id="lib-active-strip" class="rp-lib-active-strip" hidden aria-live="polite">
-        <div id="lib-active-chips" class="rp-lib-active-chips"></div>
-        <button type="button" id="lib-reset-all" class="rp-lib-reset-link">Reset all</button>
       </div>
+    </section>
 
-      <!-- MODE A: Default Discovery Shelves (Horizontal Scroll Rails per Category) -->
-      <div id="lib-shelves-view" class="rp-lib-shelves" aria-label="Browse resources by category">
-        {totalCount > 0 && (
-          <section class="rp-lib-shelf" data-lib-shelf aria-labelledby="shelf-recent-heading">
-            <div class="rp-lib-shelf-head">
-              <div class="rp-lib-shelf-title-wrap">
-                <h2 id="shelf-recent-heading" class="rp-lib-shelf-title">Recent</h2>
-                <span class="rp-lib-shelf-count">{totalCount}</span>
+    <!-- 2. Horizontal Left-Media / Right-Information Search Results (Stacked on Phones) -->
+    <section class="rp-lib-results" aria-label="Resources">
+      <div class="rp-lib-results-inner">
+        <div
+          id="lib-skeleton-list"
+          class="rp-lib-skeleton-list"
+          role="status"
+          aria-label="Loading resources"
+          hidden
+        >
+          {[0, 1, 2, 3].map(() => (
+            <div class="rp-lib-skeleton-row" aria-hidden="true">
+              <div class="rp-card-sk-media-wrap">
+                <div class="rp-card-sk-media rp-sk-block"></div>
+                <span class="rp-card-sk-arrow"></span>
               </div>
-              <div class="rp-lib-shelf-actions">
-                <div class="rp-lib-rail-nav" data-rail-nav hidden>
-                  <button
-                    type="button"
-                    class="rp-lib-rail-btn"
-                    data-rail-prev
-                    aria-label="Scroll Recent left"
-                    disabled
-                  >
-                    <span class="rp-icon material-symbols-outlined" aria-hidden="true">chevron_left</span>
-                  </button>
-                  <button
-                    type="button"
-                    class="rp-lib-rail-btn"
-                    data-rail-next
-                    aria-label="Scroll Recent right"
-                  >
-                    <span class="rp-icon material-symbols-outlined" aria-hidden="true">chevron_right</span>
-                  </button>
+              <div class="rp-lib-sk-body">
+                <div class="rp-card-sk-pill rp-sk-block"></div>
+                <div class="rp-card-sk-lines">
+                  <div class="rp-card-sk-title is-line-1 rp-sk-block"></div>
+                  <div class="rp-card-sk-title is-line-2 rp-sk-block"></div>
                 </div>
-                <button
-                  type="button"
-                  class="rp-lib-see-all"
-                  data-see-all="all"
-                  aria-label="See all recent resources"
-                >
-                  <span>See All</span>
-                  <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span>
-                </button>
+                <div class="rp-lib-sk-desc">
+                  <div class="rp-lib-sk-desc-line is-line-1 rp-sk-block"></div>
+                  <div class="rp-lib-sk-desc-line is-line-2 rp-sk-block"></div>
+                </div>
+                <div class="rp-card-sk-meta rp-sk-block"></div>
               </div>
             </div>
+          ))}
+        </div>
 
-            <div class="rp-lib-rail" data-lib-rail tabindex="0" aria-label="Recent workflows">
-              {recentItems.map((item, idx) => (
-                <a href={item.href} class="rp-lib-card rp-lib-rail-card" aria-label={item.title}>
-                  <div class="rp-lib-card-media">
+        <div id="lib-list" class="rp-lib-list" hidden={initialItems.length === 0}>
+          {initialItems.map((item, idx) => (
+            <a href={item.href} class="rp-blog-card rp-lib-row" aria-label={item.title} data-rp-card>
+              <div class="rp-blog-media-wrap rp-lib-row-media">
+                <div class="rp-blog-card-cutout rp-blog-media-frame">
+                  <div class="rp-img-wrap" data-rp-img-wrap>
                     <img
                       src={item.thumbnail}
                       srcset={item.srcset || undefined}
-                      sizes="(max-width: 639px) 84vw, (max-width: 1023px) 46vw, 368px"
+                      sizes="(max-width: 639px) 152px, (max-width: 767px) 244px, (max-width: 1023px) 288px, 344px"
                       width="1280"
                       height="720"
                       alt={item.alt}
                       loading={idx < 3 ? 'eager' : 'lazy'}
                       decoding="async"
                       referrerpolicy="no-referrer"
+                      class="rp-img"
+                      data-rp-img
                     />
-                    <span class="rp-lib-card-arrow" aria-hidden="true">
-                      <span class="rp-icon material-symbols-outlined">north_east</span>
+                    <span class="rp-img-fallback rp-img-fallback-light" aria-hidden="true">
+                      <span class="rp-icon material-symbols-outlined">image</span>
                     </span>
                   </div>
-                  <div class="rp-lib-card-body">
-                    <div class="rp-lib-card-meta">
-                      <span class="rp-lib-card-cat">{item.categoryLabel}</span>
-                      <span class="rp-lib-meta-dot" aria-hidden="true"></span>
-                      <time datetime={item.dateIso} class="rp-lib-card-date">{item.dateLabel}</time>
-                    </div>
-                    <h3 class="rp-lib-card-title">{item.title}</h3>
-                  </div>
-                </a>
-              ))}
-
-              {totalCount > SHELF_LIMIT && (
-                <button
-                  type="button"
-                  class="rp-lib-endcap rp-lib-rail-card"
-                  data-see-all="all"
-                >
-                  <span class="rp-lib-endcap-icon" aria-hidden="true">
-                    <span class="rp-icon material-symbols-outlined">north_east</span>
-                  </span>
-                  <span class="rp-lib-endcap-title">See all {totalCount} resources</span>
-                  <span class="rp-lib-endcap-sub">Open full library</span>
-                </button>
-              )}
-            </div>
-          </section>
-        )}
-
-        {populatedCategories.map((cat) => {
-          const shelfItems = cat.items.slice(0, SHELF_LIMIT);
-          const headingId = `shelf-${cat.key}-heading`;
-          return (
-            <section class="rp-lib-shelf" data-lib-shelf aria-labelledby={headingId}>
-              <div class="rp-lib-shelf-head">
-                <div class="rp-lib-shelf-title-wrap">
-                  <h2 id={headingId} class="rp-lib-shelf-title">{cat.label}</h2>
-                  <span class="rp-lib-shelf-count">{cat.count}</span>
                 </div>
-                <div class="rp-lib-shelf-actions">
-                  <div class="rp-lib-rail-nav" data-rail-nav hidden>
-                    <button
-                      type="button"
-                      class="rp-lib-rail-btn"
-                      data-rail-prev
-                      aria-label={`Scroll ${cat.label} left`}
-                      disabled
-                    >
-                      <span class="rp-icon material-symbols-outlined" aria-hidden="true">chevron_left</span>
-                    </button>
-                    <button
-                      type="button"
-                      class="rp-lib-rail-btn"
-                      data-rail-next
-                      aria-label={`Scroll ${cat.label} right`}
-                    >
-                      <span class="rp-icon material-symbols-outlined" aria-hidden="true">chevron_right</span>
-                    </button>
-                  </div>
-                  <button
-                    type="button"
-                    class="rp-lib-see-all"
-                    data-see-all={cat.key}
-                    data-see-all-label={cat.label}
-                    aria-label={`See all ${cat.label} resources`}
-                  >
-                    <span>See All</span>
-                    <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span>
-                  </button>
-                </div>
+
+                <span class="rp-blog-arrow-btn" aria-hidden="true">
+                  <span class="rp-icon material-symbols-outlined">north_east</span>
+                </span>
               </div>
 
-              <div class="rp-lib-rail" data-lib-rail tabindex="0" aria-label={`${cat.label} workflows`}>
-                {shelfItems.map((item) => (
-                  <a href={item.href} class="rp-lib-card rp-lib-rail-card" aria-label={item.title}>
-                    <div class="rp-lib-card-media">
-                      <img
-                        src={item.thumbnail}
-                        srcset={item.srcset || undefined}
-                        sizes="(max-width: 639px) 84vw, (max-width: 1023px) 46vw, 368px"
-                        width="1280"
-                        height="720"
-                        alt={item.alt}
-                        loading="lazy"
-                        decoding="async"
-                        referrerpolicy="no-referrer"
-                      />
-                      <span class="rp-lib-card-arrow" aria-hidden="true">
-                        <span class="rp-icon material-symbols-outlined">north_east</span>
-                      </span>
-                    </div>
-                    <div class="rp-lib-card-body">
-                      <div class="rp-lib-card-meta">
-                        <time datetime={item.dateIso} class="rp-lib-card-date">{item.dateLabel}</time>
-                      </div>
-                      <h3 class="rp-lib-card-title">{item.title}</h3>
-                    </div>
-                  </a>
-                ))}
-
-                {cat.count > SHELF_LIMIT && (
-                  <button
-                    type="button"
-                    class="rp-lib-endcap rp-lib-rail-card"
-                    data-see-all={cat.key}
-                    data-see-all-label={cat.label}
-                  >
-                    <span class="rp-lib-endcap-icon" aria-hidden="true">
-                      <span class="rp-icon material-symbols-outlined">north_east</span>
-                    </span>
-                    <span class="rp-lib-endcap-title">See all {cat.count} in {cat.label}</span>
-                    <span class="rp-lib-endcap-sub">View full category</span>
-                  </button>
-                )}
+              <div class="rp-lib-row-body">
+                <span class="rp-blog-category-pill">{item.categoryLabel}</span>
+                <h2 class="rp-blog-card-title">{item.title}</h2>
+                {item.description && <p class="rp-lib-card-desc">{item.description}</p>}
+                <p class="rp-blog-meta">
+                  <span class="rp-blog-dot" aria-hidden="true"></span>
+                  <span>{item.author}</span>
+                  <span class="rp-blog-dot rp-blog-dot-second" aria-hidden="true"></span>
+                  <time class="rp-blog-date" datetime={item.dateIso}>{item.dateLabel}</time>
+                </p>
               </div>
-            </section>
-          );
-        })}
-      </div>
 
-      <!-- MODE B: Full Category / Search / Filtered Vertical Grid -->
-      <section
-        id="lib-grid-view"
-        class="rp-lib-full"
-        aria-labelledby="lib-full-heading"
-        hidden
-      >
-        <div class="rp-lib-full-head">
-          <button type="button" id="lib-back-btn" class="rp-lib-back-btn">
-            <span class="rp-icon material-symbols-outlined" aria-hidden="true">arrow_back</span>
-            <span>All Resources</span>
-          </button>
-
-          <div class="rp-lib-full-title-row">
-            <h2 id="lib-full-heading" class="rp-lib-full-title">All Resources</h2>
-            <span id="lib-full-count" class="rp-lib-full-count" aria-live="polite"></span>
-          </div>
+              <div class="rp-card-sk-overlay" aria-hidden="true">
+                <div class="rp-card-sk-media-wrap">
+                  <div class="rp-card-sk-media rp-sk-block"></div>
+                  <span class="rp-card-sk-arrow"></span>
+                </div>
+                <div class="rp-lib-sk-body">
+                  <div class="rp-card-sk-pill rp-sk-block"></div>
+                  <div class="rp-card-sk-lines">
+                    <div class="rp-card-sk-title is-line-1 rp-sk-block"></div>
+                    <div class="rp-card-sk-title is-line-2 rp-sk-block"></div>
+                  </div>
+                  <div class="rp-lib-sk-desc">
+                    <div class="rp-lib-sk-desc-line is-line-1 rp-sk-block"></div>
+                    <div class="rp-lib-sk-desc-line is-line-2 rp-sk-block"></div>
+                  </div>
+                  <div class="rp-card-sk-meta rp-sk-block"></div>
+                </div>
+              </div>
+            </a>
+          ))}
         </div>
 
-        <div id="lib-vertical-grid" class="rp-lib-grid" aria-label="Filtered resources"></div>
-
-        <div id="lib-loadmore-wrap" class="rp-lib-loadmore-wrap" hidden>
+        <div id="lib-loadmore-wrap" class="rp-lib-loadmore-wrap" hidden={!hasInitialLoadMore}>
           <button type="button" id="lib-loadmore-btn" class="rp-lib-loadmore-btn">
             Load More
           </button>
         </div>
 
-        <div id="lib-empty-state" class="rp-lib-empty" hidden>
+        <div id="lib-empty-state" class="rp-lib-empty" hidden={initialItems.length > 0}>
           <span class="rp-lib-empty-icon" aria-hidden="true">
             <span id="lib-empty-icon" class="rp-icon material-symbols-outlined">search_off</span>
           </span>
-          <h3 id="lib-empty-title" class="rp-lib-empty-title">No matching resources</h3>
+          <h2 id="lib-empty-title" class="rp-lib-empty-title">No matching resources</h2>
           <p id="lib-empty-desc" class="rp-lib-empty-desc">
-            Try a different keyword or return to browse all available categories.
+            Try another keyword or clear your filters to browse all published workflows.
           </p>
           <button type="button" id="lib-empty-reset" class="rp-lib-empty-btn">
-            Back to All Resources
+            Browse All Resources
           </button>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
     <script id="lib-catalog-data" type="application/json" set:html={serializedPayload}></script>
   </div>
 </RedesignLayout>
 
 <script>
+  import {
+    fetchAllTimeViews,
+    fetchTrendingScores,
+    type TrendingScoreEntry,
+  } from '../../lib/resource-analytics-client';
+  import { wireUnifiedCardLoading } from '../../lib/unified-card-loading';
+
   interface CatalogItem {
     slug: string;
     href: string;
     title: string;
+    description: string;
+    author: string;
     categoryKey: string;
     categoryLabel: string;
+    toolKeys: string[];
     dateLabel: string;
     dateIso: string;
     timestamp: number;
@@ -604,7 +621,11 @@ const resourcesSchema = {
     key: string;
     label: string;
     aliases: string[];
-    count: number;
+  }
+
+  interface ToolInfo {
+    key: string;
+    label: string;
   }
 
   interface KnownCategoryInfo {
@@ -616,8 +637,11 @@ const resourcesSchema = {
   interface LibraryPayload {
     items: CatalogItem[];
     categories: PopulatedCategoryInfo[];
+    tools: ToolInfo[];
     knownCategories: KnownCategoryInfo[];
   }
+
+  type LibrarySortMode = 'newest' | 'trending' | 'popular' | 'oldest';
 
   const root = document.querySelector<HTMLElement>('[data-rp-library]');
   const payloadEl = document.getElementById('lib-catalog-data');
@@ -625,86 +649,211 @@ const resourcesSchema = {
   if (root && payloadEl && root.dataset.initialized !== 'true') {
     root.dataset.initialized = 'true';
 
-    let payload: LibraryPayload = { items: [], categories: [], knownCategories: [] };
+    let payload: LibraryPayload = {
+      items: [],
+      categories: [],
+      tools: [],
+      knownCategories: [],
+    };
     try {
       payload = JSON.parse(payloadEl.textContent || '{}') as LibraryPayload;
     } catch {
-      payload = { items: [], categories: [], knownCategories: [] };
+      payload = { items: [], categories: [], tools: [], knownCategories: [] };
     }
 
     const PAGE_SIZE = 12;
+
+    const searchForm = root.querySelector<HTMLFormElement>('#lib-search-form');
+    const searchInput = root.querySelector<HTMLInputElement>('#lib-search-input');
+    const searchClearBtn = root.querySelector<HTMLButtonElement>('#lib-search-clear');
+    const searchSubmitBtn = root.querySelector<HTMLButtonElement>('#lib-search-submit');
 
     const filterToggleBtn = root.querySelector<HTMLButtonElement>('#lib-filter-toggle');
     const filterDot = root.querySelector<HTMLElement>('#lib-filter-dot');
     const popover = root.querySelector<HTMLElement>('#lib-filter-popover');
     const popoverResetBtn = root.querySelector<HTMLButtonElement>('#lib-popover-reset');
     const popoverDoneBtn = root.querySelector<HTMLButtonElement>('#lib-popover-done');
+
     const catOptionBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-lib-cat]'));
+    const toolOptionBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-lib-tool]'));
     const sortOptionBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-lib-sort]'));
 
-    const searchInput = root.querySelector<HTMLInputElement>('#lib-search-input');
-    const searchClearBtn = root.querySelector<HTMLButtonElement>('#lib-search-clear');
-
-    const activeStrip = root.querySelector<HTMLElement>('#lib-active-strip');
-    const activeChipsEl = root.querySelector<HTMLElement>('#lib-active-chips');
-    const resetAllBtn = root.querySelector<HTMLButtonElement>('#lib-reset-all');
-
-    const shelvesView = root.querySelector<HTMLElement>('#lib-shelves-view');
-    const gridView = root.querySelector<HTMLElement>('#lib-grid-view');
-    const backBtn = root.querySelector<HTMLButtonElement>('#lib-back-btn');
-    const fullHeading = root.querySelector<HTMLElement>('#lib-full-heading');
-    const fullCount = root.querySelector<HTMLElement>('#lib-full-count');
-    const verticalGrid = root.querySelector<HTMLElement>('#lib-vertical-grid');
+    const skeletonListEl = root.querySelector<HTMLElement>('#lib-skeleton-list');
+    const listEl = root.querySelector<HTMLElement>('#lib-list');
     const loadMoreWrap = root.querySelector<HTMLElement>('#lib-loadmore-wrap');
     const loadMoreBtn = root.querySelector<HTMLButtonElement>('#lib-loadmore-btn');
+
     const emptyState = root.querySelector<HTMLElement>('#lib-empty-state');
     const emptyIcon = root.querySelector<HTMLElement>('#lib-empty-icon');
     const emptyTitle = root.querySelector<HTMLElement>('#lib-empty-title');
     const emptyDesc = root.querySelector<HTMLElement>('#lib-empty-desc');
     const emptyResetBtn = root.querySelector<HTMLButtonElement>('#lib-empty-reset');
 
-    const seeAllBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-see-all]'));
+    const allCatalogSlugs = payload.items.map((item) => item.slug).filter(Boolean);
 
-    let state = {
+    const state = {
       category: 'all',
-      categoryLabel: 'All Resources',
-      sort: 'newest' as 'newest' | 'popular' | 'oldest' | 'title',
+      categoryLabel: 'All',
+      tool: 'all',
+      toolLabel: 'All Tools',
+      sort: 'newest' as LibrarySortMode,
       query: '',
-      viewAll: false,
       visibleLimit: PAGE_SIZE,
     };
 
     let viewCounts: Record<string, number> = {};
     let popularityLoaded = false;
+    let popularityError = false;
 
-    const loadPopularity = async () => {
-      if (popularityLoaded) return;
-      const slugs = payload.items.map((item) => item.slug).filter(Boolean);
-      if (!slugs.length) {
-        popularityLoaded = true;
-        return;
+    let trendingBySlug: Record<string, TrendingScoreEntry> = {};
+    let trendingLoaded = false;
+    let trendingError = false;
+
+    let isLoadingAnalytics = false;
+    let analyticsRequestSeq = 0;
+    let emptyActionMode: 'reset' | 'latest' | 'retry' = 'reset';
+
+    /* Immediate touch-tap & pointer-press orange arrow feedback (cleared cleanly on scroll/cancel/bfcache) */
+    let activePressRow: HTMLElement | null = null;
+    let pressStartX = 0;
+    let pressStartY = 0;
+    let pressReleaseTimer: number | null = null;
+
+    const clearPressedRow = () => {
+      if (pressReleaseTimer !== null) {
+        window.clearTimeout(pressReleaseTimer);
+        pressReleaseTimer = null;
       }
-      try {
-        const response = await fetch(
-          '/api/resource-views?slugs=' + encodeURIComponent(slugs.join(',')),
-          { headers: { Accept: 'application/json' } }
-        );
-        if (!response.ok) throw new Error('Failed to load popularity');
-        const data = await response.json();
-        viewCounts = data && data.views && typeof data.views === 'object' ? data.views : {};
-        popularityLoaded = true;
-      } catch {
-        viewCounts = {};
+      if (activePressRow) {
+        activePressRow.classList.remove('is-pressed');
+        activePressRow = null;
       }
     };
 
-    loadPopularity();
+    if (listEl) {
+      listEl.addEventListener(
+        'pointerdown',
+        (event) => {
+          if (event.button !== 0 && event.pointerType === 'mouse') return;
+          const target = event.target as Element | null;
+          const row = target?.closest<HTMLElement>('.rp-lib-row') ?? null;
+          clearPressedRow();
+          if (!row) return;
+          activePressRow = row;
+          pressStartX = event.clientX;
+          pressStartY = event.clientY;
+          row.classList.add('is-pressed');
+        },
+        { passive: true }
+      );
+
+      listEl.addEventListener(
+        'pointermove',
+        (event) => {
+          if (!activePressRow) return;
+          if (
+            Math.abs(event.clientX - pressStartX) > 10 ||
+            Math.abs(event.clientY - pressStartY) > 10
+          ) {
+            clearPressedRow();
+          }
+        },
+        { passive: true }
+      );
+
+      listEl.addEventListener(
+        'pointerup',
+        () => {
+          if (!activePressRow) return;
+          const rowRef = activePressRow;
+          pressReleaseTimer = window.setTimeout(() => {
+            rowRef.classList.remove('is-pressed');
+            if (activePressRow === rowRef) activePressRow = null;
+            pressReleaseTimer = null;
+          }, 180);
+        },
+        { passive: true }
+      );
+
+      listEl.addEventListener('pointercancel', clearPressedRow, { passive: true });
+      listEl.addEventListener('pointerleave', clearPressedRow, { passive: true });
+    }
+
+    window.addEventListener('scroll', clearPressedRow, { passive: true });
+
+    const setLoadingSkeletonVisible = (loading: boolean) => {
+      isLoadingAnalytics = loading;
+      if (skeletonListEl) skeletonListEl.hidden = !loading;
+      if (loading) {
+        if (listEl) listEl.hidden = true;
+        if (loadMoreWrap) loadMoreWrap.hidden = true;
+        if (emptyState) emptyState.hidden = true;
+      }
+    };
+
+    const ensureAnalyticsForSort = async (
+      sortMode: LibrarySortMode,
+      opts: { force?: boolean; showSkeleton?: boolean } = {}
+    ): Promise<boolean> => {
+      if (sortMode !== 'popular' && sortMode !== 'trending') {
+        setLoadingSkeletonVisible(false);
+        return true;
+      }
+
+      const needsFetch =
+        opts.force ||
+        (sortMode === 'popular' ? !popularityLoaded || popularityError : !trendingLoaded || trendingError);
+
+      if (!needsFetch) {
+        setLoadingSkeletonVisible(false);
+        return true;
+      }
+
+      const reqId = ++analyticsRequestSeq;
+      if (opts.showSkeleton !== false) {
+        setLoadingSkeletonVisible(true);
+      }
+
+      if (sortMode === 'popular') {
+        const result = await fetchAllTimeViews(allCatalogSlugs);
+        if (reqId !== analyticsRequestSeq) return false;
+        if (result.ok) {
+          viewCounts = result.views;
+          popularityLoaded = true;
+          popularityError = false;
+        } else {
+          popularityError = true;
+        }
+        setLoadingSkeletonVisible(false);
+        return true;
+      }
+
+      const result = await fetchTrendingScores(allCatalogSlugs);
+      if (reqId !== analyticsRequestSeq) return false;
+      if (result.ok) {
+        trendingBySlug = result.bySlug;
+        trendingLoaded = true;
+        trendingError = false;
+      } else {
+        trendingError = true;
+      }
+      setLoadingSkeletonVisible(false);
+      return true;
+    };
+
+    const resolveSortParam = (raw: string | null | undefined): LibrarySortMode => {
+      const normalized = (raw || '').trim().toLowerCase();
+      if (normalized === 'trending' || normalized === 'popular' || normalized === 'oldest') {
+        return normalized;
+      }
+      return 'newest';
+    };
 
     const resolveCategoryParam = (raw: string): { key: string; label: string } => {
       const cleaned = raw.trim();
       const lower = cleaned.toLowerCase();
       if (!lower || lower === 'all') {
-        return { key: 'all', label: 'All Resources' };
+        return { key: 'all', label: 'All' };
       }
       const populatedMatch = payload.categories.find(
         (cat) =>
@@ -728,6 +877,22 @@ const resourcesSchema = {
       return { key: slugKey, label: cleaned };
     };
 
+    const resolveToolParam = (raw: string): { key: string; label: string } => {
+      const cleaned = raw.trim();
+      const lower = cleaned.toLowerCase();
+      if (!lower || lower === 'all') {
+        return { key: 'all', label: 'All Tools' };
+      }
+      const slugKey = lower.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      const matched = payload.tools.find(
+        (tool) => tool.key === lower || tool.key === slugKey || tool.label.toLowerCase() === lower
+      );
+      if (matched) {
+        return { key: matched.key, label: matched.label };
+      }
+      return { key: slugKey || lower, label: cleaned };
+    };
+
     const setPopoverOpen = (open: boolean) => {
       if (!popover || !filterToggleBtn) return;
       popover.hidden = !open;
@@ -737,19 +902,19 @@ const resourcesSchema = {
 
     const isPopoverOpen = () => Boolean(popover && !popover.hidden);
 
-    const buildHighlightedTitle = (title: string, terms: string[]): DocumentFragment => {
+    const buildHighlightedText = (text: string, terms: string[]): DocumentFragment => {
       const frag = document.createDocumentFragment();
       if (!terms.length) {
-        frag.appendChild(document.createTextNode(title));
+        frag.appendChild(document.createTextNode(text));
         return frag;
       }
       const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).filter(Boolean);
       if (!escaped.length) {
-        frag.appendChild(document.createTextNode(title));
+        frag.appendChild(document.createTextNode(text));
         return frag;
       }
       const regex = new RegExp(`(${escaped.join('|')})`, 'gi');
-      const parts = title.split(regex);
+      const parts = text.split(regex);
       for (const part of parts) {
         if (!part) continue;
         if (terms.some((term) => part.toLowerCase() === term)) {
@@ -764,83 +929,182 @@ const resourcesSchema = {
       return frag;
     };
 
-    const createCardElement = (
+    const buildRowSkeletonOverlay = (): HTMLDivElement => {
+      const overlay = document.createElement('div');
+      overlay.className = 'rp-card-sk-overlay';
+      overlay.setAttribute('aria-hidden', 'true');
+
+      const mediaWrap = document.createElement('div');
+      mediaWrap.className = 'rp-card-sk-media-wrap';
+      const media = document.createElement('div');
+      media.className = 'rp-card-sk-media rp-sk-block';
+      const arrow = document.createElement('span');
+      arrow.className = 'rp-card-sk-arrow';
+      mediaWrap.appendChild(media);
+      mediaWrap.appendChild(arrow);
+
+      const body = document.createElement('div');
+      body.className = 'rp-lib-sk-body';
+
+      const pill = document.createElement('div');
+      pill.className = 'rp-card-sk-pill rp-sk-block';
+
+      const lines = document.createElement('div');
+      lines.className = 'rp-card-sk-lines';
+      const title1 = document.createElement('div');
+      title1.className = 'rp-card-sk-title is-line-1 rp-sk-block';
+      const title2 = document.createElement('div');
+      title2.className = 'rp-card-sk-title is-line-2 rp-sk-block';
+      lines.appendChild(title1);
+      lines.appendChild(title2);
+
+      const desc = document.createElement('div');
+      desc.className = 'rp-lib-sk-desc';
+      const desc1 = document.createElement('div');
+      desc1.className = 'rp-lib-sk-desc-line is-line-1 rp-sk-block';
+      const desc2 = document.createElement('div');
+      desc2.className = 'rp-lib-sk-desc-line is-line-2 rp-sk-block';
+      desc.appendChild(desc1);
+      desc.appendChild(desc2);
+
+      const meta = document.createElement('div');
+      meta.className = 'rp-card-sk-meta rp-sk-block';
+
+      body.appendChild(pill);
+      body.appendChild(lines);
+      body.appendChild(desc);
+      body.appendChild(meta);
+
+      overlay.appendChild(mediaWrap);
+      overlay.appendChild(body);
+      return overlay;
+    };
+
+    const createRowElement = (
       item: CatalogItem,
       terms: string[],
-      hideCategory: boolean
+      index: number
     ): HTMLAnchorElement => {
       const link = document.createElement('a');
       link.href = item.href;
-      link.className = 'rp-lib-card';
+      link.className = 'rp-blog-card rp-lib-row';
       link.setAttribute('aria-label', item.title);
+      link.setAttribute('data-rp-card', '');
 
-      const media = document.createElement('div');
-      media.className = 'rp-lib-card-media';
+      const mediaWrap = document.createElement('div');
+      mediaWrap.className = 'rp-blog-media-wrap rp-lib-row-media';
+
+      const mediaFrame = document.createElement('div');
+      mediaFrame.className = 'rp-blog-card-cutout rp-blog-media-frame';
+
+      const imgWrap = document.createElement('div');
+      imgWrap.className = 'rp-img-wrap';
+      imgWrap.setAttribute('data-rp-img-wrap', '');
 
       const img = document.createElement('img');
       img.src = item.thumbnail;
       if (item.srcset) {
         img.srcset = item.srcset;
-        img.sizes = '(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 368px';
+        img.sizes =
+          '(max-width: 639px) 152px, (max-width: 767px) 244px, (max-width: 1023px) 288px, 344px';
       }
+      img.width = 1280;
+      img.height = 720;
       img.alt = item.alt;
-      img.loading = 'lazy';
+      img.loading = index < 3 ? 'eager' : 'lazy';
       img.decoding = 'async';
       img.referrerPolicy = 'no-referrer';
-      media.appendChild(img);
+      img.className = 'rp-img';
+      img.setAttribute('data-rp-img', '');
+      imgWrap.appendChild(img);
+
+      const fallback = document.createElement('span');
+      fallback.className = 'rp-img-fallback rp-img-fallback-light';
+      fallback.setAttribute('aria-hidden', 'true');
+      const fallbackIcon = document.createElement('span');
+      fallbackIcon.className = 'rp-icon material-symbols-outlined';
+      fallbackIcon.textContent = 'image';
+      fallback.appendChild(fallbackIcon);
+      imgWrap.appendChild(fallback);
+
+      mediaFrame.appendChild(imgWrap);
+      mediaWrap.appendChild(mediaFrame);
 
       const arrow = document.createElement('span');
-      arrow.className = 'rp-lib-card-arrow';
+      arrow.className = 'rp-blog-arrow-btn';
       arrow.setAttribute('aria-hidden', 'true');
       const arrowIcon = document.createElement('span');
       arrowIcon.className = 'rp-icon material-symbols-outlined';
       arrowIcon.textContent = 'north_east';
       arrow.appendChild(arrowIcon);
-      media.appendChild(arrow);
+      mediaWrap.appendChild(arrow);
 
       const body = document.createElement('div');
-      body.className = 'rp-lib-card-body';
+      body.className = 'rp-lib-row-body';
 
-      const meta = document.createElement('div');
-      meta.className = 'rp-lib-card-meta';
+      const catPill = document.createElement('span');
+      catPill.className = 'rp-blog-category-pill';
+      catPill.textContent = item.categoryLabel;
+      body.appendChild(catPill);
 
-      if (!hideCategory) {
-        const catSpan = document.createElement('span');
-        catSpan.className = 'rp-lib-card-cat';
-        catSpan.textContent = item.categoryLabel;
-        meta.appendChild(catSpan);
+      const titleEl = document.createElement('h2');
+      titleEl.className = 'rp-blog-card-title';
+      titleEl.appendChild(buildHighlightedText(item.title, terms));
+      body.appendChild(titleEl);
 
-        const dot = document.createElement('span');
-        dot.className = 'rp-lib-meta-dot';
-        dot.setAttribute('aria-hidden', 'true');
-        meta.appendChild(dot);
+      if (item.description) {
+        const descEl = document.createElement('p');
+        descEl.className = 'rp-lib-card-desc';
+        descEl.appendChild(buildHighlightedText(item.description, terms));
+        body.appendChild(descEl);
       }
+
+      const meta = document.createElement('p');
+      meta.className = 'rp-blog-meta';
+
+      const dot1 = document.createElement('span');
+      dot1.className = 'rp-blog-dot';
+      dot1.setAttribute('aria-hidden', 'true');
+
+      const authorSpan = document.createElement('span');
+      authorSpan.textContent = item.author;
+
+      const dot2 = document.createElement('span');
+      dot2.className = 'rp-blog-dot rp-blog-dot-second';
+      dot2.setAttribute('aria-hidden', 'true');
 
       const timeEl = document.createElement('time');
       timeEl.dateTime = item.dateIso;
-      timeEl.className = 'rp-lib-card-date';
+      timeEl.className = 'rp-blog-date';
       timeEl.textContent = item.dateLabel;
+
+      meta.appendChild(dot1);
+      meta.appendChild(authorSpan);
+      meta.appendChild(dot2);
       meta.appendChild(timeEl);
-
-      const titleEl = document.createElement('h3');
-      titleEl.className = 'rp-lib-card-title';
-      titleEl.appendChild(buildHighlightedTitle(item.title, terms));
-
       body.appendChild(meta);
-      body.appendChild(titleEl);
 
-      link.appendChild(media);
+      link.appendChild(mediaWrap);
       link.appendChild(body);
+      link.appendChild(buildRowSkeletonOverlay());
       return link;
     };
 
     const syncUrl = (pushHistory = false) => {
       try {
         const url = new URL(window.location.href);
+        url.searchParams.delete('focus');
+        url.searchParams.delete('view');
+
         if (state.category !== 'all') {
           url.searchParams.set('category', state.categoryLabel);
         } else {
           url.searchParams.delete('category');
+        }
+        if (state.tool !== 'all') {
+          url.searchParams.set('tool', state.toolLabel);
+        } else {
+          url.searchParams.delete('tool');
         }
         if (state.query.trim()) {
           url.searchParams.set('q', state.query.trim());
@@ -851,11 +1115,6 @@ const resourcesSchema = {
           url.searchParams.set('sort', state.sort);
         } else {
           url.searchParams.delete('sort');
-        }
-        if (state.viewAll && state.category === 'all' && !state.query.trim() && state.sort === 'newest') {
-          url.searchParams.set('view', 'all');
-        } else {
-          url.searchParams.delete('view');
         }
 
         if (pushHistory) {
@@ -869,7 +1128,8 @@ const resourcesSchema = {
     };
 
     const syncControlsUI = () => {
-      const hasCustomFilterOrSort = state.category !== 'all' || state.sort !== 'newest';
+      const hasCustomFilterOrSort =
+        state.category !== 'all' || state.tool !== 'all' || state.sort !== 'newest';
 
       if (filterDot) {
         filterDot.hidden = !hasCustomFilterOrSort;
@@ -880,12 +1140,22 @@ const resourcesSchema = {
       if (popoverResetBtn) {
         popoverResetBtn.disabled = !hasCustomFilterOrSort;
       }
+      const hasQuery = state.query.trim().length > 0;
       if (searchClearBtn) {
         searchClearBtn.hidden = state.query.length === 0;
+      }
+      if (searchSubmitBtn) {
+        searchSubmitBtn.classList.toggle('has-query', hasQuery);
       }
 
       catOptionBtns.forEach((btn) => {
         const selected = (btn.dataset.libCat || 'all') === state.category;
+        btn.classList.toggle('is-selected', selected);
+        btn.setAttribute('aria-checked', selected ? 'true' : 'false');
+      });
+
+      toolOptionBtns.forEach((btn) => {
+        const selected = (btn.dataset.libTool || 'all') === state.tool;
         btn.classList.toggle('is-selected', selected);
         btn.setAttribute('aria-checked', selected ? 'true' : 'false');
       });
@@ -895,251 +1165,257 @@ const resourcesSchema = {
         btn.classList.toggle('is-selected', selected);
         btn.setAttribute('aria-checked', selected ? 'true' : 'false');
       });
-
-      // Render active filter chips strip (only when filter/sort is active)
-      if (activeStrip && activeChipsEl) {
-        activeChipsEl.replaceChildren();
-        const chips: Array<{ label: string; onClear: () => void }> = [];
-
-        if (state.category !== 'all') {
-          chips.push({
-            label: state.categoryLabel,
-            onClear: () => {
-              state.category = 'all';
-              state.categoryLabel = 'All Resources';
-              state.viewAll = false;
-              state.visibleLimit = PAGE_SIZE;
-              render(true);
-            },
-          });
-        }
-
-        if (state.sort !== 'newest') {
-          const sortLabel =
-            state.sort === 'popular'
-              ? 'Sort: Popular'
-              : state.sort === 'oldest'
-                ? 'Sort: Oldest'
-                : 'Sort: A–Z';
-          chips.push({
-            label: sortLabel,
-            onClear: () => {
-              state.sort = 'newest';
-              state.visibleLimit = PAGE_SIZE;
-              render(true);
-            },
-          });
-        }
-
-        if (chips.length > 0) {
-          chips.forEach((chip) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'rp-lib-active-chip';
-            btn.setAttribute('aria-label', `Remove ${chip.label}`);
-
-            const text = document.createElement('span');
-            text.textContent = chip.label;
-            const icon = document.createElement('span');
-            icon.className = 'rp-icon material-symbols-outlined';
-            icon.setAttribute('aria-hidden', 'true');
-            icon.textContent = 'close';
-
-            btn.appendChild(text);
-            btn.appendChild(icon);
-            btn.addEventListener('click', chip.onClear);
-            activeChipsEl.appendChild(btn);
-          });
-          activeStrip.hidden = false;
-        } else {
-          activeStrip.hidden = true;
-        }
-      }
     };
 
-    const render = (shouldSyncUrl = true, pushHistory = false) => {
+    const showEmptyMessage = (
+      iconName: string,
+      title: string,
+      desc: string,
+      btnText: string,
+      mode: 'reset' | 'latest' | 'retry'
+    ) => {
+      emptyActionMode = mode;
+      if (emptyIcon) emptyIcon.textContent = iconName;
+      if (emptyTitle) emptyTitle.textContent = title;
+      if (emptyDesc) emptyDesc.textContent = desc;
+      if (emptyResetBtn) emptyResetBtn.textContent = btnText;
+      if (emptyState) emptyState.hidden = false;
+    };
+
+    const render = (shouldSyncUrl = true, pushHistory = false, skipDomIfDefault = false) => {
       syncControlsUI();
 
-      const trimmedQuery = state.query.trim();
-      const terms = trimmedQuery.toLowerCase().split(/\s+/).filter(Boolean);
-      const hasSearch = terms.length > 0;
-      const isModeB =
-        state.viewAll ||
-        state.category !== 'all' ||
-        hasSearch ||
-        state.sort !== 'newest';
-
-      if (shelvesView) {
-        shelvesView.hidden = isModeB;
-      }
-      if (gridView) {
-        gridView.hidden = !isModeB;
-      }
-
-      if (!isModeB) {
-        updateAllRailControls();
+      if (isLoadingAnalytics) {
         if (shouldSyncUrl) syncUrl(pushHistory);
         return;
       }
 
-      // Compute filtered & sorted list for Mode B
-      const filtered = payload.items
-        .filter((item) => {
-          const catMatch = state.category === 'all' || item.categoryKey === state.category;
-          const queryMatch = !hasSearch || terms.every((term) => item.searchBlob.includes(term));
-          return catMatch && queryMatch;
-        })
-        .sort((a, b) => {
-          if (state.sort === 'popular') {
-            const leftViews = Number(viewCounts[a.slug] || 0);
-            const rightViews = Number(viewCounts[b.slug] || 0);
-            if (rightViews !== leftViews) return rightViews - leftViews;
+      if (skeletonListEl) skeletonListEl.hidden = true;
+
+      const trimmedQuery = state.query.trim();
+      const terms = trimmedQuery.toLowerCase().split(/\s+/).filter(Boolean);
+      const hasSearch = terms.length > 0;
+      const isDefaultView =
+        state.category === 'all' &&
+        state.tool === 'all' &&
+        state.sort === 'newest' &&
+        !hasSearch &&
+        state.visibleLimit === PAGE_SIZE;
+
+      if (skipDomIfDefault && isDefaultView) {
+        if (listEl) {
+          listEl.hidden = payload.items.length === 0;
+          wireUnifiedCardLoading(listEl);
+        }
+        if (shouldSyncUrl) syncUrl(pushHistory);
+        return;
+      }
+
+      // Honest unavailable states if live Trending or Popular analytics failed to load
+      if (state.sort === 'trending' && trendingError && !trendingLoaded) {
+        if (listEl) listEl.hidden = true;
+        if (loadMoreWrap) loadMoreWrap.hidden = true;
+        showEmptyMessage(
+          'trending_up',
+          'Trending temporarily unavailable',
+          'Recent 7-day activity could not be loaded right now. Try again or switch to Latest.',
+          'Try Again',
+          'retry'
+        );
+        if (shouldSyncUrl) syncUrl(pushHistory);
+        return;
+      }
+
+      if (state.sort === 'popular' && popularityError && !popularityLoaded) {
+        if (listEl) listEl.hidden = true;
+        if (loadMoreWrap) loadMoreWrap.hidden = true;
+        showEmptyMessage(
+          'bar_chart',
+          'Popular ranking temporarily unavailable',
+          'All-time view counts could not be loaded right now. Try again or switch to Latest.',
+          'Try Again',
+          'retry'
+        );
+        if (shouldSyncUrl) syncUrl(pushHistory);
+        return;
+      }
+
+      const baseMatched = payload.items.filter((item) => {
+        const catMatch = state.category === 'all' || item.categoryKey === state.category;
+        const toolMatch = state.tool === 'all' || item.toolKeys.includes(state.tool);
+        const queryMatch = !hasSearch || terms.every((term) => item.searchBlob.includes(term));
+        return catMatch && toolMatch && queryMatch;
+      });
+
+      let filtered: CatalogItem[];
+
+      if (state.sort === 'trending') {
+        // Strict rolling 7-day activity only — never substitute lifetime views or Latest
+        filtered = baseMatched
+          .filter((item) => {
+            const score = trendingBySlug[item.slug];
+            return Boolean(score && score.recentViews > 0);
+          })
+          .sort((a, b) => {
+            const scoreA = trendingBySlug[a.slug];
+            const scoreB = trendingBySlug[b.slug];
+            if ((scoreB?.recentViews || 0) !== (scoreA?.recentViews || 0)) {
+              return (scoreB?.recentViews || 0) - (scoreA?.recentViews || 0);
+            }
+            if ((scoreB?.change || 0) !== (scoreA?.change || 0)) {
+              return (scoreB?.change || 0) - (scoreA?.change || 0);
+            }
             return b.timestamp - a.timestamp;
-          }
-          if (state.sort === 'oldest') return a.timestamp - b.timestamp;
-          if (state.sort === 'title') return a.title.localeCompare(b.title);
+          });
+      } else if (state.sort === 'popular') {
+        // All-time cumulative views across matching Category / Tool / Search subset
+        filtered = [...baseMatched].sort((a, b) => {
+          const leftViews = Number(viewCounts[a.slug] || 0);
+          const rightViews = Number(viewCounts[b.slug] || 0);
+          if (rightViews !== leftViews) return rightViews - leftViews;
           return b.timestamp - a.timestamp;
         });
-
-      // Contextual heading & count
-      if (fullHeading) {
-        if (hasSearch && state.category !== 'all') {
-          fullHeading.textContent = `${state.categoryLabel} — “${trimmedQuery}”`;
-        } else if (hasSearch) {
-          fullHeading.textContent = `Results for “${trimmedQuery}”`;
-        } else if (state.category !== 'all') {
-          fullHeading.textContent = state.categoryLabel;
-        } else {
-          fullHeading.textContent = 'All Resources';
-        }
+      } else if (state.sort === 'oldest') {
+        filtered = [...baseMatched].sort((a, b) => a.timestamp - b.timestamp);
+      } else {
+        filtered = [...baseMatched].sort((a, b) => b.timestamp - a.timestamp);
       }
 
-      if (fullCount) {
-        const count = filtered.length;
-        fullCount.textContent = `${count} ${count === 1 ? 'workflow' : 'workflows'}`;
-      }
-
-      if (verticalGrid) {
-        verticalGrid.replaceChildren();
-        const hideCategory = state.category !== 'all';
+      if (listEl) {
+        clearPressedRow();
+        listEl.replaceChildren();
         const visibleSlice = filtered.slice(0, state.visibleLimit);
         const frag = document.createDocumentFragment();
-        visibleSlice.forEach((item) => {
-          frag.appendChild(createCardElement(item, terms, hideCategory));
+        visibleSlice.forEach((item, index) => {
+          frag.appendChild(createRowElement(item, terms, index));
         });
-        verticalGrid.appendChild(frag);
-        verticalGrid.hidden = filtered.length === 0;
+        listEl.appendChild(frag);
+        listEl.hidden = filtered.length === 0;
+        wireUnifiedCardLoading(listEl);
       }
 
-      // Progressive Load More
-      const remaining = Math.max(0, filtered.length - state.visibleLimit);
-      if (loadMoreWrap && loadMoreBtn) {
-        loadMoreWrap.hidden = remaining === 0;
-        if (remaining > 0) {
-          loadMoreBtn.textContent = `Load More (${remaining} remaining)`;
-        }
+      const hasMore = filtered.length > state.visibleLimit;
+      if (loadMoreWrap) {
+        loadMoreWrap.hidden = !hasMore;
       }
 
-      // Clean empty state
-      if (emptyState && emptyIcon && emptyTitle && emptyDesc) {
-        emptyState.hidden = filtered.length > 0;
-        if (filtered.length === 0) {
-          if (!hasSearch && state.category !== 'all') {
-            emptyIcon.textContent = 'inventory_2';
-            emptyTitle.textContent = `${state.categoryLabel} workflows coming soon`;
-            emptyDesc.textContent = `No published ${state.categoryLabel} workflows yet. Browse our live categories in the meantime.`;
-          } else {
-            emptyIcon.textContent = 'search_off';
-            emptyTitle.textContent = 'No matching workflows';
-            emptyDesc.textContent =
-              'Try another keyword or clear your filters to browse all categories.';
-          }
+      if (emptyState) {
+        if (filtered.length > 0) {
+          emptyState.hidden = true;
+        } else if (state.sort === 'trending' && baseMatched.length > 0) {
+          const scopeLabel =
+            state.category !== 'all'
+              ? `${state.categoryLabel} resources`
+              : state.tool !== 'all'
+                ? `${state.toolLabel} resources`
+                : 'resources';
+          showEmptyMessage(
+            'trending_up',
+            `No trending ${scopeLabel} in the last 7 days`,
+            'Trending shows only resources with recent visitor activity over the last 7 days. Switch to Latest to browse all matching guides.',
+            'Show Latest',
+            'latest'
+          );
+        } else if (!hasSearch && state.category !== 'all' && state.tool === 'all') {
+          showEmptyMessage(
+            'inventory_2',
+            `${state.categoryLabel} workflows coming soon`,
+            `No published ${state.categoryLabel} workflows yet. Browse all available resources in the meantime.`,
+            'Browse All Resources',
+            'reset'
+          );
+        } else {
+          showEmptyMessage(
+            'search_off',
+            'No matching resources',
+            'Try another keyword or clear your filters to browse all published workflows.',
+            'Browse All Resources',
+            'reset'
+          );
         }
       }
 
       if (shouldSyncUrl) syncUrl(pushHistory);
     };
 
-    const hydrateFromUrl = () => {
+    const hydrateFromUrl = (): { shouldFocusSearch: boolean } => {
       const params = new URLSearchParams(window.location.search);
       const rawCat = params.get('category') || '';
+      const rawTool = params.get('tool') || '';
       const rawQ = params.get('q') || '';
       const rawSort = params.get('sort') || 'newest';
-      const rawView = params.get('view') || '';
+      const shouldFocusSearch = params.get('focus') === 'search';
 
       const resolvedCat = resolveCategoryParam(rawCat);
       state.category = resolvedCat.key;
       state.categoryLabel = resolvedCat.label;
+
+      const resolvedTool = resolveToolParam(rawTool);
+      state.tool = resolvedTool.key;
+      state.toolLabel = resolvedTool.label;
+
       state.query = rawQ;
-      state.sort =
-        rawSort === 'popular' || rawSort === 'oldest' || rawSort === 'title' ? rawSort : 'newest';
-      state.viewAll = rawView === 'all';
+      state.sort = resolveSortParam(rawSort);
       state.visibleLimit = PAGE_SIZE;
 
       if (searchInput) {
         searchInput.value = rawQ;
       }
+
+      return { shouldFocusSearch };
     };
 
-    const resetToDiscovery = (pushHistory = true) => {
+    const resetAll = (pushHistory = true) => {
+      analyticsRequestSeq += 1;
+      setLoadingSkeletonVisible(false);
       state.category = 'all';
-      state.categoryLabel = 'All Resources';
+      state.categoryLabel = 'All';
+      state.tool = 'all';
+      state.toolLabel = 'All Tools';
       state.sort = 'newest';
       state.query = '';
-      state.viewAll = false;
       state.visibleLimit = PAGE_SIZE;
       if (searchInput) searchInput.value = '';
       setPopoverOpen(false);
       render(true, pushHistory);
     };
 
-    // Horizontal shelf rail navigation (only shown on desktop when cards overflow)
-    const shelfControllers: Array<() => void> = [];
-    const shelves = Array.from(root.querySelectorAll<HTMLElement>('[data-lib-shelf]'));
-
-    shelves.forEach((shelf) => {
-      const rail = shelf.querySelector<HTMLElement>('[data-lib-rail]');
-      const nav = shelf.querySelector<HTMLElement>('[data-rail-nav]');
-      const prevBtn = shelf.querySelector<HTMLButtonElement>('[data-rail-prev]');
-      const nextBtn = shelf.querySelector<HTMLButtonElement>('[data-rail-next]');
-      if (!rail || !nav || !prevBtn || !nextBtn) return;
-
-      const updateRail = () => {
-        const overflow = rail.scrollWidth - rail.clientWidth > 8;
-        nav.hidden = !overflow;
-        if (!overflow) return;
-        prevBtn.disabled = rail.scrollLeft <= 4;
-        nextBtn.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 6;
-      };
-
-      const scrollRail = (direction: -1 | 1) => {
-        const step = Math.max(300, Math.floor(rail.clientWidth * 0.8));
-        rail.scrollBy({ left: direction * step, behavior: 'smooth' });
-      };
-
-      prevBtn.addEventListener('click', () => scrollRail(-1));
-      nextBtn.addEventListener('click', () => scrollRail(1));
-      rail.addEventListener('scroll', updateRail, { passive: true });
-
-      if (typeof ResizeObserver !== 'undefined') {
-        const observer = new ResizeObserver(updateRail);
-        observer.observe(rail);
+    const refreshActiveAnalyticsInBackground = async () => {
+      if (state.sort !== 'popular' && state.sort !== 'trending') return;
+      const applied = await ensureAnalyticsForSort(state.sort, {
+        force: true,
+        showSkeleton: false,
+      });
+      if (applied) {
+        render(false, false);
       }
-
-      shelfControllers.push(updateRail);
-    });
-
-    const updateAllRailControls = () => {
-      shelfControllers.forEach((fn) => fn());
     };
 
-    // Popover open/close behavior
+    window.addEventListener('pageshow', () => {
+      clearPressedRow();
+      if (!document.hidden) {
+        refreshActiveAnalyticsInBackground();
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        clearPressedRow();
+      } else {
+        refreshActiveAnalyticsInBackground();
+      }
+    });
+
+    // Popover open / close
     filterToggleBtn?.addEventListener('click', (event) => {
       event.stopPropagation();
       setPopoverOpen(!isPopoverOpen());
     });
 
-    popoverDoneBtn?.addEventListener('click', () => setPopoverOpen(false));
+    popoverDoneBtn?.addEventListener('click', () => {
+      setPopoverOpen(false);
+      filterToggleBtn?.focus();
+    });
 
     document.addEventListener('click', (event) => {
       if (!isPopoverOpen()) return;
@@ -1150,10 +1426,34 @@ const resourcesSchema = {
       setPopoverOpen(false);
     });
 
+    // Keyboard shortcuts ("/" to focus search, "Escape" to close popover)
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && isPopoverOpen()) {
+        event.preventDefault();
         setPopoverOpen(false);
         filterToggleBtn?.focus();
+        return;
+      }
+
+      if (
+        event.key === '/' &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey &&
+        searchInput
+      ) {
+        const active = document.activeElement as HTMLElement | null;
+        const isTyping =
+          active &&
+          (active.tagName === 'INPUT' ||
+            active.tagName === 'TEXTAREA' ||
+            active.tagName === 'SELECT' ||
+            active.isContentEditable);
+        if (!isTyping) {
+          event.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
       }
     });
 
@@ -1161,8 +1461,17 @@ const resourcesSchema = {
     catOptionBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         state.category = btn.dataset.libCat || 'all';
-        state.categoryLabel = btn.dataset.libCatLabel || 'All Resources';
-        state.viewAll = false;
+        state.categoryLabel = btn.dataset.libCatLabel || 'All';
+        state.visibleLimit = PAGE_SIZE;
+        render(true, false);
+      });
+    });
+
+    // Tool selection inside popover
+    toolOptionBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.tool = btn.dataset.libTool || 'all';
+        state.toolLabel = btn.dataset.libToolLabel || 'All Tools';
         state.visibleLimit = PAGE_SIZE;
         render(true, false);
       });
@@ -1171,26 +1480,46 @@ const resourcesSchema = {
     // Sort selection inside popover
     sortOptionBtns.forEach((btn) => {
       btn.addEventListener('click', async () => {
-        const nextSort = btn.dataset.libSort;
-        state.sort =
-          nextSort === 'popular' || nextSort === 'oldest' || nextSort === 'title'
-            ? nextSort
-            : 'newest';
+        const nextSort = resolveSortParam(btn.dataset.libSort);
+        state.sort = nextSort;
         state.visibleLimit = PAGE_SIZE;
-        if (state.sort === 'popular') {
-          await loadPopularity();
+        syncControlsUI();
+        syncUrl(false);
+        const applied = await ensureAnalyticsForSort(nextSort, { showSkeleton: true });
+        if (applied) {
+          render(false, false);
         }
-        render(true, false);
       });
     });
 
     popoverResetBtn?.addEventListener('click', () => {
+      analyticsRequestSeq += 1;
+      setLoadingSkeletonVisible(false);
       state.category = 'all';
-      state.categoryLabel = 'All Resources';
+      state.categoryLabel = 'All';
+      state.tool = 'all';
+      state.toolLabel = 'All Tools';
       state.sort = 'newest';
-      state.viewAll = false;
       state.visibleLimit = PAGE_SIZE;
       render(true, false);
+    });
+
+    // Search form submit (Right-side Search button & keyboard Enter)
+    searchForm?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!searchInput) return;
+      const trimmed = searchInput.value.trim();
+      if (!trimmed) {
+        searchInput.focus();
+        return;
+      }
+      state.query = searchInput.value;
+      state.visibleLimit = PAGE_SIZE;
+      setPopoverOpen(false);
+      render(true, true);
+      if (window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+        searchInput.blur();
+      }
     });
 
     // Live search input
@@ -1201,11 +1530,16 @@ const resourcesSchema = {
     });
 
     searchInput?.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && searchInput.value) {
-        searchInput.value = '';
-        state.query = '';
-        state.visibleLimit = PAGE_SIZE;
-        render(true, false);
+      if (event.key === 'Escape') {
+        if (searchInput.value) {
+          event.preventDefault();
+          searchInput.value = '';
+          state.query = '';
+          state.visibleLimit = PAGE_SIZE;
+          render(true, false);
+        } else {
+          searchInput.blur();
+        }
       }
     });
 
@@ -1218,47 +1552,58 @@ const resourcesSchema = {
       searchInput.focus();
     });
 
-    // "See All" shelf buttons & end-cap cards
-    seeAllBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetCat = btn.dataset.seeAll || 'all';
-        if (targetCat === 'all') {
-          state.category = 'all';
-          state.categoryLabel = 'All Resources';
-          state.viewAll = true;
-        } else {
-          state.category = targetCat;
-          state.categoryLabel = btn.dataset.seeAllLabel || targetCat;
-          state.viewAll = false;
-        }
+    emptyResetBtn?.addEventListener('click', async () => {
+      if (emptyActionMode === 'latest') {
+        state.sort = 'newest';
         state.visibleLimit = PAGE_SIZE;
-        render(true, true);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+        render(true, false);
+        return;
+      }
+      if (emptyActionMode === 'retry') {
+        const applied = await ensureAnalyticsForSort(state.sort, {
+          force: true,
+          showSkeleton: true,
+        });
+        if (applied) render(false, false);
+        return;
+      }
+      resetAll(true);
     });
-
-    // Mode B back, load more, and reset buttons
-    backBtn?.addEventListener('click', () => {
-      resetToDiscovery(true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    resetAllBtn?.addEventListener('click', () => resetToDiscovery(true));
-    emptyResetBtn?.addEventListener('click', () => resetToDiscovery(true));
 
     loadMoreBtn?.addEventListener('click', () => {
       state.visibleLimit += PAGE_SIZE;
       render(false, false);
     });
 
-    window.addEventListener('popstate', () => {
+    window.addEventListener('popstate', async () => {
       hydrateFromUrl();
-      render(false, false);
+      syncControlsUI();
+      const applied = await ensureAnalyticsForSort(state.sort, { showSkeleton: true });
+      if (applied) {
+        render(false, false);
+      }
     });
 
-    // Initial render
-    hydrateFromUrl();
-    render(false, false);
-    requestAnimationFrame(updateAllRailControls);
+    // Initial hydration & boot
+    const { shouldFocusSearch } = hydrateFromUrl();
+
+    const boot = async () => {
+      syncControlsUI();
+      if (state.sort === 'popular' || state.sort === 'trending') {
+        const applied = await ensureAnalyticsForSort(state.sort, { showSkeleton: true });
+        if (!applied) return;
+        render(shouldFocusSearch, false, false);
+      } else {
+        render(shouldFocusSearch, false, true);
+      }
+      if (shouldFocusSearch && searchInput) {
+        requestAnimationFrame(() => {
+          searchInput.focus();
+        });
+      }
+    };
+
+    boot();
   }
 </script>
+

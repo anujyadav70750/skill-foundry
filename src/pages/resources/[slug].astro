@@ -14,6 +14,7 @@ import {
   resourceThumbnail,
 } from '../../lib/resource';
 import { wrapIndex } from '../../lib/redesign-carousel';
+import { SKILL_FOUNDRY_AUTHOR_ID } from '../../lib/author';
 import ToolLinkedText from '../../components/redesign/ToolLinkedText.astro';
 import { getResourceSocialImage, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '../../lib/social-og';
 
@@ -1506,13 +1507,22 @@ const schema = {
               const alt = resourceImageAlt(item);
               const dateObj = resourceDisplayDate(item);
               const dateStr = formatResourceDate(dateObj);
-              const itemAuthor = (item.data as any).author || 'Skill Foundry';
+              const rawAuthorId = (item.data.authorId ?? '').trim().toLowerCase();
+              const itemAuthor =
+                !rawAuthorId || rawAuthorId === SKILL_FOUNDRY_AUTHOR_ID
+                  ? 'Skill Foundry'
+                  : rawAuthorId
+                      .split('-')
+                      .filter(Boolean)
+                      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+                      .join(' ');
 
               return (
                 <a
                   class="rp-blog-card"
                   href={`/resources/${relatedSlug}/`}
                   aria-label={item.data.title}
+                  data-rp-card
                 >
                   <div class="rp-blog-card-top">
                     <div class="rp-blog-media-wrap">
@@ -1529,6 +1539,9 @@ const schema = {
                             data-rp-img
                             class="rp-img"
                           />
+                          <span class="rp-img-fallback rp-img-fallback-light" aria-hidden="true">
+                            <span class="rp-icon material-symbols-outlined">image</span>
+                          </span>
                         </div>
                       </div>
 
@@ -1549,6 +1562,21 @@ const schema = {
                       {dateStr}
                     </time>
                   </p>
+
+                  <div class="rp-card-sk-overlay" aria-hidden="true">
+                    <div class="rp-card-sk-top">
+                      <div class="rp-card-sk-media-wrap">
+                        <div class="rp-blog-card-cutout rp-card-sk-media rp-sk-block"></div>
+                        <span class="rp-card-sk-arrow"></span>
+                      </div>
+                      <div class="rp-card-sk-pill rp-sk-block"></div>
+                      <div class="rp-card-sk-lines">
+                        <div class="rp-card-sk-title is-line-1 rp-sk-block"></div>
+                        <div class="rp-card-sk-title is-line-2 rp-sk-block"></div>
+                      </div>
+                    </div>
+                    <div class="rp-card-sk-meta rp-sk-block"></div>
+                  </div>
                 </a>
               );
             })}
@@ -1662,6 +1690,7 @@ const schema = {
     mountRedesignCarousel,
     type RedesignCarouselController,
   } from '../../lib/redesign-carousel';
+  import { wireUnifiedCardLoading } from '../../lib/unified-card-loading';
 
   const detailRoot = document.querySelector<HTMLElement>('[data-rp-resource-detail]');
 
@@ -2021,25 +2050,7 @@ const schema = {
       }
     });
 
-    detailRoot.querySelectorAll<HTMLImageElement>('img[data-rp-img]').forEach((img) => {
-      const wrap = img.closest<HTMLElement>('[data-rp-img-wrap]');
-      if (!wrap) return;
-      const markLoaded = () => {
-        img.classList.add('is-loaded');
-        wrap.classList.add('is-loaded');
-      };
-      const markError = () => {
-        img.classList.add('is-error');
-        wrap.classList.add('is-error');
-      };
-      if (img.complete) {
-        if (img.naturalWidth > 0) markLoaded();
-        else markError();
-      } else {
-        img.addEventListener('load', markLoaded, { once: true });
-        img.addEventListener('error', markError, { once: true });
-      }
-    });
+    wireUnifiedCardLoading(detailRoot);
 
     // 1B. Tools Used — Shared Touch-Press Feedback + Responsive Conditional Carousel Engine
     // Thresholds: Mobile (<=639px) animates at 4+ tools, Tablet (640-1023px) at 5+, Desktop (>=1024px) at 6+.

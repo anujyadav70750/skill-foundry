@@ -116,6 +116,7 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
     DEFAULT_HOMEPAGE_TRENDING_MAX,
     mapTrendingItemsToPublishedCatalog,
   } from '../../lib/trending-ranking.js';
+  import { preloadImageWithCap, wireUnifiedCardLoading } from '../../lib/unified-card-loading';
 
   interface TrendingCatalogItem {
     slug: string;
@@ -157,28 +158,11 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
     }
   }
 
-  function wireProgressiveImage(img: HTMLImageElement, wrap: HTMLElement): void {
-    const markLoaded = () => {
-      img.classList.add('is-loaded');
-      wrap.classList.add('is-loaded');
-    };
-    const markError = () => {
-      img.classList.add('is-error');
-      wrap.classList.add('is-error');
-    };
-    if (img.complete) {
-      if (img.naturalWidth > 0) markLoaded();
-      else markError();
-    } else {
-      img.addEventListener('load', markLoaded, { once: true });
-      img.addEventListener('error', markError, { once: true });
-    }
-  }
-
   function buildTrendingCardElement(item: TrendingCatalogItem, eager: boolean): HTMLAnchorElement {
     const anchor = document.createElement('a');
     anchor.href = isSafeRelativeOrHttpUrl(item.href) ? item.href : '/resources/';
     anchor.setAttribute('data-rp-focus-on-click', '');
+    anchor.setAttribute('data-rp-card', '');
     anchor.draggable = false;
     anchor.setAttribute('aria-label', `Open resource: ${item.title}`);
     anchor.className = 'rp-portfolio-card';
@@ -224,10 +208,23 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
     arrowIcon.textContent = 'north_east';
     arrowBtn.appendChild(arrowIcon);
 
+    const skOverlay = document.createElement('div');
+    skOverlay.className = 'rp-card-sk-overlay rp-portfolio-sk-overlay';
+    skOverlay.setAttribute('aria-hidden', 'true');
+
+    const skFrame = document.createElement('div');
+    skFrame.className = 'rp-service-card-cutout rp-portfolio-card-frame rp-sk-block';
+
+    const skArrow = document.createElement('span');
+    skArrow.className = 'rp-portfolio-sk-arrow';
+
+    skOverlay.appendChild(skFrame);
+    skOverlay.appendChild(skArrow);
+
     anchor.appendChild(frame);
     anchor.appendChild(arrowBtn);
+    anchor.appendChild(skOverlay);
 
-    wireProgressiveImage(img, imgWrap);
     return anchor;
   }
 
@@ -286,6 +283,7 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
     let renderedSignature = '';
     let carouselController: RedesignCarouselController | null = null;
     let hasLoadedSuccessfully = false;
+    let hasRevealedStage = false;
     let inFlight = false;
 
     const showStatus = (title: string, description: string) => {
@@ -420,6 +418,7 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
         slotEl.dataset.isCenter = 'true';
         slotEl.appendChild(buildTrendingCardElement(items[0], true));
         trackEl.appendChild(slotEl);
+        wireUnifiedCardLoading(trackEl);
         syncCaptionPosition(0);
         return;
       }
@@ -485,11 +484,20 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
         hasLoadedSuccessfully = true;
 
         if (ranked.length === 0) {
+          hasRevealedStage = false;
           showStatus(
             'Gathering Recent Activity',
             'Trending resources update automatically from visitor activity over the last 7 days. Recent activity is still accumulating — explore all published guides with See All.'
           );
           return;
+        }
+
+        if (!hasRevealedStage) {
+          const leadThumb = isSafeRelativeOrHttpUrl(ranked[0]?.thumbnail)
+            ? ranked[0].thumbnail
+            : '/images/placeholder.webp';
+          await preloadImageWithCap(leadThumb, 2500);
+          hasRevealedStage = true;
         }
 
         renderTrendingCarousel(ranked);

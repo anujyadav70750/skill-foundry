@@ -146,6 +146,18 @@ Test portrait and landscape at representative widths around every approved break
 
 ## Layout stability & shimmer loading (tablet `640–1023px`)
 
+- **Unified whole-card loading (`data-rp-card` + `.rp-card-sk-overlay`):** Every resource card and `/guides/` skill area card loads as one unified neutral shimmer skeleton (matching cutout media, corner circle, category pill, title, summary, and metadata geometry at both `640–767px` and `768–1023px`) and reveals all elements together in one `240ms` fade once thumbnail decoding finishes, with zero Brand Orange in loading states and zero layout shift.
 - **Instagram embeds & step media:** Wrap `.rp-detail-ig-shell` in `.rp-detail-ig-frame` (`max-width: 540px; container-type: inline-size`) reserving `calc(100cqi + 210px)` (`~748px` at `538px` breadth) plus pre-paint cached `sf_ig_h_v3` per-post heights with the full-bleed white Instagram-card shimmer skeleton, `MEASURE`-only reveal (`150ms` settle), and a non-collapsing `6s` slow-load helper pill (`"Still loading… Open on Instagram"`) so slow networks never shrink the section; reserve a framed `16:9` dark shimmer stage (`max-height: 520px` from `768px`) for `.rp-detail-media-stage:not(.is-instagram):not(.is-pdf)` and `.rp-detail-embed-box` so step images, direct videos, and embeds never collapse to `0px` before loading.
-- **Homepage Trending Resources & carousels:** Match `.rp-portfolio-skeleton` to the exact `min(56%, 609px)` `16:9` card + caption footprint from `768px` upward (`62%` on `640–767px`), and mirror tablet carousel slot widths in CSS (`min(56%, 380px)` Testimonials, `calc((100% - 56px) / 3)` 3-up carousels from `768px`) prior to JS hydration.
+- **Homepage Trending Resources & carousels:** Match `.rp-portfolio-skeleton` to the exact `min(56%, 609px)` `16:9` card + caption footprint from `768px` upward (`62%` on `640–767px`) and hold it until live 7-day data fetches and the lead thumbnail preloads so media and caption reveal together; mirror tablet carousel slot widths in CSS (`min(56%, 380px)` Testimonials, `calc((100% - 56px) / 3)` 3-up carousels from `768px`) prior to JS hydration.
+
+
+## Resources & Search page (tablet `640–1023px`)
+
+- **Sleek `48px` Rounded-Rectangle Search Form & Symmetrical Controls:** Render `.rp-lib-top` on the continuous pure white `#FFFFFF` canvas (`22px 24px 28px` at `640–767px`; `26px 32px 32px` at `768–1023px`, zero visible page title/description) around the centered `48px`-tall `13px`-radius rounded-rectangle search bar (`max-width: 760px`, zero placeholder text) pairing a left `40px` (`9px` radius) Soft-Grey→Orange `tune` Filter button (calm at defaults, orange only when open/filtered) with a symmetrical right `40px` (`9px` radius) Charcoal→Orange functional Search submit button and left-aligned `332px` popover (`16px` radius, `2×2` Sort grid with `Latest` / `Trending` / `Popular` / `Oldest`, neutral defaults vs. orange custom filters, Charcoal `Done`, zero outside chips or counts). Show matched horizontal shimmer rows (`#lib-skeleton-list`) while live `Trending` or `Popular` rankings load.
+- **Divider-Free Horizontal Rows with Vertically Centered Compact Info:** Inside the centered `960px` column (`.rp-lib-list` with **no divider lines**, `24px` row gap at `640–767px` and `28px` at `768–1023px`), render vertically centered (`align-items: center`) split rows at `244px minmax(0, 1fr)` (`20px` gap, `38px` arrow, `15.5px/20.5px` title, `12.5px/17px` summary revealed at `640px`) and `288px minmax(0, 1fr)` (`24px` gap, `20px` radius, `42px` arrow, `17.5px/23px` title, `13px/18.5px` summary) at `768–1023px`, keeping the compact right-side stack (**Category → 2-line Title → 2-line Summary → tightly grouped Author & Date**) noticeably shorter vertically than the `16:9` left thumbnail for clean separation without lines, wrapped with a matched whole-card horizontal skeleton overlay until decoded and Charcoal→Orange corner arrow feedback on hover and touch press.
+
+
+
+
+
 

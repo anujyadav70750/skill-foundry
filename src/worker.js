@@ -1,9 +1,11 @@
 import {
   MAX_TRENDING_LIMIT,
+  MAX_TRENDING_SLUGS_LIMIT,
   TRENDING_WINDOW_DAYS,
   clampTrendingLimit,
   formatUtcDate,
   getTrendingDateWindows,
+  parseValidSlugsParam,
   rankTrendingEntries,
 } from './lib/trending-ranking.js';
 
@@ -304,24 +306,30 @@ export async function recordResourceView(request, env, now = new Date()) {
 }
 
 export async function getResourceViews(request, env) {
+  const noStoreHeaders = { 'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0' };
   const limited = await enforceRateLimit(request, env, 'resource-views-read', [{ key: 'hour', limit: 300, windowSeconds: 3600 }]);
   if (limited) return limited;
-  if (!env.DB) return json({ error: 'Resource analytics are not connected yet.' }, 503, request);
+  if (!env.DB) return json({ error: 'Resource analytics are not connected yet.' }, 503, request, noStoreHeaders);
   const raw = new URL(request.url).searchParams.get('slugs') || '';
-  const slugs = [...new Set(raw.split(',').map((slug) => slug.trim()).filter((slug) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)))].slice(0, 100);
-  if (!slugs.length || raw.length > 6000) return json({ views: {} }, 200, request);
+  const slugs = parseValidSlugsParam(raw, MAX_TRENDING_SLUGS_LIMIT, 6000);
+  if (!slugs.length) return json({ views: {} }, 200, request, noStoreHeaders);
   const placeholders = slugs.map(() => '?').join(',');
   const result = await env.DB.prepare('SELECT slug, views FROM resource_views WHERE slug IN (' + placeholders + ')').bind(...slugs).all();
   const views = {};
   for (const row of result.results || []) views[row.slug] = Number(row.views) || 0;
-  return json({ views }, 200, request);
+  return json({ views }, 200, request, noStoreHeaders);
 }
 
 export async function getTrendingResources(request, env, ctx = null, now = new Date()) {
   const url = new URL(request.url);
-  const limit = clampTrendingLimit(url.searchParams.get('limit'));
+  const rawSlugsParam = url.searchParams.get('slugs');
+  const hasSlugsFilter = rawSlugsParam !== null;
+  const filteredSlugs = hasSlugsFilter ? parseValidSlugsParam(rawSlugsParam, MAX_TRENDING_SLUGS_LIMIT, 6000) : [];
+  const maxLimit = hasSlugsFilter ? MAX_TRENDING_SLUGS_LIMIT : MAX_TRENDING_LIMIT;
+  const fallbackLimit = hasSlugsFilter ? Math.max(1, filteredSlugs.length || 1) : undefined;
+  const limit = clampTrendingLimit(url.searchParams.get('limit'), fallbackLimit, maxLimit);
   // Trending is a live activity feed. Avoid edge/browser caching so a newly
-  // recorded visit is visible on the next homepage fetch or manual refresh.
+  // recorded visit is visible on the next homepage/library fetch or refresh.
   const noStoreHeaders = { 'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0' };
 
   const limited = await enforceRateLimit(request, env, 'trending-resources-read', [{ key: 'hour', limit: 300, windowSeconds: 3600 }]);
@@ -330,24 +338,52 @@ export async function getTrendingResources(request, env, ctx = null, now = new D
 
   await ensureResourceViewDailyTable(env.DB);
   const period = getTrendingDateWindows(now, TRENDING_WINDOW_DAYS);
-  const result = await env.DB.prepare(
-    'SELECT slug, ' +
-      'SUM(CASE WHEN view_date >= ?1 AND view_date <= ?2 THEN views ELSE 0 END) AS recent_views, ' +
-      'SUM(CASE WHEN view_date >= ?3 AND view_date <= ?4 THEN views ELSE 0 END) AS previous_views ' +
-      'FROM resource_view_daily ' +
-      'WHERE view_date >= ?3 AND view_date <= ?2 ' +
-      'GROUP BY slug ' +
-      'HAVING recent_views > 0 ' +
-      'ORDER BY recent_views DESC, ' +
-      'CASE WHEN (recent_views - previous_views) > 0 THEN 1 ELSE 0 END DESC, ' +
-      '(recent_views - previous_views) DESC, ' +
-      'slug ASC ' +
-      'LIMIT ?5'
-  )
-    .bind(period.recentStart, period.recentEnd, period.previousStart, period.previousEnd, limit)
-    .all();
 
-  const items = rankTrendingEntries(result.results || [], limit);
+  let rows = [];
+  if (hasSlugsFilter) {
+    if (filteredSlugs.length > 0) {
+      const slugPlaceholders = filteredSlugs.map((_, idx) => `?${idx + 5}`).join(',');
+      const limitParamIndex = filteredSlugs.length + 5;
+      const result = await env.DB.prepare(
+        'SELECT slug, ' +
+          'SUM(CASE WHEN view_date >= ?1 AND view_date <= ?2 THEN views ELSE 0 END) AS recent_views, ' +
+          'SUM(CASE WHEN view_date >= ?3 AND view_date <= ?4 THEN views ELSE 0 END) AS previous_views ' +
+          'FROM resource_view_daily ' +
+          'WHERE view_date >= ?3 AND view_date <= ?2 ' +
+          'AND slug IN (' + slugPlaceholders + ') ' +
+          'GROUP BY slug ' +
+          'HAVING recent_views > 0 ' +
+          'ORDER BY recent_views DESC, ' +
+          'CASE WHEN (recent_views - previous_views) > 0 THEN 1 ELSE 0 END DESC, ' +
+          '(recent_views - previous_views) DESC, ' +
+          'slug ASC ' +
+          `LIMIT ?${limitParamIndex}`
+      )
+        .bind(period.recentStart, period.recentEnd, period.previousStart, period.previousEnd, ...filteredSlugs, limit)
+        .all();
+      rows = result.results || [];
+    }
+  } else {
+    const result = await env.DB.prepare(
+      'SELECT slug, ' +
+        'SUM(CASE WHEN view_date >= ?1 AND view_date <= ?2 THEN views ELSE 0 END) AS recent_views, ' +
+        'SUM(CASE WHEN view_date >= ?3 AND view_date <= ?4 THEN views ELSE 0 END) AS previous_views ' +
+        'FROM resource_view_daily ' +
+        'WHERE view_date >= ?3 AND view_date <= ?2 ' +
+        'GROUP BY slug ' +
+        'HAVING recent_views > 0 ' +
+        'ORDER BY recent_views DESC, ' +
+        'CASE WHEN (recent_views - previous_views) > 0 THEN 1 ELSE 0 END DESC, ' +
+        '(recent_views - previous_views) DESC, ' +
+        'slug ASC ' +
+        'LIMIT ?5'
+    )
+      .bind(period.recentStart, period.recentEnd, period.previousStart, period.previousEnd, limit)
+      .all();
+    rows = result.results || [];
+  }
+
+  const items = rankTrendingEntries(rows, limit, maxLimit);
   const payload = {
     items,
     windowDays: period.windowDays,

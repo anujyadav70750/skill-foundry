@@ -1,3 +1,5 @@
+import { wireUnifiedCardLoading } from './unified-card-loading';
+
 export interface RedesignCarouselOptions {
   count: number;
   initialIndex?: number;
@@ -68,28 +70,6 @@ function computeSlotMetrics(
   const opacity = sideOpacity + (1 - sideOpacity) * focus;
   const zIndex = 10 + Math.round(focus * 20);
   return { scale, opacity, zIndex };
-}
-
-function wireProgressiveImages(root: HTMLElement): void {
-  const imgs = root.querySelectorAll<HTMLImageElement>('img[data-rp-img]');
-  imgs.forEach((img) => {
-    const wrap = img.closest<HTMLElement>('[data-rp-img-wrap]');
-    const markLoaded = () => {
-      img.classList.add('is-loaded');
-      wrap?.classList.add('is-loaded');
-    };
-    const markError = () => {
-      img.classList.add('is-error');
-      wrap?.classList.add('is-error');
-    };
-    if (img.complete) {
-      if (img.naturalWidth > 0) markLoaded();
-      else markError();
-    } else {
-      img.addEventListener('load', markLoaded, { once: true });
-      img.addEventListener('error', markError, { once: true });
-    }
-  });
 }
 
 export function mountRedesignCarousel(
@@ -225,7 +205,7 @@ export function mountRedesignCarousel(
     Array.from(blueprint.children).forEach((child) => {
       slotEl.appendChild(child.cloneNode(true));
     });
-    wireProgressiveImages(slotEl);
+    wireUnifiedCardLoading(slotEl);
     wireSlotFocusClick(slotEl, vSlot);
 
     return slotEl;
@@ -483,7 +463,7 @@ export function mountRedesignCarousel(
       child.dataset.vslot = String(vSlot);
       child.dataset.itemIndex = String(wrapIndex(vSlot, count));
       slotMap.set(vSlot, child);
-      wireProgressiveImages(child);
+      wireUnifiedCardLoading(child);
       wireSlotFocusClick(child, vSlot);
     });
   } else {

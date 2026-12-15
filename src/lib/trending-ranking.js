@@ -17,8 +17,24 @@
 export const TRENDING_WINDOW_DAYS = 7;
 export const DEFAULT_TRENDING_LIMIT = 12;
 export const MAX_TRENDING_LIMIT = 24;
+export const MAX_TRENDING_SLUGS_LIMIT = 100;
 export const DEFAULT_HOMEPAGE_TRENDING_MAX = 6;
 export const TRENDING_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export function parseValidSlugsParam(raw, maxCount = MAX_TRENDING_SLUGS_LIMIT, maxRawLength = 6000) {
+  const input = String(raw || '');
+  if (!input || input.length > maxRawLength) return [];
+  const unique = [];
+  const seen = new Set();
+  for (const part of input.split(',')) {
+    const slug = part.trim();
+    if (!slug || slug.length > 180 || !TRENDING_SLUG_RE.test(slug) || seen.has(slug)) continue;
+    seen.add(slug);
+    unique.push(slug);
+    if (unique.length >= maxCount) break;
+  }
+  return unique;
+}
 
 export function formatUtcDate(dateInput = new Date()) {
   const date = dateInput instanceof Date ? dateInput : new Date(dateInput);
@@ -53,18 +69,28 @@ export function getTrendingDateWindows(now = new Date(), windowDays = TRENDING_W
   };
 }
 
-export function clampTrendingLimit(rawLimit, fallback = DEFAULT_TRENDING_LIMIT) {
-  if (rawLimit === null || rawLimit === undefined || rawLimit === '') return fallback;
+export function clampTrendingLimit(
+  rawLimit,
+  fallback = DEFAULT_TRENDING_LIMIT,
+  maxLimit = MAX_TRENDING_LIMIT
+) {
+  const safeMax = Math.max(1, Math.floor(Number(maxLimit) || MAX_TRENDING_LIMIT));
+  const safeFallback = Math.min(safeMax, Math.max(1, Math.floor(Number(fallback) || DEFAULT_TRENDING_LIMIT)));
+  if (rawLimit === null || rawLimit === undefined || rawLimit === '') return safeFallback;
   const parsed = Number.parseInt(String(rawLimit), 10);
-  if (!Number.isFinite(parsed) || parsed < 1) return fallback;
-  return Math.min(MAX_TRENDING_LIMIT, parsed);
+  if (!Number.isFinite(parsed) || parsed < 1) return safeFallback;
+  return Math.min(safeMax, parsed);
 }
 
 /**
  * Normalizes and ranks raw aggregated rows ({ slug, recent_views|recentViews, previous_views|previousViews }).
  */
-export function rankTrendingEntries(rows, limit = DEFAULT_TRENDING_LIMIT) {
-  const safeLimit = clampTrendingLimit(limit, DEFAULT_TRENDING_LIMIT);
+export function rankTrendingEntries(
+  rows,
+  limit = DEFAULT_TRENDING_LIMIT,
+  maxLimit = MAX_TRENDING_LIMIT
+) {
+  const safeLimit = clampTrendingLimit(limit, DEFAULT_TRENDING_LIMIT, maxLimit);
   const normalized = [];
 
   for (const row of Array.isArray(rows) ? rows : []) {
