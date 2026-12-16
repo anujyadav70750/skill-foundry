@@ -42,7 +42,7 @@ All public Skill Foundry pages (`/`, `/resources/`, `/resources/[slug]/`, `/guid
 
 - **Canvas & Surfaces:** Pure White (`#FFFFFF` / `--rp-surface`), Soft Grey bands & pills (`#F2F4F7` / `--rp-surface-subtle`), Light Divider Outlines (`#E4E7EC` / `--rp-outline` and `#D0D5DD` / `--rp-outline-variant`).
 - **Dark Bands & Chrome:** Charcoal (`#171717` / `--rp-ink`) for the floating navigation pill, dark feature/tool showcase bands, Prompt terminal windows, corner arrow indicators at rest, and rounded-top site footer.
-- **Brand Accent:** Brand Orange (`#FD5623` / `--rp-orange`, hover `#D73B03` / `--rp-orange-hover`, subtle tint `#FFEDE8` / `--rp-orange-tint`) reserved strictly for primary actions, active interactive highlights, highlighted heading keywords, and brand badges (`SF`).
+- **Brand Accent:** Brand Orange (`#FD5623` / `--rp-orange`, AA light-surface & white-text button accent `#D73B03` / `--rp-orange-dark` at 4.65:1 on white, deep hover `#AC2D00` / `--rp-orange-hover` at 7.12:1 on white and 6.47:1 on Soft Grey, subtle tint `#FFEDE8` / `--rp-orange-tint`) reserved strictly for primary actions, active interactive highlights, highlighted heading keywords, and brand badges (`SF`).
 - **Admin Scope (`/admin/`):** Protected `/admin/` routes continue to use `src/layouts/BaseLayout.astro` and `src/styles/global.css` dark/light admin tokens separately from public visitor pages.
 
 - Do not introduce extra accent colours for decoration.

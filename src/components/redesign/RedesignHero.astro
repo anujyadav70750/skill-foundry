@@ -1,8 +1,14 @@
 ---
-import heroPortrait from '../../../redesign-reference/new-homepage/src/assets/images/hero_jenny_portrait.webp';
+import { getImage } from 'astro:assets';
+import heroPortraitRaw from '../../../redesign-reference/new-homepage/src/assets/images/hero_jenny_portrait.webp';
 import { getRedesignWhyStats } from '../../lib/redesign-data';
 
-const [publishedStat, categoriesStat] = await getRedesignWhyStats();
+const [hero400, hero640, [publishedStat, categoriesStat]] = await Promise.all([
+  getImage({ src: heroPortraitRaw, width: 400, format: 'webp', quality: 84 }),
+  getImage({ src: heroPortraitRaw, width: 640, format: 'webp', quality: 84 }),
+  getRedesignWhyStats(),
+]);
+const heroPortraitSrcSet = `${hero400.src} 400w, ${hero640.src} 640w, ${heroPortraitRaw.src} ${heroPortraitRaw.width}w`;
 const formatStatCount = (value: number) => String(value).padStart(2, '0');
 const publishedResourcesValue = publishedStat?.value ?? 0;
 const publishedResourcesCount = formatStatCount(publishedResourcesValue);
@@ -81,9 +87,11 @@ const categoriesUnit = categoriesCountValue === 1 ? 'Track' : 'Tracks';
         <div class="rp-hero-portrait-frame">
           <div class="rp-hero-portrait-wrap">
             <img
-              src={heroPortrait.src}
-              width={heroPortrait.width}
-              height={heroPortrait.height}
+              src={hero640.src}
+              srcset={heroPortraitSrcSet}
+              sizes="(max-width: 639px) min(324px, 88vw), (max-width: 767px) 364px, (max-width: 899px) 272px, (max-width: 1023px) 340px, 468px"
+              width={heroPortraitRaw.width}
+              height={heroPortraitRaw.height}
               alt="Skill Foundry homepage hero portrait"
               loading="eager"
               decoding="sync"

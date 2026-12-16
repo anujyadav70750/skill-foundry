@@ -142,14 +142,14 @@ html.sf-redesign-root body.sf-redesign-preview .rp-lib-filter-btn {
 
 html.sf-redesign-root body.sf-redesign-preview .rp-lib-filter-btn.is-open,
 html.sf-redesign-root body.sf-redesign-preview .rp-lib-filter-btn.has-active {
-  background-color: var(--rp-orange);
+  background-color: var(--rp-orange-dark);
   color: var(--rp-on-charcoal);
 }
 
 @media (hover: hover) and (pointer: fine) {
   html.sf-redesign-root body.sf-redesign-preview .rp-lib-filter-btn.is-open:hover,
   html.sf-redesign-root body.sf-redesign-preview .rp-lib-filter-btn.has-active:hover {
-    background-color: var(--rp-orange-dark);
+    background-color: var(--rp-orange-hover);
     color: var(--rp-on-charcoal);
   }
 }
@@ -280,23 +280,23 @@ html.sf-redesign-root body.sf-redesign-preview .rp-lib-search-btn {
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-lib-search-btn.has-query {
-  background-color: var(--rp-orange);
+  background-color: var(--rp-orange-dark);
   color: var(--rp-on-charcoal);
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-lib-search-btn:active {
-  background-color: var(--rp-orange);
+  background-color: var(--rp-orange-dark);
   transform: scale(0.96);
 }
 
 @media (hover: hover) and (pointer: fine) {
   html.sf-redesign-root body.sf-redesign-preview .rp-lib-search-btn:hover {
-    background-color: var(--rp-orange);
+    background-color: var(--rp-orange-dark);
     color: var(--rp-on-charcoal);
   }
 
   html.sf-redesign-root body.sf-redesign-preview .rp-lib-search-btn.has-query:hover {
-    background-color: var(--rp-orange-dark);
+    background-color: var(--rp-orange-hover);
     color: var(--rp-on-charcoal);
   }
 }
@@ -377,8 +377,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-lib-sort-pill {
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-lib-sort-pill.is-selected {
-  background-color: var(--rp-orange);
-  border-color: var(--rp-orange);
+  background-color: var(--rp-orange-dark);
+  border-color: var(--rp-orange-dark);
   color: var(--rp-on-charcoal);
 }
 
@@ -391,8 +391,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-lib-sort-pill[data-lib-sort="
 
 @media (hover: hover) and (pointer: fine) {
   html.sf-redesign-root body.sf-redesign-preview .rp-lib-sort-pill.is-selected:hover {
-    background-color: var(--rp-orange-dark);
-    border-color: var(--rp-orange-dark);
+    background-color: var(--rp-orange-hover);
+    border-color: var(--rp-orange-hover);
     color: var(--rp-on-charcoal);
   }
 
@@ -520,7 +520,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-lib-popover-reset {
   font-size: 13px;
   line-height: 18px;
   font-weight: 700;
-  color: var(--rp-orange);
+  color: var(--rp-orange-dark);
   cursor: pointer;
 }
 
@@ -558,7 +558,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-lib-popover-done {
 
 @media (hover: hover) and (pointer: fine) {
   html.sf-redesign-root body.sf-redesign-preview .rp-lib-popover-done:hover {
-    background-color: var(--rp-orange);
+    background-color: var(--rp-orange-dark);
   }
 }
 
@@ -1074,7 +1074,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-lib-empty-btn {
 
 @media (hover: hover) and (pointer: fine) {
   html.sf-redesign-root body.sf-redesign-preview .rp-lib-empty-btn:hover {
-    background-color: var(--rp-orange);
+    background-color: var(--rp-orange-dark);
   }
 }
 

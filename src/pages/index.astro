@@ -16,6 +16,7 @@ import RedesignFaq from '../components/redesign/RedesignFaq.astro';
 import RedesignFooter from '../components/redesign/RedesignFooter.astro';
 import RedesignScrollReset from '../components/redesign/RedesignScrollReset.astro';
 import { FAQ_DATA } from '../data/faqs';
+import { MATERIAL_SYMBOLS_STYLESHEET_URL } from '../lib/fonts';
 import { getRedesignLatestResources } from '../lib/redesign-data';
 import SeoMeta, {
   DEFAULT_OG_HEIGHT,
@@ -29,7 +30,7 @@ import SeoMeta, {
 const latestResources = await getRedesignLatestResources();
 const homepageFaqs = FAQ_DATA.slice(0, 6);
 
-const pageTitle = 'Skill Foundry — AI Workflows, Prompts & Step-by-Step Guides';
+const pageTitle = 'Skill Foundry — AI Workflows, Prompts & Practical Guides';
 const pageDescription =
   'Learn practical AI video, image, and automation skills with free tested workflows, copyable prompts, and step-by-step creator tutorials on Skill Foundry.';
 const canonicalUrl = `${SITE_URL}/`;
@@ -135,7 +136,7 @@ const homeSchema = {
       rel="stylesheet"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      href={MATERIAL_SYMBOLS_STYLESHEET_URL}
       rel="stylesheet"
     />
   </head>

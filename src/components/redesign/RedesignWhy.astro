@@ -1,5 +1,12 @@
 ---
-import hirePortrait from '../../../redesign-reference/new-homepage/src/assets/images/hire_jenny_portrait.webp';
+import { getImage } from 'astro:assets';
+import hirePortraitRaw from '../../../redesign-reference/new-homepage/src/assets/images/hire_jenny_portrait.webp';
+
+const [hire260, hire440] = await Promise.all([
+  getImage({ src: hirePortraitRaw, width: 260, format: 'webp', quality: 84 }),
+  getImage({ src: hirePortraitRaw, width: 440, format: 'webp', quality: 84 }),
+]);
+const hirePortraitSrcSet = `${hire260.src} 260w, ${hire440.src} 440w, ${hirePortraitRaw.src} ${hirePortraitRaw.width}w`;
 ---
 
 <section id="about" class="rp-why">
@@ -9,9 +16,11 @@ import hirePortrait from '../../../redesign-reference/new-homepage/src/assets/im
       <div class="rp-why-portrait-box">
         <div class="rp-why-portrait-circle">
           <img
-            src={hirePortrait.src}
-            width={hirePortrait.width}
-            height={hirePortrait.height}
+            src={hire440.src}
+            srcset={hirePortraitSrcSet}
+            sizes="(max-width: 639px) 126px, (max-width: 767px) 212px, (max-width: 1023px) 264px, 356px"
+            width={hirePortraitRaw.width}
+            height={hirePortraitRaw.height}
             alt="Skill Foundry featured portrait"
             loading="lazy"
             decoding="async"

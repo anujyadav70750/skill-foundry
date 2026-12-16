@@ -5,6 +5,7 @@ import '../styles/inner-shared.css';
 import RedesignHeader from '../components/redesign/RedesignHeader.astro';
 import RedesignFooter from '../components/redesign/RedesignFooter.astro';
 import RedesignScrollReset from '../components/redesign/RedesignScrollReset.astro';
+import { MATERIAL_SYMBOLS_STYLESHEET_URL } from '../lib/fonts';
 import SeoMeta, {
   DEFAULT_OG_HEIGHT,
   DEFAULT_OG_IMAGE,
@@ -28,6 +29,7 @@ export interface Props {
   author?: string;
   keywords?: string;
   jsonLd?: string | Record<string, unknown> | Array<Record<string, unknown>>;
+  includeCanonical?: boolean;
 }
 
 const {
@@ -46,6 +48,7 @@ const {
   author,
   keywords,
   jsonLd,
+  includeCanonical = true,
 } = Astro.props;
 ---
 
@@ -76,6 +79,7 @@ const {
       author={author}
       keywords={keywords}
       jsonLd={jsonLd}
+      includeCanonical={includeCanonical}
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -84,7 +88,7 @@ const {
       rel="stylesheet"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      href={MATERIAL_SYMBOLS_STYLESHEET_URL}
       rel="stylesheet"
     />
     <slot name="head" />

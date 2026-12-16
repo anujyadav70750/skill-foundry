@@ -612,7 +612,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-about-testing-lead {
   height: 28px;
   border-radius: var(--rp-radius-pill);
   background-color: var(--rp-orange-tint);
-  color: var(--rp-orange);
+  color: var(--rp-orange-hover);
   font-family: var(--rp-font-section);
   font-size: 11px;
   line-height: 1;

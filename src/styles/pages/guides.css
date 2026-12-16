@@ -185,7 +185,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-guides-lead {
   line-height: 20px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: var(--rp-orange);
+  color: var(--rp-orange-dark);
   flex-shrink: 0;
 }
 
@@ -274,9 +274,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-guides-suggest-link {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html.sf-redesign-root body.sf-redesign-preview .rp-guides-track-link:hover,
+  html.sf-redesign-root body.sf-redesign-preview .rp-guides-track-link:hover {
+    color: var(--rp-orange-dark);
+  }
+
   html.sf-redesign-root body.sf-redesign-preview .rp-guides-suggest-link:hover {
-    color: var(--rp-orange);
+    color: var(--rp-orange-hover);
   }
 
   .rp-guides-track-link:hover .rp-icon,
@@ -286,10 +289,13 @@ html.sf-redesign-root body.sf-redesign-preview .rp-guides-suggest-link {
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-guides-track-link.is-pressed,
-html.sf-redesign-root body.sf-redesign-preview .rp-guides-track-link:active,
+html.sf-redesign-root body.sf-redesign-preview .rp-guides-track-link:active {
+  color: var(--rp-orange-dark);
+}
+
 html.sf-redesign-root body.sf-redesign-preview .rp-guides-suggest-link.is-pressed,
 html.sf-redesign-root body.sf-redesign-preview .rp-guides-suggest-link:active {
-  color: var(--rp-orange);
+  color: var(--rp-orange-hover);
 }
 
 /* Signature Skill Foundry Card Grid */
@@ -457,7 +463,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-guides-dir-sub {
 }
 
 .rp-guides-dir-row.is-live .rp-guides-dir-num {
-  color: var(--rp-orange);
+  color: var(--rp-orange-hover);
 }
 
 .rp-guides-dir-main {
@@ -541,7 +547,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-guides-dir-desc {
 @media (hover: hover) and (pointer: fine) {
   .rp-guides-dir-row.is-live:hover .rp-guides-dir-title,
   .rp-guides-dir-row.is-live:hover .rp-guides-dir-status.is-live {
-    color: var(--rp-orange);
+    color: var(--rp-orange-hover);
   }
 
   .rp-guides-dir-row.is-live:hover .rp-guides-dir-status .rp-icon {
@@ -553,7 +559,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-guides-dir-desc {
 .rp-guides-dir-row.is-live:active .rp-guides-dir-title,
 .rp-guides-dir-row.is-live.is-pressed .rp-guides-dir-status.is-live,
 .rp-guides-dir-row.is-live:active .rp-guides-dir-status.is-live {
-  color: var(--rp-orange);
+  color: var(--rp-orange-hover);
 }
 
 /* Directory Foot — Quiet Editorial Links Before Dark Footer */

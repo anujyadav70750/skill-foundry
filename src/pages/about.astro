@@ -2,16 +2,40 @@
 import RedesignLayout from '../layouts/RedesignLayout.astro';
 import '../styles/shared-components.css';
 import '../styles/pages/about.css';
+import { getImage } from 'astro:assets';
 import { getRedesignSkillCategories, getRedesignWhyStats } from '../lib/redesign-data';
-import aboutMissionStudio from '../assets/images/about_mission_studio_1796655293677.jpg';
-import aboutCraftDark from '../assets/images/about_craft_dark_1796655296614.jpg';
-import aboutTestingBench from '../assets/images/about_testing_bench_1796655296554.jpg';
+import aboutMissionStudioRaw from '../assets/images/about_mission_studio_1796655293677.jpg';
+import aboutCraftDarkRaw from '../assets/images/about_craft_dark_1796655296614.jpg';
+import aboutTestingBenchRaw from '../assets/images/about_testing_bench_1796655296554.jpg';
 import { getAboutSocialImage, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '../lib/social-og';
 
-const [liveStats, skillCategories] = await Promise.all([
-  getRedesignWhyStats(),
-  getRedesignSkillCategories(),
-]);
+async function buildResponsiveWebp(source: typeof aboutMissionStudioRaw, widths: number[]) {
+  const uniqueWidths = [...new Set(widths.filter((w) => w <= source.width).concat(source.width))].sort(
+    (a, b) => a - b
+  );
+  const variants = await Promise.all(
+    uniqueWidths.map(async (width) => {
+      const rendered = await getImage({ src: source, width, format: 'webp', quality: 82 });
+      return { width, src: rendered.src };
+    })
+  );
+  const fallback = variants.find((v) => v.width >= 768) ?? variants[variants.length - 1];
+  return {
+    src: fallback.src,
+    srcSet: variants.map((v) => `${v.src} ${v.width}w`).join(', '),
+    width: source.width,
+    height: source.height,
+  };
+}
+
+const [liveStats, skillCategories, aboutMissionStudio, aboutCraftDark, aboutTestingBench] =
+  await Promise.all([
+    getRedesignWhyStats(),
+    getRedesignSkillCategories(),
+    buildResponsiveWebp(aboutMissionStudioRaw, [480, 768]),
+    buildResponsiveWebp(aboutCraftDarkRaw, [480, 768, 1120]),
+    buildResponsiveWebp(aboutTestingBenchRaw, [480, 768]),
+  ]);
 
 const formatStatCount = (value: number) => String(value).padStart(2, '0');
 
@@ -162,10 +186,13 @@ const aboutSchema = {
           <figure class="rp-about-hero-media">
             <img
               src={aboutMissionStudio.src}
+              srcset={aboutMissionStudio.srcSet}
+              sizes="(max-width: 899px) 92vw, 560px"
               width={aboutMissionStudio.width}
               height={aboutMissionStudio.height}
               alt="Minimalist creative studio workspace with a color-grading timeline monitor, matte charcoal desk controller, and architectural orange accent sculpture"
               loading="eager"
+              fetchpriority="high"
               decoding="async"
               referrerpolicy="no-referrer"
             />
@@ -191,6 +218,8 @@ const aboutSchema = {
             <div class="rp-about-bento-frame">
               <img
                 src={aboutCraftDark.src}
+                srcset={aboutCraftDark.srcSet}
+                sizes="(max-width: 959px) 92vw, 520px"
                 width={aboutCraftDark.width}
                 height={aboutCraftDark.height}
                 alt="Three precision matte-black and frosted-glass studio blocks rising in sequence with a warm orange architectural edge glow"
@@ -255,6 +284,8 @@ const aboutSchema = {
           <figure class="rp-about-testing-media">
             <img
               src={aboutTestingBench.src}
+              srcset={aboutTestingBench.srcSet}
+              sizes="(max-width: 899px) 92vw, 520px"
               width={aboutTestingBench.width}
               height={aboutTestingBench.height}
               alt="Clean hands-on creative testing bench with a matte charcoal control deck, three modular frosted glass cards, and precision orange drafting instruments"

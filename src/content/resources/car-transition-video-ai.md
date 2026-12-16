@@ -33,6 +33,7 @@ steps:
     outputType: "video"
     outputLabel: "Reference Video"
     outputSrc: "/lv_0_20261025125126.mp4"
+    outputPreviewSrc: "/images/car-transition-reference-poster.jpg"
     purpose: "Download the reference video for your car project."
     description: "Download the reference video for your car project."
     whatToDo: "Save the reference video to your phone."

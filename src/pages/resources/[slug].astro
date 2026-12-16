@@ -1061,6 +1061,7 @@ const schema = {
                           <video
                             class="rp-detail-step-video"
                             src={mediaUrl}
+                            poster={resourceDisplayImage(output.previewSrc || rawHeroImage, 960)}
                             controls
                             playsinline
                             preload="none"

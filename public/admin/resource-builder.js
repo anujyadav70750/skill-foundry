@@ -131,7 +131,14 @@
     try {
       const response = await fetch(`/api/tool-logo?url=${encodeURIComponent(url)}`, { credentials: 'same-origin' });
       const data = await response.json();
-      target.innerHTML = response.ok && data.logoUrl ? `<img src="${esc(data.logoUrl)}" alt=""><span>Logo detected automatically</span>` : '';
+      if (!response.ok || !data.logoUrl) {
+        target.innerHTML = '';
+        return;
+      }
+      const proxiedSrc = String(data.logoUrl).startsWith('/')
+        ? data.logoUrl
+        : `/api/tool-logo-image?url=${encodeURIComponent(url)}`;
+      target.innerHTML = `<img src="${esc(proxiedSrc)}" alt=""><span>Logo detected automatically</span>`;
     } catch {
       target.innerHTML = '';
     }

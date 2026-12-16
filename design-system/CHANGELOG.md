@@ -1,3 +1,25 @@
+## 2026-12-16 — Final QA Audit Correction Plan (Phases 1–3): Mobile Payload Optimization, WCAG AA Contrast, Admin & Worker Hardening, and SEO/RSS Polish
+
+**Type:** Approved three-phase quality-assurance remediation across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), Desktop (`>=1024px`), Admin studio (`/admin/`), and Cloudflare Worker API endpoints.
+
+**Implementation:** `wrangler.jsonc`, `.env.example`, `src/lib/fonts.ts`, `src/components/redesign/RedesignTestimonials.astro`, `src/pages/about.astro`, `src/components/redesign/RedesignHero.astro`, `src/components/redesign/RedesignWhy.astro`, `src/components/authors/AuthorChannelPage.astro`, `src/pages/admin/index.astro`, `public/admin/resource-builder.js`, `public/admin/resource-publisher.js`, `public/images/car-transition-reference-poster.jpg`, `src/content/resources/car-transition-video-ai.md`, `src/pages/resources/[slug].astro`, `src/worker.js`, `src/styles/shell.css`, `src/styles/shared-components.css`, `src/styles/inner-shared.css`, `src/styles/homepage.css`, `src/styles/pages/about.css`, `src/styles/pages/contact.css`, `src/styles/pages/faq.css`, `src/styles/pages/author.css`, `src/styles/pages/guides.css`, `src/styles/pages/resources-library.css`, `src/styles/pages/resource-detail.css`, `src/components/seo/SeoMeta.astro`, `src/layouts/RedesignLayout.astro`, `src/pages/404.astro`, `src/pages/index.astro`, `src/pages/rss.xml.ts`, `src/pages/search.astro`, `src/content/resources/cinematic-medieval-knight-video-google-flow.md`, `scripts/verify-site-output.mjs`, `design-system/DESIGN-SYSTEM.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Phase 1 — Mobile Payload, Routing & Environment Baseline (`wrangler.jsonc`, `.env.example`, `fonts.ts`, image components):** Switched Worker assets to `"not_found_handling": "404-page"`, added clean `.env.example`, subsetted the Material Symbols font query (`1.12 MB` → `13.29 KB`), and added responsive WebP `srcset` + `sizes` to avatar, About, Hero, Why, and Author channel imagery.
+- **Phase 2 — Admin Reliability, Video Posters, Worker Security Headers & WCAG AA Contrast:**
+  - Updated `/admin/` Category options to active site taxonomy (`AI Video`, `AI Images`, `Automation`, `Video Editing`, `Prompt Systems`, `AI Tools`, `Creative Workflows`, `Productivity`), bound `for="hero-image-input"`, proxied external admin tool logo previews via same-origin `/api/tool-logo-image?url=...`, emitted validated `authorId` in `resource-publisher.js`, and bumped the publisher script cache-buster (`?v=20261216-1`).
+  - Added extracted video poster frame (`/images/car-transition-reference-poster.jpg`) to Step 1 of `car-transition-video-ai.md` and bound explicit `poster=` attributes to `<video class="rp-detail-step-video">` in `[slug].astro`.
+  - Added `X-Frame-Options: DENY`, HTTPS `Strict-Transport-Security`, and `Content-Security-Policy` headers on `json()` / `401` Worker responses alongside full YAML frontmatter validation (`title`, `authorId`, `description`, `category`, `YYYY-MM-DD` `date`) in `publishResource()`.
+  - Upgraded small-text Brand Orange fills, inline links, active tabs, pills, and card hover accents across all public CSS files from `--rp-orange` (`#FD5623`) to `--rp-orange-dark` (`#D73B03`, `4.65:1` on `#FFFFFF`) and `--rp-orange-hover` (`#AC2D00`, `6.47:1` on `#F2F4F7` / `7.12:1` on `#FFFFFF`), and reconciled Section 3 of `DESIGN-SYSTEM.md`.
+- **Phase 3 — SEO, RSS & Structured Metadata Polish (`SeoMeta.astro`, `RedesignLayout.astro`, `404.astro`, `index.astro`, `rss.xml.ts`, `search.astro`, `cinematic-medieval-knight-video-google-flow.md`, `verify-site-output.mjs`):**
+  - Added `includeCanonical` opt-out for `404.astro` (removing misleading homepage canonical on `noindex, follow` 404 responses), shortened homepage `<title>` to 56 chars, computed real byte lengths on `rss.xml` `<enclosure>` tags, added accessible `.sr-only` `<h1>` and `#d73b03` fallback CTA on `search.astro`, standardized `@skillfoundary` on Medieval Knight metadata, and added automated build guards in `scripts/verify-site-output.mjs`.
+
+**Scope:** Approved Final QA Audit Phases 1–3 in workspace preview (awaiting final preview approval before GitHub `main` sync and Cloudflare deployment).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, Worker frontmatter/header checks, WCAG AA contrast audit, and live preview route checks verified.
+
+---
+
 ## 2026-12-15 — Full-Site Audit & Correction Plan (Phases 1–5): Bug Fixes, Security Hardening, Guides 3-Zone Editorial Redesign & Mobile Performance
 
 **Type:** Approved full-site security hardening, broken media & slug validation fixes, `/guides/` 3-zone borderless editorial redesign, legal/404 pill cleanup, single verified Instagram footer link, mobile inert `<template>` carousel optimization, CI action pinning, and enforcing SHA-256 Content-Security-Policy across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`).

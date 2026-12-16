@@ -255,7 +255,7 @@ html.sf-redesign-root body.sf-redesign-preview .author-channel-page .author-role
   width: 22px;
   height: 22px;
   border-radius: 5px;
-  background-color: var(--rp-orange);
+  background-color: var(--rp-orange-dark);
   color: var(--rp-on-charcoal);
   font-family: var(--rp-font-section);
   font-size: 13px;
@@ -399,12 +399,12 @@ html.sf-redesign-root body.sf-redesign-preview .author-channel-page .author-chan
 html.sf-redesign-root body.sf-redesign-preview .author-channel-page .author-channel-tab:not(.is-active):hover {
   border-color: var(--rp-outline-variant);
   background-color: var(--rp-surface);
-  color: var(--rp-orange);
+  color: var(--rp-orange-dark);
 }
 
 html.sf-redesign-root body.sf-redesign-preview .author-channel-page .author-channel-tab.is-active {
-  border-color: var(--rp-orange);
-  background-color: var(--rp-orange);
+  border-color: var(--rp-orange-dark);
+  background-color: var(--rp-orange-dark);
   color: var(--rp-on-charcoal);
   box-shadow: var(--rp-shadow-primary-btn);
 }

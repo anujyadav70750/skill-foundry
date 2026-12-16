@@ -138,6 +138,26 @@ if (fs.existsSync(rssPath)) {
   if (!rss.includes('<rss version="2.0"') || !rss.includes('<item>')) {
     fail('rss.xml is missing valid RSS 2.0 channel or item entries.');
   }
+  const enclosures = [...rss.matchAll(/<enclosure\b[^>]*>/gi)].map((m) => m[0]);
+  if (!enclosures.length) {
+    fail('rss.xml is missing <enclosure> image entries.');
+  }
+  for (const tag of enclosures) {
+    const lengthVal = Number(attr(tag, 'length'));
+    const encUrl = attr(tag, 'url');
+    if (!Number.isFinite(lengthVal) || lengthVal <= 0) {
+      fail('rss.xml <enclosure> has invalid byte length: ' + tag);
+    }
+    try {
+      const parsedEnc = new URL(encUrl);
+      const diskEnc = routeFile(parsedEnc.pathname);
+      if (!diskEnc) {
+        fail('rss.xml <enclosure> file does not exist in dist: ' + parsedEnc.pathname);
+      }
+    } catch {
+      fail('rss.xml <enclosure> URL is invalid: ' + encUrl);
+    }
+  }
 }
 
 const htmlFiles = [];
@@ -158,6 +178,7 @@ for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   const relative = path.relative(dist, file).split(path.sep).join('/');
   const isAdmin = relative === 'admin/index.html';
+  const is404 = relative === '404.html';
   const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim() ?? '';
   const metaTags = [...html.matchAll(/<meta\b[^>]*>/gi)].map((match) => match[0]);
   const descriptions = metaTags.filter((tag) => attr(tag, 'name').toLowerCase() === 'description');
@@ -172,7 +193,14 @@ for (const file of htmlFiles) {
   if (descriptions.length !== 1 || !attr(descriptions[0] || '', 'content').trim()) {
     fail(relative + ': expected exactly one non-empty meta description.');
   }
-  if (canonicalTags.length !== 1) {
+  if (is404) {
+    if (canonicalTags.length !== 0) {
+      fail(relative + ': 404 page should not declare a canonical link.');
+    }
+    if (!robotsTags.some((tag) => /noindex/i.test(attr(tag, 'content')))) {
+      fail('404 page must include a noindex robots instruction.');
+    }
+  } else if (canonicalTags.length !== 1) {
     fail(relative + ': expected exactly one canonical link.');
   } else {
     try {
@@ -274,6 +302,26 @@ for (const file of htmlFiles) {
     if (target.origin !== siteOrigin) continue;
     if (target.pathname.startsWith('/media/') || target.pathname.startsWith('/api/')) continue;
     if (!routeFile(target.pathname)) fail(relative + ': broken local ' + attribute + ' target ' + target.pathname);
+  }
+
+  if (relative.startsWith('resources/') && relative !== 'resources/index.html') {
+    const videoTags = [...html.matchAll(/<video\b[^>]*>/gi)].map((match) => match[0]);
+    for (const vTag of videoTags) {
+      if (attr(vTag, 'id') === 'lightbox-video') continue;
+      const posterVal = attr(vTag, 'poster').trim();
+      if (!posterVal) {
+        fail(relative + ': <video> element is missing a poster image.');
+      } else {
+        try {
+          const parsedPoster = new URL(posterVal, currentUrl);
+          if (parsedPoster.origin === siteOrigin && !parsedPoster.pathname.startsWith('/media/') && !routeFile(parsedPoster.pathname)) {
+            fail(relative + ': <video> poster asset does not exist in dist (' + parsedPoster.pathname + ').');
+          }
+        } catch {
+          fail(relative + ': invalid <video> poster URL (' + posterVal + ').');
+        }
+      }
+    }
   }
 
   if (html.includes('/images/placeholder.webp')) {

@@ -231,7 +231,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faqpage-tab:focus-visible {
 }
 
 .rp-faqpage-tab.is-active .rp-faqpage-tab-count {
-  color: var(--rp-orange);
+  color: #FF916E;
 }
 
 /* 2. Interactive Grouped FAQ Library (Soft Grey #F2F4F7 Rounded Band) */
@@ -312,8 +312,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faqpage-expand-btn[hidden] {
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-faqpage-expand-btn:hover {
-  border-color: var(--rp-orange);
-  color: var(--rp-orange);
+  border-color: var(--rp-orange-dark);
+  color: var(--rp-orange-dark);
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-faqpage-expand-btn:focus-visible {
@@ -384,7 +384,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faqpage-expand-btn:focus-visi
   font-size: 13px;
   line-height: 18px;
   font-weight: 700;
-  color: var(--rp-orange);
+  color: var(--rp-orange-hover);
   font-variant-numeric: tabular-nums;
 }
 

@@ -16,6 +16,7 @@ export interface Props {
   keywords?: string;
   jsonLd?: string | Record<string, unknown> | Array<Record<string, unknown>>;
   includeVerification?: boolean;
+  includeCanonical?: boolean;
 }
 
 export const SITE_URL = 'https://hub.skillfoundry-web.workers.dev';
@@ -45,6 +46,7 @@ const {
   keywords,
   jsonLd,
   includeVerification = true,
+  includeCanonical = true,
 } = Astro.props;
 
 const normalizedRobots =
@@ -116,7 +118,7 @@ if (typeof jsonLd === 'string' && jsonLd.trim()) {
     <meta name="msvalidate.01" content="026F898938268FE75DA66ED96740DCFA" />
   </>
 )}
-<link rel="canonical" href={canonicalUrl} />
+{includeCanonical && <link rel="canonical" href={canonicalUrl} />}
 <link rel="sitemap" href="/sitemap.xml" />
 <link
   rel="alternate"

@@ -1,12 +1,19 @@
 ---
+import { getImage } from 'astro:assets';
 import avatarFounderMale from '../../../redesign-reference/new-homepage/src/assets/images/avatar_founder_male.webp';
 import avatarSophia from '../../../redesign-reference/new-homepage/src/assets/images/avatar_sophia.webp';
-import avatarRohan from '../../assets/images/avatar_rohan_creator_1797050043933.jpg';
-import avatarAnanya from '../../assets/images/avatar_ananya_learner_1797050044437.jpg';
-import avatarKabir from '../../assets/images/avatar_kabir_editor_1797050045282.jpg';
-import avatarMeera from '../../assets/images/avatar_meera_designer_1797050046840.jpg';
-import avatarDaniel from '../../assets/images/avatar_dev_storyteller_1797050044989.jpg';
+import avatarRohanRaw from '../../assets/images/avatar_rohan_creator_1797050043933.jpg';
+import avatarAnanyaRaw from '../../assets/images/avatar_ananya_learner_1797050044437.jpg';
+import avatarKabirRaw from '../../assets/images/avatar_kabir_editor_1797050045282.jpg';
+import avatarMeeraRaw from '../../assets/images/avatar_meera_designer_1797050046840.jpg';
+import avatarDanielRaw from '../../assets/images/avatar_dev_storyteller_1797050044989.jpg';
 import { wrapIndex } from '../../lib/redesign-carousel';
+
+const [avatarRohan, avatarAnanya, avatarKabir, avatarMeera, avatarDaniel] = await Promise.all(
+  [avatarRohanRaw, avatarAnanyaRaw, avatarKabirRaw, avatarMeeraRaw, avatarDanielRaw].map((image) =>
+    getImage({ src: image, width: 160, height: 160, format: 'webp', quality: 82 })
+  )
+);
 
 interface ReviewPreviewItem {
   id: number;
@@ -50,8 +57,8 @@ const REVIEW_PREVIEW: ReviewPreviewItem[] = [
     quote:
       '"I like that the guides focus on actually making something. The clear sequence makes it easier to try a workflow and adapt it for my own content."',
     avatar: avatarRohan.src,
-    avatarWidth: avatarRohan.width,
-    avatarHeight: avatarRohan.height,
+    avatarWidth: 160,
+    avatarHeight: 160,
   },
   {
     id: 3,
@@ -61,8 +68,8 @@ const REVIEW_PREVIEW: ReviewPreviewItem[] = [
     quote:
       '"The explanations are straightforward and beginner-friendly. I can quickly find a resource, understand what to do, and work through the steps at my own pace."',
     avatar: avatarAnanya.src,
-    avatarWidth: avatarAnanya.width,
-    avatarHeight: avatarAnanya.height,
+    avatarWidth: 160,
+    avatarHeight: 160,
   },
   {
     id: 4,
@@ -72,8 +79,8 @@ const REVIEW_PREVIEW: ReviewPreviewItem[] = [
     quote:
       '"Each step explains why a prompt or setting matters, not just what to click. That helped me get cleaner transitions on my first attempt without guessing."',
     avatar: avatarKabir.src,
-    avatarWidth: avatarKabir.width,
-    avatarHeight: avatarKabir.height,
+    avatarWidth: 160,
+    avatarHeight: 160,
   },
   {
     id: 5,
@@ -83,8 +90,8 @@ const REVIEW_PREVIEW: ReviewPreviewItem[] = [
     quote:
       '"Having the tools, prompts, and practical tips in one clear flow saves hours of trial and error. I keep coming back whenever I start a new visual."',
     avatar: avatarMeera.src,
-    avatarWidth: avatarMeera.width,
-    avatarHeight: avatarMeera.height,
+    avatarWidth: 160,
+    avatarHeight: 160,
   },
   {
     id: 6,
@@ -94,8 +101,8 @@ const REVIEW_PREVIEW: ReviewPreviewItem[] = [
     quote:
       '"I was able to recreate a full cinematic sequence in one afternoon by following the guide stage by stage. Everything feels practical and easy to apply."',
     avatar: avatarDaniel.src,
-    avatarWidth: avatarDaniel.width,
-    avatarHeight: avatarDaniel.height,
+    avatarWidth: 160,
+    avatarHeight: 160,
   },
 ];
 

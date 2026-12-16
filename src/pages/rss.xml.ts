@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { resourceDisplayDate, resourceSlug } from '../lib/resource';
@@ -30,6 +32,15 @@ export const GET: APIRoute = async ({ site }) => {
       const url = `${origin}/resources/${slug}/`;
       const pubDate = resourceDisplayDate(entry).toUTCString();
       const imageUrl = `${origin}/og/resources/${slug}.jpg`;
+      const ogDiskPath = path.join(process.cwd(), 'public', 'og', 'resources', `${slug}.jpg`);
+      let enclosureLength = 120000;
+      try {
+        if (fs.existsSync(ogDiskPath)) {
+          enclosureLength = fs.statSync(ogDiskPath).size;
+        }
+      } catch {
+        enclosureLength = 120000;
+      }
       const tags = [entry.data.category, entry.data.tool, ...(entry.data.tags || [])]
         .filter(Boolean)
         .filter((v, i, arr) => arr.indexOf(v) === i);
@@ -41,7 +52,7 @@ export const GET: APIRoute = async ({ site }) => {
       <pubDate>${pubDate}</pubDate>
       <description>${escapeXml(entry.data.description)}</description>
       ${tags.map((tag) => `<category>${escapeXml(tag)}</category>`).join('\n      ')}
-      <enclosure url="${escapeXml(imageUrl)}" type="image/jpeg" length="120000" />
+      <enclosure url="${escapeXml(imageUrl)}" type="image/jpeg" length="${enclosureLength}" />
     </item>`;
     })
     .join('\n');

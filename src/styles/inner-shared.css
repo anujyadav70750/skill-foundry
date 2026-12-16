@@ -165,7 +165,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-btn-primary {
   padding: 10px 22px;
   border: 0;
   border-radius: var(--rp-radius-pill);
-  background-color: var(--rp-orange);
+  background-color: var(--rp-orange-dark);
   color: var(--rp-on-charcoal);
   font-family: var(--rp-font-section);
   font-size: 13.5px;
@@ -216,8 +216,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-btn-secondary {
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-btn-secondary:hover {
-  border-color: var(--rp-orange);
-  color: var(--rp-orange);
+  border-color: var(--rp-orange-dark);
+  color: var(--rp-orange-dark);
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-btn-secondary:focus-visible {
@@ -324,7 +324,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-about-btn-primary {
   gap: 6px;
   padding: 10px 22px;
   border-radius: var(--rp-radius-pill);
-  background-color: var(--rp-orange);
+  background-color: var(--rp-orange-dark);
   color: var(--rp-on-charcoal);
   font-family: var(--rp-font-section);
   font-size: 13px;
@@ -371,8 +371,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-about-link-inline {
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-about-link-inline:hover {
-  color: var(--rp-orange);
-  border-color: var(--rp-orange);
+  color: var(--rp-orange-dark);
+  border-color: var(--rp-orange-dark);
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-about-link-inline:focus-visible {
@@ -529,7 +529,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-about-area-card:focus-visible
   font-size: 12px;
   line-height: 16px;
   font-weight: 700;
-  color: var(--rp-orange);
+  color: var(--rp-orange-hover);
   font-variant-numeric: tabular-nums;
 }
 
@@ -544,7 +544,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-about-area-title {
 }
 
 .rp-about-area-card:hover .rp-about-area-title {
-  color: var(--rp-orange);
+  color: var(--rp-orange-dark);
 }
 
 @media (min-width: 768px) {
@@ -590,7 +590,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-about-area-copy {
 }
 
 .rp-about-area-card:hover .rp-about-area-action {
-  color: var(--rp-orange);
+  color: var(--rp-orange-dark);
 }
 
 .rp-about-area-arrow {

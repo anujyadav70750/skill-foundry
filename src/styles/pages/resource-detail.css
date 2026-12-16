@@ -324,7 +324,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-author {
 
 @media (hover: hover) and (pointer: fine) {
   .rp-detail-author:hover .rp-detail-author-name {
-    color: var(--rp-orange);
+    color: var(--rp-orange-dark);
   }
 
   .rp-detail-author:hover .rp-detail-avatar {
@@ -419,7 +419,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-share-btn {
 }
 
 html.sf-redesign-root body.sf-redesign-preview .rp-detail-share-btn.is-copied {
-  color: var(--rp-orange);
+  color: var(--rp-orange-dark);
 }
 
 .rp-detail-share-btn.is-copied .rp-detail-share-label {
@@ -432,12 +432,12 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-share-btn.is-copied {
 }
 
 .rp-detail-share-btn:active {
-  color: var(--rp-orange);
+  color: var(--rp-orange-dark);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .rp-detail-share-btn:hover {
-    color: var(--rp-orange);
+    color: var(--rp-orange-dark);
   }
 }
 
@@ -1067,11 +1067,11 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-tool-tile:focus-visibl
 
 /* 5. Inline Clickable Tool Links (Matched to Homepage Review Section Inline Link) */
 html.sf-redesign-root body.sf-redesign-preview .rp-inline-tool-link {
-  color: var(--rp-orange);
+  color: var(--rp-orange-hover);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(253, 86, 35, 0.45);
+  text-decoration-color: rgba(172, 45, 0, 0.45);
   transition: color var(--rp-duration-state) var(--rp-ease-state),
     text-decoration-color var(--rp-duration-state) var(--rp-ease-state);
 }
@@ -1973,8 +1973,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-primary-pill {
   min-height: 40px;
   padding: 8px 20px;
   border-radius: var(--rp-radius-pill);
-  border: 1px solid var(--rp-orange);
-  background-color: var(--rp-orange);
+  border: 1px solid var(--rp-orange-dark);
+  background-color: var(--rp-orange-dark);
   color: var(--rp-on-charcoal);
   font-family: var(--rp-font-section);
   font-size: 13px;
@@ -2179,8 +2179,8 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-prompt-copy-btn {
   height: 36px;
   padding: 0 16px;
   border-radius: var(--rp-radius-pill);
-  border: 1px solid var(--rp-orange);
-  background-color: var(--rp-orange);
+  border: 1px solid var(--rp-orange-dark);
+  background-color: var(--rp-orange-dark);
   color: var(--rp-on-charcoal);
   box-shadow: 0 2px 8px rgba(253, 86, 35, 0.24);
   font-family: var(--rp-font-section);
@@ -2529,7 +2529,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-detail-subtab.is-active {
 
 @media (hover: hover) and (pointer: fine) {
   .rp-detail-spec-val.is-tool.is-link:hover {
-    color: var(--rp-orange);
+    color: var(--rp-orange-dark);
   }
 }
 
