@@ -202,9 +202,13 @@ export function mountRedesignCarousel(
     slotEl.style.transformOrigin = 'center center';
 
     const blueprint = blueprints[itemIndex];
-    Array.from(blueprint.children).forEach((child) => {
-      slotEl.appendChild(child.cloneNode(true));
-    });
+    if (blueprint instanceof HTMLTemplateElement) {
+      slotEl.appendChild(blueprint.content.cloneNode(true));
+    } else {
+      Array.from(blueprint.children).forEach((child) => {
+        slotEl.appendChild(child.cloneNode(true));
+      });
+    }
     wireUnifiedCardLoading(slotEl);
     wireSlotFocusClick(slotEl, vSlot);
 

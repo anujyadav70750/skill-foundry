@@ -1,3 +1,48 @@
+## 2026-12-15 — Full-Site Audit & Correction Plan (Phases 1–5): Bug Fixes, Security Hardening, Guides 3-Zone Editorial Redesign & Mobile Performance
+
+**Type:** Approved full-site security hardening, broken media & slug validation fixes, `/guides/` 3-zone borderless editorial redesign, legal/404 pill cleanup, single verified Instagram footer link, mobile inert `<template>` carousel optimization, CI action pinning, and enforcing SHA-256 Content-Security-Policy across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`).
+
+**Implementation:** `src/pages/resources/[slug].astro`, `src/components/redesign/RedesignPortfolio.astro`, `src/components/redesign/RedesignServiceCard.astro`, `src/components/redesign/RedesignServices.astro`, `src/components/redesign/RedesignBlog.astro`, `src/components/redesign/RedesignTestimonials.astro`, `src/components/authors/AuthorChannelPage.astro`, `src/lib/redesign-carousel.ts`, `src/lib/redesign-data.ts`, `src/lib/published-slugs.js`, `astro.config.mjs`, `src/worker.js`, `public/_headers`, `public/admin/resource-builder.js`, `src/components/redesign/RedesignDiscuss.astro`, `src/components/redesign/RedesignFooter.astro`, `src/pages/contact.astro`, `src/pages/search.astro`, `src/pages/privacy.astro`, `src/pages/terms.astro`, `src/pages/404.astro`, `src/pages/guides/index.astro`, `src/styles/pages/guides.css`, `src/lib/selection-policy.ts`, `scripts/sync-github.sh`, `scripts/verify-site-output.mjs`, `.github/workflows/deploy-cloudflare.yml`, `design-system/DESIGN-SYSTEM.md`, `design-system/COMPONENT-STANDARDS.md`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Broken Media, Worker Routes & Privacy/Security Controls (`[slug].astro`, `RedesignPortfolio.astro`, `worker.js`, `published-slugs.js`, `astro.config.mjs`, `RedesignDiscuss.astro`, `RedesignFooter.astro`, `contact.astro`, `sync-github.sh`):**
+  - Removed empty `src=""` on `#lightbox-img` (`removeAttribute('src')` on open/close), enforced exact `https:` + `instagram.com`/`www.instagram.com` origin checks for Instagram embed `postMessage` resizing, routed author avatars through `resourceDisplayImage(..., 320)`, and changed step `<video>` preload to `preload="none"`.
+  - Replaced nonexistent `/images/placeholder.webp` fallbacks with `/images/placeholder.svg` and moved dynamic Trending blueprints to inert `<template>` nodes.
+  - Auto-generated `PUBLISHED_RESOURCE_SLUGS` from published content in `astro.config.mjs` so `POST /api/resource-view` rejects unknown slugs with HTTP 404, removed dev-middleware forged-origin production POSTs, scrubbed upstream `result?.message` from `/api/contact` 502 errors, disallowed `'image/svg+xml'` in `/api/tool-logo-image`, and removed missing `/admin/*.js` injections plus duplicate `resource-builder.js` injection.
+  - Moved Discuss/Footer email prefill from `?email=` query strings into `sessionStorage` (`sf_prefill_email`) and replaced inline `onerror` in `public/admin/resource-builder.js` and `<script is:inline>` on `contact.astro` cleanly.
+  - Replaced hardcoded personal git identity and CLI token-in-URL remotes in `scripts/sync-github.sh` with env-overridable noreply defaults and ephemeral `-c http.extraheader` auth.
+- **Guides 3-Zone Editorial Redesign & Supporting Page Cleanup (`guides/index.astro`, `guides.css`, `selection-policy.ts`, `RedesignFooter.astro`, `privacy.astro`, `terms.astro`, `404.astro`, `search.astro`):**
+  - Rebuilt `/guides/` into an editorial header (`#FFFFFF`, `max-width: 1088px`) → borderless numbered Live Guided Tracks (`01 / AI Video`, reusing `.rp-blog-card` 16:9 cutout grids with `data-rp-card` whole-card loading) → full-bleed Soft Grey (`#F2F4F7`) hairline-numbered `All Skill Areas` directory (`01`–`04`) with quiet `Browse All Resources ↗` and `Request a Guide ↗` editorial footer links.
+  - Kept only the verified active Instagram profile (`https://www.instagram.com/skillfoundary/`) in `RedesignFooter.astro` and removed legacy `.rp-page-pill` eyebrows from `/privacy/`, `/terms/`, and `/404`.
+- **Mobile Image Optimization & Inert Carousel Blueprints (`redesign-carousel.ts`, `RedesignServices.astro`, `RedesignServiceCard.astro`, `RedesignBlog.astro`, `RedesignTestimonials.astro`, `AuthorChannelPage.astro`):**
+  - Converted hidden carousel blueprints from `<div>` to inert `<template data-rp-carousel-item>` (extracting `RedesignServiceCard.astro` for clean HTML5 template compilation) and added responsive `srcset` + `sizes` to Latest Resources cards.
+- **Regression Guards, CI Pinning & Enforcing SHA-256 CSP (`verify-site-output.mjs`, `deploy-cloudflare.yml`, `public/_headers`, `src/worker.js`, `/design-system/`):**
+  - Deleted unused stray root image, pinned GitHub Actions to 40-char commit SHAs, reconciled `DESIGN-SYSTEM.md` Sections 3–5 to the Public Redesign tokens, switched `public/_headers` and `src/worker.js` from Report-Only to enforcing `Content-Security-Policy` with exact SHA-256 hashes (no `'unsafe-inline'` in `script-src`), and added automated regression assertions in `scripts/verify-site-output.mjs`.
+
+**Scope:** Approved Phases 1–5 full-site audit corrections (no GitHub commit/push or Cloudflare deployment until approved in AI Studio preview).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, and `dist/` HTML/CSP hash checks verified.
+
+---
+
+## 2026-12-14 — Redesign Guides & Skill Areas page (`/guides/`) with pure-white canvas, signature cutout cards, upcoming tracks, and closing action strip
+
+**Type:** Approved full-page layout, component alignment, responsive typography, touch/hover discipline, and content cleanup on `/guides/` across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), and Desktop (`>=1024px`).
+
+**Implementation:** `src/pages/guides/index.astro`, `src/styles/pages/guides.css`, `src/styles/shell.css`, `src/lib/selection-policy.ts`, `design-system/COMPONENT-STANDARDS.md`, `design-system/MOBILE-GUIDELINES.md`, `design-system/TABLET-GUIDELINES.md`, `design-system/DESKTOP-GUIDELINES.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Removed Clutter & Duplicate Filler (`guides/index.astro`, `guides.css`):** Removed the repetitive `"How Every Guide Works"` 3-step section (already on Homepage and `/about/`), the `"1 active area"` counter, the competing top-right Hero pill button, the dark frosted badge covering thumbnails, and the nested grey-band → white-card → grey-box layering.
+- **Signature Cutout Skill Area Cards & Readable 2-Line Guide Rows (`guides/index.astro`, `guides.css`):** Moved `/guides/` onto a continuous Pure White `#FFFFFF` canvas aligned to `max-width: 1088px`, upgraded active Skill Area cards to unobstructed `16:9` thumbnails with Skill Foundry's bottom-right radial cutout and Charcoal→Orange circular arrow (`34px`/`38px`/`42px`/`46px`), moved the workflow count to a Soft-Grey `#F2F4F7` pill inside the card body, replaced single-line truncated boxes with clean hairline-separated 2-line readable guide rows with publish dates, and updated the unified whole-card loading skeleton (`.rp-guides-sk-overlay`) to match stacked and horizontal `is-featured` layouts identically.
+- **Upcoming Core Tracks & Compact Closing Strip (`guides/index.astro`, `guides.css`):** Added an automatic `"Upcoming Skill Areas"` quiet `#F2F4F7` preview grid for unpublished core tracks (`AI Images`, `Automation`, `Video Editing` — auto-promoting once published) and a compact closing bar with Primary Brand Orange `Browse All Resources ↗` and Secondary white-bordered `Request a Guide`.
+- **Responsive Typography, Touch Parity & Selection Policy (`guides.css`, `shell.css`, `selection-policy.ts`):** Fixed the tablet-to-desktop font-size inversion bug, added the `640–767px` Small Tablet breakpoint, aligned horizontal `is-featured` split cleanly to `768px+` while preserving `16:9` media framing, scoped all `:hover` rules to `@media (hover: hover) and (pointer: fine)` with `.is-pressed` touch parity and `:focus-visible` outlines, and synchronized all new non-reading chrome with the global selection policy.
+
+**Scope:** Guides & Skill Areas page (`/guides/`), global selection selectors, and design-system documentation (shared header, footer, homepage, `/resources/`, and all other pages unchanged).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-site-output.mjs`, built `dist/guides/index.html` & CSS assertions, and live dev server verification passed.
+
+---
+
 ## 2026-12-14 — Site-wide filter & ranking accuracy (`Trending` / `Popular` / `Category` / `Tool` / `Search`) and unified whole-card loading states
 
 **Type:** Approved site-wide filter accuracy, live analytics ranking, and cohesive whole-card loading implementation across Homepage, `/resources/`, `/search/`, `/resources/[slug]/`, Author Channel, and `/guides/` across Mobile (`<=639px`), Tablet (`640–1023px`), and Desktop (`>=1024px`).

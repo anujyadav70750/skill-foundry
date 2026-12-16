@@ -3,6 +3,7 @@ import {
   PLACEHOLDER_IMAGE,
   formatResourceDate,
   resourceDisplayDate,
+  resourceDisplaySrcSet,
   resourceImageAlt,
   resourceSlug,
   resourceThumbnail,
@@ -41,6 +42,7 @@ export interface RedesignLatestResource {
   date: string;
   dateIso: string;
   thumbnail: string;
+  srcSet?: string;
   alt: string;
 }
 
@@ -73,7 +75,7 @@ const SKILL_CATEGORY_CONFIGS: SkillCategoryConfig[] = [
   },
 ];
 
-function formatAuthorDisplayName(authorId: string | undefined): string {
+export function formatAuthorDisplayName(authorId: string | undefined): string {
   const normalized = authorId?.trim().toLowerCase() ?? '';
   if (!normalized || normalized === SKILL_FOUNDRY_AUTHOR_ID) {
     return 'Skill Foundry';
@@ -199,6 +201,10 @@ export async function getRedesignLatestResources(): Promise<RedesignLatestResour
       date: formatResourceDate(displayDate),
       dateIso: displayDate.toISOString(),
       thumbnail: resourceThumbnail(resource),
+      srcSet:
+        resourceDisplaySrcSet(
+          resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage
+        ) ?? '',
       alt: resourceImageAlt(resource),
     };
   });

@@ -363,28 +363,52 @@ const contactSchema = {
     </section>
   </div>
 
-  <script is:inline>
+  <script>
     (() => {
-      const form = document.getElementById('contact-form');
+      const form = document.getElementById('contact-form') as HTMLFormElement | null;
       if (!form || form.dataset.ready) return;
       form.dataset.ready = 'true';
 
-      const pageRoot = document.querySelector('[data-rp-contact-page]');
-      const quickButtons = pageRoot ? [...pageRoot.querySelectorAll('[data-quick-subject]')] : [];
-      const subject = form.querySelector('#contact-subject');
-      const subjectField = form.querySelector('#contact-subject-field');
-      const subjectTrigger = form.querySelector('#contact-subject-trigger');
-      const subjectValue = form.querySelector('#contact-subject-value');
-      const subjectMenu = form.querySelector('#contact-subject-menu');
-      const subjectOptions = [...form.querySelectorAll('.rp-contact-option')];
-      const otherWrap = form.querySelector('#contact-other-wrap');
-      const other = form.querySelector('#contact-other');
-      const messageField = form.querySelector('#contact-message');
-      const charCount = form.querySelector('#contact-charcount');
-      const submit = form.querySelector('#contact-submit');
-      const status = form.querySelector('#contact-status');
+      const pageRoot = document.querySelector<HTMLElement>('[data-rp-contact-page]');
+      const quickButtons = pageRoot
+        ? Array.from(pageRoot.querySelectorAll<HTMLButtonElement>('[data-quick-subject]'))
+        : [];
+      const subject = form.querySelector<HTMLInputElement>('#contact-subject');
+      const subjectField = form.querySelector<HTMLElement>('#contact-subject-field');
+      const subjectTrigger = form.querySelector<HTMLButtonElement>('#contact-subject-trigger');
+      const subjectValue = form.querySelector<HTMLElement>('#contact-subject-value');
+      const subjectMenu = form.querySelector<HTMLElement>('#contact-subject-menu');
+      const subjectOptions = Array.from(form.querySelectorAll<HTMLButtonElement>('.rp-contact-option'));
+      const otherWrap = form.querySelector<HTMLElement>('#contact-other-wrap');
+      const other = form.querySelector<HTMLInputElement>('#contact-other');
+      const messageField = form.querySelector<HTMLTextAreaElement>('#contact-message');
+      const charCount = form.querySelector<HTMLElement>('#contact-charcount');
+      const submit = form.querySelector<HTMLButtonElement>('#contact-submit');
+      const status = form.querySelector<HTMLElement>('#contact-status');
 
-      const syncQuickButtons = (value) => {
+      const nameField = form.elements.namedItem('name') as HTMLInputElement | null;
+      const emailField = form.elements.namedItem('email') as HTMLInputElement | null;
+      const websiteField = form.elements.namedItem('website') as HTMLInputElement | null;
+
+      if (
+        !subject ||
+        !subjectField ||
+        !subjectTrigger ||
+        !subjectValue ||
+        !subjectMenu ||
+        !otherWrap ||
+        !other ||
+        !submit ||
+        !status ||
+        !nameField ||
+        !emailField ||
+        !messageField ||
+        !websiteField
+      ) {
+        return;
+      }
+
+      const syncQuickButtons = (value: string) => {
         quickButtons.forEach((btn) => {
           const isMatch = btn.dataset.quickSubject === value;
           btn.classList.toggle('is-active', isMatch);
@@ -393,7 +417,7 @@ const contactSchema = {
       };
 
       const syncCharCount = () => {
-        if (!messageField || !charCount) return;
+        if (!charCount) return;
         charCount.textContent = `${messageField.value.length} / 5000`;
       };
 
@@ -411,7 +435,7 @@ const contactSchema = {
         subjectTrigger.querySelector('svg')?.classList.add('is-open');
       };
 
-      const updateSubject = (value) => {
+      const updateSubject = (value: string) => {
         subject.value = value;
         subjectValue.textContent = value || 'Choose a subject';
         subjectValue.classList.toggle('is-placeholder', !value);
@@ -430,19 +454,17 @@ const contactSchema = {
         btn.addEventListener('click', () => {
           const nextSubject = btn.dataset.quickSubject || '';
           updateSubject(nextSubject);
-          const nameInput = form.elements.name;
-          const emailInput = form.elements.email;
-          if (nameInput && !nameInput.value.trim()) {
-            nameInput.focus();
-          } else if (emailInput && !emailInput.value.trim()) {
-            emailInput.focus();
-          } else if (messageField) {
+          if (!nameField.value.trim()) {
+            nameField.focus();
+          } else if (!emailField.value.trim()) {
+            emailField.focus();
+          } else {
             messageField.focus();
           }
         });
       });
 
-      messageField?.addEventListener('input', syncCharCount);
+      messageField.addEventListener('input', syncCharCount);
       syncCharCount();
 
       subjectTrigger.addEventListener('click', () => {
@@ -452,14 +474,14 @@ const contactSchema = {
 
       subjectOptions.forEach((option, index) => {
         option.addEventListener('click', () => {
-          updateSubject(option.dataset.subject);
+          updateSubject(option.dataset.subject || '');
           subjectTrigger.focus();
         });
         option.addEventListener('keydown', (event) => {
           if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
             event.preventDefault();
             const direction = event.key === 'ArrowDown' ? 1 : -1;
-            subjectOptions[(index + direction + subjectOptions.length) % subjectOptions.length].focus();
+            subjectOptions[(index + direction + subjectOptions.length) % subjectOptions.length]?.focus();
           }
           if (event.key === 'Escape') {
             closeSubjectMenu();
@@ -469,7 +491,10 @@ const contactSchema = {
       });
 
       document.addEventListener('click', (event) => {
-        if (!subjectField.contains(event.target)) closeSubjectMenu();
+        const target = event.target;
+        if (target instanceof Node && !subjectField.contains(target)) {
+          closeSubjectMenu();
+        }
       });
 
       subjectTrigger.addEventListener('keydown', (event) => {
@@ -488,10 +513,29 @@ const contactSchema = {
         updateSubject(querySubject);
       }
 
+      let sessionEmail = '';
+      try {
+        sessionEmail = (sessionStorage.getItem('sf_prefill_email') || '').trim();
+        if (sessionEmail) sessionStorage.removeItem('sf_prefill_email');
+      } catch {
+        sessionEmail = '';
+      }
+
       const queryEmail = params.get('email')?.trim() || '';
-      if (queryEmail && queryEmail.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(queryEmail)) {
-        if (form.elements.email && !form.elements.email.value) {
-          form.elements.email.value = queryEmail;
+      if (params.has('email') && typeof window.history?.replaceState === 'function') {
+        params.delete('email');
+        const nextSearch = params.toString();
+        window.history.replaceState(
+          null,
+          '',
+          `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash}`
+        );
+      }
+
+      const prefillEmail = sessionEmail || queryEmail;
+      if (prefillEmail && prefillEmail.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(prefillEmail)) {
+        if (!emailField.value) {
+          emailField.value = prefillEmail;
         }
       }
 
@@ -505,11 +549,11 @@ const contactSchema = {
         }
         if (!form.reportValidity()) return;
 
-        const email = form.elements.email.value.trim();
+        const email = emailField.value.trim();
         if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
           status.textContent = 'Enter a valid email address.';
           status.className = 'rp-contact-status error';
-          form.elements.email.focus();
+          emailField.focus();
           return;
         }
 
@@ -524,11 +568,11 @@ const contactSchema = {
         status.className = 'rp-contact-status';
 
         const data = {
-          name: form.elements.name.value.trim(),
+          name: nameField.value.trim(),
           email,
           subject: chosenSubject,
-          message: form.elements.message.value.trim(),
-          website: form.elements.website.value,
+          message: messageField.value.trim(),
+          website: websiteField.value,
         };
 
         try {
@@ -537,7 +581,10 @@ const contactSchema = {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data),
           });
-          const result = await response.json().catch(() => ({}));
+          const result = (await response.json().catch(() => ({}))) as {
+            ok?: boolean;
+            error?: string;
+          };
           if (!response.ok || !result.ok) {
             throw new Error(result.error || 'We could not send your message. Please try again.');
           }
@@ -550,7 +597,8 @@ const contactSchema = {
           status.textContent = 'Message sent successfully. Thanks for reaching out.';
           status.className = 'rp-contact-status success';
         } catch (error) {
-          status.textContent = error?.message || 'We could not send your message. Please try again later.';
+          const message = error instanceof Error ? error.message : '';
+          status.textContent = message || 'We could not send your message. Please try again later.';
           status.className = 'rp-contact-status error';
         } finally {
           submit.disabled = false;

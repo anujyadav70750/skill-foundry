@@ -375,6 +375,21 @@ Use one shared responsive typography scale for these five homepage section headi
 - **Corner Arrow Hover & Touch-Tap Parity + Search UX:** Keep `.rp-blog-arrow-btn` Charcoal (`#171717`) at rest and transition crisply (`180ms`) to **Brand Orange (`#FD5623`)** with a subtle diagonal nudge on desktop fine-pointer hover (`@media (hover: hover) and (pointer: fine)`), keyboard `:focus-visible`, and immediate touch press (`.is-pressed` / `:active`, cleared cleanly on scroll, cancel, visibility change, and bfcache `pageshow`). Use rounded-rectangle (`12px` radius) `Load More` and Empty-State buttons, preserve `/search/?q=...` (with `category`, `tool`, `sort`) and `?focus=search` handoffs, silent `/` shortcut + `Escape` dismissal, `16px` phone input font size, and global text-selection boundaries.
 
 
+## 21. Guides & Skill Areas page (`/guides/`)
+
+- **Three-Zone Editorial Layout & Unified `1088px` Grid:** Render `/guides/` inside `max-width: 1088px` across `16px` phone, `24px` small tablet, and `32px` tablet/desktop gutters using clean alternating rhythm:
+  1. **Editorial Opening (Pure White `#FFFFFF`):** Compact `Practical Guides & Skill Areas` `<h1>` (`Skill Areas` in Brand Orange `#FD5623`) with a 1-line lead paragraph and zero competing buttons, counters, or pills.
+  2. **Borderless Live Guided Tracks (Pure White `#FFFFFF`):** Each live skill area opens directly on `#FFFFFF` with a crisp `1px solid var(--rp-outline-subtle)` top separator, an orange numbered index (`01 /`), track title + description paired with a quiet right-aligned `Explore [Area] ↗` text link, and a responsive multi-column grid (`1` col phone, `2` cols `640px+`, `3` cols `1024px+`) reusing Skill Foundry's signature `.rp-blog-card` 16:9 cutout cards (`data-rp-card` + `.rp-card-sk-overlay` unified whole-card loading, zero SaaS box wrappers).
+  3. **Full-Bleed Soft Grey (`#F2F4F7`) Numbered Skill Areas Directory:** Conclude with `All Skill Areas` (`Areas` in Brand Orange `#FD5623`) listing all core tracks (`01`–`04`) cleanly separated by `1px solid var(--rp-outline)` hairlines — clickable `Live · N Workflows ↗` rows vs. calm `In Preparation` rows — followed by quiet editorial footer links (`Browse All Resources ↗` and `Request a Guide ↗`, zero heavy boxed banners before the Charcoal footer).
+- **Touch Parity, Hover Discipline & Selection Policy:** Scope `:hover` accents strictly to `@media (hover: hover) and (pointer: fine)` with `.is-pressed` tap feedback on `[data-guides-press]`, `:focus-visible` outlines, and `selection-policy.ts` integration for track indexes, directory numerals, status labels, and links.
+
+## 22. Shared Footer Social & Legal/404 Header Cleanliness
+
+- **Footer Social Links (`RedesignFooter.astro`):** Render only verified active Skill Foundry social profiles (currently `https://www.instagram.com/skillfoundary/`). Do not render placeholder social icon links that redirect to generic platform homepages.
+- **Hero Headers on `/privacy/`, `/terms/`, and `/404`:** Render clean page headings (`<h1>`) without legacy `.rp-page-pill` eyebrows above the title.
+
+
+
 
 
 

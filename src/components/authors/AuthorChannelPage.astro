@@ -490,7 +490,7 @@ const authorSchema = {
                           resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage
                         );
                         return (
-                          <div data-rp-carousel-item={idx}>
+                          <template data-rp-carousel-item={idx}>
                             <a
                               href={href}
                               data-rp-focus-on-click
@@ -553,7 +553,7 @@ const authorSchema = {
                                 <div class="rp-card-sk-meta rp-sk-block"></div>
                               </div>
                             </a>
-                          </div>
+                          </template>
                         );
                       })}
                     </div>
@@ -712,7 +712,7 @@ const authorSchema = {
                             resource.data.heroImage || resource.data.thumbnail || resource.data.inputImage
                           );
                           return (
-                            <div data-rp-carousel-item={idx}>
+                            <template data-rp-carousel-item={idx}>
                               <a
                                 href={href}
                                 data-rp-focus-on-click
@@ -775,7 +775,7 @@ const authorSchema = {
                                   <div class="rp-card-sk-meta rp-sk-block"></div>
                                 </div>
                               </a>
-                            </div>
+                            </template>
                           );
                         })}
                       </div>

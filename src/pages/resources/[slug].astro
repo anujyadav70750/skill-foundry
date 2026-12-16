@@ -601,7 +601,7 @@ const schema = {
           >
             <img
               class="rp-detail-avatar"
-              src={authorAvatar}
+              src={resourceDisplayImage(authorAvatar, 320)}
               alt=""
               width="30"
               height="30"
@@ -1063,7 +1063,7 @@ const schema = {
                             src={mediaUrl}
                             controls
                             playsinline
-                            preload="metadata"
+                            preload="none"
                           />
                         ) : (
                           <img
@@ -1639,7 +1639,7 @@ const schema = {
         </div>
       </div>
       <div class="rp-lightbox-stage">
-        <img id="lightbox-img" class="rp-lightbox-img" src="" alt="Preview" hidden />
+        <img id="lightbox-img" class="rp-lightbox-img" alt="Preview" hidden />
         <video
           id="lightbox-video"
           class="rp-lightbox-video"
@@ -1987,7 +1987,19 @@ const schema = {
     }
 
     window.addEventListener('message', (event) => {
-      if (!event.origin || !event.origin.includes('instagram.com')) return;
+      if (!event.origin) return;
+      try {
+        const parsedOrigin = new URL(event.origin);
+        if (
+          parsedOrigin.protocol !== 'https:' ||
+          (parsedOrigin.hostname !== 'instagram.com' &&
+            parsedOrigin.hostname !== 'www.instagram.com')
+        ) {
+          return;
+        }
+      } catch {
+        return;
+      }
       try {
         const payload = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
         if (!payload || typeof payload !== 'object') return;
@@ -2549,7 +2561,7 @@ const schema = {
       lastLightboxTrigger = opener || (document.activeElement as HTMLElement | null);
 
       if (lightboxImg) {
-        lightboxImg.src = '';
+        lightboxImg.removeAttribute('src');
         lightboxImg.hidden = true;
       }
       if (lightboxVideo) {
@@ -2604,7 +2616,7 @@ const schema = {
         lightboxPdf.hidden = true;
       }
       if (lightboxImg) {
-        lightboxImg.src = '';
+        lightboxImg.removeAttribute('src');
         lightboxImg.hidden = true;
       }
       document.body.style.overflow = '';

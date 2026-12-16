@@ -27,7 +27,9 @@ if [ -z "$GITHUB_TOKEN" ]; then
   exit 1
 fi
 
-REMOTE_URL="https://x-access-token:${GITHUB_TOKEN}@github.com/${REPO_OWNER}/${REPO_NAME}.git"
+REMOTE_URL="https://github.com/${REPO_OWNER}/${REPO_NAME}.git"
+BASIC_AUTH=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')
+GIT_AUTH_HEADER="AUTHORIZATION: basic ${BASIC_AUTH}"
 
 git config --global --add safe.directory "$(pwd)" 2>/dev/null || true
 
@@ -36,17 +38,17 @@ if [ ! -d ".git" ]; then
   git init
 fi
 
-git config user.name "Anuj Yadav"
-git config user.email "anujyadav70750@gmail.com"
+git config user.name "${GIT_AUTHOR_NAME:-Skill Foundry}"
+git config user.email "${GIT_AUTHOR_EMAIL:-41898282+github-actions[bot]@users.noreply.github.com}"
 git remote set-url origin "$REMOTE_URL" 2>/dev/null || git remote add origin "$REMOTE_URL"
-git fetch origin "$BRANCH"
+git -c "http.https://github.com/.extraheader=${GIT_AUTH_HEADER}" fetch origin "$BRANCH"
 git reset --mixed origin/"$BRANCH"
 git branch -M "$BRANCH"
 
 echo "Staging files..."
 git add -A
 
-COMMIT_MSG="${1:-Update Resource page structure, workflow assets, and medieval knight guide}"
+COMMIT_MSG="${1:-Update Skill Foundry workspace changes}"
 
 if git diff-index --quiet HEAD 2>/dev/null; then
   echo "No changes to commit."
@@ -56,6 +58,5 @@ else
 fi
 
 echo "Pushing to GitHub..."
-git push origin "$BRANCH"
+git -c "http.https://github.com/.extraheader=${GIT_AUTH_HEADER}" push origin "$BRANCH"
 echo "Push successful!"
-

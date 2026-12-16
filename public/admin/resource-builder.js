@@ -65,7 +65,13 @@
   const pathPreview = (target, path) => {
     if (!target || !path) return;
     target.classList.add('has-image');
-    target.innerHTML = `${clearButton()}<img src="${esc(path)}" alt="Image preview" onerror="this.closest('.image-preview')?.classList.remove('has-image')"><span>Preview</span>`;
+    target.innerHTML = `${clearButton()}<img src="${esc(path)}" alt="Image preview"><span>Preview</span>`;
+    const previewImg = target.querySelector('img');
+    if (previewImg) {
+      previewImg.addEventListener('error', () => {
+        target.classList.remove('has-image');
+      }, { once: true });
+    }
   };
 
   const uploadState = (target, message, kind = '') => {

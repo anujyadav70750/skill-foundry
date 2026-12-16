@@ -175,7 +175,7 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
     imgWrap.setAttribute('data-rp-img-wrap', '');
 
     const img = document.createElement('img');
-    img.src = isSafeRelativeOrHttpUrl(item.thumbnail) ? item.thumbnail : '/images/placeholder.webp';
+    img.src = isSafeRelativeOrHttpUrl(item.thumbnail) ? item.thumbnail : '/images/placeholder.svg';
     img.width = 1280;
     img.height = 720;
     img.alt = item.alt || item.title;
@@ -403,9 +403,9 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
       blueprintsEl.textContent = '';
 
       items.forEach((item, idx) => {
-        const bp = document.createElement('div');
+        const bp = document.createElement('template');
         bp.setAttribute('data-rp-carousel-item', String(idx));
-        bp.appendChild(buildTrendingCardElement(item, idx === 0));
+        bp.content.appendChild(buildTrendingCardElement(item, idx === 0));
         blueprintsEl.appendChild(bp);
       });
 
@@ -495,7 +495,7 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
         if (!hasRevealedStage) {
           const leadThumb = isSafeRelativeOrHttpUrl(ranked[0]?.thumbnail)
             ? ranked[0].thumbnail
-            : '/images/placeholder.webp';
+            : '/images/placeholder.svg';
           await preloadImageWithCap(leadThumb, 2500);
           hasRevealedStage = true;
         }

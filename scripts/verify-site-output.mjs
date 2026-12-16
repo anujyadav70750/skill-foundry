@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -263,6 +264,10 @@ for (const file of htmlFiles) {
     const attribute = name === 'a' ? 'href' :
       (name === 'img' || name === 'script' || name === 'source' ? 'src' : 'href');
     const value = attr(tag, attribute).trim();
+    const hasSrcAttr = /\bsrc\s*=/i.test(tag);
+    if (name === 'img' && (hasSrcAttr ? (!value || /placeholder\.webp(?:[?#]|$)/i.test(value)) : attr(tag, 'id') !== 'lightbox-img')) {
+      fail(relative + ': invalid or missing image src attribute (' + tag.slice(0, 120) + ').');
+    }
     if (!value || value.startsWith('#') || /^(mailto:|tel:|javascript:|data:|blob:)/i.test(value)) continue;
     let target;
     try { target = new URL(value, currentUrl); } catch { continue; }
@@ -270,7 +275,84 @@ for (const file of htmlFiles) {
     if (target.pathname.startsWith('/media/') || target.pathname.startsWith('/api/')) continue;
     if (!routeFile(target.pathname)) fail(relative + ': broken local ' + attribute + ' target ' + target.pathname);
   }
+
+  if (html.includes('/images/placeholder.webp')) {
+    fail(relative + ': references missing /images/placeholder.webp asset.');
+  }
+  if (/<div\b[^>]*\bdata-rp-carousel-item\b/i.test(html)) {
+    fail(relative + ': carousel blueprint must use inert <template data-rp-carousel-item> instead of <div>.');
+  }
+}
+
+const inlineScriptHashes = new Set();
+for (const file of htmlFiles) {
+  const html = fs.readFileSync(file, 'utf8');
+  const scriptMatches = html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi);
+  for (const match of scriptMatches) {
+    const attrs = match[1] || '';
+    const body = match[2] || '';
+    if (/\bsrc\s*=/i.test(attrs)) continue;
+    const typeVal = attr('<script ' + attrs + '>', 'type').trim().toLowerCase();
+    if (typeVal === 'application/ld+json' || typeVal === 'application/json') continue;
+    if (!body.trim()) continue;
+    const digest = crypto.createHash('sha256').update(body, 'utf8').digest('base64');
+    inlineScriptHashes.add(`'sha256-${digest}'`);
+  }
+}
+
+const headersPath = path.join(root, 'public', '_headers');
+const workerPath = path.join(root, 'src', 'worker.js');
+if (fs.existsSync(headersPath)) {
+  const headersRaw = fs.readFileSync(headersPath, 'utf8');
+  if (/Content-Security-Policy-Report-Only:/i.test(headersRaw)) {
+    fail('public/_headers must enforce Content-Security-Policy instead of Report-Only.');
+  }
+  const cspMatch = headersRaw.match(/^\s*Content-Security-Policy:\s*(.+)$/im);
+  if (!cspMatch) {
+    fail('public/_headers is missing enforcing Content-Security-Policy header.');
+  } else {
+    const scriptDirective = cspMatch[1].match(/script-src\s+([^;]+)/i)?.[1] || '';
+    if (/'unsafe-inline'/i.test(scriptDirective)) {
+      fail("public/_headers script-src must not permit 'unsafe-inline'.");
+    }
+    for (const hash of inlineScriptHashes) {
+      if (!scriptDirective.includes(hash)) {
+        fail('public/_headers script-src is missing built inline script hash ' + hash);
+      }
+    }
+  }
+}
+if (fs.existsSync(workerPath)) {
+  const workerRaw = fs.readFileSync(workerPath, 'utf8');
+  if (/Content-Security-Policy-Report-Only/i.test(workerRaw)) {
+    fail('src/worker.js must enforce Content-Security-Policy instead of Report-Only.');
+  }
+  if (/"script-src[^"]*'unsafe-inline'/i.test(workerRaw)) {
+    fail("src/worker.js script-src must not permit 'unsafe-inline'.");
+  }
+  for (const hash of inlineScriptHashes) {
+    if (!workerRaw.includes(hash)) {
+      fail('src/worker.js script-src is missing built inline script hash ' + hash);
+    }
+  }
+}
+
+const astroAssetsDir = path.join(dist, '_astro');
+if (fs.existsSync(astroAssetsDir)) {
+  for (const assetName of fs.readdirSync(astroAssetsDir)) {
+    if (!/\.(?:js|css)$/i.test(assetName)) continue;
+    const raw = fs.readFileSync(path.join(astroAssetsDir, assetName), 'utf8');
+    if (raw.includes('/images/placeholder.webp')) {
+      fail('_astro/' + assetName + ' references missing /images/placeholder.webp asset.');
+    }
+  }
 }
 
 if (process.exitCode) process.exit(process.exitCode);
-console.log('[site-check] Passed: ' + htmlFiles.length + ' HTML pages, sitemap routes, robots/llms rules, raster OG metadata, JSON-LD and local links.');
+console.log(
+  '[site-check] Passed: ' +
+    htmlFiles.length +
+    ' HTML pages, sitemap routes, robots/llms rules, raster OG metadata, JSON-LD, local links, enforcing CSP (' +
+    inlineScriptHashes.size +
+    ' script hashes), and media/template guards.'
+);

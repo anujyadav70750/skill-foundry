@@ -64,6 +64,8 @@ const slotOffsets = [-3, -2, -1, 0, 1, 2, 3];
                           <div class="rp-img-wrap" data-rp-img-wrap>
                             <img
                               src={post.thumbnail}
+                              srcset={post.srcSet || undefined}
+                              sizes="(max-width: 639px) 56vw, (max-width: 1023px) 34vw, 350px"
                               width="1280"
                               height="720"
                               alt={post.alt}
@@ -120,7 +122,7 @@ const slotOffsets = [-3, -2, -1, 0, 1, 2, 3];
 
       <div class="rp-carousel-blueprints" hidden aria-hidden="true">
         {latestResources.map((post, idx) => (
-          <div data-rp-carousel-item={idx}>
+          <template data-rp-carousel-item={idx}>
             <a
               href={post.href}
               data-rp-focus-on-click
@@ -134,6 +136,8 @@ const slotOffsets = [-3, -2, -1, 0, 1, 2, 3];
                     <div class="rp-img-wrap" data-rp-img-wrap>
                       <img
                         src={post.thumbnail}
+                        srcset={post.srcSet || undefined}
+                        sizes="(max-width: 639px) 56vw, (max-width: 1023px) 34vw, 350px"
                         width="1280"
                         height="720"
                         alt={post.alt}
@@ -181,7 +185,7 @@ const slotOffsets = [-3, -2, -1, 0, 1, 2, 3];
                 <div class="rp-card-sk-meta rp-sk-block"></div>
               </div>
             </a>
-          </div>
+          </template>
         ))}
       </div>
     </div>

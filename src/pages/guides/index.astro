@@ -2,7 +2,7 @@
 import RedesignLayout from '../../layouts/RedesignLayout.astro';
 import '../../styles/shared-components.css';
 import '../../styles/pages/guides.css';
-import { getPublishedResources } from '../../lib/redesign-data';
+import { formatAuthorDisplayName, getPublishedResources } from '../../lib/redesign-data';
 import {
   formatResourceDate,
   resourceDisplayDate,
@@ -18,8 +18,8 @@ interface CategoryMeta {
   key: string;
   label: string;
   aliases: string[];
-  icon: string;
   description: string;
+  coreTrack?: boolean;
 }
 
 const KNOWN_CATEGORIES: CategoryMeta[] = [
@@ -27,7 +27,7 @@ const KNOWN_CATEGORIES: CategoryMeta[] = [
     key: 'ai-video',
     label: 'AI Video',
     aliases: ['ai video'],
-    icon: 'movie',
+    coreTrack: true,
     description:
       'Generate cinematic AI video scenes, keep subject continuity across shots, and assemble polished sequences.',
   },
@@ -35,7 +35,7 @@ const KNOWN_CATEGORIES: CategoryMeta[] = [
     key: 'ai-images',
     label: 'AI Images',
     aliases: ['ai images', 'ai image'],
-    icon: 'image',
+    coreTrack: true,
     description:
       'Create and refine consistent AI-generated images, visual concepts, and production-ready assets.',
   },
@@ -43,7 +43,7 @@ const KNOWN_CATEGORIES: CategoryMeta[] = [
     key: 'automation',
     label: 'Automation',
     aliases: ['automation', 'ai automation'],
-    icon: 'account_tree',
+    coreTrack: true,
     description:
       'Connect digital tools and build practical workflows that eliminate repetitive manual tasks.',
   },
@@ -51,7 +51,7 @@ const KNOWN_CATEGORIES: CategoryMeta[] = [
     key: 'video-editing',
     label: 'Video Editing',
     aliases: ['video editing', 'content creation & editing'],
-    icon: 'video_cut',
+    coreTrack: true,
     description:
       'Shape pacing, transitions, and sound design to turn raw footage and AI clips into finished edits.',
   },
@@ -59,7 +59,6 @@ const KNOWN_CATEGORIES: CategoryMeta[] = [
     key: 'prompt-systems',
     label: 'Prompt Systems',
     aliases: ['prompt systems'],
-    icon: 'tune',
     description:
       'Structure repeatable prompts and direction frameworks to get predictable, high-quality AI outputs.',
   },
@@ -67,7 +66,6 @@ const KNOWN_CATEGORIES: CategoryMeta[] = [
     key: 'ai-tools',
     label: 'AI Tools',
     aliases: ['ai tools'],
-    icon: 'deployed_code',
     description:
       'Master practical features, controls, and capabilities across modern AI creative platforms.',
   },
@@ -75,7 +73,6 @@ const KNOWN_CATEGORIES: CategoryMeta[] = [
     key: 'creative-workflows',
     label: 'Creative Workflows',
     aliases: ['creative workflows'],
-    icon: 'layers',
     description:
       'End-to-end creative pipelines linking concepts, assets, and final delivery across multiple tools.',
   },
@@ -83,7 +80,6 @@ const KNOWN_CATEGORIES: CategoryMeta[] = [
     key: 'productivity',
     label: 'Productivity',
     aliases: ['productivity'],
-    icon: 'bolt',
     description:
       'Streamline everyday creative and technical work with practical systems and reusable templates.',
   },
@@ -92,7 +88,6 @@ const KNOWN_CATEGORIES: CategoryMeta[] = [
 function normalizeCategory(raw: string | undefined): {
   key: string;
   label: string;
-  icon: string;
   description: string;
 } {
   const cleaned = (raw ?? '').trim();
@@ -104,7 +99,6 @@ function normalizeCategory(raw: string | undefined): {
     return {
       key: matched.key,
       label: matched.label,
-      icon: matched.icon,
       description: matched.description,
     };
   }
@@ -112,26 +106,29 @@ function normalizeCategory(raw: string | undefined): {
   return {
     key: slugKey,
     label: cleaned || 'Other',
-    icon: 'auto_awesome',
     description: 'Hands-on workflows and tested guides published in this skill area.',
   };
+}
+
+interface GuideCardItem {
+  title: string;
+  category: string;
+  author: string;
+  dateLabel: string;
+  dateIso: string;
+  href: string;
+  thumbnail: string;
+  srcSet: string;
+  alt: string;
 }
 
 interface SkillAreaGroup {
   key: string;
   label: string;
-  icon: string;
   description: string;
   count: number;
   href: string;
-  coverSrc: string;
-  coverSrcSet: string;
-  coverAlt: string;
-  examples: Array<{
-    title: string;
-    dateLabel: string;
-    href: string;
-  }>;
+  cards: GuideCardItem[];
 }
 
 const grouped = new Map<
@@ -165,52 +162,72 @@ const skillAreas: SkillAreaGroup[] = Array.from(grouped.entries())
     }
     return groupA.meta.label.localeCompare(groupB.meta.label);
   })
-  .map(([, group]) => {
-    const lead = group.resources[0];
-    return {
-      key: group.meta.key,
-      label: group.meta.label,
-      icon: group.meta.icon,
-      description: group.meta.description,
-      count: group.resources.length,
-      href: `/resources/?category=${encodeURIComponent(group.meta.label)}`,
-      coverSrc: resourceThumbnail(lead),
-      coverSrcSet:
-        resourceDisplaySrcSet(
-          lead.data.heroImage || lead.data.thumbnail || lead.data.inputImage
-        ) ?? '',
-      coverAlt: resourceImageAlt(lead),
-      examples: group.resources.slice(0, 3).map((item) => ({
+  .map(([, group]) => ({
+    key: group.meta.key,
+    label: group.meta.label,
+    description: group.meta.description,
+    count: group.resources.length,
+    href: `/resources/?category=${encodeURIComponent(group.meta.label)}`,
+    cards: group.resources.slice(0, 6).map((item) => {
+      const displayDate = resourceDisplayDate(item);
+      return {
         title: item.data.title,
-        dateLabel: formatResourceDate(resourceDisplayDate(item)),
+        category: item.data.category?.trim() || group.meta.label,
+        author: formatAuthorDisplayName(item.data.authorId),
+        dateLabel: formatResourceDate(displayDate),
+        dateIso: displayDate.toISOString(),
         href: `/resources/${resourceSlug(item)}/`,
-      })),
-    };
+        thumbnail: resourceThumbnail(item),
+        srcSet:
+          resourceDisplaySrcSet(
+            item.data.heroImage || item.data.thumbnail || item.data.inputImage
+          ) ?? '',
+        alt: resourceImageAlt(item),
+      };
+    }),
+  }));
+
+const activeByKey = new Map(skillAreas.map((area) => [area.key, area]));
+
+interface DirectoryRow {
+  indexLabel: string;
+  label: string;
+  description: string;
+  isLive: boolean;
+  count: number;
+  href?: string;
+}
+
+const directoryEntries: DirectoryRow[] = [];
+const seenKeys = new Set<string>();
+
+for (const track of KNOWN_CATEGORIES) {
+  const active = activeByKey.get(track.key);
+  if (active || track.coreTrack) {
+    seenKeys.add(track.key);
+    directoryEntries.push({
+      indexLabel: String(directoryEntries.length + 1).padStart(2, '0'),
+      label: track.label,
+      description: track.description,
+      isLive: Boolean(active),
+      count: active?.count ?? 0,
+      href: active?.href,
+    });
+  }
+}
+
+for (const area of skillAreas) {
+  if (seenKeys.has(area.key)) continue;
+  seenKeys.add(area.key);
+  directoryEntries.push({
+    indexLabel: String(directoryEntries.length + 1).padStart(2, '0'),
+    label: area.label,
+    description: area.description,
+    isLive: true,
+    count: area.count,
+    href: area.href,
   });
-
-const isSingleArea = skillAreas.length === 1;
-const isThreePlus = skillAreas.length >= 3;
-
-const LEARNING_STEPS = [
-  {
-    index: '01',
-    title: 'Understand the process',
-    description:
-      'See why specific tools, prompts, and settings are chosen for a task instead of guessing blindly.',
-  },
-  {
-    index: '02',
-    title: 'Follow the workflow',
-    description:
-      'Work through hands-on, tested steps in sequence and verify each output as you build.',
-  },
-  {
-    index: '03',
-    title: 'Adapt to your projects',
-    description:
-      'Apply the same underlying structure to your own creative goals, assets, and preferred tools.',
-  },
-];
+}
 
 const guidesUrl = 'https://hub.skillfoundry-web.workers.dev/guides/';
 const guidesSchema = {
@@ -252,143 +269,122 @@ const guidesSchema = {
   jsonLd={guidesSchema}
 >
   <div class="rp-guides">
-    <!-- 1. Compact Editorial Opening (White #FFFFFF Canvas) -->
+    <!-- 1. Editorial Opening (Pure White #FFFFFF Canvas, 1088px Grid) -->
     <section class="rp-guides-hero" aria-labelledby="guides-heading">
       <div class="rp-guides-inner">
-        <div class="rp-guides-hero-row">
-          <div class="rp-guides-hero-copy">
-            <h1 id="guides-heading" class="rp-guides-title">
-              Practical Guides &amp; <span class="rp-accent-text">Skill Areas</span>
-            </h1>
-            <p class="rp-guides-lead">
-              Learn through real, hands-on workflows organized by skill area—built so you can follow
-              the process and adapt it to your own projects.
-            </p>
-          </div>
-          <a href="/resources/" class="rp-guides-all-link">
-            <span>Browse All Resources</span>
-            <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span>
-          </a>
+        <div class="rp-guides-hero-copy">
+          <h1 id="guides-heading" class="rp-guides-title">
+            Practical Guides &amp; <span class="rp-accent-text">Skill Areas</span>
+          </h1>
+          <p class="rp-guides-lead">
+            Learn through real, hands-on workflows organized by skill area—built so you can follow
+            the process and adapt it to your own projects.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- 2. Active Skill Areas (Soft Grey #F2F4F7 Rounded Band — Scales 1 to 15+ Areas) -->
-    <section class="rp-guides-band" id="skill-areas" aria-labelledby="skill-areas-heading">
+    <!-- 2. Borderless Live Guided Tracks (Signature Skill Foundry Cutout Cards) -->
+    <section class="rp-guides-tracks" id="skill-areas" aria-label="Live Guided Tracks">
       <div class="rp-guides-inner">
-        <div class="rp-guides-band-head">
-          <h2 id="skill-areas-heading" class="rp-guides-h2">Available Skill Areas</h2>
-          <span class="rp-guides-band-meta">
-            {skillAreas.length} {skillAreas.length === 1 ? 'active area' : 'active areas'}
-          </span>
-        </div>
-
         {skillAreas.length > 0 ? (
-          <div
-            class={`rp-guides-grid${isSingleArea ? ' is-single' : ''}${isThreePlus ? ' is-multi' : ''}`}
-          >
-            {skillAreas.map((area) => (
-              <article class={`rp-guides-area${isSingleArea ? ' is-featured' : ''}`} data-rp-card>
-                <a
-                  href={area.href}
-                  class="rp-guides-area-media"
-                  aria-label={`Explore ${area.label} workflows`}
-                >
-                  <div class="rp-img-wrap" data-rp-img-wrap>
-                    <img
-                      src={area.coverSrc}
-                      srcset={area.coverSrcSet || undefined}
-                      sizes={
-                        isSingleArea
-                          ? '(max-width: 1023px) 92vw, 540px'
-                          : '(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 360px'
-                      }
-                      width="1280"
-                      height="720"
-                      alt={area.coverAlt}
-                      loading="eager"
-                      decoding="async"
-                      referrerpolicy="no-referrer"
-                      class="rp-img"
-                      data-rp-img
-                    />
-                    <span class="rp-img-fallback rp-img-fallback-light" aria-hidden="true">
-                      <span class="rp-icon material-symbols-outlined">image</span>
-                    </span>
-                  </div>
-                  <span class="rp-guides-area-badge">
-                    <span class="rp-icon material-symbols-outlined" aria-hidden="true">
-                      {area.icon}
-                    </span>
-                    <span>
-                      {area.count} {area.count === 1 ? 'workflow' : 'workflows'}
-                    </span>
-                  </span>
-                </a>
-
-                <div class="rp-guides-area-body">
-                  <div class="rp-guides-area-head">
-                    <h3 class="rp-guides-area-title">{area.label}</h3>
-                    <p class="rp-guides-area-desc">{area.description}</p>
-                  </div>
-
-                  {area.examples.length > 0 && (
-                    <div class="rp-guides-examples-wrap">
-                      <span class="rp-guides-examples-label">Included guides</span>
-                      <ul
-                        class="rp-guides-examples"
-                        aria-label={`Published guides in ${area.label}`}
-                      >
-                        {area.examples.map((example) => (
-                          <li>
-                            <a href={example.href} class="rp-guides-example-link">
-                              <span class="rp-guides-example-title">{example.title}</span>
-                              <span
-                                class="rp-icon material-symbols-outlined rp-guides-example-arrow"
-                                aria-hidden="true"
-                              >
-                                north_east
-                              </span>
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
+          <div class="rp-guides-tracks-stack">
+            {skillAreas.map((area, trackIdx) => {
+              const trackNum = String(trackIdx + 1).padStart(2, '0');
+              return (
+                <section class="rp-guides-track" aria-labelledby={`track-heading-${area.key}`}>
+                  <div class="rp-guides-track-head">
+                    <div class="rp-guides-track-title-group">
+                      <span class="rp-guides-track-index" aria-hidden="true">
+                        {trackNum} /
+                      </span>
+                      <div>
+                        <h2 id={`track-heading-${area.key}`} class="rp-guides-track-title">
+                          {area.label}
+                        </h2>
+                        <p class="rp-guides-track-desc">{area.description}</p>
+                      </div>
                     </div>
-                  )}
 
-                  <div class="rp-guides-area-foot">
-                    <a href={area.href} class="rp-guides-area-cta">
+                    <a href={area.href} class="rp-guides-track-link" data-guides-press>
                       <span>Explore {area.label}</span>
                       <span class="rp-icon material-symbols-outlined" aria-hidden="true">
                         north_east
                       </span>
                     </a>
                   </div>
-                </div>
 
-                <div class="rp-card-sk-overlay rp-guides-sk-overlay" aria-hidden="true">
-                  <div class="rp-guides-sk-media rp-sk-block"></div>
-                  <div class="rp-guides-sk-body">
-                    <div class="rp-guides-sk-title rp-sk-block"></div>
-                    <div class="rp-guides-sk-desc is-line-1 rp-sk-block"></div>
-                    <div class="rp-guides-sk-desc is-line-2 rp-sk-block"></div>
-                    <div class="rp-guides-sk-list">
-                      <div class="rp-guides-sk-item rp-sk-block"></div>
-                      <div class="rp-guides-sk-item rp-sk-block"></div>
-                    </div>
-                    <div class="rp-guides-sk-cta rp-sk-block"></div>
+                  <div class="rp-guides-card-grid">
+                    {area.cards.map((card, cardIdx) => (
+                      <a href={card.href} class="rp-blog-card rp-guides-card" data-rp-card>
+                        <div class="rp-blog-card-top">
+                          <div class="rp-blog-media-wrap">
+                            <div class="rp-blog-card-cutout rp-blog-media-frame">
+                              <div class="rp-img-wrap" data-rp-img-wrap>
+                                <img
+                                  src={card.thumbnail}
+                                  srcset={card.srcSet || undefined}
+                                  sizes="(max-width: 639px) 92vw, (max-width: 1023px) 45vw, 344px"
+                                  width="1280"
+                                  height="720"
+                                  alt={card.alt}
+                                  loading={trackIdx === 0 && cardIdx < 2 ? 'eager' : 'lazy'}
+                                  decoding="async"
+                                  draggable="false"
+                                  referrerpolicy="no-referrer"
+                                  data-rp-img
+                                  class="rp-img"
+                                />
+                                <span class="rp-img-fallback rp-img-fallback-light" aria-hidden="true">
+                                  <span class="rp-icon material-symbols-outlined">image</span>
+                                </span>
+                              </div>
+                            </div>
+
+                            <span class="rp-blog-arrow-btn" aria-hidden="true">
+                              <span class="rp-icon material-symbols-outlined">north_east</span>
+                            </span>
+                          </div>
+
+                          <span class="rp-blog-category-pill">{card.category}</span>
+                          <h3 class="rp-blog-card-title">{card.title}</h3>
+                        </div>
+
+                        <p class="rp-blog-meta">
+                          <span class="rp-blog-dot" aria-hidden="true"></span>
+                          <span>{card.author}</span>
+                          <span class="rp-blog-dot rp-blog-dot-second" aria-hidden="true"></span>
+                          <time class="rp-blog-date" datetime={card.dateIso}>{card.dateLabel}</time>
+                        </p>
+
+                        <div class="rp-card-sk-overlay" aria-hidden="true">
+                          <div class="rp-card-sk-top">
+                            <div class="rp-card-sk-media-wrap">
+                              <div class="rp-blog-card-cutout rp-card-sk-media rp-sk-block"></div>
+                              <span class="rp-card-sk-arrow"></span>
+                            </div>
+                            <div class="rp-card-sk-pill rp-sk-block"></div>
+                            <div class="rp-card-sk-lines">
+                              <div class="rp-card-sk-title is-line-1 rp-sk-block"></div>
+                              <div class="rp-card-sk-title is-line-2 rp-sk-block"></div>
+                            </div>
+                          </div>
+                          <div class="rp-card-sk-meta rp-sk-block"></div>
+                        </div>
+                      </a>
+                    ))}
                   </div>
-                </div>
-              </article>
-            ))}
+                </section>
+              );
+            })}
           </div>
         ) : (
           <div class="rp-guides-empty">
             <p class="rp-guides-empty-copy">
               New skill areas appear here automatically as workflows are published.
             </p>
-            <a href="/resources/" class="rp-guides-area-cta">
-              <span>Explore Resource Library</span>
+            <a href="/resources/" class="rp-btn-primary" data-guides-press>
+              <span>Browse All Resources</span>
               <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span>
             </a>
           </div>
@@ -396,27 +392,75 @@ const guidesSchema = {
       </div>
     </section>
 
-    <!-- 3. How Every Guide Works (White #FFFFFF Canvas — Ends Cleanly Into Dark Footer) -->
-    <section class="rp-guides-method" aria-labelledby="how-you-learn-heading">
-      <div class="rp-guides-inner">
-        <div class="rp-guides-method-head">
-          <h2 id="how-you-learn-heading" class="rp-guides-h2">How Every Guide Works</h2>
-          <p class="rp-guides-method-sub">
-            Built for practical understanding rather than one-off copy-paste tricks.
-          </p>
-        </div>
+    <!-- 3. Full-Bleed Soft Grey (#F2F4F7) Numbered Skill Areas Directory -->
+    {directoryEntries.length > 0 && (
+      <section class="rp-guides-directory" aria-labelledby="directory-areas-heading">
+        <div class="rp-guides-inner">
+          <div class="rp-guides-dir-head">
+            <h2 id="directory-areas-heading" class="rp-guides-dir-heading">
+              All Skill <span class="rp-accent-text">Areas</span>
+            </h2>
+            <p class="rp-guides-dir-sub">
+              Explore live categories now or see upcoming areas being prepared—each track opens
+              automatically as soon as its first workflow is published.
+            </p>
+          </div>
 
-        <ol class="rp-guides-steps">
-          {LEARNING_STEPS.map((step) => (
-            <li class="rp-guides-step">
-              <span class="rp-guides-step-num" aria-hidden="true">{step.index}</span>
-              <h3 class="rp-guides-step-title">{step.title}</h3>
-              <p class="rp-guides-step-desc">{step.description}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
+          <ol class="rp-guides-dir-list">
+            {directoryEntries.map((row) => (
+              <li class="rp-guides-dir-item">
+                {row.isLive && row.href ? (
+                  <a href={row.href} class="rp-guides-dir-row is-live" data-guides-press>
+                    <span class="rp-guides-dir-num" aria-hidden="true">{row.indexLabel}</span>
+                    <div class="rp-guides-dir-main">
+                      <h3 class="rp-guides-dir-title">{row.label}</h3>
+                      <p class="rp-guides-dir-desc">{row.description}</p>
+                    </div>
+                    <span class="rp-guides-dir-status is-live">
+                      <span>
+                        Live &middot; {row.count} {row.count === 1 ? 'Workflow' : 'Workflows'}
+                      </span>
+                      <span class="rp-icon material-symbols-outlined" aria-hidden="true">
+                        north_east
+                      </span>
+                    </span>
+                  </a>
+                ) : (
+                  <div class="rp-guides-dir-row is-upcoming">
+                    <span class="rp-guides-dir-num" aria-hidden="true">{row.indexLabel}</span>
+                    <div class="rp-guides-dir-main">
+                      <h3 class="rp-guides-dir-title">{row.label}</h3>
+                      <p class="rp-guides-dir-desc">{row.description}</p>
+                    </div>
+                    <span class="rp-guides-dir-status is-upcoming">In Preparation</span>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+
+          <div class="rp-guides-dir-foot">
+            <p class="rp-guides-dir-note">
+              Looking for a specific guide or tool?
+            </p>
+            <div class="rp-guides-dir-actions">
+              <a href="/resources/" class="rp-guides-track-link" data-guides-press>
+                <span>Browse All Resources</span>
+                <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span>
+              </a>
+              <a
+                href="/contact/?subject=Feedback%20or%20suggestion"
+                class="rp-guides-suggest-link"
+                data-guides-press
+              >
+                <span>Request a Guide</span>
+                <span class="rp-icon material-symbols-outlined" aria-hidden="true">north_east</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
   </div>
 </RedesignLayout>
 
@@ -426,6 +470,31 @@ const guidesSchema = {
   const guidesRoot = document.querySelector<HTMLElement>('.rp-guides');
   if (guidesRoot) {
     wireUnifiedCardLoading(guidesRoot);
+
+    const clearPressed = () => {
+      guidesRoot
+        .querySelectorAll<HTMLElement>('[data-guides-press].is-pressed')
+        .forEach((el) => el.classList.remove('is-pressed'));
+    };
+
+    guidesRoot.addEventListener(
+      'pointerdown',
+      (event) => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        const target = (event.target as Element | null)?.closest<HTMLElement>('[data-guides-press]');
+        if (!target) return;
+        clearPressed();
+        target.classList.add('is-pressed');
+      },
+      { passive: true }
+    );
+
+    window.addEventListener('pointerup', clearPressed, { passive: true });
+    window.addEventListener('pointercancel', clearPressed, { passive: true });
+    window.addEventListener('scroll', clearPressed, { passive: true });
+    window.addEventListener('pageshow', clearPressed);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') clearPressed();
+    });
   }
 </script>
-

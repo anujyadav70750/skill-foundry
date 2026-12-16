@@ -36,32 +36,28 @@ Responsive adaptation is not permission to invent another style. Every change mu
 
 ## 3. Colour and theme governance
 
-### Current implementation — not yet a global approval
+### Approved Public Website Palette (`src/styles/tokens.css` & `src/styles/shell.css`)
 
-The main site's `src/styles/global.css` currently contains dark navy surfaces, light text, teal/cyan accents and additional blue accent tokens. The isolated redesign preview in `src/styles/tokens.css` contains orange/charcoal and light-surface tokens. These systems are not yet reconciled as one canonical global palette.
+All public Skill Foundry pages (`/`, `/resources/`, `/resources/[slug]/`, `/guides/`, `/author/`, `/about/`, `/faq/`, `/contact/`, `/privacy/`, `/terms/`, `/404`) run on the unified **Public Redesign Light Palette**:
 
-**PENDING APPROVAL:** the final site-wide palette, the permitted use of each accent, and whether/how the redesign palette replaces or coexists with the current palette.
-
-Until that decision is approved:
+- **Canvas & Surfaces:** Pure White (`#FFFFFF` / `--rp-surface`), Soft Grey bands & pills (`#F2F4F7` / `--rp-surface-subtle`), Light Divider Outlines (`#E4E7EC` / `--rp-outline` and `#D0D5DD` / `--rp-outline-variant`).
+- **Dark Bands & Chrome:** Charcoal (`#171717` / `--rp-ink`) for the floating navigation pill, dark feature/tool showcase bands, Prompt terminal windows, corner arrow indicators at rest, and rounded-top site footer.
+- **Brand Accent:** Brand Orange (`#FD5623` / `--rp-orange`, hover `#D73B03` / `--rp-orange-hover`, subtle tint `#FFEDE8` / `--rp-orange-tint`) reserved strictly for primary actions, active interactive highlights, highlighted heading keywords, and brand badges (`SF`).
+- **Admin Scope (`/admin/`):** Protected `/admin/` routes continue to use `src/layouts/BaseLayout.astro` and `src/styles/global.css` dark/light admin tokens separately from public visitor pages.
 
 - Do not introduce extra accent colours for decoration.
-- Do not copy preview-only colour tokens into unrelated pages.
+- Do not copy `/admin/` dark-navy tokens onto public pages or bypass semantic tokens in `src/styles/tokens.css`.
 - Do not change the global palette while making a page-level spacing or layout improvement.
-- Use existing source tokens for a scoped change only after verifying which page/theme actually uses them.
 - Do not use colour alone to communicate selected, disabled, success, warning or error states; pair colour with a visible shape, label, icon or other cue.
-
-### Theme behaviour
-
-Where a page supports light and dark themes, both themes must represent the same semantic roles. For example, a page background remains the page background, body text remains readable body text, and a border remains a separation cue in either theme. The actual hex values may differ by theme.
-
-When a new component is added, define and verify its appearance in every supported theme. Never leave hard-coded text, borders, popovers, menus, inputs or surfaces unreadable in one theme. Do not add a new theme or remove an existing theme without approval.
 
 ## 4. Typography governance
 
 Use a consistent hierarchy for page titles, section headings, card titles, body text, helper text, metadata and labels. Equivalent content roles must not receive unrelated typography on different pages.
 
-**CURRENT IMPLEMENTATION:** the main global stylesheet references Plus Jakarta Sans and JetBrains Mono. The isolated redesign preview defines Urbanist and Montserrat.  
-**PENDING APPROVAL:** the canonical global font family/families and the final type scale.
+**Public Site Font System (`src/styles/tokens.css`):**
+- **Navigation & Footer Chrome (`--rp-font-display`):** `Urbanist` (with clean sans-serif fallback).
+- **Editorial Headings, Cards & Reading Copy (`--rp-font-section`):** `Montserrat` (weights `500`, `600`, `700`).
+- **Monospace Code / Prompts:** `ui-monospace` / monospace stack reserved strictly for copyable AI prompt blocks and `/admin/` technical inputs. (`src/layouts/BaseLayout.astro` Plus Jakarta Sans / JetBrains Mono remains scoped to `/admin/`.)
 
 Rules:
 
@@ -70,20 +66,17 @@ Rules:
 - Body copy must remain comfortable to read; do not shrink it excessively to fit.
 - Use weight, size and spacing consistently to communicate hierarchy.
 - Keep line lengths and line wrapping readable. Avoid awkward single-word lines, clipped text and forced horizontal scrolling.
-- Reserve monospaced type for genuinely code-like or technical content if approved.
+- Reserve monospaced type for genuinely code-like or technical content.
 
 ## 5. Layout and spacing governance
 
-- Build a predictable spacing rhythm. Equivalent gaps should use the same approved spacing token.
-- Keep section alignment and outer page gutters consistent across the same viewport class.
-- Use section padding to create separation; do not create large empty areas without a content or layout reason.
+- Build a predictable spacing rhythm using `--rp-gutter-md` (`16px` phone), `--rp-gutter-lg` (`24px` small tablet `640–767px`), and `--rp-gutter-xl` (`32px` tablet `768–1023px` and desktop `>=1024px`).
+- Align standard public editorial containers to `max-width: 1088px` (matching Header link rails, Hero, Homepage bands, and `/guides/`), `max-width: 960px` for focused reading/search lists (`/resources/`), and `max-width: 1152px` for wide stage headers and `.rp-footer-inner`.
+- Use section padding and background alternation (`#FFFFFF`, `#F2F4F7`, `#171717`) to create separation; do not create large empty areas or add unnecessary bordered boxes around every item.
 - Keep headings, descriptions, dividers and content groups aligned consistently.
 - Use dividers only when they clarify a real separation. Do not add decorative lines to every heading or section.
-- Keep card edges, image ratios and repeated grids consistent within a component family.
-- Use content containers to keep long lines from becoming difficult to scan.
+- Keep card edges (`16:9` aspect ratio with radial bottom-right cutout arrow), image ratios, and repeated grids consistent within each component family.
 - Prevent overlapping text, clipped controls, unintended horizontal scrolling and layout shifts.
-
-**PENDING APPROVAL:** the shared spacing scale, content-container widths, section-spacing scale, image-ratio standards and border/radius/shadow tokens.
 
 ## 6. Component meaning must stay consistent
 

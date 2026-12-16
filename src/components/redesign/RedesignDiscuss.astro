@@ -118,9 +118,13 @@ const repeats = [0, 1, 2];
         emailInput?.focus();
         return;
       }
+      try {
+        sessionStorage.setItem('sf_prefill_email', trimmed);
+      } catch {
+        // Ignore restricted storage contexts
+      }
       const params = new URLSearchParams({
         subject: 'Feedback or suggestion',
-        email: trimmed,
       });
       window.location.assign(`/contact/?${params.toString()}`);
     });

@@ -14,12 +14,39 @@ import {
 } from './src/lib/trending-ranking.js';
 import { generateOgImages } from './scripts/generate-og-images.mjs';
 
+function collectPublishedResourceSlugs(rootDir) {
+  const resourcesDir = path.join(rootDir, 'src', 'content', 'resources');
+  if (!fs.existsSync(resourcesDir)) return [];
+  const slugs = [];
+  for (const entry of fs.readdirSync(resourcesDir, { withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith('.md')) continue;
+    const raw = fs.readFileSync(path.join(resourcesDir, entry.name), 'utf8');
+    const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    const fm = fmMatch ? fmMatch[1] : '';
+    if (/^\s*draft\s*:\s*true\b/im.test(fm)) continue;
+    const slugMatch = fm.match(/^\s*slug\s*:\s*['"]?([a-z0-9-]+)['"]?\s*$/im);
+    const slug = (slugMatch?.[1] || entry.name.replace(/\.md$/i, '')).trim();
+    if (slug && TRENDING_SLUG_RE.test(slug)) slugs.push(slug);
+  }
+  return Array.from(new Set(slugs)).sort();
+}
+
 function generateSocialShareCards() {
   return {
     name: 'generate-social-share-cards',
     hooks: {
       'astro:config:done': async () => {
-        await generateOgImages({ rootDir: process.cwd() });
+        const rootDir = process.cwd();
+        const slugs = collectPublishedResourceSlugs(rootDir);
+        const slugsModule = [
+          '// Auto-generated from non-draft src/content/resources/*.md during Astro build.',
+          'export const PUBLISHED_RESOURCE_SLUGS = new Set([',
+          ...slugs.map((slug) => `  '${slug}',`),
+          ']);',
+          '',
+        ].join('\n');
+        fs.writeFileSync(path.join(rootDir, 'src', 'lib', 'published-slugs.js'), slugsModule, 'utf8');
+        await generateOgImages({ rootDir });
       },
     },
   };
@@ -296,15 +323,6 @@ export class ErrorOverlay extends HTMLElement {}
                 devDailyViews.set(slug, slugDates);
               }
               slugDates.set(today, (slugDates.get(today) || 0) + 1);
-              fetch('https://hub.skillfoundry-web.workers.dev/api/resource-view', {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  Origin: 'https://hub.skillfoundry-web.workers.dev',
-                  Referer: `https://hub.skillfoundry-web.workers.dev/resources/${slug}/`,
-                },
-                body: JSON.stringify({ slug }),
-              }).catch(() => {});
             }
             res.statusCode = 200;
             res.setHeader('Content-Type', 'application/json; charset=utf-8');

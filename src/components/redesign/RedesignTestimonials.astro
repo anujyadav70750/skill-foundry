@@ -211,7 +211,7 @@ const starIndexes = [0, 1, 2, 3, 4];
 
       <div class="rp-carousel-blueprints" hidden aria-hidden="true">
         {REVIEW_PREVIEW.map((item, idx) => (
-          <div data-rp-carousel-item={idx}>
+          <template data-rp-carousel-item={idx}>
             <article class="rp-testimonial-card" data-rp-focus-on-click>
               <div>
                 <div class="rp-testimonial-top">
@@ -255,7 +255,7 @@ const starIndexes = [0, 1, 2, 3, 4];
                         </svg>
               </footer>
             </article>
-          </div>
+          </template>
         ))}
       </div>
     </div>
