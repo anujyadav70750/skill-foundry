@@ -595,7 +595,7 @@ const resourcesSchema = {
   import {
     fetchAllTimeViews,
     fetchTrendingScores,
-    type TrendingScoreEntry,
+    type TrendingRankEntry,
   } from '../../lib/resource-analytics-client';
   import { wireUnifiedCardLoading } from '../../lib/unified-card-loading';
 
@@ -705,7 +705,7 @@ const resourcesSchema = {
     let popularityLoaded = false;
     let popularityError = false;
 
-    let trendingBySlug: Record<string, TrendingScoreEntry> = {};
+    let trendingBySlug = new Map<string, TrendingRankEntry>();
     let trendingLoaded = false;
     let trendingError = false;
 
@@ -796,6 +796,7 @@ const resourcesSchema = {
       opts: { force?: boolean; showSkeleton?: boolean } = {}
     ): Promise<boolean> => {
       if (sortMode !== 'popular' && sortMode !== 'trending') {
+        analyticsRequestSeq += 1;
         setLoadingSkeletonVisible(false);
         return true;
       }
@@ -1253,12 +1254,12 @@ const resourcesSchema = {
         // Strict rolling 7-day activity only — never substitute lifetime views or Latest
         filtered = baseMatched
           .filter((item) => {
-            const score = trendingBySlug[item.slug];
+            const score = trendingBySlug.get(item.slug);
             return Boolean(score && score.recentViews > 0);
           })
           .sort((a, b) => {
-            const scoreA = trendingBySlug[a.slug];
-            const scoreB = trendingBySlug[b.slug];
+            const scoreA = trendingBySlug.get(a.slug);
+            const scoreB = trendingBySlug.get(b.slug);
             if ((scoreB?.recentViews || 0) !== (scoreA?.recentViews || 0)) {
               return (scoreB?.recentViews || 0) - (scoreA?.recentViews || 0);
             }
@@ -1588,13 +1589,14 @@ const resourcesSchema = {
     const { shouldFocusSearch } = hydrateFromUrl();
 
     const boot = async () => {
+      const hasUrlParams = window.location.search.length > 1;
       syncControlsUI();
       if (state.sort === 'popular' || state.sort === 'trending') {
         const applied = await ensureAnalyticsForSort(state.sort, { showSkeleton: true });
         if (!applied) return;
-        render(shouldFocusSearch, false, false);
+        render(shouldFocusSearch || hasUrlParams, false, false);
       } else {
-        render(shouldFocusSearch, false, true);
+        render(shouldFocusSearch || hasUrlParams, false, true);
       }
       if (shouldFocusSearch && searchInput) {
         requestAnimationFrame(() => {

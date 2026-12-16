@@ -240,7 +240,11 @@ export function wireUnifiedCardLoading(root: ParentNode | Element | null | undef
  * reveals (like the homepage Trending carousel) can display thumbnail and
  * caption together without ever blocking indefinitely.
  */
-export function preloadImageWithCap(src: string | null | undefined, timeoutMs = 2500): Promise<boolean> {
+export function preloadImageWithCap(
+  src: string | null | undefined,
+  timeoutMs = 2500,
+  options: { srcSet?: string; sizes?: string } = {}
+): Promise<boolean> {
   if (!src || typeof window === 'undefined') {
     return Promise.resolve(false);
   }
@@ -265,6 +269,8 @@ export function preloadImageWithCap(src: string | null | undefined, timeoutMs = 
       { once: true }
     );
     img.addEventListener('error', () => finish(false), { once: true });
+    if (options.sizes) img.sizes = options.sizes;
+    if (options.srcSet) img.srcset = options.srcSet;
     img.src = src;
 
     if (img.complete && img.naturalWidth > 0) {

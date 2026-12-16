@@ -359,7 +359,7 @@ const seoTitle =
 const seoDescription = data.seoDescription?.trim() || clampText(data.description, 160);
 const rawHeroImage = resourceHeroImage(resource);
 const heroImage = resourceDisplayImage(rawHeroImage, 1280);
-const heroImageSrcSet = resourceDisplaySrcSet(rawHeroImage, [960, 1280]);
+const heroImageSrcSet = resourceDisplaySrcSet(rawHeroImage, [480, 640, 960, 1280]);
 const imageAlt = resourceImageAlt(resource);
 const socialShareImage = getResourceSocialImage(slug, rawHeroImage);
 const absoluteImage = new URL(socialShareImage, site).href;
@@ -1069,6 +1069,8 @@ const schema = {
                           <img
                             class="rp-detail-step-img"
                             src={resourceDisplayImage(mediaUrl, 1280)}
+                            srcset={resourceDisplaySrcSet(mediaUrl, [480, 640, 960, 1280])}
+                            sizes="(max-width: 767px) 92vw, 1024px"
                             width="1280"
                             height="720"
                             alt={`${step.title} preview`}
@@ -1517,6 +1519,10 @@ const schema = {
                       .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
                       .join(' ');
 
+              const relatedSrcSet = resourceDisplaySrcSet(
+                item.data?.heroImage || item.data?.thumbnail || item.data?.inputImage
+              );
+
               return (
                 <a
                   class="rp-blog-card"
@@ -1530,6 +1536,8 @@ const schema = {
                         <div class="rp-img-wrap" data-rp-img-wrap>
                           <img
                             src={thumb}
+                            srcset={relatedSrcSet}
+                            sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 368px"
                             width="1280"
                             height="720"
                             alt={alt}

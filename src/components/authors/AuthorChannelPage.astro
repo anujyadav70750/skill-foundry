@@ -1070,7 +1070,7 @@ const authorSchema = {
     import {
       fetchAllTimeViews,
       fetchTrendingScores,
-      type TrendingScoreEntry,
+      type TrendingRankEntry,
     } from '../../lib/resource-analytics-client';
     import { wireUnifiedCardLoading } from '../../lib/unified-card-loading';
 
@@ -1180,7 +1180,7 @@ const authorSchema = {
       let popularityLoaded = false;
       let popularityError = false;
 
-      let trendingBySlug: Record<string, TrendingScoreEntry> = {};
+      let trendingBySlug = new Map<string, TrendingRankEntry>();
       let trendingLoaded = false;
       let trendingError = false;
 
@@ -1201,6 +1201,7 @@ const authorSchema = {
         opts: { force?: boolean; showSkeleton?: boolean } = {}
       ): Promise<boolean> => {
         if (sortMode !== 'popular' && sortMode !== 'trending') {
+          analyticsReqSeq += 1;
           setLoading(false);
           return true;
         }
@@ -1288,12 +1289,12 @@ const authorSchema = {
         if (activeSort === 'trending') {
           matches = baseMatches
             .filter((card) => {
-              const score = trendingBySlug[card.dataset.slug || ''];
+              const score = trendingBySlug.get(card.dataset.slug || '');
               return Boolean(score && score.recentViews > 0);
             })
             .sort((a, b) => {
-              const scoreA = trendingBySlug[a.dataset.slug || ''];
-              const scoreB = trendingBySlug[b.dataset.slug || ''];
+              const scoreA = trendingBySlug.get(a.dataset.slug || '');
+              const scoreB = trendingBySlug.get(b.dataset.slug || '');
               if ((scoreB?.recentViews || 0) !== (scoreA?.recentViews || 0)) {
                 return (scoreB?.recentViews || 0) - (scoreA?.recentViews || 0);
               }

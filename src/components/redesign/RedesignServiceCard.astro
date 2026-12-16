@@ -28,6 +28,8 @@ const { service, eager = false } = Astro.props;
           <div class="rp-service-layer-media rp-img-wrap" data-rp-img-wrap>
             <img
               src={service.thumbnails[2].src}
+              srcset={service.thumbnails[2].srcSet || undefined}
+              sizes="(max-width: 639px) 54vw, (max-width: 1023px) 34vw, 390px"
               width="1280"
               height="720"
               alt={service.thumbnails[2].alt}
@@ -51,6 +53,8 @@ const { service, eager = false } = Astro.props;
           <div class="rp-service-layer-media rp-img-wrap" data-rp-img-wrap>
             <img
               src={service.thumbnails[1].src}
+              srcset={service.thumbnails[1].srcSet || undefined}
+              sizes="(max-width: 639px) 54vw, (max-width: 1023px) 34vw, 390px"
               width="1280"
               height="720"
               alt={service.thumbnails[1].alt}
@@ -74,6 +78,8 @@ const { service, eager = false } = Astro.props;
           <div class="rp-service-layer-media rp-img-wrap" data-rp-img-wrap>
             <img
               src={service.thumbnails[0].src}
+              srcset={service.thumbnails[0].srcSet || undefined}
+              sizes="(max-width: 639px) 54vw, (max-width: 1023px) 34vw, 390px"
               width="1280"
               height="720"
               alt={service.thumbnails[0].alt}

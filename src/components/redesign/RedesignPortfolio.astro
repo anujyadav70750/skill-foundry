@@ -14,7 +14,7 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
           <br />
           <span class="rp-accent-text">Resources</span>
         </h2>
-        <a href="/resources/" class="rp-section-cta-pill">
+        <a href="/resources/?sort=trending" class="rp-section-cta-pill">
           <span>See All</span>
           <span class="rp-icon material-symbols-outlined" aria-hidden="true">
             north_east
@@ -124,6 +124,7 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
     title: string;
     description: string;
     thumbnail: string;
+    srcSet?: string;
     alt: string;
     tags: string[];
   }
@@ -176,6 +177,10 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
 
     const img = document.createElement('img');
     img.src = isSafeRelativeOrHttpUrl(item.thumbnail) ? item.thumbnail : '/images/placeholder.svg';
+    if (item.srcSet) {
+      img.srcset = item.srcSet;
+      img.sizes = '(max-width: 639px) 62vw, (max-width: 767px) 58vw, (max-width: 1023px) 56vw, 609px';
+    }
     img.width = 1280;
     img.height = 720;
     img.alt = item.alt || item.title;
@@ -496,7 +501,10 @@ const serializedCatalog = JSON.stringify(publishedCatalog).replace(/</g, '\\u003
           const leadThumb = isSafeRelativeOrHttpUrl(ranked[0]?.thumbnail)
             ? ranked[0].thumbnail
             : '/images/placeholder.svg';
-          await preloadImageWithCap(leadThumb, 2500);
+          await preloadImageWithCap(leadThumb, 2500, {
+            srcSet: ranked[0]?.srcSet || undefined,
+            sizes: '(max-width: 639px) 62vw, (max-width: 767px) 58vw, (max-width: 1023px) 56vw, 609px',
+          });
           hasRevealedStage = true;
         }
 

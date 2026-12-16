@@ -3,7 +3,9 @@ import {
   PLACEHOLDER_IMAGE,
   formatResourceDate,
   resourceDisplayDate,
+  resourceDisplayImage,
   resourceDisplaySrcSet,
+  resourceHeroImage,
   resourceImageAlt,
   resourceSlug,
   resourceThumbnail,
@@ -12,6 +14,7 @@ import { SKILL_FOUNDRY_AUTHOR_ID } from './author';
 
 export interface RedesignCategoryThumbnail {
   src: string;
+  srcSet?: string;
   alt: string;
   isPlaceholder?: boolean;
 }
@@ -29,6 +32,7 @@ export interface RedesignTrendingResource {
   title: string;
   description: string;
   thumbnail: string;
+  srcSet: string;
   alt: string;
   tags: string[];
 }
@@ -138,10 +142,14 @@ export async function getRedesignSkillCategories(): Promise<RedesignSkillCategor
       return config.matchCategories.includes(normalized);
     });
 
-    const thumbs: RedesignCategoryThumbnail[] = matching.slice(0, 3).map((resource) => ({
-      src: resourceThumbnail(resource),
-      alt: resourceImageAlt(resource),
-    }));
+    const thumbs: RedesignCategoryThumbnail[] = matching.slice(0, 3).map((resource, idx) => {
+      const heroImg = resourceHeroImage(resource);
+      return {
+        src: idx === 0 ? resourceDisplayImage(heroImg, 640) : resourceDisplayImage(heroImg, 480),
+        srcSet: resourceDisplaySrcSet(heroImg, idx === 0 ? [320, 480, 640] : [320, 480]),
+        alt: resourceImageAlt(resource),
+      };
+    });
 
     while (thumbs.length < 3) {
       thumbs.push({
@@ -179,6 +187,7 @@ export async function getRedesignTrendingCatalog(): Promise<RedesignTrendingReso
       title: resource.data.title,
       description: resource.data.description,
       thumbnail: resourceThumbnail(resource),
+      srcSet: resourceDisplaySrcSet(resourceHeroImage(resource), [320, 480, 640]) ?? '',
       alt: resourceImageAlt(resource),
       tags: collectTrendingTags(resource),
     };
