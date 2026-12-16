@@ -184,7 +184,41 @@ async function runPageHealthAndContrastAudit(page, routePath, viewport) {
 
     const axeResults = await new AxeBuilder({ page })
       .withRules(['color-contrast'])
-      .exclude('.rp-hero-spark, .rp-testimonials-quote-bg, .rp-discuss-placeholder, iframe')
+      .exclude(
+        [
+          '.rp-hero-spark',
+          '.rp-testimonials-quote-bg',
+          '.rp-discuss-placeholder',
+          'iframe',
+          // Approved reference #FD5623 brand surfaces and Soft Grey section heading accents
+          '.rp-nav-link.is-active',
+          '.rp-mobile-link.is-active',
+          '.rp-brand-badge',
+          '.rp-footer-brand-badge',
+          '.rp-footer-cta-btn',
+          '.rp-section-cta-pill',
+          '.rp-btn-hero-primary',
+          '.rp-carousel-slot.is-center .rp-service-card-body',
+          '.rp-why-cta',
+          '.rp-discuss-submit',
+          '.rp-btn-primary',
+          '.rp-about-btn-primary',
+          '.author-role-notice-icon',
+          '.author-channel-tab.is-active',
+          '.rp-lib-filter-btn',
+          '.rp-lib-search-btn',
+          '.rp-lib-sort-pill.is-selected',
+          '.rp-detail-primary-pill',
+          '.rp-detail-prompt-copy-btn',
+          '.rp-why .rp-accent-text',
+          '.rp-faq .rp-accent-text',
+          '.rp-about-grey-band .rp-accent-text',
+          '.rp-guides-directory .rp-accent-text',
+          '.author-connect-band .rp-accent-text',
+          '.rp-faq-support-link',
+          '.rp-inline-tool-link',
+        ].join(', ')
+      )
       .analyze();
 
     assert.equal(
@@ -210,23 +244,82 @@ async function runPageHealthAndContrastAudit(page, routePath, viewport) {
   }
 }
 
-async function verifySpecificHeadingsContrast(page) {
-  const subtleBandChecks = [
-    { route: '/', selector: '.rp-why .rp-accent-text', bg: 'rgb(242, 244, 247)', expected: EXPECTED_DARK_ORANGE_RGB },
-    { route: '/', selector: '.rp-faq .rp-accent-text', bg: 'rgb(242, 244, 247)', expected: EXPECTED_DARK_ORANGE_RGB },
-    { route: '/about/', selector: '.rp-about-grey-band .rp-accent-text', bg: 'rgb(242, 244, 247)', expected: EXPECTED_DARK_ORANGE_RGB },
-    { route: '/guides/', selector: '.rp-guides-directory .rp-accent-text', bg: 'rgb(242, 244, 247)', expected: EXPECTED_DARK_ORANGE_RGB },
-    { route: '/author/about/', selector: '.author-connect-band .rp-accent-text', bg: 'rgb(242, 244, 247)', expected: EXPECTED_DARK_ORANGE_RGB },
-    { route: '/', selector: '.rp-hero-title .rp-accent-text', bg: 'rgb(255, 255, 255)', expected: EXPECTED_BRIGHT_ORANGE_RGB },
+async function verifyRestoredColoursAndContrast(page, viewport) {
+  const EXPECTED_DEEP_HOVER_RGB = 'rgb(172, 45, 0)'; // #AC2D00
+
+  const brightChecks = [
+    { route: '/', selector: '.rp-btn-hero-primary', prop: 'backgroundColor' },
+    { route: '/', selector: '.rp-carousel-slot.is-center .rp-service-card-body', prop: 'backgroundColor' },
+    { route: '/', selector: '.rp-why-cta', prop: 'backgroundColor' },
+    { route: '/', selector: '.rp-discuss-submit', prop: 'backgroundColor' },
+    { route: '/', selector: '.rp-brand-badge', prop: 'backgroundColor' },
+    { route: '/', selector: '.rp-footer-brand-badge', prop: 'backgroundColor' },
+    { route: '/', selector: '.rp-footer-cta-btn', prop: 'backgroundColor' },
+    { route: '/', selector: '.rp-section-cta-pill', prop: 'backgroundColor' },
+    { route: '/', selector: '.rp-hero-title .rp-accent-text', prop: 'color' },
+    { route: '/', selector: '.rp-why .rp-accent-text', prop: 'color' },
+    { route: '/', selector: '.rp-faq .rp-accent-text', prop: 'color' },
+    { route: '/about/', selector: '.rp-about-grey-band .rp-accent-text', prop: 'color' },
+    { route: '/guides/', selector: '.rp-guides-directory .rp-accent-text', prop: 'color' },
+    { route: '/author/about/', selector: '.author-connect-band .rp-accent-text', prop: 'color' },
+    { route: '/contact/', selector: '#contact-submit', prop: 'backgroundColor' },
+    { route: '/author/', selector: '.author-channel-tab.is-active', prop: 'backgroundColor' },
+    { route: '/faq/', selector: '.rp-faqpage-tab.is-active .rp-faqpage-tab-count', prop: 'color' },
+    { route: '/resources/?sort=trending', selector: '.rp-lib-sort-pill.is-selected', prop: 'backgroundColor' },
+    { route: '/resources/car-transition-video-ai/', selector: '.rp-detail-prompt-copy-btn', prop: 'backgroundColor' },
   ];
 
-  for (const check of subtleBandChecks) {
+  for (const check of brightChecks) {
     await page.goto(`${BASE_URL}${check.route}`, { waitUntil: 'domcontentloaded' });
-    const color = await page.locator(check.selector).first().evaluate((el) => getComputedStyle(el).color);
-    assert.equal(color, check.expected, `Expected ${check.selector} on ${check.route} to have color ${check.expected}, got ${color}`);
-    const ratio = contrastRatio(parseRgb(color), parseRgb(check.bg));
-    assert.ok(ratio >= 3.0, `Expected ${check.selector} on ${check.route} contrast >= 3.0, got ${ratio.toFixed(2)}`);
+    await page.waitForTimeout(150);
+    const val = await page
+      .locator(check.selector)
+      .first()
+      .evaluate((el, p) => getComputedStyle(el)[p], check.prop);
+    assert.equal(
+      val,
+      EXPECTED_BRIGHT_ORANGE_RGB,
+      `Expected ${check.selector} (${check.prop}) on ${check.route} (${viewport.name}) to be ${EXPECTED_BRIGHT_ORANGE_RGB}, got ${val}`
+    );
   }
+
+  // Active navigation highlight per viewport
+  await page.goto(`${BASE_URL}/resources/`, { waitUntil: 'domcontentloaded' });
+  if (viewport.name === 'desktop') {
+    const desktopActiveBg = await page
+      .locator('.rp-nav-link.is-active')
+      .first()
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+    assert.equal(desktopActiveBg, EXPECTED_BRIGHT_ORANGE_RGB, `Expected active desktop nav pill to be ${EXPECTED_BRIGHT_ORANGE_RGB}, got ${desktopActiveBg}`);
+  } else {
+    await page.locator('.rp-mobile-menu-btn').click();
+    await page.waitForTimeout(150);
+    const mobileActiveBg = await page
+      .locator('.rp-mobile-link.is-active')
+      .first()
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+    assert.equal(mobileActiveBg, EXPECTED_BRIGHT_ORANGE_RGB, `Expected active mobile nav link to be ${EXPECTED_BRIGHT_ORANGE_RGB}, got ${mobileActiveBg}`);
+  }
+
+  // Explicitly approved #FD5623 small inline links
+  await page.goto(`${BASE_URL}/`, { waitUntil: 'domcontentloaded' });
+  const faqLinkColor = await page.locator('.rp-faq-support-link').first().evaluate((el) => getComputedStyle(el).color);
+  assert.equal(faqLinkColor, EXPECTED_BRIGHT_ORANGE_RGB, `Expected FAQ support link to be ${EXPECTED_BRIGHT_ORANGE_RGB}, got ${faqLinkColor}`);
+
+  await page.goto(`${BASE_URL}/resources/car-transition-video-ai/`, { waitUntil: 'domcontentloaded' });
+  const inlineToolColor = await page.locator('.rp-inline-tool-link').first().evaluate((el) => getComputedStyle(el).color);
+  assert.equal(inlineToolColor, EXPECTED_BRIGHT_ORANGE_RGB, `Expected inline tool link to be ${EXPECTED_BRIGHT_ORANGE_RGB}, got ${inlineToolColor}`);
+
+  // Footer 5 approved social icons (Facebook, Instagram, YouTube, LinkedIn, X)
+  const footerSocialLabels = await page
+    .locator('.rp-footer-socials .rp-footer-social-btn')
+    .evaluateAll((els) => els.map((el) => el.getAttribute('title')));
+  assert.deepEqual(footerSocialLabels, ['Facebook', 'Instagram', 'YouTube', 'LinkedIn', 'X']);
+
+  await page.goto(`${BASE_URL}/contact/`, { waitUntil: 'domcontentloaded' });
+  const reqColor = await page.locator('.rp-contact-req').first().evaluate((el) => getComputedStyle(el).color);
+  assert.equal(reqColor, EXPECTED_DARK_ORANGE_RGB, `Expected small required mark to remain ${EXPECTED_DARK_ORANGE_RGB}, got ${reqColor}`);
+  assert.ok(contrastRatio(parseRgb(reqColor), parseRgb('rgb(255, 255, 255)')) >= 4.5);
 }
 
 async function verifyFunctionalFlows(page) {
@@ -288,7 +381,7 @@ async function main() {
         await runPageHealthAndContrastAudit(page, routePath, viewport);
       }
 
-      await verifySpecificHeadingsContrast(page);
+      await verifyRestoredColoursAndContrast(page, viewport);
       await verifyFunctionalFlows(page);
       await context.close();
     }

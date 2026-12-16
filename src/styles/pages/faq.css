@@ -231,7 +231,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faqpage-tab:focus-visible {
 }
 
 .rp-faqpage-tab.is-active .rp-faqpage-tab-count {
-  color: #FF916E;
+  color: var(--rp-orange);
 }
 
 /* 2. Interactive Grouped FAQ Library (Soft Grey #F2F4F7 Rounded Band) */

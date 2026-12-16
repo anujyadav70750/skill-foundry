@@ -132,7 +132,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-section-cta-pill {
   gap: var(--rp-gutter-xs);
   padding: 6px 14px;
   border-radius: 9999px;
-  background-color: var(--rp-orange-dark);
+  background-color: var(--rp-orange);
   color: var(--rp-on-charcoal);
   font-family: var(--rp-font-section);
   font-size: 12.5px;
@@ -417,7 +417,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-blog-card-title {
    Keep the desktop pointer hover treatment unchanged. */
 @media (hover: hover) and (pointer: fine) {
   html.sf-redesign-root body.sf-redesign-preview .rp-blog-card:hover .rp-blog-card-title {
-    color: var(--rp-orange-dark);
+    color: var(--rp-orange);
   }
 }
 

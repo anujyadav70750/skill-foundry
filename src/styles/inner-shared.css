@@ -165,7 +165,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-btn-primary {
   padding: 10px 22px;
   border: 0;
   border-radius: var(--rp-radius-pill);
-  background-color: var(--rp-orange-dark);
+  background-color: var(--rp-orange);
   color: var(--rp-on-charcoal);
   font-family: var(--rp-font-section);
   font-size: 13.5px;
@@ -324,7 +324,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-about-btn-primary {
   gap: 6px;
   padding: 10px 22px;
   border-radius: var(--rp-radius-pill);
-  background-color: var(--rp-orange-dark);
+  background-color: var(--rp-orange);
   color: var(--rp-on-charcoal);
   font-family: var(--rp-font-section);
   font-size: 13px;

@@ -512,10 +512,6 @@ html.sf-redesign-root body.sf-redesign-preview .rp-about-step-copy {
   }
 }
 
-html.sf-redesign-root body.sf-redesign-preview .rp-about-grey-band .rp-accent-text {
-  color: var(--rp-orange-dark);
-}
-
 .rp-about-testing-grid {
   display: grid;
   grid-template-columns: 1fr;

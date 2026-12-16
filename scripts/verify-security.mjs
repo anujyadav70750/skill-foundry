@@ -596,13 +596,54 @@ Body`;
           Origin: 'https://hub.skillfoundry-web.workers.dev',
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ name: 'Test User', email: 'user@example.com', subject: 'Hello', message: 'Hi there' }),
+        body: JSON.stringify({
+          name: 'Test User',
+          email: 'user@example.com',
+          subject: 'Hello',
+          message: 'Hi there',
+          to: 'attacker@evil.example',
+          cc: 'cc@evil.example',
+          bcc: 'bcc@evil.example',
+          from: 'spoof@evil.example',
+          reply_to: 'spoof-reply@evil.example',
+        }),
       }),
       envOnboardingOk
     );
     assert.equal(resOk.status, 200);
     assert.equal(capturedPayload?.from, 'Skill Foundry <onboarding@resend.dev>');
     assert.deepEqual(capturedPayload?.to, ['owner@example.com']);
+    assert.equal(capturedPayload?.reply_to, 'user@example.com');
+    assert.equal(capturedPayload?.cc, undefined);
+    assert.equal(capturedPayload?.bcc, undefined);
+
+    let customFromPayload = null;
+    const envCustomFrom = makeEnv({
+      RESEND_API_KEY: 're_test_dummy',
+      CONTACT_EMAIL: 'team@verified-domain.example',
+      CONTACT_OWNER_EMAIL: 'owner@example.com',
+      CONTACT_FROM_EMAIL: 'Skill Foundry <hello@verified-domain.example>',
+      __fetchImpl: async (_url, init) => {
+        customFromPayload = JSON.parse(String(init?.body || '{}'));
+        return new Response(JSON.stringify({ id: 'msg_124' }), { status: 200 });
+      },
+    });
+    const resCustom = await sendContactMessage(
+      new Request('https://hub.skillfoundry-web.workers.dev/api/contact', {
+        method: 'POST',
+        headers: {
+          'CF-Connecting-IP': '198.51.100.43',
+          Origin: 'https://hub.skillfoundry-web.workers.dev',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ name: 'Test User', email: 'visitor@example.com', subject: 'Hello', message: 'Hi there' }),
+      }),
+      envCustomFrom
+    );
+    assert.equal(resCustom.status, 200);
+    assert.equal(customFromPayload?.from, 'Skill Foundry <hello@verified-domain.example>');
+    assert.deepEqual(customFromPayload?.to, ['team@verified-domain.example']);
+    assert.equal(customFromPayload?.reply_to, 'visitor@example.com');
   }
 
   console.log('[security-check] Passed all regression tests (auth, rate-limiting, CSRF, uploads, URLs, frontmatter, author IDs, SSRF DNS, Resend onboarding, analytics, headers).');

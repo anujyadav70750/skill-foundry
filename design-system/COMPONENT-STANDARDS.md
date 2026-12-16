@@ -385,7 +385,7 @@ Use one shared responsive typography scale for these five homepage section headi
 
 ## 22. Shared Footer Social & Legal/404 Header Cleanliness
 
-- **Footer Social Links (`RedesignFooter.astro`):** Render only verified active Skill Foundry social profiles (currently `https://www.instagram.com/skillfoundary/`). Do not render placeholder social icon links that redirect to generic platform homepages.
+- **Footer Social Links (`RedesignFooter.astro`):** Render the approved 5 social icons (`Facebook`, `Instagram`, `YouTube`, `LinkedIn`, `X` — Pinterest and GitHub excluded), linking `Instagram` to `https://www.instagram.com/skillfoundary/` and keeping consistent `.rp-footer-social-btn` icon sizing and spacing.
 - **Hero Headers on `/privacy/`, `/terms/`, and `/404`:** Render clean page headings (`<h1>`) without legacy `.rp-page-pill` eyebrows above the title.
 
 

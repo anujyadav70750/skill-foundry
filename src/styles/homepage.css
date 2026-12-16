@@ -701,7 +701,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-btn-hero-primary {
   min-height: 38px;
   padding: 6px 16px;
   border-radius: 9999px;
-  background-color: var(--rp-orange-dark);
+  background-color: var(--rp-orange);
   color: var(--rp-on-charcoal);
   font-family: var(--rp-font-section);
   font-size: 12.5px;
@@ -1742,7 +1742,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-service-card {
 }
 
 .rp-carousel-slot.is-center .rp-service-card-body {
-  background-color: var(--rp-orange-dark);
+  background-color: var(--rp-orange);
   border-color: transparent;
   color: var(--rp-on-charcoal);
 }
@@ -2300,10 +2300,6 @@ html.sf-redesign-root body.sf-redesign-preview .rp-why {
   }
 }
 
-html.sf-redesign-root body.sf-redesign-preview .rp-why .rp-accent-text {
-  color: var(--rp-orange-dark);
-}
-
 .rp-why-grid {
   max-width: 1024px;
   margin: 0 auto;
@@ -2658,7 +2654,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-why-cta {
   gap: 6px;
   padding: 8px 20px;
   border-radius: 9999px;
-  background-color: var(--rp-orange-dark);
+  background-color: var(--rp-orange);
   color: var(--rp-on-charcoal);
   font-family: var(--rp-font-section);
   font-size: 12.5px;
@@ -3301,7 +3297,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-portfolio-title-link {
 
 @media (hover: hover) and (pointer: fine) {
   html.sf-redesign-root body.sf-redesign-preview .rp-portfolio-title-link:hover {
-    color: var(--rp-orange-dark);
+    color: var(--rp-orange);
   }
 }
 
@@ -4251,7 +4247,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-discuss-submit {
   padding: 0 16px;
   border: 0;
   border-radius: 9999px;
-  background-color: var(--rp-orange-dark);
+  background-color: var(--rp-orange);
   color: var(--rp-on-charcoal);
   font-family: var(--rp-font-section);
   font-size: 11.5px;
@@ -4491,10 +4487,6 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-heading {
   }
 }
 
-html.sf-redesign-root body.sf-redesign-preview .rp-faq .rp-accent-text {
-  color: var(--rp-orange-dark);
-}
-
 
 html.sf-redesign-root body.sf-redesign-preview .rp-faq-support {
   margin: 18px 0 0;
@@ -4526,7 +4518,7 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-support-link {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--rp-orange-hover);
+  color: var(--rp-orange);
   font-weight: 700;
   text-decoration: none;
   border-radius: 4px;

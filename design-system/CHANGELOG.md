@@ -1,3 +1,38 @@
+## 2026-12-16 — Restore FAQ Support Link Colour, Resource Inline Tool Link Colour & 5 Approved Footer Social Icons
+
+**Type:** Explicitly approved targeted restorations preserving the colour/visual-theme freeze across unrelated elements.
+
+**Implementation:** `src/styles/homepage.css`, `src/styles/pages/resource-detail.css`, `src/components/redesign/RedesignFooter.astro`, `scripts/verify-browser-qa.mjs`, `design-system/COMPONENT-STANDARDS.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Homepage FAQ Support Link (`src/styles/homepage.css`):** Restored `.rp-faq-support-link` resting text/icon colour from `--rp-orange-hover` (`#AC2D00`) back to `--rp-orange` (`#FD5623`) while preserving `:hover` at `--rp-orange-hover` (`#AC2D00`) and keeping wording, size, and position unchanged.
+- **Resource Detail Inline Tool Links (`src/styles/pages/resource-detail.css`):** Restored `.rp-inline-tool-link` resting text colour from `--rp-orange-hover` (`#AC2D00`) back to `--rp-orange` (`#FD5623`) with `text-decoration-color: rgba(253, 86, 35, 0.45)`, keeping pointer-fine `:hover` at `--rp-orange-hover` (`#AC2D00`).
+- **Footer Social Icons (`src/components/redesign/RedesignFooter.astro`):** Restored the 5 approved social icons (`Facebook`, `Instagram` at `https://www.instagram.com/skillfoundary/`, `YouTube`, `LinkedIn`, `X`, with Pinterest and GitHub excluded) using the existing `.rp-footer-social-btn` and `.rp-footer-social-svg` styles with zero colour changes.
+
+**Scope:** Verified across desktop (`1440×900`) and mobile (`390×844`) viewports with zero horizontal overflow and all unrelated colours/layout preserved.
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-security.mjs`, `node scripts/verify-site-output.mjs`, and `node scripts/verify-browser-qa.mjs` verified.
+
+---
+
+## 2026-12-16 — Restore Approved Reference Brand Orange (`#FD5623`) Colours Across Public UI
+
+**Type:** Approved colour-only restoration to match the approved `redesign-reference/new-homepage/` palette while keeping all security, SEO, functionality, layout, spacing, typography, and readable small-text contrast improvements intact.
+
+**Implementation:** `src/styles/shell.css`, `src/styles/shared-components.css`, `src/styles/homepage.css`, `src/styles/inner-shared.css`, `src/styles/pages/about.css`, `src/styles/pages/guides.css`, `src/styles/pages/author.css`, `src/styles/pages/faq.css`, `src/styles/pages/resources-library.css`, `src/styles/pages/resource-detail.css`, `src/pages/search.astro`, `scripts/verify-browser-qa.mjs`, `design-system/DESIGN-SYSTEM.md`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Restored Primary CTAs, Badges, Active Navigation & Featured Card to `#FD5623` (`--rp-orange`):** Restored `.rp-btn-hero-primary`, `.rp-carousel-slot.is-center .rp-service-card-body`, `.rp-why-cta`, `.rp-discuss-submit`, `.rp-btn-primary` (`/contact/` submit), `.rp-about-btn-primary`, `.rp-nav-link.is-active`, `.rp-mobile-link.is-active`, `.rp-brand-badge`, `.rp-footer-brand-badge`, `.rp-footer-cta-btn`, `.rp-section-cta-pill`, `.author-role-notice-icon`, `.author-channel-tab.is-active`, `.rp-faqpage-tab.is-active .rp-faqpage-tab-count`, active `/resources/` filter/search/sort buttons (`.rp-lib-filter-btn`, `.rp-lib-search-btn`, `.rp-lib-sort-pill.is-selected`, `.rp-lib-popover-done:hover`, `.rp-lib-empty-btn:hover`), `.rp-detail-primary-pill`, `.rp-detail-prompt-copy-btn`, `.rp-blog-card:hover .rp-blog-card-title`, `.rp-portfolio-title-link:hover`, and `/search` fallback CTA back to `#FD5623` (`--rp-orange`).
+- **Restored Soft-Grey Section Heading Accents (`homepage.css`, `about.css`, `guides.css`, `author.css`):** Removed the `--rp-orange-dark` overrides on `.rp-why .rp-accent-text`, `.rp-faq .rp-accent-text`, `.rp-about-grey-band .rp-accent-text`, `.rp-guides-directory .rp-accent-text`, and `.author-connect-band .rp-accent-text` so highlighted heading accents match the reference `#FD5623` across both white and `#F2F4F7` bands.
+- **Preserved Hover States & Readable Small Text (`#D73B03` / `#AC2D00`):** Kept `--rp-orange-hover` (`#AC2D00`) on button hover states matching reference `hover:bg-light-primary` and kept `--rp-orange-dark` (`#D73B03`) / `--rp-orange-hover` (`#AC2D00`) on small inline links, numbered indices, required asterisks, and secondary hover labels on light surfaces.
+- **Zero Non-Colour Changes:** Section background colours, layout, spacing, dimensions, typography, borders, shadows, animations, responsiveness, content, Resend/SSRF/authorId security controls, `.env.example`, and CI workflows remain intact.
+
+**Scope:** Verified in workspace preview across desktop and mobile viewports (awaiting user approval before GitHub `main` sync and Cloudflare deployment).
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-security.mjs`, `node scripts/verify-site-output.mjs`, `node scripts/verify-browser-qa.mjs`, and `node scripts/report-dependency-audit.mjs` verified.
+
+---
+
 ## 2026-12-16 — Soft-Grey Heading Contrast (`#D73B03`), Registered Author Enforcement, Resend Onboarding Sender, SSRF DNS Guard & Automated Browser QA
 
 **Type:** Approved targeted post-audit remediation across public Soft Grey (`#F2F4F7`) section headings, Worker API endpoints, Admin author validation, git tracking hygiene, and CI verification.
