@@ -18,7 +18,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -30,8 +30,17 @@ jobs:
       - name: Build Astro site
         run: npm run build
 
+      - name: Run security regression tests
+        run: node scripts/verify-security.mjs
+
       - name: Verify SEO metadata and internal links
         run: node scripts/verify-site-output.mjs
+
+      - name: Install Chromium for browser QA
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser functional & WCAG contrast QA
+        run: node scripts/verify-browser-qa.mjs
 
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3

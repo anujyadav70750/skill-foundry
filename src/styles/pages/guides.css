@@ -400,6 +400,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-guides-dir-heading {
   }
 }
 
+html.sf-redesign-root body.sf-redesign-preview .rp-guides-directory .rp-accent-text {
+  color: var(--rp-orange-dark);
+}
+
 html.sf-redesign-root body.sf-redesign-preview .rp-guides-dir-sub {
   margin: 8px 0 0;
   font-family: var(--rp-font-section);

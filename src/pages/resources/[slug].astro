@@ -17,6 +17,7 @@ import { wrapIndex } from '../../lib/redesign-carousel';
 import { SKILL_FOUNDRY_AUTHOR_ID } from '../../lib/author';
 import ToolLinkedText from '../../components/redesign/ToolLinkedText.astro';
 import { getResourceSocialImage, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '../../lib/social-og';
+import { sanitizeEmbedSrc, sanitizeHrefUrl, sanitizeMediaSrc } from '../../lib/security-validation.js';
 
 export async function getStaticPaths() {
   const resources = (await getCollection('resources')).filter(
@@ -696,13 +697,15 @@ const schema = {
               role="list"
               aria-label="Tools used in this workflow"
             >
-              {tools.map((tool) => (
+              {tools.map((tool) => {
+                const safeToolHref = sanitizeHrefUrl(tool.url, '#');
+                return (
                 <div class="rp-detail-tools-grid-item" role="listitem">
                   <a
                     class="rp-detail-tool-tile"
-                    href={tool.url || '#'}
-                    target={tool.url ? '_blank' : undefined}
-                    rel={tool.url ? 'noopener noreferrer' : undefined}
+                    href={safeToolHref}
+                    target={safeToolHref !== '#' ? '_blank' : undefined}
+                    rel={safeToolHref !== '#' ? 'noopener noreferrer' : undefined}
                     draggable="false"
                     aria-label={`Open ${tool.name}`}
                   >
@@ -721,7 +724,8 @@ const schema = {
                     <span class="rp-detail-tool-label">{tool.name}</span>
                   </a>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
@@ -747,6 +751,7 @@ const schema = {
                     const itemIndex = wrapIndex(vSlot, toolCount);
                     const tool = tools[itemIndex];
                     const isCenter = vSlot === initialToolSlot;
+                    const safeCarouselToolHref = sanitizeHrefUrl(tool.url, '#');
 
                     return (
                       <div
@@ -757,9 +762,9 @@ const schema = {
                       >
                         <a
                           class="rp-detail-tool-tile"
-                          href={tool.url || '#'}
-                          target={tool.url ? '_blank' : undefined}
-                          rel={tool.url ? 'noopener noreferrer' : undefined}
+                          href={safeCarouselToolHref}
+                          target={safeCarouselToolHref !== '#' ? '_blank' : undefined}
+                          rel={safeCarouselToolHref !== '#' ? 'noopener noreferrer' : undefined}
                           data-rp-focus-on-click
                           draggable="false"
                           aria-label={`Open ${tool.name}`}
@@ -1048,19 +1053,19 @@ const schema = {
                               </blockquote>
                             </div>
                           </div>
-                        ) : isEmbedUrl ? (
+                        ) : isEmbedUrl && sanitizeEmbedSrc(mediaUrl) ? (
                           <div class="rp-detail-embed-box" data-rp-media-surface>
                             <iframe
-                              src={mediaUrl}
+                              src={sanitizeEmbedSrc(mediaUrl)}
                               title={`${step.title} output`}
                               loading={index === 0 ? 'eager' : 'lazy'}
                               allowfullscreen
                             ></iframe>
                           </div>
-                        ) : isVideoFile ? (
+                        ) : isVideoFile && sanitizeMediaSrc(mediaUrl) ? (
                           <video
                             class="rp-detail-step-video"
-                            src={mediaUrl}
+                            src={sanitizeMediaSrc(mediaUrl)}
                             poster={resourceDisplayImage(output.previewSrc || rawHeroImage, 960)}
                             controls
                             playsinline
@@ -1241,11 +1246,11 @@ const schema = {
                           </p>
                         )}
 
-                        {step.downloadUrl && (!hasMedia || isVideoFile) && (
+                        {step.downloadUrl && sanitizeHrefUrl(step.downloadUrl, '') && (!hasMedia || isVideoFile) && (
                           <div class="rp-detail-guide-dl">
                             <a
                               class="rp-detail-primary-pill"
-                              href={step.downloadUrl}
+                              href={sanitizeHrefUrl(step.downloadUrl)}
                               target="_blank"
                               rel="noopener noreferrer"
                             >
@@ -1454,16 +1459,16 @@ const schema = {
                 </blockquote>
               </div>
             </div>
-          ) : (
+          ) : sanitizeEmbedSrc(data.videoEmbedUrl) ? (
             <div class="rp-detail-embed-box" data-rp-media-surface>
               <iframe
-                src={data.videoEmbedUrl}
+                src={sanitizeEmbedSrc(data.videoEmbedUrl)}
                 title={`Tutorial: ${data.title}`}
                 loading="lazy"
                 allowfullscreen
               ></iframe>
             </div>
-          )}
+          ) : null}
         </div>
       </section>
     )}
@@ -2565,8 +2570,19 @@ const schema = {
     let currentMediaName = 'skill-foundry-asset';
     let lastLightboxTrigger: HTMLElement | null = null;
 
+    const isSafeLightboxUrl = (rawUrl: string) => {
+      const text = String(rawUrl || '').trim();
+      if (!text) return false;
+      if (text.startsWith('/') && !text.startsWith('//')) return true;
+      try {
+        return new URL(text, window.location.origin).protocol === 'https:';
+      } catch {
+        return false;
+      }
+    };
+
     const openLightbox = (src: string, type: string, name: string, opener?: HTMLElement | null) => {
-      if (!lightbox || !src) return;
+      if (!lightbox || !isSafeLightboxUrl(src)) return;
       lastLightboxTrigger = opener || (document.activeElement as HTMLElement | null);
 
       if (lightboxImg) {

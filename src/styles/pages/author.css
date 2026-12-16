@@ -862,6 +862,10 @@ html.sf-redesign-root body.sf-redesign-preview .author-channel-page .author-conn
   }
 }
 
+html.sf-redesign-root body.sf-redesign-preview .author-channel-page .author-connect-band .rp-accent-text {
+  color: var(--rp-orange-dark);
+}
+
 html.sf-redesign-root body.sf-redesign-preview .author-channel-page .author-connect-band p {
   margin: 0;
   font-family: var(--rp-font-section);

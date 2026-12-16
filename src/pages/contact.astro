@@ -317,6 +317,10 @@ const contactSchema = {
                 <input name="website" type="text" tabindex="-1" autocomplete="off" />
               </label>
 
+              <div id="contact-turnstile-wrap" hidden>
+                <div id="contact-turnstile-slot"></div>
+              </div>
+
               <div class="rp-contact-actions">
                 <button type="submit" class="rp-about-btn-primary rp-contact-submit" id="contact-submit">
                   <span>Send Message</span>
@@ -539,6 +543,39 @@ const contactSchema = {
         }
       }
 
+      const turnstileWrap = form.querySelector<HTMLElement>('#contact-turnstile-wrap');
+      const turnstileSlot = form.querySelector<HTMLElement>('#contact-turnstile-slot');
+      let turnstileWidgetId: string | null = null;
+      let turnstileEnabled = false;
+
+      fetch('/api/contact-config', { credentials: 'same-origin' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((cfg: { turnstileSiteKey?: string | null } | null) => {
+          const siteKey = cfg?.turnstileSiteKey?.trim();
+          if (!siteKey || !turnstileWrap || !turnstileSlot) return;
+          turnstileEnabled = true;
+          turnstileWrap.hidden = false;
+          const renderWidget = () => {
+            const ts = (window as Window & { turnstile?: { render: (el: HTMLElement, opts: Record<string, unknown>) => string } }).turnstile;
+            if (ts && !turnstileWidgetId) {
+              turnstileWidgetId = ts.render(turnstileSlot, { sitekey: siteKey, theme: 'light' });
+            }
+          };
+          if ((window as Window & { turnstile?: unknown }).turnstile) {
+            renderWidget();
+          } else {
+            const script = document.createElement('script');
+            script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+            script.async = true;
+            script.defer = true;
+            script.onload = renderWidget;
+            document.head.appendChild(script);
+          }
+        })
+        .catch(() => {
+          // Turnstile optional if endpoint unavailable
+        });
+
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (!subject.value) {
@@ -563,6 +600,17 @@ const contactSchema = {
           return;
         }
 
+        let turnstileToken = '';
+        if (turnstileEnabled) {
+          const ts = (window as Window & { turnstile?: { getResponse: (id?: string | null) => string; reset: (id?: string | null) => void } }).turnstile;
+          turnstileToken = ts?.getResponse(turnstileWidgetId) || '';
+          if (!turnstileToken) {
+            status.textContent = 'Please complete the human verification check.';
+            status.className = 'rp-contact-status error';
+            return;
+          }
+        }
+
         submit.disabled = true;
         status.textContent = 'Sending message…';
         status.className = 'rp-contact-status';
@@ -573,6 +621,7 @@ const contactSchema = {
           subject: chosenSubject,
           message: messageField.value.trim(),
           website: websiteField.value,
+          ...(turnstileToken ? { turnstileToken } : {}),
         };
 
         try {
@@ -590,6 +639,9 @@ const contactSchema = {
           }
 
           form.reset();
+          if (turnstileEnabled) {
+            (window as Window & { turnstile?: { reset: (id?: string | null) => void } }).turnstile?.reset(turnstileWidgetId);
+          }
           updateSubject('');
           syncCharCount();
           otherWrap.hidden = true;
@@ -597,6 +649,9 @@ const contactSchema = {
           status.textContent = 'Message sent successfully. Thanks for reaching out.';
           status.className = 'rp-contact-status success';
         } catch (error) {
+          if (turnstileEnabled) {
+            (window as Window & { turnstile?: { reset: (id?: string | null) => void } }).turnstile?.reset(turnstileWidgetId);
+          }
           const message = error instanceof Error ? error.message : '';
           status.textContent = message || 'We could not send your message. Please try again later.';
           status.className = 'rp-contact-status error';

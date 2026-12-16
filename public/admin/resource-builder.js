@@ -6,6 +6,21 @@
   const status = document.querySelector('#status');
   const storageKey = 'skill-foundry-resource-draft-v6';
   const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+  const safePreviewSrc = v => {
+    const raw = String(v ?? '').trim();
+    if (!raw) return '';
+    if (raw.startsWith('/images/') || raw.startsWith('/media/images/') || raw.startsWith('blob:')) return raw;
+    try {
+      const parsed = new URL(raw);
+      return parsed.protocol === 'https:' ? parsed.href : '';
+    } catch {
+      return '';
+    }
+  };
+  const csrfHeaders = () => {
+    const token = document.querySelector('meta[name="sf-admin-csrf"]')?.getAttribute('content')?.trim() || '';
+    return token ? { 'X-CSRF-Token': token } : {};
+  };
   const quote = v => JSON.stringify(String(v ?? ''));
   const slugify = v => String(v || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
   const val = n => form.elements[n]?.value || '';
@@ -64,8 +79,14 @@
 
   const pathPreview = (target, path) => {
     if (!target || !path) return;
+    const safeSrc = safePreviewSrc(path);
+    if (!safeSrc) {
+      target.classList.remove('has-image');
+      target.innerHTML = clearButton();
+      return;
+    }
     target.classList.add('has-image');
-    target.innerHTML = `${clearButton()}<img src="${esc(path)}" alt="Image preview"><span>Preview</span>`;
+    target.innerHTML = `${clearButton()}<img src="${esc(safeSrc)}" alt="Image preview"><span>Preview</span>`;
     const previewImg = target.querySelector('img');
     if (previewImg) {
       previewImg.addEventListener('error', () => {
@@ -95,19 +116,47 @@
     uploadState(stateEl, '');
   };
 
+  const stripImageMetadata = async (file) => {
+    if (!file || typeof createImageBitmap !== 'function') return file;
+    const mime = ['image/png', 'image/jpeg', 'image/webp'].includes(file.type) ? file.type : 'image/png';
+    let bitmap;
+    try {
+      bitmap = await createImageBitmap(file);
+      const canvas = document.createElement('canvas');
+      canvas.width = bitmap.width;
+      canvas.height = bitmap.height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return file;
+      ctx.drawImage(bitmap, 0, 0);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, mime, mime === 'image/png' ? undefined : 0.92));
+      if (!blob || blob.size > 8 * 1024 * 1024) return file;
+      return new File([blob], file.name || 'image', { type: blob.type || mime });
+    } catch {
+      return file;
+    } finally {
+      bitmap?.close?.();
+    }
+  };
+
   const uploadStatic = async (file, input, prev, st) => {
     uploadBusy++;
     uploadState(st, 'Uploading…');
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 90000);
     try {
+      const sanitizedFile = await stripImageMetadata(file);
       const response = await fetch('/api/upload-image', {
         method: 'POST',
-        headers: { 'Content-Type': file.type || 'application/octet-stream', 'X-File-Name': encodeURIComponent(file.name) },
-        body: file,
+        headers: {
+          'Content-Type': sanitizedFile.type || 'application/octet-stream',
+          'X-File-Name': encodeURIComponent(sanitizedFile.name || file.name),
+          ...csrfHeaders(),
+        },
+        body: sanitizedFile,
         credentials: 'same-origin',
         signal: controller.signal
       });
+      if (response.status === 401) throw new Error('Your admin session expired. Sign in again to upload images.');
       const data = await response.json().catch(() => ({}));
       if (!response.ok || !data.path) throw new Error(data.error || `Image upload failed (${response.status || 'network error'}).`);
       if (input) input.value = data.path;
@@ -129,15 +178,25 @@
     const target = item?.querySelector('[data-tool-logo-preview]');
     if (!target || !url) return;
     try {
-      const response = await fetch(`/api/tool-logo?url=${encodeURIComponent(url)}`, { credentials: 'same-origin' });
+      const response = await fetch('/api/tool-logo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...csrfHeaders() },
+        credentials: 'same-origin',
+        body: JSON.stringify({ url })
+      });
       const data = await response.json();
       if (!response.ok || !data.logoUrl) {
         target.innerHTML = '';
         return;
       }
-      const proxiedSrc = String(data.logoUrl).startsWith('/')
-        ? data.logoUrl
+      const rawLogo = String(data.logoUrl);
+      const proxiedSrc = rawLogo.startsWith('/')
+        ? safePreviewSrc(rawLogo)
         : `/api/tool-logo-image?url=${encodeURIComponent(url)}`;
+      if (!proxiedSrc) {
+        target.innerHTML = '';
+        return;
+      }
       target.innerHTML = `<img src="${esc(proxiedSrc)}" alt=""><span>Logo detected automatically</span>`;
     } catch {
       target.innerHTML = '';
@@ -331,8 +390,9 @@
     const data = read();
     const repeat = data.repeat;
     const firstTool = repeat.tools[0];
+    const safeHeroSrc = safePreviewSrc(data.heroImage);
     let html = `<h3>${esc(data.title || 'Untitled resource')}</h3><p class="preview-meta">${esc(data.category || 'Category')} · ${esc(firstTool?.name || 'Tool used')}${data.date ? ` · Published ${esc(data.date)}` : ''}</p>`;
-    if (data.heroImage) html += `<img class="preview-image" src="${esc(data.heroImage)}" alt="${esc(data.imageAlt || data.title || 'Resource image')}" />`;
+    if (safeHeroSrc) html += `<img class="preview-image" src="${esc(safeHeroSrc)}" alt="${esc(data.imageAlt || data.title || 'Resource image')}" />`;
     html += `<p class="preview-copy">${esc(data.description || 'Add a description to see it here.')}</p>`;
     if (data.intro) html += `<h4>Introduction</h4><p class="preview-copy">${esc(data.intro)}</p>`;
     if (data.whatItDoes) html += `<h4>What this resource does</h4><p class="preview-copy">${esc(data.whatItDoes)}</p>`;

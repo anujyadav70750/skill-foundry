@@ -1,11 +1,37 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import {
+  REGISTERED_AUTHOR_IDS,
+  isSafeHttpsUrl,
+  isSafeMediaUrl,
+  isSafeVideoEmbedUrl,
+} from './lib/security-validation.js';
+
+const safeMediaUrl = z
+  .string()
+  .refine((val) => !val.trim() || isSafeMediaUrl(val), {
+    message: 'Media paths must start with /images/, /videos/, /pdfs/, or https://',
+  });
+
+const safeHttpsUrl = z
+  .string()
+  .refine((val) => !val.trim() || isSafeHttpsUrl(val), {
+    message: 'External URLs must use https://',
+  });
+
+const safeEmbedUrl = z
+  .string()
+  .refine((val) => !val.trim() || isSafeVideoEmbedUrl(val), {
+    message: 'Video embeds must use a trusted https:// video provider or local /videos/ path',
+  });
 
 const workflowInput = z.object({
   type: z.enum(['image', 'video', 'audio', 'text', 'document']).default('text'),
   label: z.string().default(''),
   role: z.string().default(''),
   value: z.string().default(''),
-  src: z.string().default('')
+  src: safeMediaUrl.default('')
 });
 
 const workflowSetting = z.object({
@@ -38,10 +64,10 @@ const workflowStep = z.object({
   outputType: z.enum(['image','video','audio','text','document']).optional(),
   outputLabel: z.string().optional(),
   outputDescription: z.string().optional(),
-  outputSrc: z.string().optional(),
-  outputPreviewSrc: z.string().optional(),
+  outputSrc: safeMediaUrl.optional(),
+  outputPreviewSrc: safeMediaUrl.optional(),
   handoff: z.string().optional(),
-  downloadUrl: z.string().url().optional(),
+  downloadUrl: safeHttpsUrl.optional(),
   downloadLabel: z.string().optional(),
   detailsNote: z.string().optional()
 });
@@ -49,32 +75,38 @@ const workflowStep = z.object({
 const resourceTool = z.object({
   name: z.string(),
   purpose: z.string(),
-  url: z.string().url().optional(),
+  url: safeHttpsUrl.optional(),
   affiliate: z.boolean().default(false)
 });
 
 const resources = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/resources' }),
   schema: z.object({
     title: z.string(),
     slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(),
-    authorId: z.string().trim().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    authorId: z
+      .string()
+      .trim()
+      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+      .refine((val) => REGISTERED_AUTHOR_IDS.has(val), {
+        message: 'authorId must match a registered Skill Foundry author profile',
+      }),
     description: z.string(),
     category: z.string(),
     tool: z.string(),
-    toolUrl: z.string().url().optional(),
+    toolUrl: safeHttpsUrl.optional(),
     toolAffiliate: z.boolean().default(false),
     date: z.coerce.date(),
     modifiedDate: z.coerce.date().optional(),
-    thumbnail: z.string().nullish(),
+    thumbnail: safeMediaUrl.nullish(),
     thumbnailRatio: z.string().default('16:9'),
     thumbnailPositionX: z.number().min(0).max(100).default(50),
     thumbnailPositionY: z.number().min(0).max(100).default(50),
-    heroImage: z.string().nullish(),
-    inputImage: z.string().nullish(),
-    inputImages: z.array(z.string()).default([]),
+    heroImage: safeMediaUrl.nullish(),
+    inputImage: safeMediaUrl.nullish(),
+    inputImages: z.array(safeMediaUrl).default([]),
     inputImageRatios: z.array(z.string()).default([]),
-    resultImages: z.array(z.string()).default([]),
+    resultImages: z.array(safeMediaUrl).default([]),
     resultImageRatios: z.array(z.string()).default([]),
     imageAlt: z.string().nullish(),
     intro: z.string().optional(),
@@ -82,9 +114,9 @@ const resources = defineCollection({
     whatYouGet: z.array(z.string()).optional(),
     toolsUsed: z.array(resourceTool).default([]),
     prompt: z.string(),
-    videoEmbedUrl: z.string().nullish(),
-    originalVideoUrl: z.string().nullish(),
-    instagramReelUrl: z.string().nullish(),
+    videoEmbedUrl: safeEmbedUrl.nullish(),
+    originalVideoUrl: safeHttpsUrl.nullish(),
+    instagramReelUrl: safeHttpsUrl.nullish(),
     instagramHandle: z.string().optional(),
     instagramAudio: z.string().optional(),
     finalTitle: z.string().optional(),

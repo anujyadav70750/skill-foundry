@@ -2300,6 +2300,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-why {
   }
 }
 
+html.sf-redesign-root body.sf-redesign-preview .rp-why .rp-accent-text {
+  color: var(--rp-orange-dark);
+}
+
 .rp-why-grid {
   max-width: 1024px;
   margin: 0 auto;
@@ -4485,6 +4489,10 @@ html.sf-redesign-root body.sf-redesign-preview .rp-faq-heading {
     font-size: 40px;
     line-height: 48px;
   }
+}
+
+html.sf-redesign-root body.sf-redesign-preview .rp-faq .rp-accent-text {
+  color: var(--rp-orange-dark);
 }
 
 

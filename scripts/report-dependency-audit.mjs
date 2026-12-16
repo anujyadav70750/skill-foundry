@@ -46,3 +46,10 @@ for (const [name, item] of Object.entries(report.vulnerabilities || {})) {
 if (!Object.keys(report.vulnerabilities || {}).length) {
   console.log('[dependency-audit] No known package advisories were reported.');
 }
+
+const criticalCount = Number(totals.critical || 0);
+const highCount = Number(totals.high || 0);
+if (criticalCount > 0 || highCount > 0) {
+  console.error(`[dependency-audit] FAIL: ${criticalCount} critical and ${highCount} high advisories detected.`);
+  process.exit(1);
+}

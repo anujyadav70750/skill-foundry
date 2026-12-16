@@ -3,6 +3,7 @@ node_modules/
 .astro/
 .env
 .env.*
+!.env.example
 *.log
 metadata.json
 bun.lock

@@ -1,3 +1,21 @@
+## 2026-12-16 — Soft-Grey Heading Contrast (`#D73B03`), Registered Author Enforcement, Resend Onboarding Sender, SSRF DNS Guard & Automated Browser QA
+
+**Type:** Approved targeted post-audit remediation across public Soft Grey (`#F2F4F7`) section headings, Worker API endpoints, Admin author validation, git tracking hygiene, and CI verification.
+
+**Implementation:** `src/styles/homepage.css`, `src/styles/pages/about.css`, `src/styles/pages/guides.css`, `src/styles/pages/author.css`, `src/lib/security-validation.js`, `src/lib/security-validation.d.ts`, `src/content.config.ts`, `src/pages/admin/index.astro`, `public/admin/resource-publisher.js`, `src/worker.js`, `.gitignore`, `.env.example`, `scripts/verify-security.mjs`, `scripts/verify-browser-qa.mjs`, `.github/workflows/deploy-cloudflare.yml`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **WCAG AA Large-Text Contrast on `#F2F4F7` Headings (`homepage.css`, `about.css`, `guides.css`, `author.css`):** Switched `.rp-accent-text` inside the five Soft Grey bands (`.rp-why`, `.rp-faq`, `.rp-about-grey-band`, `.rp-guides-directory`, `.author-connect-band`) from `--rp-orange` (`#FD5623`, `2.92:1`) to `--rp-orange-dark` (`#D73B03`, `4.22:1`), while preserving `#FD5623` on white and dark charcoal backgrounds.
+- **Resend Onboarding Sender & Strict Recipient Lock (`worker.js`, `.env.example`):** Added conditional default `"Skill Foundry <onboarding@resend.dev>"` when `RESEND_API_KEY` and `CONTACT_EMAIL` are configured, paired with strict single-recipient validation and `CONTACT_OWNER_EMAIL` enforcement.
+- **Registered Author Profile Validation (`security-validation.js`, `content.config.ts`, `admin/index.astro`, `resource-publisher.js`):** Restricted `authorId` across both publish-time Worker validation and build-time Astro schema validation to registered `AUTHOR_PROFILES` keys (`skill-foundry`), with automated parity verification against `src/data/authors.ts`.
+- **Logo Proxy SSRF & `.env.example` Tracking (`worker.js`, `.gitignore`):** Added private/reserved IPv4 & IPv6 CIDR checks, dynamic wildcard-DNS domain blocks, pre-fetch DNS-over-HTTPS A/AAAA/CNAME checks across redirects, `!.env.example` tracking in `.gitignore`, and repeatable Playwright + `@axe-core/playwright` browser/contrast verification (`scripts/verify-browser-qa.mjs`) in `.github/workflows/deploy-cloudflare.yml`.
+
+**Scope:** Verified in workspace preview; awaiting final user approval before GitHub `main` synchronization and Cloudflare production deployment.
+
+**Verification:** `compile_applet`, `lint_applet`, `node scripts/verify-security.mjs`, `node scripts/verify-site-output.mjs`, `node scripts/verify-browser-qa.mjs`, and `node scripts/report-dependency-audit.mjs` verified.
+
+---
+
 ## 2026-12-16 — Final QA Audit Correction Plan (Phases 1–3): Mobile Payload Optimization, WCAG AA Contrast, Admin & Worker Hardening, and SEO/RSS Polish
 
 **Type:** Approved three-phase quality-assurance remediation across Mobile (`<=639px`), Small Tablet (`640–767px`), Tablet (`768–1023px`), Desktop (`>=1024px`), Admin studio (`/admin/`), and Cloudflare Worker API endpoints.

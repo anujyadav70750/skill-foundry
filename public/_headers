@@ -3,8 +3,16 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   X-Frame-Options: DENY
-  Strict-Transport-Security: max-age=15552000
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-nluC61ZBzwiOSNT9o4/K1d2R0HMVqTvGn4gbmHPKm7U=' 'sha256-Psw1Q+P011w0KM4wShCfQ1Pwt2e0GRLSAzuLSgD1iKg=' 'sha256-X+aM/+LwHn1i3tqDqJga+puTauqztRZhkC/xyjnLglI=' 'sha256-R2cC8LFU4JePYfbHlM/7zJPANfB+zoFR+4txnClvSpA=' 'sha256-AfXrUVuyt3+i9tQXNI7HLkOCU65WWoz+5IfdEATjubE=' 'sha256-PnIsEutIN9L5j7t0xtRGCzfL1gUgYCh8/GaqY327AjA=' 'sha256-l4Sf7cG2UzgASalutXfQ9CCx93NThN6ObmXXPf8KUf4=' 'sha256-OQhxcgQpoOVc6UWD36WS2QWL7EhlD+oC6H3ifu32dDU=' 'sha256-DgxkLgL+CtdzvMVYiAnbkJ0Zn8qMh9zfkPaq3YjQvmk=' 'sha256-3lc2FZUVhCKwd+eShZa9xOfqgHJoINKE8QTBYYlr7lc=' 'sha256-9djGPfI6e3COkBkcVliT4VeyPtC9gz6rYjvDpnHbrjE=' 'sha256-KHKfSvb04F6+MCD7qGAh/CbXlfvfPD+sUP0BMlhy9/I=' 'sha256-J2bGzfFyMiKSYfAab3s0dyCQglLAM6+XSpg+xVXDato=' 'sha256-27tMhq6cN/cV+lYPXJKp+PWZHfO560QskltWc2zKG6g=' https://www.instagram.com https://platform.instagram.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https: blob:; frame-src 'self' https://www.instagram.com https://instagram.com https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.tiktok.com https://drive.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=15552000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-27tMhq6cN/cV+lYPXJKp+PWZHfO560QskltWc2zKG6g=' 'sha256-4ptCoS6kWP9Aq6oc10qWGeZG2LS2afViU+U0X6DRhFs=' 'sha256-AfXrUVuyt3+i9tQXNI7HLkOCU65WWoz+5IfdEATjubE=' 'sha256-J2bGzfFyMiKSYfAab3s0dyCQglLAM6+XSpg+xVXDato=' 'sha256-NdrynDjAip1DFaBrUYz0/kI87+9Z2zUNZQlf8iqPOl8=' 'sha256-PnIsEutIN9L5j7t0xtRGCzfL1gUgYCh8/GaqY327AjA=' 'sha256-PnQvpXRJylJOxZw1w9Wm8FJiE9qgeF2cSp7u5manr18=' 'sha256-Psw1Q+P011w0KM4wShCfQ1Pwt2e0GRLSAzuLSgD1iKg=' 'sha256-Z/a+XozNjsC2VBgBXG4qIcQc6GdKKoI2bRgfKf2x5gs=' 'sha256-cNMpdRQpHW4YMbI8STdbjOW3xLl7lzHmVUCe4Am3InE=' 'sha256-nluC61ZBzwiOSNT9o4/K1d2R0HMVqTvGn4gbmHPKm7U=' 'sha256-uwm3JMXr/OZxOtmuWGxR8WNLFoKoC61mzWXVXu7yGy8=' 'sha256-yKVuv/AQWuiKJ3HbHQXTJqdbJ3Gu2+anKBUNUBC8rns=' 'sha256-zffW5epCVL/xp4b8DrLAITtgVuqcr+PP1gQOkXSurCo=' https://www.instagram.com https://platform.instagram.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https: blob:; frame-src 'self' https://www.instagram.com https://instagram.com https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.tiktok.com https://drive.google.com https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+/admin
+  Cache-Control: no-store, private
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/admin/*
+  Cache-Control: no-store, private
+  X-Robots-Tag: noindex, nofollow, noarchive
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
