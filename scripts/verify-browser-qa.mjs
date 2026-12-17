@@ -71,11 +71,17 @@ function startPreviewServer() {
   if (!fs.existsSync(distDir)) {
     throw new Error('dist/ does not exist. Run npm run build before running verify-browser-qa.mjs.');
   }
+  const astroBin = path.join(root, 'node_modules', 'astro', 'bin', 'astro.mjs');
   const child = spawn(
-    process.platform === 'win32' ? 'npx.cmd' : 'npx',
-    ['astro', 'preview', '--host', '127.0.0.1', '--port', String(PORT)],
-    { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] }
+    process.execPath,
+    [astroBin, 'preview', '--host', '127.0.0.1', '--port', String(PORT)],
+    {
+      cwd: root,
+      stdio: 'ignore',
+      detached: process.platform !== 'win32',
+    }
   );
+  child.unref();
   return child;
 }
 
@@ -391,8 +397,18 @@ async function main() {
     );
   } finally {
     await browser.close().catch(() => {});
-    if (preview && !preview.killed) {
-      preview.kill('SIGTERM');
+    if (preview && preview.pid) {
+      try {
+        if (process.platform !== 'win32') {
+          process.kill(-preview.pid, 'SIGTERM');
+        } else {
+          preview.kill('SIGTERM');
+        }
+      } catch {
+        try {
+          preview.kill('SIGKILL');
+        } catch {}
+      }
     }
   }
 }
