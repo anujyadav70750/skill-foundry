@@ -1,3 +1,21 @@
+## 2026-12-18 — Dynamic Author Allowlist Wiring, Non-Colour Accessibility Fixes & Separate Playwright Contrast Reporting
+
+**Type:** Approved non-colour hardening and verification updates under the mandatory colour/visual-theme freeze.
+
+**Implementation:** `src/pages/admin/index.astro`, `public/admin/resource-publisher.js`, `src/components/redesign/RedesignTestimonials.astro`, `src/components/redesign/RedesignBlog.astro`, `src/components/authors/AuthorChannelPage.astro`, `src/pages/resources/[slug].astro`, `scripts/verify-browser-qa.mjs`, and `design-system/CHANGELOG.md`.
+
+**Changes:**
+- **Extensible Registered Author Allowlist (`src/pages/admin/index.astro`, `public/admin/resource-publisher.js`):** Derived Admin `#registered-authors` `<datalist>` options, default `authorId`, and helper text dynamically from `Object.keys(AUTHOR_PROFILES)` instead of hardcoding `skill-foundry`, and updated `resource-publisher.js` to read registered author IDs directly from `#registered-authors option` with dynamic validation messages.
+- **Non-Colour ARIA & Keyboard-Scroll Accessibility Fixes (`RedesignTestimonials.astro`, `RedesignBlog.astro`, `AuthorChannelPage.astro`, `[slug].astro`):** Added `role="img"` to `.rp-testimonial-stars` (live slot and `<template>`) and `.author-channel-verified`, added `aria-label` to `.rp-blog-card` anchor elements (live slot and `<template>` / author carousels) so off-screen lazy skeleton cards remain named in the accessibility tree, and added `tabindex="0" role="region" aria-label="Prompt text"` to `<pre class="rp-detail-prompt-pre">` on resource detail pages.
+- **Playwright WCAG 2.0 A/AA & Separate Contrast Reporting (`scripts/verify-browser-qa.mjs`):** Updated browser QA to enforce non-colour Axe `wcag2a`/`wcag2aa` rules strictly while running `color-contrast` in a separate reporting audit that logs `[contrast-audit]` findings for future review without altering any colours.
+- **Zero Colour Changes:** No text, button, icon, hover, background, border, or accent colour was changed.
+
+**Scope:** Verified in workspace preview across desktop (`1440×900`) and mobile (`390×844`) viewports; not yet pushed to GitHub or deployed to Cloudflare.
+
+**Verification:** `npm ci --dry-run`, `npm run build`, `node scripts/verify-security.mjs`, `node scripts/verify-site-output.mjs`, `node scripts/verify-browser-qa.mjs`, `node scripts/report-dependency-audit.mjs`, `compile_applet`, and `lint_applet`.
+
+---
+
 ## 2026-12-16 — Restore FAQ Support Link Colour, Resource Inline Tool Link Colour & 5 Approved Footer Social Icons
 
 **Type:** Explicitly approved targeted restorations preserving the colour/visual-theme freeze across unrelated elements.

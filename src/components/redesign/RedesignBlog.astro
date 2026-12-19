@@ -53,6 +53,7 @@ const slotOffsets = [-3, -2, -1, 0, 1, 2, 3];
                 >
                   <a
                     href={post.href}
+                    aria-label={post.title}
                     data-rp-focus-on-click
                     draggable="false"
                     class="rp-blog-card"
@@ -125,6 +126,7 @@ const slotOffsets = [-3, -2, -1, 0, 1, 2, 3];
           <template data-rp-carousel-item={idx}>
             <a
               href={post.href}
+              aria-label={post.title}
               data-rp-focus-on-click
               draggable="false"
               class="rp-blog-card"

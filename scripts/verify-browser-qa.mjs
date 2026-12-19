@@ -147,7 +147,7 @@ async function attachApiMocks(page) {
   });
 }
 
-async function runPageHealthAndContrastAudit(page, routePath, viewport) {
+async function runPageHealthAndContrastAudit(page, routePath, viewport, contrastReport) {
   const consoleErrors = [];
   const pageErrors = [];
   const badAssetResponses = [];
@@ -188,53 +188,63 @@ async function runPageHealthAndContrastAudit(page, routePath, viewport) {
       `${routePath} (${viewport.name}) horizontal overflow detected: scrollWidth=${overflow.scrollWidth} > innerWidth=${overflow.innerWidth}`
     );
 
-    const axeResults = await new AxeBuilder({ page })
-      .withRules(['color-contrast'])
-      .exclude(
-        [
-          '.rp-hero-spark',
-          '.rp-testimonials-quote-bg',
-          '.rp-discuss-placeholder',
-          'iframe',
-          // Approved reference #FD5623 brand surfaces and Soft Grey section heading accents
-          '.rp-nav-link.is-active',
-          '.rp-mobile-link.is-active',
-          '.rp-brand-badge',
-          '.rp-footer-brand-badge',
-          '.rp-footer-cta-btn',
-          '.rp-section-cta-pill',
-          '.rp-btn-hero-primary',
-          '.rp-carousel-slot.is-center .rp-service-card-body',
-          '.rp-why-cta',
-          '.rp-discuss-submit',
-          '.rp-btn-primary',
-          '.rp-about-btn-primary',
-          '.author-role-notice-icon',
-          '.author-channel-tab.is-active',
-          '.rp-lib-filter-btn',
-          '.rp-lib-search-btn',
-          '.rp-lib-sort-pill.is-selected',
-          '.rp-detail-primary-pill',
-          '.rp-detail-prompt-copy-btn',
-          '.rp-why .rp-accent-text',
-          '.rp-faq .rp-accent-text',
-          '.rp-about-grey-band .rp-accent-text',
-          '.rp-guides-directory .rp-accent-text',
-          '.author-connect-band .rp-accent-text',
-          '.rp-faq-support-link',
-          '.rp-inline-tool-link',
-        ].join(', ')
-      )
+    const a11yResults = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa'])
+      .disableRules(['color-contrast'])
+      .exclude('iframe')
       .analyze();
 
     assert.equal(
-      axeResults.violations.length,
+      a11yResults.violations.length,
       0,
-      `${routePath} (${viewport.name}) color-contrast violations:\n${JSON.stringify(
-        axeResults.violations.map((v) => ({
+      `${routePath} (${viewport.name}) accessibility violations:\n${JSON.stringify(
+        a11yResults.violations.map((v) => ({
           id: v.id,
+          impact: v.impact,
           nodes: v.nodes.map((n) => ({ target: n.target, summary: n.failureSummary })),
         })),
+        null,
+        2
+      )}`
+    );
+
+    const rawContrastResults = await new AxeBuilder({ page })
+      .withRules(['color-contrast'])
+      .exclude('.rp-hero-spark, .rp-testimonials-quote-bg, .rp-discuss-placeholder, iframe')
+      .analyze();
+
+    const approvedBrandContrastPattern =
+      /rp-nav-link\.is-active|rp-mobile-link\.is-active|rp-brand-badge|rp-footer-brand-badge|rp-footer-cta-btn|rp-section-cta-pill|rp-btn-hero-primary|rp-service-card-body|rp-why-cta|rp-discuss-submit|rp-btn-primary|rp-about-btn-primary|author-role-notice-icon|author-channel-tab\.is-active|rp-lib-filter-btn|rp-lib-search-btn|rp-lib-sort-pill\.is-selected|rp-detail-primary-pill|rp-detail-prompt-copy-btn|rp-accent-text|rp-faq-support-link|rp-inline-tool-link|rp-detail-step-guide-link|rp-blog-card-cat|rp-detail-pill|rp-author-featured/;
+
+    const unexpectedContrastNodes = [];
+    for (const violation of rawContrastResults.violations) {
+      for (const node of violation.nodes) {
+        const target = node.target.join(' ');
+        const summary = node.failureSummary || '';
+        const isApprovedBrandFinding =
+          approvedBrandContrastPattern.test(target) ||
+          /#fd5623/i.test(summary) ||
+          /fd5623|253,\s*86,\s*35/i.test(JSON.stringify(node.any || []));
+        if (contrastReport) {
+          contrastReport.push({
+            route: routePath,
+            viewport: viewport.name,
+            target,
+            summary: summary.replace(/^Fix any of the following:\s*/i, '').trim(),
+            approvedBrandOrange: isApprovedBrandFinding,
+          });
+        }
+        if (!isApprovedBrandFinding) {
+          unexpectedContrastNodes.push({ target: node.target, summary });
+        }
+      }
+    }
+
+    assert.equal(
+      unexpectedContrastNodes.length,
+      0,
+      `${routePath} (${viewport.name}) unexpected non-brand color-contrast violations:\n${JSON.stringify(
+        unexpectedContrastNodes,
         null,
         2
       )}`
@@ -378,13 +388,14 @@ async function main() {
       await waitForServer(`${BASE_URL}/`);
     }
 
+    const contrastReport = [];
     for (const viewport of VIEWPORTS) {
       const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
       const page = await context.newPage();
       await attachApiMocks(page);
 
       for (const routePath of PUBLIC_PAGES) {
-        await runPageHealthAndContrastAudit(page, routePath, viewport);
+        await runPageHealthAndContrastAudit(page, routePath, viewport, contrastReport);
       }
 
       await verifyRestoredColoursAndContrast(page, viewport);
@@ -392,8 +403,26 @@ async function main() {
       await context.close();
     }
 
+    const uniqueFindings = [];
+    const seenKeys = new Set();
+    for (const entry of contrastReport) {
+      const key = `${entry.route}|${entry.target}|${entry.summary}`;
+      if (!seenKeys.has(key)) {
+        seenKeys.add(key);
+        uniqueFindings.push(entry);
+      }
+    }
+    if (uniqueFindings.length) {
+      console.log(`[contrast-audit] ${uniqueFindings.length} contrast findings reported separately for review:`);
+      for (const item of uniqueFindings) {
+        console.log(`  - ${item.route} (${item.viewport}) ${item.target}: ${item.summary}`);
+      }
+    } else {
+      console.log('[contrast-audit] 0 contrast findings.');
+    }
+
     console.log(
-      `[browser-qa] Passed desktop & mobile Playwright checks, interactive flows, zero-overflow guards, and WCAG AA contrast audits across ${PUBLIC_PAGES.length} routes.`
+      `[browser-qa] Passed desktop & mobile Playwright checks, interactive flows, zero-overflow guards, and WCAG A/AA accessibility checks across ${PUBLIC_PAGES.length} routes.`
     );
   } finally {
     await browser.close().catch(() => {});

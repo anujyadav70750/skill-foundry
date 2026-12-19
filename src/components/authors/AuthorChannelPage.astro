@@ -219,7 +219,7 @@ const authorSchema = {
 
             <div class="author-channel-name-row">
               <h1>{profile.name}</h1>
-              <span class="author-channel-verified" aria-label="Verified publisher" title="Verified publisher">
+              <span class="author-channel-verified" role="img" aria-label="Verified publisher" title="Verified publisher">
                 <span class="rp-icon material-symbols-outlined" aria-hidden="true">verified</span>
               </span>
             </div>
@@ -415,6 +415,7 @@ const authorSchema = {
                               >
                                 <a
                                   href={href}
+                                  aria-label={resource.data.title}
                                   data-rp-focus-on-click
                                   draggable="false"
                                   class="rp-blog-card"
@@ -496,6 +497,7 @@ const authorSchema = {
                           <template data-rp-carousel-item={idx}>
                             <a
                               href={href}
+                              aria-label={resource.data.title}
                               data-rp-focus-on-click
                               draggable="false"
                               class="rp-blog-card"
@@ -637,6 +639,7 @@ const authorSchema = {
                                 >
                                   <a
                                     href={href}
+                                    aria-label={resource.data.title}
                                     data-rp-focus-on-click
                                     draggable="false"
                                     class="rp-blog-card"
@@ -718,6 +721,7 @@ const authorSchema = {
                             <template data-rp-carousel-item={idx}>
                               <a
                                 href={href}
+                                aria-label={resource.data.title}
                                 data-rp-focus-on-click
                                 draggable="false"
                                 class="rp-blog-card"
